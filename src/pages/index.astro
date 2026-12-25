@@ -55,7 +55,8 @@ const continentStats = continents.map((ct) => {
   siteSchema>
 
   <!-- HERO -->
-  <section class="relative isolate overflow-hidden bg-navy-900 text-white">
+  <!-- overflow-x-clip, not overflow-hidden: the search suggestions must be able to open below the hero. -->
+  <section class="relative isolate z-10 overflow-x-clip bg-navy-900 text-white">
     <noscript><img src="/images/world-dots.svg" alt="Dotted world map" aria-hidden="true" width="1000" height="520" fetchpriority="low" class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-[0.22]" /></noscript>
     <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(47,123,255,.35),transparent_60%)]"></div>
     <HeroGlobe />
