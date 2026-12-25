@@ -3694,5 +3694,24 @@
     "timeZone": "America/Chicago",
     "description": "Springfield is the third-largest city in Missouri, in the Ozarks. Its Commercial Street Historic District grew up beside the railway yards of the old St. Louis–San Francisco (Frisco) Railway, and BNSF trains still pass through it.",
     "region": "Missouri"
+  },
+  {
+    "slug": "leavenworth",
+    "name": "Leavenworth",
+    "countryCode": "US",
+    "latitude": 47.5969,
+    "longitude": -120.6611,
+    "timeZone": "America/Los_Angeles",
+    "region": "Washington",
+    "description": "Leavenworth is a small town in the Cascade Mountains of Washington State, rebuilt in the 1960s in the style of a Bavarian village. Its Front Street is known for timber-framed shops, Oktoberfest and one of the largest Christmas light displays in the Pacific Northwest."
+  },
+  {
+    "slug": "jost-van-dyke",
+    "name": "Jost Van Dyke",
+    "countryCode": "VG",
+    "latitude": 18.4468,
+    "longitude": -64.749,
+    "timeZone": "America/Tortola",
+    "description": "Jost Van Dyke is a small, hilly island in the British Virgin Islands, north-west of Tortola. Its White Bay and Great Harbour beach bars are a favourite stop for sailors cruising the islands."
   }
 ]

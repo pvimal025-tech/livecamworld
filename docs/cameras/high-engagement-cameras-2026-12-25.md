@@ -48,9 +48,23 @@ Viewer counts seen during research were **not** recorded, because they are one-o
 
 The ISS stream was not added, so no "space" location model was needed. If Sen grants permission later, it should be added without a fixed geographic location, which would need a small data-model change, because every camera currently needs a country.
 
+## Second list (checked 2026-12-25, about 11:10 UTC)
+
+The owner sent a second list of 10. Five were already handled above: Lourdes, Karuizawa and Awaji (added), and the ISS and Avenida Paulista (rejected). The other five were checked the same way. Cameras use the owner's exact names.
+
+| Camera | Duplicate status | Live playback | Embedding | Source permission | Final URL | Decision |
+|---|---|---|---|---|---|---|
+| Dolomites Panorama (`Y1qp-EVF_oU`) | Not a duplicate | Live, but a rotating programme: "From the Dolomites through South Tyrol to Lombardy: 24/7 panorama views", switching between many feratel webcams with a music soundtrack | Allowed | feratel; no restriction in the description | n/a | **Rejected**: a compilation of many cameras with no single location, like the compilations excluded in the Italy research |
+| Leavenworth Village (`TmtVbezZaqg`) | Not a duplicate | Live; night frame of the Christmas lights matched local time. The owner delays the stream on December weekends ("not broadcasting in real time"), and the page says so | Allowed | Official Visit Leavenworth channel; no restriction | https://globelivecams.com/camera/leavenworth-village/ | **Accepted**, verified |
+| Soggy Dollar Beach (`V_I168MM-ik`) | Not a duplicate (the only other BVI camera is Scrub Island) | Live (preview is a promotional photo) | Allowed | The bar's own channel; no restriction | https://globelivecams.com/camera/soggy-dollar-beach/ | **Accepted**, verified |
+| Fukuoka Airport (`cTD7nITGhE0`) | Not a duplicate (the listed Fukuoka cameras show Hakata Station and Hakata Port) | Live (preview is a custom graphic) | Allowed | Independent plane-spotting channel; no restriction | https://globelivecams.com/camera/fukuoka-airport/ | **Accepted**, editorial review only (camera position not published) |
+| North Carolina Wildlife (`oI8R4_UG3Fs`) | Not a duplicate | Live (preview is a custom graphic) | Allowed | Private owner; no restriction | https://globelivecams.com/camera/north-carolina-wildlife/ | **Accepted**, editorial review only; private property, so no coordinates |
+
+New city hubs: Leavenworth (Washington) and Jost Van Dyke (British Virgin Islands).
+
 ## Site changes
 
-- `src/data/cameras.json`: 21 cameras (18 verified, 3 editorial review). Every record has the owner's title (`streamTitle`), `channelId`, upload and live-start times, the check date and a `notes` field with the evidence.
+- `src/data/cameras.json`: 25 cameras across both lists (20 verified, 5 editorial review), using the owner's exact names. Every record has the owner's title (`streamTitle`), `channelId`, upload and live-start times, the check date and a `notes` field with the evidence.
 - `src/data/cities.json`: 17 new city hubs: Lourdes, Karuizawa, Sumoto, Duluth, Mackinaw City, Portsmouth, Big Bear Lake, Adelaide, Patong, Bali District, Keelung, Traverse City, Cresswell, Solomons, Kaanapali, Miramar Beach and Springfield (Missouri). Key West and Teignmouth already existed.
 - `src/data/countries.json`: Panama (`/panama-live-cams/`) for the Canopy Tower camera.
 - `src/lib/data.ts`: Panama's single time zone, so the camera page shows local time without a city.
