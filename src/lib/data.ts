@@ -244,7 +244,7 @@ export const countryInSentence = (c: Country) => (/^(United |Netherlands|Philipp
 /** Countries with a single time zone, used when a camera has no city (e.g. a safari waterhole). */
 const COUNTRY_TIME_ZONE: Record<string, string> = {
   ZA: 'Africa/Johannesburg', NA: 'Africa/Windhoek', VG: 'America/Tortola', KE: 'Africa/Nairobi', TZ: 'Africa/Dar_es_Salaam',
-  BW: 'Africa/Gaborone', ZW: 'Africa/Harare', PH: 'Asia/Manila',
+  BW: 'Africa/Gaborone', ZW: 'Africa/Harare', PH: 'Asia/Manila', PA: 'America/Panama',
 };
 /** IANA time zone of the camera: its city's zone, otherwise its country's single zone. */
 export const cameraTimeZone = (c: Camera) => cityBySlug(c.countryCode, c.citySlug)?.timeZone ?? COUNTRY_TIME_ZONE[c.countryCode] ?? null;

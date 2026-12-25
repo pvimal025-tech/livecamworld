@@ -870,5 +870,24 @@
       "The Algarve coast",
       "The Douro Valley"
     ]
+  },
+  {
+    "code": "PA",
+    "isoNumeric": "591",
+    "slug": "panama-live-cams",
+    "name": "Panama",
+    "continent": "north-america",
+    "flag": "🇵🇦",
+    "capital": "Panama City",
+    "languages": "Spanish",
+    "timeZone": "Eastern Standard Time (UTC−5, no daylight saving)",
+    "currency": "Panamanian balboa (PAB) and US dollar (USD)",
+    "intro": "Panama is the narrow isthmus that joins Central and South America, cut in two by the Panama Canal. Rainforest reaches almost to the edge of the capital, and the national parks along the canal are among the best-known birdwatching areas in the Americas.",
+    "highlights": [
+      "The Panama Canal and its locks",
+      "Soberanía National Park",
+      "The Casco Viejo of Panama City",
+      "The San Blas (Guna Yala) islands"
+    ]
   }
 ]

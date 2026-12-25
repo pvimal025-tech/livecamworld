@@ -3530,5 +3530,169 @@
     "timeZone": "Atlantic/Canary",
     "description": "Playa del Inglés is a resort town on the south coast of Gran Canaria in the Canary Islands, next to the Maspalomas dunes. Its shopping and entertainment centres, such as the Yumbo Centre, are busy all year in the mild Atlantic climate.",
     "region": "Canary Islands"
+  },
+  {
+    "slug": "lourdes",
+    "name": "Lourdes",
+    "countryCode": "FR",
+    "latitude": 43.0941,
+    "longitude": -0.0465,
+    "timeZone": "Europe/Paris",
+    "description": "Lourdes is a small town in the foothills of the Pyrenees in south-west France. Since the apparitions reported by Bernadette Soubirous in 1858 it has become one of the largest Catholic pilgrimage sites in the world, centred on the grotto of Massabielle beside the Gave de Pau river."
+  },
+  {
+    "slug": "karuizawa",
+    "name": "Karuizawa",
+    "countryCode": "JP",
+    "latitude": 36.3483,
+    "longitude": 138.597,
+    "timeZone": "Asia/Tokyo",
+    "description": "Karuizawa is a highland resort town in Nagano Prefecture, about 1,000 metres above sea level at the foot of Mount Asama. Its cool summers and larch and birch woods have drawn holiday homes since the late 19th century, and the forest is home to many wild birds.",
+    "region": "Nagano"
+  },
+  {
+    "slug": "sumoto",
+    "name": "Sumoto",
+    "countryCode": "JP",
+    "latitude": 34.343,
+    "longitude": 134.8954,
+    "timeZone": "Asia/Tokyo",
+    "description": "Sumoto is the main town on Awaji Island in Hyogo Prefecture, on the Osaka Bay side of the island. Hot-spring hotels line its seafront, and the wooded hills behind the town are home to wild Japanese macaques.",
+    "region": "Hyogo"
+  },
+  {
+    "slug": "duluth",
+    "name": "Duluth",
+    "countryCode": "US",
+    "latitude": 46.7838,
+    "longitude": -92.1053,
+    "timeZone": "America/Chicago",
+    "description": "Duluth is a port city at the western tip of Lake Superior in Minnesota. Together with Superior, Wisconsin, it forms the Twin Ports, and ocean-going ships and lake freighters pass under its Aerial Lift Bridge into the harbour.",
+    "region": "Minnesota"
+  },
+  {
+    "slug": "mackinaw-city",
+    "name": "Mackinaw City",
+    "countryCode": "US",
+    "latitude": 45.7839,
+    "longitude": -84.7278,
+    "timeZone": "America/Detroit",
+    "description": "Mackinaw City is a village at the northern tip of Michigan's Lower Peninsula, at the southern end of the Mackinac Bridge. Ferries leave from here for car-free Mackinac Island in the Straits of Mackinac.",
+    "region": "Michigan"
+  },
+  {
+    "slug": "portsmouth",
+    "name": "Portsmouth",
+    "countryCode": "GB",
+    "latitude": 50.8221,
+    "longitude": -1.0678,
+    "timeZone": "Europe/London",
+    "description": "Portsmouth is a naval city on the south coast of England, on Portsea Island. Its Historic Dockyard holds HMS Victory, HMS Warrior and the Mary Rose, and its harbour is the home base of much of the Royal Navy's surface fleet."
+  },
+  {
+    "slug": "big-bear-lake",
+    "name": "Big Bear Lake",
+    "countryCode": "US",
+    "latitude": 34.2441,
+    "longitude": -116.9102,
+    "timeZone": "America/Los_Angeles",
+    "description": "Big Bear Lake is a mountain resort town in the San Bernardino Mountains of Southern California, about 2,000 metres above sea level. The lake is used for boating and fishing in summer, and two ski areas open nearby in winter.",
+    "region": "California"
+  },
+  {
+    "slug": "adelaide",
+    "name": "Adelaide",
+    "countryCode": "AU",
+    "latitude": -34.9282,
+    "longitude": 138.5999,
+    "timeZone": "Australia/Adelaide",
+    "description": "Adelaide is the capital of South Australia, laid out on a grid between the Mount Lofty Ranges and Gulf St Vincent. Adelaide Airport lies about seven kilometres west of the city centre, between the city and the coast.",
+    "region": "South Australia"
+  },
+  {
+    "slug": "patong",
+    "name": "Patong",
+    "countryCode": "TH",
+    "latitude": 7.8949,
+    "longitude": 98.2988,
+    "timeZone": "Asia/Bangkok",
+    "description": "Patong is the busiest beach town on the west coast of Phuket island, with a long sandy bay, hotels and a large nightlife area around Bangla Road. Back streets such as Nanai Road are lined with smaller bars, shops and guesthouses."
+  },
+  {
+    "slug": "bali-district",
+    "name": "Bali District",
+    "countryCode": "TW",
+    "latitude": 25.1457,
+    "longitude": 121.4035,
+    "timeZone": "Asia/Taipei",
+    "description": "Bali is a district of New Taipei on the left bank of the Tamsui River mouth, facing Tamsui across the water. It is dominated by Guanyinshan, a 616-metre extinct volcano with hiking trails and viewpoints over the river and the Taipei Basin."
+  },
+  {
+    "slug": "keelung",
+    "name": "Keelung",
+    "countryCode": "TW",
+    "latitude": 25.1317,
+    "longitude": 121.7447,
+    "timeZone": "Asia/Taipei",
+    "description": "Keelung is a harbour city on the north coast of Taiwan, about 25 kilometres from Taipei. It is known for its busy port, its night market and the eroded sandstone coastline of Heping Island at the harbour mouth."
+  },
+  {
+    "slug": "traverse-city",
+    "name": "Traverse City",
+    "countryCode": "US",
+    "latitude": 44.7606,
+    "longitude": -85.6166,
+    "timeZone": "America/Detroit",
+    "description": "Traverse City is a town in northern Michigan at the head of Grand Traverse Bay, on Lake Michigan. The area is known for cherry orchards, wineries and the bay's West and East Arms, and bald eagles nest in the surrounding woodland.",
+    "region": "Michigan"
+  },
+  {
+    "slug": "cresswell",
+    "name": "Cresswell",
+    "countryCode": "GB",
+    "latitude": 55.2353,
+    "longitude": -1.5399,
+    "timeZone": "Europe/London",
+    "description": "Cresswell is a small coastal village in Northumberland, in the north-east of England, at the southern end of Druridge Bay. Its dark rural skies at about 55 degrees north make it a good place to look for the northern lights."
+  },
+  {
+    "slug": "solomons",
+    "name": "Solomons",
+    "countryCode": "US",
+    "latitude": 38.335,
+    "longitude": -76.4626,
+    "timeZone": "America/New_York",
+    "description": "Solomons is a waterfront town in Calvert County, Maryland, where the Patuxent River meets the Chesapeake Bay. It has a marina harbour, seafood restaurants and the Calvert Marine Museum.",
+    "region": "Maryland"
+  },
+  {
+    "slug": "kaanapali",
+    "name": "Kaanapali",
+    "countryCode": "US",
+    "latitude": 20.925,
+    "longitude": -156.6899,
+    "timeZone": "Pacific/Honolulu",
+    "description": "Kaanapali is a resort area on the west coast of Maui, Hawaii, north of Lahaina. Its three-mile beach is lined with hotels, and the islands of Lanai and Molokai lie across the channel.",
+    "region": "Hawaii"
+  },
+  {
+    "slug": "miramar-beach",
+    "name": "Miramar Beach",
+    "countryCode": "US",
+    "latitude": 30.378,
+    "longitude": -86.3617,
+    "timeZone": "America/Chicago",
+    "description": "Miramar Beach is a resort community on Florida's Emerald Coast, between Destin and the beaches of South Walton. It is known for white quartz sand and clear green Gulf water.",
+    "region": "Florida"
+  },
+  {
+    "slug": "springfield-missouri",
+    "name": "Springfield",
+    "countryCode": "US",
+    "latitude": 37.2082,
+    "longitude": -93.2923,
+    "timeZone": "America/Chicago",
+    "description": "Springfield is the third-largest city in Missouri, in the Ozarks. Its Commercial Street Historic District grew up beside the railway yards of the old St. Louis–San Francisco (Frisco) Railway, and BNSF trains still pass through it.",
+    "region": "Missouri"
   }
 ]
