@@ -1,7 +1,7 @@
 ---
 import { Search } from '@lucide/astro';
 interface Props { id: string; size?: 'lg' | 'md'; value?: string; autofocus?: boolean; placeholder?: string }
-const { id, size = 'md', value = '', autofocus = false, placeholder = 'Search countries, cities or live cameras...' } = Astro.props;
+const { id, size = 'md', value = '', autofocus = false, placeholder = 'Search a country, state, city, street or landmark...' } = Astro.props;
 const lg = size === 'lg';
 ---
 <form action="/search/" method="get" role="search" data-search-box class="relative w-full">
@@ -14,7 +14,7 @@ const lg = size === 'lg';
       class:list={['min-w-0 flex-1 bg-transparent px-3 text-slate-800 placeholder:text-slate-400 focus:outline-none [&::-webkit-search-cancel-button]:hidden', lg ? 'py-3 text-base sm:text-lg' : 'py-2 text-sm']} />
     <button type="submit" class:list={['btn-primary shrink-0', lg ? 'px-6 py-3' : 'px-4 py-2']}>Search</button>
   </div>
-  <ul id={`${id}-list`} role="listbox" hidden class="absolute inset-x-0 top-full z-50 mt-2 max-h-96 overflow-auto rounded-2xl bg-white py-2 text-left shadow-2xl ring-1 ring-slate-200"></ul>
+  <ul id={`${id}-list`} role="listbox" aria-label="Search suggestions" hidden class="absolute inset-x-0 top-full z-50 mt-2 max-h-[min(70vh,34rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white pt-1 text-left text-slate-800 shadow-2xl shadow-navy-950/25 ring-1 ring-slate-200"></ul>
 </form>
 <script>
   import { initSearchBoxes } from '../scripts/search';

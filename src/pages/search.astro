@@ -5,49 +5,176 @@ import SearchBox from '../components/SearchBox.astro';
 import { categoriesWithCameras, categoryUrl, citiesWithCameras, camerasInCity, cityUrl } from '../lib/data';
 const cities = citiesWithCameras().sort((a, b) => camerasInCity(b.countryCode, b.slug).length - camerasInCity(a.countryCode, a.slug).length).slice(0, 6);
 const browse = [...cities.map((c) => ({ name: c.name, href: cityUrl(c) })), ...categoriesWithCameras().slice(0, 5).map((c) => ({ name: c.title, href: categoryUrl(c) }))];
+const examples = ['Tokyo', 'Florida', 'Times Square', 'beach', 'eagle nest', 'airport', 'Shibuya Crossing', 'volcano'];
 ---
-<BaseLayout title="Search Live Cameras" description="Search GlobeLiveCams for live webcams by country, city, camera name or type of view." noindex>
-  <section class="border-b border-slate-200 bg-navy-50/60"><div class="container-x py-10">
+<BaseLayout title="Search Live Cameras" description="Search GlobeLiveCams for live webcams by country, state, city, street, landmark or type of view." noindex>
+  <section class="border-b border-slate-200 bg-navy-50/60"><div class="container-x py-8 sm:py-10">
     <Breadcrumbs items={[{ name: 'Search', href: '/search/' }]} />
-    <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl" data-search-heading>Search</h1>
-    <div class="mt-5 max-w-2xl"><SearchBox id="page-search" /></div>
+    <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl" data-search-heading>Search live cameras</h1>
+    <div class="mt-5 max-w-3xl"><SearchBox id="page-search" size="lg" placeholder="Search a country, state, city, street, landmark or view..." /></div>
+    <p class="mt-3 flex flex-wrap items-center gap-2 text-sm text-slate-600" data-examples>
+      <span>Try:</span>
+      {examples.map((x) => <a href={`/search/?q=${encodeURIComponent(x)}`} data-example={x} class="rounded-full bg-white px-3 py-1 font-medium text-navy-800 no-underline ring-1 ring-slate-200 hover:ring-brand-400">{x}</a>)}
+    </p>
   </div></section>
-  <div class="container-x py-10">
-    <p class="text-sm text-slate-600" role="status" aria-live="polite" data-results-status>Type a country, city, camera name or category.</p>
-    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-results></ul>
-    <div hidden data-noresults class="card mt-6 p-8">
-      <h2 class="text-xl font-bold">No matches found</h2>
-      <p class="mt-2 text-slate-600">We could not find anything for that search. Check the spelling, try a broader place name, or browse instead:</p>
-      <div class="mt-4 flex flex-wrap gap-2"><a href="/cameras/" class="btn-primary py-2.5">All cameras</a><a href="/countries/" class="btn-light py-2.5">Countries</a><a href="/world-map/" class="btn-light py-2.5">World map</a></div>
-      <p class="mt-4 text-sm text-slate-600">Know a public live stream we should list? <a href="/contact/">Suggest a camera</a>.</p>
+
+  <div class="container-x py-8">
+    <div class="flex flex-wrap items-baseline justify-between gap-3">
+      <p class="text-sm text-slate-600" role="status" aria-live="polite" data-results-status>Type a country, state, city, street, landmark or kind of view.</p>
+      <p hidden class="rounded-xl bg-amber-50 px-3 py-1.5 text-sm font-medium text-amber-900" data-mode-note></p>
     </div>
-    <section class="mt-12">
-      <h2 class="mb-3 text-lg font-bold">Places to start</h2>
+
+    <div hidden data-filters class="mt-5 space-y-3">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Result type" data-tabs></div>
+      <div class="flex flex-wrap items-center gap-2" data-facet="country" hidden></div>
+      <div class="flex flex-wrap items-center gap-2" data-facet="category" hidden></div>
+    </div>
+
+    <section hidden data-places-section class="mt-8" aria-labelledby="places-h">
+      <h2 id="places-h" class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">Places and categories</h2>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-places></ul>
+    </section>
+    <section hidden data-cams-section class="mt-8" aria-labelledby="cams-h">
+      <h2 id="cams-h" class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">Live cameras</h2>
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-cams></ul>
+      <div class="mt-6 text-center"><button type="button" hidden data-more class="btn-light px-6 py-2.5">Show more cameras</button></div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="start-h">
+      <h2 id="start-h" class="mb-3 text-lg font-bold">Places to start</h2>
       <ul class="flex flex-wrap gap-2">
         {browse.map((b) => <li><a class="btn-light py-2" href={b.href}>{b.name}</a></li>)}
       </ul>
+      <p class="mt-4 text-sm text-slate-600">Know a public live stream we should list? <a href="/contact/">Suggest a camera</a>.</p>
     </section>
   </div>
 </BaseLayout>
 <script>
-  import { loadIndex, searchIndex } from '../scripts/search';
-  const q = new URLSearchParams(location.search).get('q')?.trim() ?? '';
-  const status = document.querySelector('[data-results-status]')!;
-  const results = document.querySelector('[data-results]')!;
-  const none = document.querySelector<HTMLElement>('[data-noresults]')!;
-  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-  if (q) {
-    (document.getElementById('page-search') as HTMLInputElement).value = q;
-    document.querySelector('[data-search-heading]')!.textContent = `Results for “${q}”`;
-    document.title = `Search: ${q} | GlobeLiveCams`;
-    loadIndex().then((idx) => {
-      const found = searchIndex(idx, q, 60);
-      const linked = found.filter((e) => e.u);
-      status.textContent = linked.length ? `${linked.length} result${linked.length === 1 ? '' : 's'}` : '';
-      results.innerHTML = found.map((e) => e.u
-        ? `<li><a href="${esc(e.u)}" class="card card-hover block p-4 no-underline"><span class="text-xs font-semibold uppercase tracking-wider text-brand-600">${esc(e.t)}</span><span class="mt-1 block font-semibold text-navy-900">${esc(e.n)}</span><span class="block text-sm text-slate-600">${esc(e.s)}</span></a></li>`
-        : `<li class="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200"><span class="text-xs font-semibold uppercase tracking-wider text-slate-500">${esc(e.t)}</span><span class="mt-1 block font-semibold text-slate-700">${esc(e.n)}</span><span class="block text-sm text-slate-500">No cameras listed yet. <a href="/contact/">Suggest one</a></span></li>`).join('');
-      none.hidden = found.length > 0;
-    });
+  import { loadIndex, search, highlight, icon, esc, detail, modeNote, TYPE_LABEL, type Entry, type SearchResult } from '../scripts/search';
+
+  const input = document.getElementById('page-search') as HTMLInputElement;
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const status = $('[data-results-status]'), note = $('[data-mode-note]'), heading = $('[data-search-heading]');
+  const filters = $('[data-filters]'), tabs = $('[data-tabs]');
+  const facetCountry = $('[data-facet="country"]'), facetCategory = $('[data-facet="category"]');
+  const placesSec = $('[data-places-section]'), placesList = $('[data-places]');
+  const camsSec = $('[data-cams-section]'), camsList = $('[data-cams]'), more = $<HTMLButtonElement>('[data-more]');
+
+  const params = new URLSearchParams(location.search);
+  const state = { q: params.get('q')?.trim() ?? '', type: params.get('type') ?? 'all', country: params.get('country') ?? '', cat: params.get('cat') ?? '', shown: 24 };
+  const PLACE_TYPES = ['state', 'city', 'country', 'continent'];
+
+  const chip = (label: string, count: number, on: boolean, attrs: string) =>
+    `<button type="button" ${attrs} aria-pressed="${on}" class="rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition ${on ? 'bg-navy-900 text-white ring-navy-900' : 'bg-white text-navy-800 ring-slate-200 hover:ring-brand-400'}">${esc(label)} <span class="${on ? 'text-white/70' : 'text-slate-400'}">${count}</span></button>`;
+  const tally = (list: Entry[], key: (e: Entry) => string) => {
+    const m = new Map<string, number>();
+    for (const e of list) { const k = key(e); if (k) m.set(k, (m.get(k) ?? 0) + 1); }
+    return [...m].sort((a, b) => b[1] - a[1]);
+  };
+  const camCategory = (e: Entry) => e.c ?? '';
+
+  const placeCard = (e: Entry, q: string) => e.u
+    ? `<li><a href="${esc(e.u)}" class="card card-hover flex items-center gap-3 p-4 no-underline">${icon(e.t)}<span class="min-w-0"><span class="block truncate font-semibold text-navy-900">${highlight(e.n, q)}</span><span class="block truncate text-sm text-slate-600">${esc(detail(e))}</span></span><span class="ml-auto shrink-0 text-xs font-semibold uppercase tracking-wide text-slate-400">${TYPE_LABEL[e.t]}</span></a></li>`
+    : `<li class="flex items-center gap-3 rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">${icon(e.t, 'opacity-60')}<span class="min-w-0"><span class="block truncate font-semibold text-slate-700">${esc(e.n)}</span><span class="block text-sm text-slate-500">No cameras listed yet. <a href="/contact/">Suggest one</a></span></span></li>`;
+  const camCard = (e: Entry, q: string) =>
+    `<li><a href="${esc(e.u!)}" class="card card-hover group block overflow-hidden no-underline">` +
+    `<span class="relative block aspect-video overflow-hidden bg-navy-900">${e.i ? `<img src="https://i.ytimg.com/vi/${encodeURIComponent(e.i)}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" onerror="this.style.display='none'" />` : ''}` +
+    `${e.v ? '<span class="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">Verified</span>' : ''}</span>` +
+    `<span class="block p-3.5"><span class="block font-semibold leading-snug text-navy-900">${highlight(e.n, q)}</span>` +
+    `<span class="mt-1 block truncate text-sm text-slate-600">${highlight(e.s, q)}</span>${e.c ? `<span class="mt-2 inline-block rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">${esc(e.c)}</span>` : ''}</span></a></li>`;
+
+  let index: Entry[] = [];
+  let result: SearchResult | null = null;
+
+  function sync() {
+    const p = new URLSearchParams();
+    if (state.q) p.set('q', state.q);
+    if (state.type !== 'all') p.set('type', state.type);
+    if (state.country) p.set('country', state.country);
+    if (state.cat) p.set('cat', state.cat);
+    const qs = p.toString();
+    history.replaceState(null, '', `/search/${qs ? `?${qs}` : ''}`);
+    document.title = state.q ? `Search: ${state.q} | GlobeLiveCams` : 'Search Live Cameras | GlobeLiveCams';
   }
+
+  function draw() {
+    const q = state.q;
+    if (!q) {
+      heading.textContent = 'Search live cameras';
+      status.textContent = 'Type a country, state, city, street, landmark or kind of view.';
+      for (const el of [filters, placesSec, camsSec, note]) el.hidden = true;
+      return;
+    }
+    const t0 = performance.now();
+    result = search(index, q, 2000);
+    const ms = Math.max(1, Math.round(performance.now() - t0));
+    const hl = result.corrected ?? q;
+    heading.textContent = `Results for “${q}”`;
+    note.textContent = modeNote(result);
+    note.hidden = !note.textContent;
+
+    const all = result.items;
+    const places = all.filter((e) => PLACE_TYPES.includes(e.t));
+    const cats = all.filter((e) => e.t === 'category');
+    let cams = all.filter((e) => e.t === 'camera');
+
+    // Facets are counted on the cameras matching the query, before the facet itself is applied.
+    const countries = tally(cams.filter((e) => !state.cat || camCategory(e) === state.cat), (e) => e.co ?? '');
+    const categories = tally(cams.filter((e) => !state.country || e.co === state.country), camCategory);
+    cams = cams.filter((e) => (!state.country || e.co === state.country) && (!state.cat || camCategory(e) === state.cat));
+
+    const typeTabs: [string, string, number][] = [['all', 'All', places.length + cats.length + cams.length], ['cameras', 'Cameras', cams.length], ['places', 'Places', places.length], ['categories', 'Categories', cats.length]];
+    tabs.innerHTML = typeTabs.filter(([k, , n]) => k === 'all' || n).map(([k, label, n]) => chip(label, n, state.type === k, `role="tab" data-type="${k}"`)).join('');
+    const showFacets = result.mode !== 'suggested' && (state.type === 'all' || state.type === 'cameras');
+    facetCountry.hidden = !showFacets || countries.length < 2 && !state.country;
+    facetCountry.innerHTML = `<span class="mr-1 text-xs font-bold uppercase tracking-wider text-slate-400">Country</span>` +
+      (state.country ? chip(`${state.country} ✕`, cams.length, true, 'data-country=""') : countries.slice(0, 10).map(([k, n]) => chip(k, n, false, `data-country="${esc(k)}"`)).join(''));
+    facetCategory.hidden = !showFacets || categories.length < 2 && !state.cat;
+    facetCategory.innerHTML = `<span class="mr-1 text-xs font-bold uppercase tracking-wider text-slate-400">View</span>` +
+      (state.cat ? chip(`${state.cat} ✕`, cams.length, true, 'data-cat=""') : categories.slice(0, 10).map(([k, n]) => chip(k, n, false, `data-cat="${esc(k)}"`)).join(''));
+    filters.hidden = false;
+
+    const showPlaces = state.type === 'all' || state.type === 'places' || state.type === 'categories';
+    const placeList = state.type === 'places' ? places : state.type === 'categories' ? cats : [...places, ...cats].slice(0, 9);
+    placesSec.hidden = !showPlaces || !placeList.length || ((state.country || state.cat) && state.type === 'all') as boolean;
+    placesList.innerHTML = placeList.map((e) => placeCard(e, hl)).join('');
+
+    const showCams = state.type === 'all' || state.type === 'cameras';
+    camsSec.hidden = !showCams || !cams.length;
+    camsList.innerHTML = cams.slice(0, state.shown).map((e) => camCard(e, hl)).join('');
+    more.hidden = cams.length <= state.shown;
+    more.textContent = `Show more cameras (${cams.length - state.shown} more)`;
+
+    const linked = places.filter((e) => e.u).length + cats.filter((e) => e.u).length + cams.length;
+    status.innerHTML = result.mode === 'suggested'
+      ? 'No direct match. Here are popular places to start.'
+      : `<strong class="text-navy-900">${linked}</strong> result${linked === 1 ? '' : 's'}: ${[
+          cams.length && `${cams.length} camera${cams.length === 1 ? '' : 's'}`,
+          places.length && `${places.length} place${places.length === 1 ? '' : 's'}`,
+          cats.length && `${cats.length} categor${cats.length === 1 ? 'y' : 'ies'}`,
+        ].filter(Boolean).join(', ')} <span class="text-slate-400">(${ms} ms)</span>`;
+    sync();
+  }
+
+  // Clicks on tabs and facet chips.
+  document.addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-type],[data-country],[data-cat],[data-more],[data-example]');
+    if (!b) return;
+    if (b.dataset.example !== undefined) { ev.preventDefault(); input.value = b.dataset.example; return run(b.dataset.example); }
+    if (b.dataset.type !== undefined) state.type = b.dataset.type;
+    if (b.dataset.country !== undefined) state.country = b.dataset.country;
+    if (b.dataset.cat !== undefined) state.cat = b.dataset.cat;
+    if (b.hasAttribute('data-more')) state.shown += 24; else state.shown = 24;
+    draw();
+  });
+
+  // Results update as you type on this page; the dropdown is not needed here.
+  let timer = 0;
+  const run = (q: string) => { state.q = q.trim(); state.type = 'all'; state.country = ''; state.cat = ''; state.shown = 24; draw(); };
+  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => run(input.value), 120); });
+  input.form?.addEventListener('submit', (ev) => { ev.preventDefault(); ev.stopImmediatePropagation(); clearTimeout(timer); run(input.value); input.blur(); }, true);
+  input.form?.querySelector('[role="listbox"]')?.setAttribute('data-disabled', '1');
+
+  input.value = state.q;
+  loadIndex().then((idx) => { index = idx; draw(); });
 </script>
