@@ -3713,5 +3713,14 @@
     "longitude": -64.749,
     "timeZone": "America/Tortola",
     "description": "Jost Van Dyke is a small, hilly island in the British Virgin Islands, north-west of Tortola. Its White Bay and Great Harbour beach bars are a favourite stop for sailors cruising the islands."
+  },
+  {
+    "slug": "czestochowa",
+    "name": "Częstochowa",
+    "countryCode": "PL",
+    "latitude": 50.812,
+    "longitude": 19.1132,
+    "timeZone": "Europe/Warsaw",
+    "description": "Częstochowa is a city in southern Poland, in the Silesian Voivodeship. It is best known for the Jasna Góra Monastery, home of the icon of the Black Madonna and the most important Catholic pilgrimage site in Poland, visited by millions of pilgrims a year."
   }
 ]

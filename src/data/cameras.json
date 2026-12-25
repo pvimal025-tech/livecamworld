@@ -25854,5 +25854,38 @@
     "streamTitle": "Live Deer, Bird & Wildlife Cam",
     "editorialReviewedAt": "2026-12-25",
     "contentUpdatedAt": "2026-12-25"
+  },
+  {
+    "id": "jasna-gora-klasztor-ojcow-paulinow",
+    "name": "Jasna Góra Klasztor Ojców Paulinów",
+    "countryCode": "PL",
+    "citySlug": "czestochowa",
+    "category": "sacred-sites",
+    "youtubeVideoId": "yMxD3gdeXmk",
+    "thumbnail": null,
+    "description": "The official 24/7 live broadcast from the Jasna Góra Monastery of the Pauline Fathers in Częstochowa, Poland, the country's most important Catholic shrine. The camera shows the Chapel of the Miraculous Image, where the icon of the Black Madonna of Częstochowa hangs above the altar, and it carries Holy Mass, prayers and services from the shrine throughout the day, in Polish. Between services you can watch pilgrims praying before the icon.",
+    "whatYouCanSee": [
+      "The Chapel of the Miraculous Image and the icon of the Black Madonna",
+      "Holy Mass and prayers broadcast live, in Polish",
+      "Pilgrims praying before the icon"
+    ],
+    "sourceName": "Jasna Góra Klasztor Ojców Paulinów (official)",
+    "sourceUrl": "https://www.youtube.com/watch?v=yMxD3gdeXmk",
+    "embeddingPermission": "allowed",
+    "verificationStatus": "verified",
+    "locationVerified": true,
+    "availabilityStatus": "live",
+    "lastChecked": "2026-12-25",
+    "uploadDate": "2023-04-06T09:29:25-07:00",
+    "latitude": 50.8128,
+    "longitude": 19.0971,
+    "addedDate": "2026-12-25",
+    "featured": true,
+    "listed": true,
+    "notes": "Added 2026-12-25 at the owner's request and featured on the homepage. Checked 2026-12-25 about 11:20 UTC: published by Jasna Góra Klasztor Ojców Paulinów (@jasnagoraklasztorojcowpaul7943, UCKAtPxfE2RAHSCwDABMMeAg), live now (isLiveNow true, continuous broadcast running since 2023-04-06), embeddable (oEmbed 200, playableInEmbed true), playable in all regions, not members-only or age-restricted. Owner's title: \"Jasna Góra Klasztor Ojców Paulinów – transmisja na żywo, ON-LINE, msza święta na żywo\". Official monastery channel (description links to jasnagora.pl); no reuse restriction. Coordinates: Jasna Góra (OSM historic/castle). Not a duplicate: no other Częstochowa camera listed.",
+    "liveStartDate": "2023-04-06T16:30:18+00:00",
+    "channelId": "UCKAtPxfE2RAHSCwDABMMeAg",
+    "streamTitle": "Jasna Góra Klasztor Ojców Paulinów – transmisja na żywo, ON-LINE, msza święta na żywo",
+    "contentUpdatedAt": "2026-12-25"
   }
 ]
