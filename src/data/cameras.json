@@ -25012,8 +25012,8 @@
     "channelId": "UCrr1vVhuKmB5pUV6eCilRMQ"
   },
   {
-    "id": "lourdes-grotto-sanctuary",
-    "name": "Grotto of Lourdes, Sanctuary of Our Lady",
+    "id": "sanctuary-of-our-lady-of-lourdes",
+    "name": "Sanctuary of Our Lady of Lourdes",
     "countryCode": "FR",
     "citySlug": "lourdes",
     "category": "sacred-sites",
@@ -25045,8 +25045,8 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "karuizawa-forest-birds-squirrels",
-    "name": "Karuizawa Forest Birds & Squirrels",
+    "id": "karuizawa-birds-and-squirrels",
+    "name": "Karuizawa Birds and Squirrels",
     "countryCode": "JP",
     "citySlug": "karuizawa",
     "category": "wildlife",
@@ -25145,8 +25145,8 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "mackinac-bridge-mackinaw-city",
-    "name": "Mackinac Bridge from Mackinaw City",
+    "id": "mackinac-bridge",
+    "name": "Mackinac Bridge",
     "countryCode": "US",
     "citySlug": "mackinaw-city",
     "category": "tourist-attractions",
@@ -25179,8 +25179,8 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "portsmouth-hms-warrior",
-    "name": "Portsmouth Harbour from HMS Warrior",
+    "id": "hms-warrior-portsmouth-harbour",
+    "name": "HMS Warrior, Portsmouth Harbour",
     "countryCode": "GB",
     "citySlug": "portsmouth",
     "category": "harbors",
@@ -25213,8 +25213,8 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "key-west-southernmost-point-buoy",
-    "name": "Southernmost Point Buoy, Key West",
+    "id": "southernmost-beach-resort-buoy",
+    "name": "Southernmost Beach Resort Buoy",
     "countryCode": "US",
     "citySlug": "key-west",
     "category": "tourist-attractions",
@@ -25247,7 +25247,7 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "big-bear-lake-live",
+    "id": "big-bear-lake",
     "name": "Big Bear Lake",
     "countryCode": "US",
     "citySlug": "big-bear-lake",
@@ -25315,7 +25315,7 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "patong-nanai-road",
+    "id": "nanai-road-patong",
     "name": "Nanai Road, Patong",
     "countryCode": "TH",
     "citySlug": "patong",
@@ -25348,7 +25348,7 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "teignmouth-teign-estuary",
+    "id": "teign-estuary-teignmouth",
     "name": "Teign Estuary, Teignmouth",
     "countryCode": "GB",
     "citySlug": "teignmouth",
@@ -25382,8 +25382,8 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "canopy-tower-hummingbirds-panama",
-    "name": "Canopy Tower Hummingbirds, Panama",
+    "id": "canopy-tower-tropical-hummingbirds",
+    "name": "Canopy Tower Tropical Hummingbirds",
     "countryCode": "PA",
     "citySlug": null,
     "category": "wildlife",
@@ -25415,8 +25415,8 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "guanyinshan-yinghan-ridge",
-    "name": "Guanyinshan, Yinghan Ridge",
+    "id": "guanyinshan-mountain",
+    "name": "Guanyinshan Mountain",
     "countryCode": "TW",
     "citySlug": "bali-district",
     "category": "mountains",
@@ -25449,7 +25449,7 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "traverse-city-bald-eagle-nest",
+    "id": "great-lakes-bald-eagle-nest",
     "name": "Great Lakes Bald Eagle Nest",
     "countryCode": "US",
     "citySlug": "traverse-city",
@@ -25484,8 +25484,8 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "little-miami-bald-eagle-cam-3",
-    "name": "Little Miami Bald Eagle Cam 3",
+    "id": "little-miami-bald-eagle-nest-3",
+    "name": "Little Miami Bald Eagle Nest 3",
     "countryCode": "US",
     "citySlug": null,
     "category": "wildlife",
@@ -25518,8 +25518,8 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "cresswell-northumberland-aurora",
-    "name": "Northumberland Aurora Cam, Cresswell",
+    "id": "northumberland-aurora",
+    "name": "Northumberland Aurora",
     "countryCode": "GB",
     "citySlug": "cresswell",
     "category": "weather-views",
@@ -25552,8 +25552,8 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "solomons-calvert-marine-museum-otters",
-    "name": "River Otters, Calvert Marine Museum",
+    "id": "calvert-marine-museum-river-otters",
+    "name": "Calvert Marine Museum River Otters",
     "countryCode": "US",
     "citySlug": "solomons",
     "category": "wildlife",
@@ -25585,8 +25585,8 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "keelung-heping-island-geopark",
-    "name": "Heping Island Geopark, Keelung",
+    "id": "heping-island-park",
+    "name": "Heping Island Park",
     "countryCode": "TW",
     "citySlug": "keelung",
     "category": "tourist-attractions",
@@ -25619,8 +25619,8 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "kaanapali-beach-sheraton-maui",
-    "name": "Kaanapali Beach, Sheraton Maui",
+    "id": "sheraton-maui-kaanapali-beach",
+    "name": "Sheraton Maui, Kaanapali Beach",
     "countryCode": "US",
     "citySlug": "kaanapali",
     "category": "beaches",
@@ -25652,7 +25652,7 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "miramar-beach-emerald-shores",
+    "id": "emerald-shores-miramar-beach",
     "name": "Emerald Shores, Miramar Beach",
     "countryCode": "US",
     "citySlug": "miramar-beach",
@@ -25685,8 +25685,8 @@
     "contentUpdatedAt": "2026-12-25"
   },
   {
-    "id": "springfield-commercial-street-railcam",
-    "name": "Springfield Commercial Street Railcam",
+    "id": "springfield-cid-railway-ptz",
+    "name": "Springfield CID Railway PTZ",
     "countryCode": "US",
     "citySlug": "springfield-missouri",
     "category": "railways",
