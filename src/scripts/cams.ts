@@ -5,6 +5,8 @@ import { LIVE_FRESH_DAYS, checkedWithinAt } from '../lib/freshness.mjs';
 export interface CamRow {
   id: string; n: string; p: string; f: string; co: string; cc: string; t: string; y: string; ca: string;
   a: string; c: string | null; v: 0 | 1; e: 0 | 1; z: string | null; la?: number; lo?: number;
+  /** Other names to search by (source name, original name, aliases), when they differ from n. */
+  s?: string;
 }
 
 let pending: Promise<CamRow[]> | null = null;

@@ -9,7 +9,12 @@ export const GET: APIRoute = () => {
   const rows: CamRow[] = cameras.map((c) => {
     const country = countryByCode(c.countryCode);
     const city = cityBySlug(c.countryCode, c.citySlug);
+    // Other names the camera is searched by (source name, official or local-language name, aliases), only when they add
+    // something to the display name. Used by the Multi-Cam Wall camera picker.
+    const display = cameraDisplayName(c);
+    const other = [...new Set([c.name, c.originalName, ...(c.aliases ?? [])].filter((x): x is string => !!x && x !== display))];
     return {
+      ...(other.length ? { s: other.join(' · ') } : {}),
       id: c.id, n: cameraDisplayName(c), p: [city?.name, country?.name].filter(Boolean).join(', '), f: country?.flag ?? '', co: country?.name ?? '',
       cc: c.countryCode, t: cardImage(c).src, y: c.youtubeVideoId, ca: c.category, a: shownStatus(c), c: c.lastChecked ?? null,
       v: isVerified(c) ? 1 : 0, e: canEmbed(c) ? 1 : 0, z: cameraTimeZone(c),

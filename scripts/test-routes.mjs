@@ -354,6 +354,17 @@ for (const [path, lang] of Object.entries(langs)) {
   const rows = existsSync(allJson) ? JSON.parse(readFileSync(allJson, 'utf8')) : [];
   check(rows.length === cams.filter((c) => c.listed !== false).length, `cameras/all.json: ${rows.length} rows`);
   check(rows.every((r) => r.id && r.n && /^[\w-]{11}$/.test(r.y)), 'cameras/all.json: row without id, name or video id');
+  // The Multi-Cam Wall picker searches other names and aliases too (src/scripts/cam-picker.ts).
+  check(/klasztor/i.test(rows.find((r) => r.id === 'jasna-gora-klasztor-ojcow-paulinow')?.s ?? ''), 'cameras/all.json: Jasna Góra row lost its other names');
+  // Multi-Cam Wall: one searchable picker per screen (combobox + listbox), no native select left.
+  // Only the wall itself (the header has the site search combobox; GTM's noscript iframe is outside it).
+  const mc = (page('/multi-cam/')?.h ?? '').match(/<ol[^>]*data-wall[\s\S]*?<\/ol>/)?.[0] ?? '';
+  check((mc.match(/data-picker/g) ?? []).length === 4, 'multi-cam: not 4 camera pickers');
+  check((mc.match(/role="combobox"/g) ?? []).length === 4 && (mc.match(/role="listbox"/g) ?? []).length === 4, 'multi-cam: picker roles missing');
+  check((mc.match(/aria-haspopup="listbox"/g) ?? []).length === 4, 'multi-cam: picker buttons missing aria-haspopup');
+  check(mc.includes('placeholder="Search camera, city or country..."'), 'multi-cam: search placeholder');
+  check(!/<select[\s>]/.test(mc), 'multi-cam: native select still present');
+  check(!/<iframe/.test(mc), 'multi-cam: a player is in the HTML before anyone presses play');
 }
 
 // 5. Intentionally excluded: noindex and never in a sitemap (utility and personal tool pages).

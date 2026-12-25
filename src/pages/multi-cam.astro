@@ -7,8 +7,11 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { showcase } from '../lib/showcase';
-import { cameraUrl, cityBySlug, countryByCode, cardImage, shownStatus, cameraDisplayName } from '../lib/data';
-import { Play, Shuffle, Square, Link2 } from '@lucide/astro';
+import { cameraUrl, cityBySlug, countryByCode, cardImage, shownStatus, cameraDisplayName, categories } from '../lib/data';
+import { Play, Shuffle, Square, Link2, ChevronDown, Search } from '@lucide/astro';
+
+// Category names for the picker's search ("temples" finds Temples & Sacred Sites).
+const categoryNames = JSON.stringify(Object.fromEntries(categories.map((c) => [c.slug, c.name])));
 
 const slots = showcase().map((c) => {
   const country = countryByCode(c.countryCode);
@@ -42,12 +45,25 @@ const slots = showcase().map((c) => {
 
       <ol class="mt-8 grid gap-5 md:grid-cols-2" data-wall>
         {slots.map((s, i) => (
-          <li class="overflow-hidden rounded-2xl bg-ink-800 ring-1 ring-white/10" data-slot={i} data-id={s.id} data-y={s.y}>
-            <div class="flex items-center gap-2 border-b border-white/[0.06] p-2.5">
-              <label for={`slot-${i}`} class="shrink-0 rounded-md bg-white/[0.06] px-2 py-1 text-xs font-bold text-slate-300">Screen {i + 1}</label>
-              <select id={`slot-${i}`} data-pick class="min-h-10 min-w-0 flex-1 rounded-lg border border-white/10 bg-ink-950 px-2 text-sm text-white focus:border-glow-cyan focus:outline-none">
-                <option value={s.id} selected>{s.name}</option>
-              </select>
+          <li class="mc-tile rounded-2xl bg-ink-800 ring-1 ring-white/10" data-slot={i} data-id={s.id} data-y={s.y}>
+            <div class="relative flex items-center gap-2 border-b border-white/[0.06] p-2.5">
+              <span id={`slot-${i}-label`} class="shrink-0 rounded-md bg-white/[0.06] px-2 py-1 text-xs font-bold text-slate-300">Screen {i + 1}</span>
+              <div class="cam-pick" data-picker>
+                <button type="button" id={`slot-${i}`} data-pick-btn class="cam-pick-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls={`slot-${i}-pop`} aria-labelledby={`slot-${i}-label slot-${i}`}>
+                  <span class="min-w-0 flex-1 truncate text-left" data-pick-name>{s.name}</span>
+                  <ChevronDown size={16} aria-hidden="true" class="cam-pick-chev" />
+                </button>
+                <div class="cam-pick-pop" id={`slot-${i}-pop`} data-pop hidden>
+                  <div class="cam-pick-search">
+                    <Search size={16} aria-hidden="true" class="shrink-0 text-slate-400" />
+                    <input type="text" data-pick-input role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls={`slot-${i}-list`}
+                      aria-label={`Search cameras for screen ${i + 1}`} placeholder="Search camera, city or country..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" />
+                  </div>
+                  <p class="cam-pick-count" data-count aria-live="polite"></p>
+                  <ul role="listbox" id={`slot-${i}-list`} aria-label={`Cameras for screen ${i + 1}`} class="cam-pick-list" data-list></ul>
+                  <p class="cam-pick-empty" data-empty hidden>No matching cameras found. Try a city, a country or a landmark.</p>
+                </div>
+              </div>
             </div>
             <div class="relative aspect-video bg-ink-950" data-screen>
               <img src={s.thumb} alt="" width="480" height="360" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" class="absolute inset-0 h-full w-full object-cover opacity-80" data-thumb />
@@ -63,17 +79,82 @@ const slots = showcase().map((c) => {
           </li>
         ))}
       </ol>
+      <script type="application/json" id="mc-categories" set:html={categoryNames} />
       <p class="mt-6 text-sm text-slate-400">Only verified cameras whose owners allow playback on other sites are listed. Live status comes from our latest check and is shown on each camera page. Your wall is saved in the address bar, so you can bookmark it.</p>
     </div>
   </div>
 </BaseLayout>
 
+<style is:global>
+  /* Searchable camera picker (src/scripts/cam-picker.ts). Dark only, like the rest of this page. */
+  /* No overflow clipping (the picker opens past the tile), so the grid item must be allowed to shrink. */
+  .mc-tile { position: relative; min-width: 0; }
+  .mc-tile.is-picking { z-index: 30; }
+  /* The popup is placed against the tile's top bar (relative), so it is as wide as the tile. */
+  .cam-pick { display: flex; min-width: 0; flex: 1 1 0%; }
+  .cam-pick-btn {
+    display: flex; min-height: 2.5rem; min-width: 0; flex: 1 1 0%; align-items: center; gap: 0.5rem;
+    border-radius: 0.5rem; border: 1px solid rgb(255 255 255 / 0.1); background: var(--color-ink-950);
+    padding: 0 0.625rem; font-size: 0.875rem; color: #fff; cursor: pointer;
+  }
+  .cam-pick-btn:hover { border-color: rgb(255 255 255 / 0.22); }
+  .cam-pick-btn:focus-visible, .cam-pick-btn[aria-expanded='true'] { border-color: var(--color-glow-cyan); outline: none; box-shadow: 0 0 0 3px rgb(34 211 238 / 0.18); }
+  .cam-pick-chev { flex-shrink: 0; color: rgb(148 163 184); transition: transform 0.15s; }
+  .cam-pick-btn[aria-expanded='true'] .cam-pick-chev { transform: rotate(180deg); }
+  .cam-pick-pop {
+    position: absolute; top: calc(100% - 4px); left: 0.625rem; right: 0.625rem; z-index: 40;
+    overflow: hidden; border-radius: 0.875rem; border: 1px solid rgb(255 255 255 / 0.1); background: var(--color-ink-900);
+    box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(34 211 238 / 0.06);
+  }
+  .cam-pick-pop.is-up { top: auto; bottom: calc(100% - 4px); }
+  .cam-pick-pop[hidden] { display: none; }
+  .cam-pick-search { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem; padding: 0 0.625rem; border-radius: 0.5rem; background: var(--color-ink-950); border: 1px solid rgb(255 255 255 / 0.08); }
+  .cam-pick-search:focus-within { border-color: rgb(34 211 238 / 0.6); }
+  .cam-pick-search input { min-height: 2.5rem; min-width: 0; flex: 1 1 0%; border: 0; background: transparent; font-size: 1rem; color: #fff; outline: none; }
+  @media (min-width: 640px) { .cam-pick-search input { font-size: 0.875rem; } }
+  .cam-pick-search input::placeholder { color: rgb(148 163 184); }
+  .cam-pick-count { padding: 0 0.875rem 0.375rem; font-size: 0.75rem; color: rgb(148 163 184); }
+  .cam-pick-count:empty { display: none; }
+  .cam-pick-list {
+    overflow-y: auto; overscroll-behavior: contain; padding: 0 0.375rem 0.375rem; margin: 0; list-style: none;
+    scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+  }
+  .cam-pick-list::-webkit-scrollbar { width: 6px; }
+  .cam-pick-list::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.18); border-radius: 3px; }
+  .cam-pick-list:empty { display: none; }
+  .cam-opt {
+    display: flex; height: 52px; align-items: center; gap: 0.5rem; padding: 0 0.625rem; border-radius: 0.5rem; cursor: pointer;
+  }
+  .cam-opt:hover, .cam-opt.is-active { background: rgb(255 255 255 / 0.07); }
+  .cam-opt.is-active { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+  .cam-opt.is-selected { background: rgb(34 211 238 / 0.12); }
+  .cam-opt.is-selected.is-active { box-shadow: inset 0 0 0 1px rgb(34 211 238 / 0.55); }
+  .cam-opt-text { display: flex; min-width: 0; flex: 1 1 0%; flex-direction: column; }
+  .cam-opt-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; font-weight: 600; line-height: 1.25rem; color: #fff; }
+  .cam-opt.is-selected .cam-opt-name { color: var(--color-glow-cyan); }
+  .cam-opt-place { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; line-height: 1rem; color: rgb(148 163 184); }
+  .cam-opt-check { flex-shrink: 0; color: var(--color-glow-cyan); }
+  .cam-pick-empty { padding: 1rem 0.875rem 1.125rem; font-size: 0.875rem; color: rgb(203 213 225); }
+  .cam-pick-empty[hidden] { display: none; }
+</style>
+
 <script>
   import { loadCams, playable, embedUrl, makeIframe, cameraUrl, localTime, type CamRow } from '../scripts/cams';
+  import { initPicker } from '../scripts/cam-picker';
   const wall = document.querySelector<HTMLElement>('[data-wall]')!;
   const tiles = [...wall.querySelectorAll<HTMLElement>('[data-slot]')];
   const announce = document.querySelector<HTMLElement>('[data-announce]')!;
   let byId = new Map<string, CamRow>();
+  let ordered: CamRow[] = [];
+  const categoryNames = JSON.parse(document.getElementById('mc-categories')?.textContent || '{}');
+
+  // One searchable picker per screen; choosing a camera changes only that screen.
+  const pickers = tiles.map((t, i) => initPicker(t.querySelector<HTMLElement>('[data-picker]')!, {
+    cams: () => ordered,
+    selected: () => t.dataset.id,
+    categoryNames,
+    onSelect: (c) => { show(t, c); setUrl(); announce.textContent = `Screen ${i + 1}: ${c.n}`; },
+  }));
 
   const setUrl = () => {
     const u = new URL(location.href);
@@ -101,7 +182,7 @@ const slots = showcase().map((c) => {
     t.querySelector<HTMLElement>('[data-place]')!.textContent = `${c.f} ${c.p}`.trim();
     t.querySelector<HTMLAnchorElement>('[data-link]')!.href = cameraUrl(c.id);
     t.querySelector<HTMLElement>('[data-play]')!.setAttribute('aria-label', `Play ${c.n}`);
-    t.querySelector<HTMLSelectElement>('[data-pick]')!.value = c.id;
+    pickers[tiles.indexOf(t)].setLabel(c.n);
     t.dataset.tz = c.z ?? '';
     stop(t);
     if (wasPlaying) play(t, true);
@@ -122,22 +203,14 @@ const slots = showcase().map((c) => {
     let cams: CamRow[] = [];
     try { cams = (await loadCams()).filter((c) => c.v === 1 && c.e === 1); } catch { return; }
     byId = new Map(cams.map((c) => [c.id, c]));
-    // Options grouped by country, live ones first inside each.
-    const groups = new Map<string, CamRow[]>();
-    for (const c of [...cams].sort((a, b) => a.co.localeCompare(b.co) || Number(playable(b)) - Number(playable(a)) || a.n.localeCompare(b.n))) {
-      if (!groups.has(c.co)) groups.set(c.co, []);
-      groups.get(c.co)!.push(c);
-    }
-    const html = [...groups].map(([co, list]) => `<optgroup label="${co.replace(/"/g, '&quot;')}">${list.map((c) =>
-      `<option value="${c.id}">${c.n.replace(/</g, '&lt;')}${playable(c) ? '' : ' (not live at last check)'}</option>`).join('')}</optgroup>`).join('');
+    // Picker order: by country, live ones first inside each, then by name.
+    ordered = [...cams].sort((a, b) => a.co.localeCompare(b.co) || Number(playable(b)) - Number(playable(a)) || a.n.localeCompare(b.n));
+    pickers.forEach((p) => p.refresh());
     // A shared or bookmarked wall: ?c=id1,id2,id3,id4 (unknown ids are ignored).
     const wanted = (new URLSearchParams(location.search).get('c') ?? '').split(',').map((s) => s.trim());
     tiles.forEach((t, i) => {
-      const sel = t.querySelector<HTMLSelectElement>('[data-pick]')!;
-      sel.innerHTML = html;
       const c = byId.get(wanted[i]) ?? byId.get(t.dataset.id!);
       if (c) show(t, c);
-      sel.addEventListener('change', () => { const n = byId.get(sel.value); if (n) { show(t, n); setUrl(); announce.textContent = `Screen ${i + 1}: ${n.n}`; } });
     });
     document.querySelector('[data-all="shuffle"]')!.addEventListener('click', () => {
       const pool = cams.filter(playable).sort(() => Math.random() - 0.5);

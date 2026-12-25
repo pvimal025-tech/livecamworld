@@ -18,7 +18,8 @@ let cache: Promise<Entry[]> | null = null;
 export const loadIndex = () =>
   (cache ??= fetch('/search-index.json').then((r) => (r.ok ? r.json() : [])).catch(() => []));
 
-const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+/** Lower case, accents removed, punctuation to single spaces: "Jasna Góra – Częstochowa" → "jasna gora czestochowa". */
+export const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const tokens = (s: string) => norm(s).split(' ').filter(Boolean);
 
 interface Prepared { name: string; nameW: string[]; alias: string; place: string[]; cat: string[]; kw: string[] }
