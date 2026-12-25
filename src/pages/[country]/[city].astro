@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CameraCard from '../../components/CameraCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { ADS } from '../../config';
+import FAQ from '../../components/FAQ.astro';
+import type { City, Country } from '../../lib/data';
+import { citiesWithCameras, camerasInCity, countryByCode, cityIndexable, verifiedCount, listingStatusSummary, countryUrl, cityUrl, cities, camerasInCountry, categoryBySlug, categoryUrl, countryInSentence, lastUpdated, formatDate, distanceKm, continentBySlug, continentHasPage, continentUrl, stateHubFor, stateUrl, isFujiView, fujiHubUrl } from '../../lib/data';
+import { collectionLd, cameraItems, cityLd, fitTitle } from '../../lib/seo';
+import { countrySilhouette } from '../../lib/geo';
+import { Clock, ShieldAlert } from '@lucide/astro';
+
+export function getStaticPaths() {
+  return citiesWithCameras().map((city) => {
+    const country = countryByCode(city.countryCode)!;
+    return { params: { country: country.slug, city: city.slug }, props: { city, country } };
+  });
+}
+const { city, country } = Astro.props as { city: City; country: Country };
+const list = camerasInCity(country.code, city.slug);
+const verified = verifiedCount(list);
+const indexable = cityIndexable(country.code, city.slug);
+// Ads only on indexable city pages with enough cameras to be a real listing (see ADS in src/config.ts).
+const adEligible = indexable && verified > 0 && list.length >= ADS.minCityCameras;
+const path = cityUrl(city);
+const shape = countrySilhouette(country.isoNumeric, 240, { lon: city.longitude, lat: city.latitude });
+const otherInCountry = camerasInCountry(country.code).filter((c) => c.citySlug !== city.slug).slice(0, 4);
+const otherCities = cities.filter((c) => c.slug !== city.slug && countryByCode(c.countryCode) && camerasInCity(c.countryCode, c.slug).length)
+  .map((c) => ({ c, d: distanceKm(city, c) })).sort((a, b) => a.d - b.d).slice(0, 6);
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const listNames = (names: string[]) => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+const camNames = list.slice(0, 4).map((c) => c.name);
+const cats = [...new Set(list.map((c) => c.category))].map((s) => categoryBySlug(s)!).filter(Boolean);
+const views = cats.map((c) => c.name.toLowerCase());
+const updated = lastUpdated(list);
+const inCountry = countryInSentence(country);
+const sameName = city.name === country.name;
+const pageTitle = sameName ? `${city.name} City Live Webcams`
+  : fitTitle([`${city.name} Live Webcams: Free Webcams in ${inCountry}`, `${city.name} Live Webcams, ${country.name}`, `${city.name} Live Webcams, ${country.name}`]);
+const continent = continentBySlug(country.continent);
+// The city's state, prefecture or region page, when that hub exists.
+const hub = stateHubFor(country.code, city.region);
+const fujiHere = list.filter(isFujiView).length;
+const crumbs = [
+  { name: 'Countries', href: '/countries/' },
+  ...(continent && continentHasPage(continent.slug) ? [{ name: continent.name, href: continentUrl(continent.slug) }] : []),
+  { name: country.name, href: countryUrl(country) },
+  ...(hub ? [{ name: hub.name, href: stateUrl(hub) }] : []),
+  { name: city.name, href: path },
+];
+const pageDescription = verified === 0 ? `Explore ${city.name}, ${country.name} webcam listings, credited sources, last checked availability and local time. Exact camera locations unconfirmed.` : [
+  `Watch ${plural(list.length, 'free live webcam')} in ${city.name}, ${country.name}: ${listNames(camNames)}. See local time and source. No sign-up.`,
+  `Watch ${plural(list.length, 'free live webcam')} in ${city.name}, ${country.name}, including ${listNames(camNames.slice(0, 2))}. Source credited. No sign-up.`,
+  `Watch ${plural(list.length, 'free live webcam')} in ${city.name}, ${country.name}. See the source and local time. No sign-up.`,
+].find((d) => d.length <= 155)!;
+const faq = [
+  { q: `Where can I watch a live webcam of ${city.name}?`, a: `On this page. GlobeLiveCams lists ${plural(list.length, 'live camera')} in ${city.name}, including ${listNames(camNames)}. Open a camera page for the source and last checked availability. Exact positions may be unconfirmed.` },
+  { q: `Are the ${city.name} live cameras free to watch?`, a: `Yes. Every ${city.name} webcam here is a public YouTube live stream and is free to watch, with no account needed.` },
+  { q: `What time is it in ${city.name} right now?`, a: `${city.name} uses the ${city.timeZone.replaceAll('_', ' ')} time zone. The current local time is shown at the top of this page; cameras show darkness at night.` },
+  { q: `Why is a ${city.name} webcam not loading?`, a: 'The owner may have paused the stream, changed its link or be having network trouble. Try again later or pick another camera on this page.' },
+];
+const ld = collectionLd({ path, name: `${city.name} live cameras`, description: pageDescription, about: cityLd(city), items: cameraItems(list) });
+---
+<BaseLayout title={pageTitle}
+  description={pageDescription}
+  geo={{ lat: city.latitude, lon: city.longitude, placename: `${city.name}, ${city.region ? `${city.region}, ` : ''}${country.name}`, region: country.code }}
+  noindex={!indexable} ads={adEligible} jsonLd={ld}>
+  <section class="bg-navy-900 text-white">
+    <div class="container-x grid items-center gap-8 py-12 md:grid-cols-[1fr_260px] sm:py-16">
+      <div>
+        <Breadcrumbs dark items={crumbs} />
+        <h1 class="mt-6 text-3xl font-extrabold text-white sm:text-5xl">{sameName ? `${city.name} City Live Webcams` : `${city.name} Live Webcams`}</h1>
+        <p class="mt-3 max-w-2xl text-lg text-white/75">{city.description}</p>
+        <p class="mt-5 inline-flex items-center gap-2 text-sm text-white/80"><Clock size={16} aria-hidden="true" /> Local time in {city.name}: <strong class="text-white" data-localtime={city.timeZone}>{city.timeZone.replaceAll('_', ' ')}</strong></p>
+      </div>
+      {shape && (
+        <svg viewBox="0 0 240 240" class="mx-auto hidden h-56 md:block" aria-hidden="true">
+          <path d={shape.d} fill="#173766" stroke="#5b98ff" stroke-width="1.2" />
+          {shape.pin && <><circle cx={shape.pin[0]} cy={shape.pin[1]} r="16" fill="#2f7bff" opacity=".3" /><circle cx={shape.pin[0]} cy={shape.pin[1]} r="6" fill="#fff" stroke="#2f7bff" stroke-width="3" /></>}
+        </svg>
+      )}
+    </div>
+  </section>
+  <div class="container-x py-10">
+    {verified === 0 && (
+      <p class="mb-6 flex items-start gap-2 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200"><ShieldAlert size={18} aria-hidden="true" class="mt-0.5 shrink-0" /> These cameras were submitted as {city.name} streams but have not been verified yet. Their locations may turn out to be elsewhere.</p>
+    )}
+    <p class="mb-5 text-sm text-slate-600"><strong>Stream availability:</strong> {listingStatusSummary(list)}</p>
+    {fujiHere > 0 && (
+      <p class="mb-5 text-sm text-slate-700">{fujiHere === list.length ? 'These cameras show' : `${fujiHere} of these cameras show`} Mount Fuji. Compare them with views from other towns on the <a href={fujiHubUrl()} class="font-semibold">Mount Fuji live webcams</a> page.</p>
+    )}
+    <h2 class="section-title mb-6">Live cameras in {city.name}</h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map((c, i) => <CameraCard camera={c} eager={i < 4} />)}</div>
+    <AdSlot position="city" eligible={adEligible} />
+    {otherInCountry.length > 0 && (
+      <section class="mt-12"><h2 class="section-title mb-6">Elsewhere in {country.name}</h2>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{otherInCountry.map((c) => <CameraCard camera={c} />)}</div></section>
+    )}
+    <section class="prose-lcw mt-12 max-w-3xl" aria-labelledby="watch-h">
+      <h2 id="watch-h">Watch {city.name} live</h2>
+      <p class="font-medium text-navy-900">GlobeLiveCams lists {plural(list.length, 'free live webcam')} in {city.name}, {city.region ? `${city.region}, ` : ''}{country.name}{verified < list.length ? ` (${verified} verified)` : ''}: {listNames(camNames)}{list.length > camNames.length ? ' and more' : ''}.</p>
+      <p>{views.length > 0 && `The views cover ${listNames(views)}. `}Each listing credits its YouTube publisher. Open a camera for the latest recorded availability; exact positions are identified only when confirmed.</p>
+      {cats.length > 0 && <p>Browse by type: {cats.map((c, i) => <>{i > 0 && ', '}<a href={categoryUrl(c)}>{c.title.toLowerCase()}</a></>)}.</p>}
+    </section>
+    <section class="mt-12 grid gap-6 md:grid-cols-2">
+      <div class="card p-6">
+        <h2 class="text-lg font-bold">About {country.name}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">{country.intro}</p>
+        <a href={countryUrl(country)} class="mt-2 inline-block py-1 text-sm font-semibold">All {country.name} cameras →</a>
+      </div>
+      <div class="card p-6">
+        <h2 class="text-lg font-bold">Nearest cities with live webcams</h2>
+        {otherCities.length ? <ul class="mt-3 flex flex-wrap gap-2">{otherCities.map(({ c, d }) => <li><a class="btn-light py-2" href={cityUrl(c)}>{c.name} <span class="text-xs font-normal text-slate-500">{d < 1000 ? `${Math.round(d / 10) * 10} km` : `${(Math.round(d / 100) * 100).toLocaleString('en-GB')} km`}</span></a></li>)}</ul>
+          : <p class="mt-2 text-sm text-slate-600">More city pages open as cameras are verified. Try the <a href="/world-map/">world map</a> or <a href="/cameras/">all cameras</a>.</p>}
+      </div>
+    </section>
+    <section class="mt-12" aria-labelledby="cityfaq-h">
+      <h2 id="cityfaq-h" class="section-title mb-6">{city.name} live webcam FAQ</h2>
+      <FAQ items={faq} schema={indexable} />
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-localtime]').forEach((el) => {
+    try {
+      const fmt = new Intl.DateTimeFormat(undefined, { timeZone: el.dataset.localtime, hour: '2-digit', minute: '2-digit', weekday: 'long' });
+      const tick = () => (el.textContent = fmt.format(new Date()));
+      tick(); setInterval(tick, 30000);
+    } catch {}
+  });
+</script>

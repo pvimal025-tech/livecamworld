@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CountryCard from '../../components/CountryCard.astro';
+import { continents, countries, camerasInCountry, continentHasPage, continentUrl, countryUrl } from '../../lib/data';
+import { collectionLd } from '../../lib/seo';
+const groups = continents.map((ct) => ({ ct, list: countries.filter((c) => c.continent === ct.slug && camerasInCountry(c.code).length > 0).sort((a, b) => camerasInCountry(b.code).length - camerasInCountry(a.code).length || a.name.localeCompare(b.name)) })).filter((g) => g.list.length);
+---
+<BaseLayout title="Live Webcams by Country" description="Browse live webcams country by country, from Europe and Asia to the Americas, Africa and Oceania. See how many cameras each country has."
+  jsonLd={collectionLd({ path: '/countries/', name: 'Live cameras by country', items: groups.flatMap((g) => g.list).map((c) => ({ name: c.name, path: countryUrl(c) })) })}>
+  <section class="border-b border-slate-200 bg-navy-50/60"><div class="container-x py-10">
+    <Breadcrumbs items={[{ name: 'Countries', href: '/countries/' }]} />
+    <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl">Live cameras by country</h1>
+    <p class="mt-2 max-w-2xl text-slate-600">Pick a country to see its live webcams, grouped by continent.</p>
+    <nav aria-label="Jump to continent" class="mt-5 flex flex-wrap gap-2">{groups.map((g) => <a href={`#${g.ct.slug}`} class="btn-light py-2">{g.ct.name}</a>)}</nav>
+  </div></section>
+  <div class="container-x py-10">
+    {groups.map((g) => (
+      <section id={g.ct.slug} class="mb-14 scroll-mt-24" aria-labelledby={`h-${g.ct.slug}`}>
+        <h2 id={`h-${g.ct.slug}`} class="section-title">{g.ct.name}</h2>
+        <p class="mt-1 mb-6 text-slate-600">{g.ct.description}{continentHasPage(g.ct.slug) && <> <a href={continentUrl(g.ct.slug)}>All {g.ct.name} live webcams</a></>}</p>
+        <div class="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">{g.list.map((c) => <CountryCard country={c} />)}</div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

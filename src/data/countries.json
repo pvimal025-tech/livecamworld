@@ -1,0 +1,874 @@
+[
+  {
+    "code": "UA",
+    "isoNumeric": "804",
+    "slug": "ukraine-live-cams",
+    "name": "Ukraine",
+    "continent": "europe",
+    "flag": "🇺🇦",
+    "capital": "Kyiv",
+    "languages": "Ukrainian",
+    "timeZone": "Eastern European Time (UTC+2, UTC+3 in summer)",
+    "currency": "Ukrainian hryvnia (UAH)",
+    "intro": "Ukraine is the second-largest country in Europe by area, stretching from the Carpathian Mountains in the west to the Sea of Azov in the south-east. The Dnipro River runs through the capital, Kyiv, and on to the Black Sea.",
+    "highlights": [
+      "The Dnipro River and the hills of central Kyiv",
+      "Lviv's UNESCO-listed historic centre",
+      "The Carpathian Mountains",
+      "The Black Sea port city of Odesa"
+    ]
+  },
+  {
+    "code": "DE",
+    "isoNumeric": "276",
+    "slug": "germany-live-cams",
+    "name": "Germany",
+    "continent": "europe",
+    "flag": "🇩🇪",
+    "capital": "Berlin",
+    "languages": "German",
+    "timeZone": "Central European Time (UTC+1, UTC+2 in summer)",
+    "currency": "Euro (EUR)",
+    "intro": "Germany reaches from the North Sea and Baltic coasts to the Bavarian Alps. Its cities mix rebuilt historic centres with modern architecture, and the Rhine, Elbe and Danube rivers shape much of the landscape.",
+    "highlights": [
+      "Berlin's Brandenburg Gate and Spree river",
+      "The Rhine valley",
+      "The Bavarian Alps and Zugspitze",
+      "Hamburg's harbour"
+    ]
+  },
+  {
+    "code": "FR",
+    "isoNumeric": "250",
+    "slug": "france-live-cams",
+    "name": "France",
+    "continent": "europe",
+    "flag": "🇫🇷",
+    "capital": "Paris",
+    "languages": "French",
+    "timeZone": "Central European Time (UTC+1, UTC+2 in summer) in metropolitan France",
+    "currency": "Euro (EUR)",
+    "intro": "France is the most visited country in the world by international arrivals. Metropolitan France spans Atlantic and Mediterranean coasts, the Alps around Mont Blanc and the Pyrenees, with Paris on the Seine at its centre.",
+    "highlights": [
+      "Paris and the Seine",
+      "The French Riviera",
+      "Chamonix and Mont Blanc",
+      "Mont-Saint-Michel"
+    ]
+  },
+  {
+    "code": "IT",
+    "isoNumeric": "380",
+    "slug": "italy-live-cams",
+    "name": "Italy",
+    "continent": "europe",
+    "flag": "🇮🇹",
+    "capital": "Rome",
+    "languages": "Italian",
+    "timeZone": "Central European Time (UTC+1, UTC+2 in summer)",
+    "currency": "Euro (EUR)",
+    "intro": "Italy runs from the Alps and Dolomites down a long peninsula into the Mediterranean, with Sicily and Sardinia offshore. It holds more UNESCO World Heritage Sites than any other country.",
+    "highlights": [
+      "Venice and its Grand Canal",
+      "Rome's historic centre",
+      "The Dolomites",
+      "The Amalfi Coast"
+    ]
+  },
+  {
+    "code": "GB",
+    "isoNumeric": "826",
+    "slug": "united-kingdom-live-cams",
+    "name": "United Kingdom",
+    "continent": "europe",
+    "flag": "🇬🇧",
+    "capital": "London",
+    "languages": "English (also Welsh, Scottish Gaelic and others)",
+    "timeZone": "Greenwich Mean Time (UTC+0, UTC+1 in summer)",
+    "currency": "Pound sterling (GBP)",
+    "intro": "The United Kingdom brings together England, Scotland, Wales and Northern Ireland. London on the Thames is one of the world's largest financial and cultural centres, while the Scottish Highlands and long coastlines offer wilder views.",
+    "highlights": [
+      "London and the River Thames",
+      "Edinburgh's Old Town",
+      "The Scottish Highlands",
+      "The English seaside"
+    ]
+  },
+  {
+    "code": "IE",
+    "isoNumeric": "372",
+    "slug": "ireland-live-cams",
+    "name": "Ireland",
+    "continent": "europe",
+    "flag": "🇮🇪",
+    "capital": "Dublin",
+    "languages": "Irish and English",
+    "timeZone": "Irish Standard Time (UTC+0, UTC+1 in summer)",
+    "currency": "Euro (EUR)",
+    "intro": "Ireland is an island nation on the western edge of Europe, known for its green countryside, Atlantic coastline and lively towns. Its capital, Dublin, sits on the River Liffey where it meets Dublin Bay on the east coast.",
+    "highlights": [
+      "Dublin's Temple Bar and the River Liffey",
+      "The Cliffs of Moher on the Atlantic coast",
+      "The Ring of Kerry",
+      "Galway's harbour and Latin Quarter"
+    ]
+  },
+  {
+    "code": "RU",
+    "isoNumeric": "643",
+    "slug": "russia-live-cams",
+    "name": "Russia",
+    "continent": "europe",
+    "flag": "🇷🇺",
+    "capital": "Moscow",
+    "languages": "Russian",
+    "timeZone": "Moscow Time (UTC+3) in the west; the country spans eleven time zones",
+    "currency": "Russian ruble (RUB)",
+    "intro": "Russia is the world's largest country by area, stretching from Eastern Europe across northern Asia to the Pacific. Its two largest cities, Moscow and St. Petersburg, lie in the European west of the country.",
+    "highlights": [
+      "St. Petersburg's Nevsky Prospekt and the Hermitage",
+      "Moscow's Red Square and the Kremlin",
+      "Lake Baikal in Siberia",
+      "The Trans-Siberian Railway"
+    ]
+  },
+  {
+    "code": "ES",
+    "isoNumeric": "724",
+    "slug": "spain-live-cams",
+    "name": "Spain",
+    "continent": "europe",
+    "flag": "🇪🇸",
+    "capital": "Madrid",
+    "languages": "Spanish (also Catalan, Galician and Basque)",
+    "timeZone": "Central European Time on the mainland; Western European Time in the Canary Islands",
+    "currency": "Euro (EUR)",
+    "intro": "Spain covers most of the Iberian Peninsula plus the Balearic and Canary Islands. Its long Mediterranean and Atlantic coastlines are among Europe's most popular beach destinations.",
+    "highlights": [
+      "Barcelona's waterfront",
+      "Madrid's Puerta del Sol",
+      "The Canary Islands",
+      "The Sierra Nevada"
+    ]
+  },
+  {
+    "code": "NL",
+    "isoNumeric": "528",
+    "slug": "netherlands-live-cams",
+    "name": "Netherlands",
+    "continent": "europe",
+    "flag": "🇳🇱",
+    "capital": "Amsterdam",
+    "languages": "Dutch",
+    "timeZone": "Central European Time (UTC+1, UTC+2 in summer)",
+    "currency": "Euro (EUR)",
+    "intro": "The Netherlands is a low-lying country where around a quarter of the land sits below sea level, protected by dikes and dunes. Canals, cycle paths and the busy port of Rotterdam define much of its scenery.",
+    "highlights": [
+      "Amsterdam's canal ring",
+      "The Port of Rotterdam",
+      "North Sea beaches",
+      "Tulip fields in spring"
+    ]
+  },
+  {
+    "code": "CH",
+    "isoNumeric": "756",
+    "slug": "switzerland-live-cams",
+    "name": "Switzerland",
+    "continent": "europe",
+    "flag": "🇨🇭",
+    "capital": "Bern",
+    "languages": "German, French, Italian and Romansh",
+    "timeZone": "Central European Time (UTC+1, UTC+2 in summer)",
+    "currency": "Swiss franc (CHF)",
+    "intro": "Switzerland is a landlocked alpine country where mountains cover around 60 percent of the land. It is known for lakes such as Geneva and Lucerne, and peaks including the Matterhorn and the Jungfrau.",
+    "highlights": [
+      "The Matterhorn above Zermatt",
+      "Lake Geneva",
+      "The Jungfrau region",
+      "Lucerne and its lake"
+    ]
+  },
+  {
+    "code": "PL",
+    "isoNumeric": "616",
+    "slug": "poland-live-cams",
+    "name": "Poland",
+    "continent": "europe",
+    "flag": "🇵🇱",
+    "capital": "Warsaw",
+    "languages": "Polish",
+    "timeZone": "Central European Time (UTC+1, UTC+2 in summer)",
+    "currency": "Polish złoty (PLN)",
+    "intro": "Poland stretches from the Baltic Sea coast to the Tatra Mountains. Kraków's medieval Main Square and Warsaw's rebuilt Old Town are both UNESCO World Heritage Sites.",
+    "highlights": [
+      "Kraków's Main Market Square",
+      "Warsaw Old Town",
+      "The Tatra Mountains and Zakopane",
+      "The Baltic coast at Gdańsk"
+    ]
+  },
+  {
+    "code": "IN",
+    "isoNumeric": "356",
+    "slug": "india-live-cams",
+    "name": "India",
+    "continent": "asia",
+    "flag": "🇮🇳",
+    "capital": "New Delhi",
+    "languages": "Hindi and English (official), with 22 scheduled languages",
+    "timeZone": "India Standard Time (UTC+5:30)",
+    "currency": "Indian rupee (INR)",
+    "intro": "India is the world's most populous country, reaching from the Himalaya to tropical coasts on the Arabian Sea and the Bay of Bengal. A single time zone covers the whole country.",
+    "highlights": [
+      "Mumbai's Marine Drive",
+      "The ghats of Varanasi on the Ganges",
+      "Himalayan towns",
+      "Goa's beaches"
+    ]
+  },
+  {
+    "code": "JP",
+    "isoNumeric": "392",
+    "slug": "japan-live-cams",
+    "name": "Japan",
+    "continent": "asia",
+    "flag": "🇯🇵",
+    "capital": "Tokyo",
+    "languages": "Japanese",
+    "timeZone": "Japan Standard Time (UTC+9, no daylight saving)",
+    "currency": "Japanese yen (JPY)",
+    "intro": "Japan is an island nation of four main islands and thousands of smaller ones. Its views range from dense Tokyo street crossings to Mount Fuji, hot-spring towns and cherry blossom in spring.",
+    "highlights": [
+      "Tokyo's Shibuya crossing",
+      "Mount Fuji",
+      "Kyoto's historic districts",
+      "Osaka's Dotonbori"
+    ]
+  },
+  {
+    "code": "TH",
+    "isoNumeric": "764",
+    "slug": "thailand-live-cams",
+    "name": "Thailand",
+    "continent": "asia",
+    "flag": "🇹🇭",
+    "capital": "Bangkok",
+    "languages": "Thai",
+    "timeZone": "Indochina Time (UTC+7)",
+    "currency": "Thai baht (THB)",
+    "intro": "Thailand sits at the centre of mainland Southeast Asia, with the Chao Phraya River flowing through Bangkok and islands on both the Gulf of Thailand and the Andaman Sea.",
+    "highlights": [
+      "Bangkok and the Chao Phraya River",
+      "Phuket's beaches",
+      "Chiang Mai's old city",
+      "Ko Samui"
+    ]
+  },
+  {
+    "code": "CN",
+    "isoNumeric": "156",
+    "slug": "china-live-cams",
+    "name": "China",
+    "continent": "asia",
+    "flag": "🇨🇳",
+    "capital": "Beijing",
+    "languages": "Standard Chinese (Mandarin)",
+    "timeZone": "China Standard Time (UTC+8)",
+    "currency": "Renminbi (CNY)",
+    "intro": "China stretches from the Himalayas to the Pacific coast and is home to some of the world's largest cities. In Shanghai, the historic Bund faces the skyscrapers of Lujiazui across the Huangpu River.",
+    "highlights": [
+      "Shanghai's Bund and Lujiazui skyline",
+      "Hong Kong's Victoria Harbour",
+      "The Great Wall",
+      "Beijing's Forbidden City"
+    ]
+  },
+  {
+    "code": "SG",
+    "isoNumeric": "702",
+    "slug": "singapore-live-cams",
+    "name": "Singapore",
+    "continent": "asia",
+    "flag": "🇸🇬",
+    "capital": "Singapore",
+    "languages": "English, Malay, Mandarin and Tamil",
+    "timeZone": "Singapore Time (UTC+8)",
+    "currency": "Singapore dollar (SGD)",
+    "intro": "Singapore is a city-state on an island at the southern tip of the Malay Peninsula. Marina Bay's skyline and one of the world's busiest container ports sit side by side.",
+    "highlights": [
+      "Marina Bay",
+      "The Singapore Strait shipping lanes",
+      "Sentosa Island",
+      "Gardens by the Bay"
+    ]
+  },
+  {
+    "code": "KR",
+    "isoNumeric": "410",
+    "slug": "south-korea-live-cams",
+    "name": "South Korea",
+    "continent": "asia",
+    "flag": "🇰🇷",
+    "capital": "Seoul",
+    "languages": "Korean",
+    "timeZone": "Korea Standard Time (UTC+9)",
+    "currency": "South Korean won (KRW)",
+    "intro": "South Korea occupies the southern half of the Korean Peninsula. Seoul sits on the Han River surrounded by mountains, while Busan and Jeju Island are known for their coasts.",
+    "highlights": [
+      "Seoul and the Han River",
+      "Busan's Haeundae Beach",
+      "Jeju Island",
+      "Seoraksan National Park"
+    ]
+  },
+  {
+    "code": "ID",
+    "isoNumeric": "360",
+    "slug": "indonesia-live-cams",
+    "name": "Indonesia",
+    "continent": "asia",
+    "flag": "🇮🇩",
+    "capital": "Jakarta",
+    "languages": "Indonesian",
+    "timeZone": "Three zones, from Western Indonesia Time (UTC+7) to Eastern Indonesia Time (UTC+9)",
+    "currency": "Indonesian rupiah (IDR)",
+    "intro": "Indonesia is the world's largest archipelago country, with more than 17,000 islands spread across the equator. Active volcanoes, rice terraces and coral reefs are common sights.",
+    "highlights": [
+      "Bali's beaches and rice terraces",
+      "Mount Bromo",
+      "Jakarta",
+      "Komodo National Park"
+    ]
+  },
+  {
+    "code": "AE",
+    "isoNumeric": "784",
+    "slug": "uae-live-cams",
+    "name": "United Arab Emirates",
+    "continent": "asia",
+    "flag": "🇦🇪",
+    "capital": "Abu Dhabi",
+    "languages": "Arabic",
+    "timeZone": "Gulf Standard Time (UTC+4)",
+    "currency": "UAE dirham (AED)",
+    "intro": "The United Arab Emirates is a federation of seven emirates on the Arabian Peninsula, bordering the Persian Gulf and the Gulf of Oman. Dubai and Abu Dhabi are known for their modern skylines, desert surroundings and long beaches.",
+    "highlights": [
+      "Dubai's Burj Khalifa and Downtown",
+      "Dubai Marina",
+      "Abu Dhabi's Corniche",
+      "The desert around Al Ain"
+    ]
+  },
+  {
+    "code": "US",
+    "isoNumeric": "840",
+    "slug": "usa-live-cams",
+    "name": "United States",
+    "continent": "north-america",
+    "flag": "🇺🇸",
+    "capital": "Washington, D.C.",
+    "languages": "English (no official language at federal level)",
+    "timeZone": "Six main zones, from Hawaii (UTC−10) to Eastern Time (UTC−5)",
+    "currency": "US dollar (USD)",
+    "intro": "The United States spans six main time zones, from Atlantic beaches to the Rocky Mountains and the Pacific coast, plus Alaska and Hawaii. Its best-known sights range from the New York skyline and the Las Vegas lights to the Grand Canyon and Niagara Falls.",
+    "highlights": [
+      "New York's Times Square",
+      "Yellowstone National Park",
+      "Florida's beaches",
+      "The Grand Canyon"
+    ]
+  },
+  {
+    "code": "CA",
+    "isoNumeric": "124",
+    "slug": "canada-live-cams",
+    "name": "Canada",
+    "continent": "north-america",
+    "flag": "🇨🇦",
+    "capital": "Ottawa",
+    "languages": "English and French",
+    "timeZone": "Six zones, from Pacific Time (UTC−8) to Newfoundland Time (UTC−3:30)",
+    "currency": "Canadian dollar (CAD)",
+    "intro": "Canada is the second-largest country in the world by area. Its views include Niagara Falls, the Rocky Mountains around Banff, and harbour cities such as Vancouver and Halifax.",
+    "highlights": [
+      "Niagara Falls",
+      "Banff and the Canadian Rockies",
+      "Toronto's waterfront",
+      "Vancouver harbour"
+    ]
+  },
+  {
+    "code": "MX",
+    "isoNumeric": "484",
+    "slug": "mexico-live-cams",
+    "name": "Mexico",
+    "continent": "north-america",
+    "flag": "🇲🇽",
+    "capital": "Mexico City",
+    "languages": "Spanish, plus 68 recognised Indigenous languages",
+    "timeZone": "Mostly Central Standard Time (UTC−6), with several other zones",
+    "currency": "Mexican peso (MXN)",
+    "intro": "Mexico has coasts on the Pacific, the Gulf of Mexico and the Caribbean. Mexico City sits on a high plateau at about 2,240 metres, while Cancún and the Riviera Maya draw beach visitors.",
+    "highlights": [
+      "Mexico City's Zócalo",
+      "Cancún and the Riviera Maya",
+      "Popocatépetl volcano",
+      "Los Cabos"
+    ]
+  },
+  {
+    "code": "AU",
+    "isoNumeric": "036",
+    "slug": "australia-live-cams",
+    "name": "Australia",
+    "continent": "oceania",
+    "flag": "🇦🇺",
+    "capital": "Canberra",
+    "languages": "English",
+    "timeZone": "Three main zones, from Western (UTC+8) to Eastern (UTC+10)",
+    "currency": "Australian dollar (AUD)",
+    "intro": "Australia is both a country and a continent, with most people living along its coasts. Sydney Harbour, the Gold Coast surf and the Great Barrier Reef are among its best-known sights.",
+    "highlights": [
+      "Sydney Harbour",
+      "Bondi Beach",
+      "The Gold Coast",
+      "The Great Barrier Reef"
+    ]
+  },
+  {
+    "code": "NZ",
+    "isoNumeric": "554",
+    "slug": "new-zealand-live-cams",
+    "name": "New Zealand",
+    "continent": "oceania",
+    "flag": "🇳🇿",
+    "capital": "Wellington",
+    "languages": "English, Māori and New Zealand Sign Language",
+    "timeZone": "New Zealand Standard Time (UTC+12, UTC+13 in summer)",
+    "currency": "New Zealand dollar (NZD)",
+    "intro": "New Zealand is made up of two main islands in the South Pacific. Its landscapes range from the volcanic plateau of the North Island to the Southern Alps and fiords of the South Island.",
+    "highlights": [
+      "Queenstown and Lake Wakatipu",
+      "Auckland harbour",
+      "Milford Sound",
+      "Aoraki / Mount Cook"
+    ]
+  },
+  {
+    "code": "BR",
+    "isoNumeric": "076",
+    "slug": "brazil-live-cams",
+    "name": "Brazil",
+    "continent": "south-america",
+    "flag": "🇧🇷",
+    "capital": "Brasília",
+    "languages": "Portuguese",
+    "timeZone": "Four zones; Brasília Time (UTC−3) covers most people",
+    "currency": "Brazilian real (BRL)",
+    "intro": "Brazil is the largest country in South America and holds most of the Amazon rainforest. Rio de Janeiro's beaches and Sugarloaf Mountain are some of the most recognisable views on the continent.",
+    "highlights": [
+      "Copacabana and Ipanema in Rio de Janeiro",
+      "Iguaçu Falls",
+      "São Paulo's skyline",
+      "The Amazon"
+    ]
+  },
+  {
+    "code": "NA",
+    "isoNumeric": "516",
+    "slug": "namibia-live-cams",
+    "name": "Namibia",
+    "continent": "africa",
+    "flag": "🇳🇦",
+    "capital": "Windhoek",
+    "languages": "English (official), with Oshiwambo, Afrikaans, German and other national languages",
+    "timeZone": "Central Africa Time (UTC+2)",
+    "currency": "Namibian dollar (NAD)",
+    "intro": "Namibia lies on the Atlantic coast of south-western Africa. Much of the country is desert, including the Namib, one of the oldest deserts on Earth, whose red dunes and remote waterholes draw oryx, springbok and other desert wildlife.",
+    "highlights": [
+      "The red dunes of Sossusvlei in the Namib Desert",
+      "Etosha National Park and its waterholes",
+      "The Skeleton Coast",
+      "Swakopmund on the Atlantic"
+    ]
+  },
+  {
+    "code": "ZA",
+    "isoNumeric": "710",
+    "slug": "south-africa-live-cams",
+    "name": "South Africa",
+    "continent": "africa",
+    "flag": "🇿🇦",
+    "capital": "Pretoria (executive), Cape Town (legislative), Bloemfontein (judicial)",
+    "languages": "12 official languages, including Zulu, Xhosa, Afrikaans and English",
+    "timeZone": "South African Standard Time (UTC+2)",
+    "currency": "South African rand (ZAR)",
+    "intro": "South Africa sits at the southern tip of Africa between the Atlantic and Indian oceans. Reserves such as Kruger National Park are home to elephants, lions and other wildlife that gather at waterholes to drink.",
+    "highlights": [
+      "Wildlife waterholes in Kruger National Park",
+      "Table Mountain and Cape Town",
+      "The Garden Route",
+      "Durban's beachfront"
+    ]
+  },
+  {
+    "code": "VG",
+    "isoNumeric": "092",
+    "slug": "british-virgin-islands-live-cams",
+    "name": "British Virgin Islands",
+    "continent": "north-america",
+    "flag": "🇻🇬",
+    "capital": "Road Town",
+    "languages": "English",
+    "timeZone": "Atlantic Standard Time (UTC−4, no daylight saving)",
+    "currency": "US dollar (USD)",
+    "intro": "The British Virgin Islands are a British Overseas Territory in the Caribbean, east of Puerto Rico, made up of around 60 islands and cays. Tortola is the largest island and home to the capital, Road Town.",
+    "highlights": [
+      "The Baths on Virgin Gorda",
+      "Sailing the Sir Francis Drake Channel",
+      "White Bay on Jost Van Dyke"
+    ]
+  },
+  {
+    "code": "IL",
+    "isoNumeric": "376",
+    "slug": "israel-live-cams",
+    "name": "Israel",
+    "continent": "asia",
+    "flag": "🇮🇱",
+    "capital": "Jerusalem (status disputed internationally)",
+    "languages": "Hebrew (Arabic has a special status)",
+    "timeZone": "Israel Standard Time (UTC+2, UTC+3 in summer)",
+    "currency": "Israeli new shekel (ILS)",
+    "intro": "Israel lies on the eastern shore of the Mediterranean Sea in the Middle East. Jerusalem, whose walled Old City holds sites sacred to Judaism, Christianity and Islam, is inland in the Judaean Mountains, while Tel Aviv sits on the coast.",
+    "highlights": [
+      "The Old City of Jerusalem",
+      "The Dead Sea",
+      "Tel Aviv's Mediterranean beaches"
+    ]
+  },
+  {
+    "code": "NO",
+    "isoNumeric": "578",
+    "slug": "norway-live-cams",
+    "name": "Norway",
+    "continent": "europe",
+    "flag": "🇳🇴",
+    "capital": "Oslo",
+    "languages": "Norwegian and Sámi",
+    "timeZone": "Central European Time (UTC+1, UTC+2 in summer)",
+    "currency": "Norwegian krone (NOK)",
+    "intro": "Norway is a long, mountainous country on the western edge of Scandinavia, cut by deep fjords and reaching far north of the Arctic Circle. In winter the north has polar night and northern lights; in summer the sun does not set there for weeks.",
+    "highlights": [
+      "The fjords of the west coast",
+      "Northern lights around Tromsø",
+      "The Lofoten Islands",
+      "Ski resorts close to Oslo"
+    ]
+  },
+  {
+    "code": "FI",
+    "isoNumeric": "246",
+    "slug": "finland-live-cams",
+    "name": "Finland",
+    "continent": "europe",
+    "flag": "🇫🇮",
+    "capital": "Helsinki",
+    "languages": "Finnish and Swedish",
+    "timeZone": "Eastern European Time (UTC+2, UTC+3 in summer)",
+    "currency": "Euro (EUR)",
+    "intro": "Finland is a northern European country of forests and roughly 188,000 lakes. Lapland, its northern region, lies mostly above the Arctic Circle and is known for long snowy winters, reindeer and the northern lights.",
+    "highlights": [
+      "Ski resorts in Lapland",
+      "Helsinki and its islands",
+      "The Finnish Lakeland",
+      "The midnight sun and northern lights"
+    ]
+  },
+  {
+    "code": "CZ",
+    "isoNumeric": "203",
+    "slug": "czech-republic-live-cams",
+    "name": "Czech Republic",
+    "continent": "europe",
+    "flag": "🇨🇿",
+    "capital": "Prague",
+    "languages": "Czech",
+    "timeZone": "Central European Time (UTC+1, UTC+2 in summer)",
+    "currency": "Czech koruna (CZK)",
+    "intro": "The Czech Republic, also called Czechia, is a landlocked country in Central Europe made up of Bohemia, Moravia and part of Silesia. It has one of the densest railway networks in the world, hundreds of castles and a famous capital on the Vltava.",
+    "highlights": [
+      "Prague's Old Town and castle",
+      "A dense railway network",
+      "The spa towns of western Bohemia",
+      "Český Krumlov"
+    ]
+  },
+  {
+    "code": "IS",
+    "isoNumeric": "352",
+    "slug": "iceland-live-cams",
+    "name": "Iceland",
+    "continent": "europe",
+    "flag": "🇮🇸",
+    "capital": "Reykjavík",
+    "languages": "Icelandic",
+    "timeZone": "Greenwich Mean Time (UTC+0) all year",
+    "currency": "Icelandic króna (ISK)",
+    "intro": "Iceland is a volcanic island in the North Atlantic, on the ridge where the Eurasian and North American plates move apart. Since 2021 a series of eruptions has taken place on the Reykjanes Peninsula, near the capital.",
+    "highlights": [
+      "Volcanoes of the Reykjanes Peninsula",
+      "Geysers and hot springs",
+      "Vatnajökull glacier",
+      "Waterfalls such as Gullfoss"
+    ]
+  },
+  {
+    "code": "KE",
+    "isoNumeric": "404",
+    "slug": "kenya-live-cams",
+    "name": "Kenya",
+    "continent": "africa",
+    "flag": "🇰🇪",
+    "capital": "Nairobi",
+    "languages": "Swahili and English",
+    "timeZone": "East Africa Time (UTC+3)",
+    "currency": "Kenyan shilling (KES)",
+    "intro": "Kenya lies on the equator in East Africa, between Lake Victoria and the Indian Ocean. Its savannah reserves, including the Maasai Mara, Amboseli and Tsavo, are among the best-known places in the world to see wild animals.",
+    "highlights": [
+      "The Maasai Mara and its river crossings",
+      "Amboseli and its elephants",
+      "The Great Rift Valley",
+      "Indian Ocean beaches"
+    ]
+  },
+  {
+    "code": "TZ",
+    "isoNumeric": "834",
+    "slug": "tanzania-live-cams",
+    "name": "Tanzania",
+    "continent": "africa",
+    "flag": "🇹🇿",
+    "capital": "Dodoma",
+    "languages": "Swahili and English",
+    "timeZone": "East Africa Time (UTC+3)",
+    "currency": "Tanzanian shilling (TZS)",
+    "intro": "Tanzania is an East African country that includes Mount Kilimanjaro, the highest mountain in Africa, and the islands of Zanzibar. The Serengeti and Tarangire national parks protect huge herds of wildebeest, zebra and elephants.",
+    "highlights": [
+      "Serengeti National Park",
+      "Mount Kilimanjaro",
+      "Ngorongoro Crater",
+      "Zanzibar"
+    ]
+  },
+  {
+    "code": "BW",
+    "isoNumeric": "072",
+    "slug": "botswana-live-cams",
+    "name": "Botswana",
+    "continent": "africa",
+    "flag": "🇧🇼",
+    "capital": "Gaborone",
+    "languages": "English and Setswana",
+    "timeZone": "Central Africa Time (UTC+2)",
+    "currency": "Botswana pula (BWP)",
+    "intro": "Botswana is a landlocked country in southern Africa, much of it covered by the Kalahari. The Okavango Delta floods the desert each year, and the country has the largest elephant population in the world.",
+    "highlights": [
+      "The Okavango Delta",
+      "Elephants of Chobe",
+      "The Makgadikgadi salt pans",
+      "Zebra migration on the Boteti River"
+    ]
+  },
+  {
+    "code": "ZW",
+    "isoNumeric": "716",
+    "slug": "zimbabwe-live-cams",
+    "name": "Zimbabwe",
+    "continent": "africa",
+    "flag": "🇿🇼",
+    "capital": "Harare",
+    "languages": "English, Shona, Ndebele and 13 other official languages",
+    "timeZone": "Central Africa Time (UTC+2)",
+    "currency": "Zimbabwe Gold (ZWG); US dollars are widely used",
+    "intro": "Zimbabwe is a landlocked country in southern Africa between the Zambezi and Limpopo rivers. It shares Victoria Falls with Zambia, and Hwange, its largest national park, is known for great herds of elephants.",
+    "highlights": [
+      "Victoria Falls",
+      "Hwange National Park",
+      "Great Zimbabwe ruins",
+      "Lake Kariba"
+    ]
+  },
+  {
+    "code": "PH",
+    "isoNumeric": "608",
+    "slug": "philippines-live-cams",
+    "name": "Philippines",
+    "continent": "asia",
+    "flag": "🇵🇭",
+    "capital": "Manila",
+    "languages": "Filipino and English",
+    "timeZone": "Philippine Standard Time (UTC+8)",
+    "currency": "Philippine peso (PHP)",
+    "intro": "The Philippines is an archipelago of more than 7,600 islands in the western Pacific. It has coral reefs, active volcanoes and rainforests that shelter the critically endangered Philippine eagle.",
+    "highlights": [
+      "Rainforests of Mindanao",
+      "Palawan and its lagoons",
+      "Mayon Volcano",
+      "The rice terraces of Luzon"
+    ]
+  },
+  {
+    "code": "SX",
+    "isoNumeric": "534",
+    "slug": "sint-maarten-live-cams",
+    "name": "Sint Maarten",
+    "continent": "north-america",
+    "flag": "🇸🇽",
+    "capital": "Philipsburg",
+    "languages": "Dutch and English",
+    "timeZone": "Atlantic Standard Time (UTC-4)",
+    "currency": "Caribbean guilder (XCG); US dollars are widely used",
+    "intro": "Sint Maarten is the Dutch half of an island in the north-eastern Caribbean; the northern half is French Saint-Martin. It is known for cruise visits, beaches and the runway beside Maho Beach.",
+    "highlights": [
+      "Maho Beach and low-flying jets",
+      "Philipsburg and Great Bay",
+      "Simpson Bay Lagoon",
+      "A land border between two countries with no checks"
+    ]
+  },
+  {
+    "code": "CW",
+    "isoNumeric": "531",
+    "slug": "curacao-live-cams",
+    "name": "Curaçao",
+    "continent": "north-america",
+    "flag": "🇨🇼",
+    "capital": "Willemstad",
+    "languages": "Papiamentu, Dutch and English",
+    "timeZone": "Atlantic Standard Time (UTC-4)",
+    "currency": "Caribbean guilder (XCG)",
+    "intro": "Curaçao is a Dutch Caribbean island about 65 kilometres north of Venezuela. It is a country within the Kingdom of the Netherlands, with a colourful UNESCO-listed capital and coves suited to snorkelling.",
+    "highlights": [
+      "The Handelskade in Willemstad",
+      "Klein Curaçao",
+      "Snorkelling coves such as Playa Lagun",
+      "The floating Queen Emma Bridge"
+    ]
+  },
+  {
+    "code": "AW",
+    "isoNumeric": "533",
+    "slug": "aruba-live-cams",
+    "name": "Aruba",
+    "continent": "north-america",
+    "flag": "🇦🇼",
+    "capital": "Oranjestad",
+    "languages": "Papiamento and Dutch",
+    "timeZone": "Atlantic Standard Time (UTC-4)",
+    "currency": "Aruban florin (AWG)",
+    "intro": "Aruba is a small, dry island in the southern Caribbean and a country within the Kingdom of the Netherlands. Steady trade winds bend its divi-divi trees, and its west coast is lined with white beaches.",
+    "highlights": [
+      "Eagle Beach",
+      "Arikok National Park",
+      "Oranjestad",
+      "Divi-divi trees"
+    ]
+  },
+  {
+    "code": "BQ",
+    "isoNumeric": "535",
+    "slug": "bonaire-live-cams",
+    "name": "Bonaire",
+    "continent": "north-america",
+    "flag": "🇧🇶",
+    "capital": "Kralendijk",
+    "languages": "Dutch and Papiamentu",
+    "timeZone": "Atlantic Standard Time (UTC-4)",
+    "currency": "US dollar (USD)",
+    "intro": "Bonaire is a special municipality of the Netherlands in the southern Caribbean. The sea around it has been a protected marine park since 1979, and it is one of the world's favourite shore-diving destinations.",
+    "highlights": [
+      "Bonaire National Marine Park",
+      "Windsurfing at Lac Bay",
+      "Flamingos and salt pans",
+      "Washington Slagbaai National Park"
+    ]
+  },
+  {
+    "code": "TW",
+    "isoNumeric": "158",
+    "slug": "taiwan-live-cams",
+    "name": "Taiwan",
+    "continent": "asia",
+    "flag": "🇹🇼",
+    "capital": "Taipei",
+    "languages": "Mandarin, Taiwanese Hokkien, Hakka and Indigenous languages",
+    "timeZone": "Taiwan Standard Time (UTC+8)",
+    "currency": "New Taiwan dollar (TWD)",
+    "intro": "Taiwan is an island in the western Pacific with a high mountain spine, hot springs and a dramatic east coast. Most people live on the western plains, linked by a high-speed railway.",
+    "highlights": [
+      "The Pacific coast of Hualien and Taitung",
+      "Alishan and its forest railway",
+      "Night markets",
+      "Beaches at Kenting"
+    ]
+  },
+  {
+    "code": "GR",
+    "isoNumeric": "300",
+    "slug": "greece-live-cams",
+    "name": "Greece",
+    "continent": "europe",
+    "flag": "🇬🇷",
+    "capital": "Athens",
+    "languages": "Greek",
+    "timeZone": "Eastern European Time (UTC+2, UTC+3 in summer)",
+    "currency": "Euro (EUR)",
+    "intro": "Greece is a Mediterranean country with a long, broken coastline and more than 200 inhabited islands. Ancient sites such as the Acropolis draw visitors all year, while the islands are busiest from May to October.",
+    "highlights": [
+      "The Acropolis in Athens",
+      "The Cyclades islands",
+      "Corfu and the Ionian Sea",
+      "Mount Olympus"
+    ]
+  },
+  {
+    "code": "HR",
+    "isoNumeric": "191",
+    "slug": "croatia-live-cams",
+    "name": "Croatia",
+    "continent": "europe",
+    "flag": "🇭🇷",
+    "capital": "Zagreb",
+    "languages": "Croatian",
+    "timeZone": "Central European Time (UTC+1, UTC+2 in summer)",
+    "currency": "Euro (EUR)",
+    "intro": "Croatia stretches along the eastern Adriatic, with more than a thousand islands and islets. Stone-built old towns, clear water and national parks with lakes and waterfalls make it a major summer destination.",
+    "highlights": [
+      "The Dalmatian coast",
+      "Krka and Plitvice Lakes national parks",
+      "Dubrovnik's city walls",
+      "Islands around Šibenik"
+    ]
+  },
+  {
+    "code": "PT",
+    "isoNumeric": "620",
+    "slug": "portugal-live-cams",
+    "name": "Portugal",
+    "continent": "europe",
+    "flag": "🇵🇹",
+    "capital": "Lisbon",
+    "languages": "Portuguese",
+    "timeZone": "Western European Time (UTC+0, UTC+1 in summer)",
+    "currency": "Euro (EUR)",
+    "intro": "Portugal is the westernmost country of mainland Europe, with a long Atlantic coast. It is known for surfing, tiled old towns, port wine and the islands of Madeira and the Azores.",
+    "highlights": [
+      "Big waves at Nazaré",
+      "Lisbon and its hills",
+      "The Algarve coast",
+      "The Douro Valley"
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CityCard from '../../components/CityCard.astro';
+import { cities, countryByCode, camerasInCity, cityUrl, countryUrl } from '../../lib/data';
+import { collectionLd } from '../../lib/seo';
+const list = cities.filter((c) => countryByCode(c.countryCode) && camerasInCity(c.countryCode, c.slug).length > 0).sort((a, b) => camerasInCity(b.countryCode, b.slug).length - camerasInCity(a.countryCode, a.slug).length || a.name.localeCompare(b.name));
+// Cards for the cities with the most cameras, then every city as a link under its country.
+const top = list.slice(0, 24);
+const groups = [...new Set(list.map((c) => c.countryCode))].map((code) => ({ country: countryByCode(code)!, items: list.filter((c) => c.countryCode === code).sort((a, b) => a.name.localeCompare(b.name)) }))
+  .sort((a, b) => a.country.name.localeCompare(b.country.name));
+---
+<BaseLayout title="Live Webcams by City" description={`Find live webcams in ${list.length} cities and towns around the world, from New York, London and Venice to Tokyo, Bangkok and Rio de Janeiro.`}
+  jsonLd={collectionLd({ path: '/cities/', name: 'Live cameras by city', items: list.map((c) => ({ name: `${c.name}, ${countryByCode(c.countryCode)!.name}`, path: cityUrl(c) })) })}>
+  <section class="border-b border-slate-200 bg-navy-50/60"><div class="container-x py-10">
+    <Breadcrumbs items={[{ name: 'Cities', href: '/cities/' }]} />
+    <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl">Live cameras by city</h1>
+    <p class="mt-2 max-w-2xl text-slate-600">Pick a city to see its live webcams, or check <a href="/daylight-now/">where it is daytime right now</a>.</p>
+  </div></section>
+  <div class="container-x py-10">
+    <h2 class="sr-only">Cities with the most cameras</h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{top.map((c) => <CityCard city={c} />)}</div>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      {top.map((c) => (
+        <article class="rounded-2xl bg-navy-50/60 p-5">
+          <h2 class="text-lg font-bold">{c.name}, {countryByCode(c.countryCode)?.name}</h2>
+          <p class="mt-1 text-sm leading-relaxed text-slate-600">{c.description}</p>
+        </article>
+      ))}
+    </div>
+    <section class="mt-12" aria-labelledby="all-h">
+      <h2 id="all-h" class="section-title mb-6">All cities by country</h2>
+      <div class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        {groups.map(({ country, items }) => (
+          <div>
+            <h3 class="text-base font-bold">{country.flag} <a href={countryUrl(country)} class="inline-flex min-h-6 items-center no-underline hover:underline">{country.name}</a></h3>
+            <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">{items.map((c) => <li><a href={cityUrl(c)} class="inline-flex min-h-6 min-w-6 items-center">{c.name}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

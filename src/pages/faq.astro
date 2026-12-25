@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FAQ from '../components/FAQ.astro';
+import home from '../data/faq-home.json';
+import { SITE } from '../config';
+const more = [
+  { q: 'Are live webcams shown in real time?', a: 'Yes, when the stream is live. A live stream reaches you a few seconds behind real time, because of encoding and network delay. If a camera page shows a recording or a still picture, the owner has paused or replaced the stream.' },
+  { q: 'Do I need an app or an account to watch?', a: 'No. Every camera plays in your web browser on a computer, phone or tablet, with no sign-up and no app to install.' },
+  { q: 'What does “Unverified” mean on a camera?', a: 'It means we list the stream but have not yet confirmed its owner, location or embedding permission. Details on unverified listings may be wrong, so treat them with care.' },
+  { q: 'What does the “Live” label mean?', a: 'It means the camera is a live stream and was broadcasting when we last checked it. We re-check every stream regularly, but an owner can pause a stream at any time, so press play to see the current picture.' },
+  { q: 'Why are some cameras missing from the world map?', a: 'We only place a marker when the camera\'s location has been verified. Countries with any listed cameras are still highlighted so you can open their pages.' },
+  ...(SITE.autoStartPlayer ? [{ q: 'Why does the camera start without sound?', a: 'Cameras start playing as soon as you open their page. Browsers only allow a video to start by itself when it is muted, so press the speaker icon in the player to turn the sound on. Visitors in Europe are asked for consent first, because the player is loaded from YouTube.' }] : []),
+  ...(SITE.loadPlayerOnClick && !SITE.autoStartPlayer ? [{ q: 'Why does the player only load when I press play?', a: 'Loading every video player at once makes pages slow and sends data to YouTube before you have chosen to watch. Click-to-play keeps the site fast and more private.' }] : []),
+  { q: 'Who owns the cameras on GlobeLiveCams?', a: 'Their operators do, not us. They include webcam networks, TV channels, hotels, resorts, nature reserves and individuals. The operator of each stream is named on its camera page, with a link to the original.' },
+  { q: 'How often do you check the cameras?', a: 'Each camera page shows the date of its last check and what we found, live or offline. Every check covers all listed streams.' },
+  { q: 'When is the best time to watch a live webcam?', a: 'Usually in daylight at the camera. Every city and camera page shows the local time, and our Daylight now page lists the cities where the sun is up at this moment.' },
+  { q: 'Can I use video or pictures from these cameras?', a: 'Not from us: the video belongs to each stream\'s owner. Ask the owner named on the camera page. You are welcome to share or link to any page on GlobeLiveCams.' },
+  { q: 'Do you list private security cameras?', a: 'No. We only list streams that their operators publish on purpose for the public to watch.' },
+  { q: 'How do I report a mistake?', a: 'Use the contact page and tell us which camera it is and what is wrong. We check the report and correct or remove the listing.' },
+  { q: 'Do you record or store any video?', a: 'No. Every stream plays directly from its owner\'s YouTube channel. We never download, record or re-upload video.' },
+  { q: 'How do I get a camera removed?', a: 'Stream owners can ask for a listing to be removed or changed by following our Copyright and Removal Policy. We act on genuine requests promptly.' },
+  { q: 'Can I suggest a camera?', a: 'Yes, please do. Send the YouTube link and the location through our contact page. We check each suggestion before listing it.' },
+];
+---
+<BaseLayout title="Frequently Asked Questions about Live Webcams" description="Answers about watching live webcams on GlobeLiveCams: verification labels, availability, mobile viewing, offline cameras and where streams come from.">
+  <section class="border-b border-slate-200 bg-navy-50/60"><div class="container-x py-10">
+    <Breadcrumbs items={[{ name: 'FAQ', href: '/faq/' }]} />
+    <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl">Frequently asked questions</h1>
+  </div></section>
+  <div class="container-x max-w-4xl py-10">
+    <h2 class="section-title mb-5">Watching live webcams</h2>
+    <FAQ items={home} schema={false} />
+    <h2 class="section-title mt-12 mb-5">About GlobeLiveCams listings</h2>
+    <FAQ items={more} schema={false} />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [...home, ...more].map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) })} />
+  </div>
+</BaseLayout>

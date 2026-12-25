@@ -1,0 +1,282 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CameraCard from '../../components/CameraCard.astro';
+import CategoryIcon from '../../components/CategoryIcon.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { collectionLd, cameraItems } from '../../lib/seo';
+import { cameras, countries, cities, categories, continents, camerasInCountry, countryByCode, countryUrl, mixedByCountry, shownStatus } from '../../lib/data';
+import { RotateCcw, SearchX, Search, Globe, Flag, Building2, LayoutGrid, SlidersHorizontal } from '@lucide/astro';
+const usedCountries = countries.filter((c) => camerasInCountry(c.code).length);
+const usedCities = cities.filter((ci) => cameras.some((c) => c.countryCode === ci.countryCode && c.citySlug === ci.slug));
+const usedCats = categories
+  .map((cat) => ({ cat, n: cameras.filter((c) => c.category === cat.slug).length }))
+  .filter((x) => x.n > 0)
+  .sort((a, b) => b.n - a.n);
+const usedConts = continents.filter((ct) => usedCountries.some((c) => c.continent === ct.slug));
+// Status choices that match at least one camera.
+const statusOptions = ([
+  ['live', 'Live'],
+  ['offline', 'Offline'],
+  ['unknown', 'Unknown'],
+] as const).filter(([v]) => cameras.some((c) => c.availabilityStatus === v));
+const chevron = 'bg-[url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2364748b%27 stroke-width=%272.5%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E")] bg-[right_.85rem_center] bg-no-repeat';
+const sel = `input appearance-none ${chevron} pr-9`;
+const placeSel = `${sel} cursor-pointer pl-10`;
+const label = 'mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500';
+const chip = 'inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200 transition hover:ring-brand-300 hover:text-navy-900 peer-checked:bg-navy-900 peer-checked:text-white peer-checked:ring-navy-900 peer-focus-visible:outline-3 peer-focus-visible:outline-brand-500 peer-focus-visible:outline-offset-2';
+const seg = 'flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium text-slate-600 transition peer-checked:bg-white peer-checked:text-navy-900 peer-checked:shadow-sm peer-focus-visible:outline-3 peer-focus-visible:outline-brand-500';
+// The first cards are in the page; the script adds the others from /cameras/list.json, so the page stays light.
+const PAGE_SIZE = 48;
+const first = mixedByCountry(cameras).slice(0, PAGE_SIZE);
+const itemList = collectionLd({ path: '/cameras/', name: 'Explore live cameras', items: cameraItems(first) });
+---
+<BaseLayout title="Live Webcam Directory by Country, City and Type"
+  description="Browse every live webcam on GlobeLiveCams. Filter by continent, country, city and type of view, or filter by availability at the last check. No sign-up."
+  jsonLd={itemList}>
+  <section class="border-b border-slate-200 bg-navy-50/60">
+    <div class="container-x py-10">
+      <Breadcrumbs items={[{ name: 'Explore Cameras', href: '/cameras/' }]} />
+      <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl">Explore the live webcam directory</h1>
+      <p class="mt-2 max-w-2xl text-slate-600">Search by name or place, narrow it down by continent, country, city or type of view, and press play.</p>
+    </div>
+  </section>
+
+  <div class="container-x py-8" data-explorer>
+    <form class="card overflow-hidden p-0" aria-label="Filter cameras" data-filters onsubmit="return false">
+      <div class="grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,3fr)]">
+        <div>
+          <label for="f-q" class={label}>Search</label>
+          <div class="relative">
+            <Search size={18} aria-hidden="true" class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-slate-400" />
+            <input id="f-q" name="q" type="search" class="input h-12 pl-11 text-[15px]" placeholder="Times Square, Tokyo, beach…" autocomplete="off" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div>
+            <label for="f-continent" class={label}>Continent</label>
+            <div class="relative">
+              <Globe size={16} aria-hidden="true" class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-brand-500" />
+              <select id="f-continent" name="continent" class={`${placeSel} h-12`}><option value="">All</option>{usedConts.map((c) => <option value={c.slug}>{c.name}</option>)}</select>
+            </div>
+          </div>
+          <div>
+            <label for="f-country" class={label}>Country</label>
+            <div class="relative">
+              <Flag size={16} aria-hidden="true" class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-brand-500" />
+              <select id="f-country" name="country" class={`${placeSel} h-12`}><option value="">All</option>{usedCountries.map((c) => <option value={c.code} data-continent={c.continent}>{c.name}</option>)}</select>
+            </div>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label for="f-city" class={label}>City</label>
+            <div class="relative">
+              <Building2 size={16} aria-hidden="true" class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-brand-500" />
+              <select id="f-city" name="city" class={`${placeSel} h-12`}><option value="">All</option>{usedCities.map((c) => <option value={c.slug} data-country={c.countryCode}>{c.name}, {countryByCode(c.countryCode)?.name}</option>)}</select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4 border-t border-slate-100 bg-slate-50/70 p-4 sm:p-5 lg:flex-row lg:items-center">
+        <fieldset class="min-w-0 flex-1">
+          <legend class="sr-only">Type of view</legend>
+          <div class="relative -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+            <label class="shrink-0"><input type="radio" name="category" value="" class="peer sr-only" checked /><span class={chip}><LayoutGrid size={15} aria-hidden="true" /> All types <span class="text-xs opacity-80">{cameras.length}</span></span></label>
+            {usedCats.map(({ cat, n }) => (
+              <label class="shrink-0"><input type="radio" name="category" value={cat.slug} class="peer sr-only" /><span class={chip}><CategoryIcon slug={cat.slug} size={15} /> {cat.name} <span class="text-xs opacity-80">{n}</span></span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="shrink-0">
+          <legend class="sr-only">Status</legend>
+          <div class="inline-flex rounded-full bg-slate-200/70 p-1">
+            <label><input type="radio" name="status" value="" class="peer sr-only" checked /><span class={seg}>All</span></label>
+            {statusOptions.map(([v, t]) => (
+              <label><input type="radio" name="status" value={v} class="peer sr-only" /><span class={seg}>{v === 'live' && <span class="h-2 w-2 rounded-full bg-live"></span>}{v === 'offline' && <span class="h-2 w-2 rounded-full bg-slate-400"></span>}{t}</span></label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+    </form>
+
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex min-w-0 flex-wrap items-center gap-2">
+        <p class="flex items-center gap-2 text-sm text-slate-600" role="status" aria-live="polite"><SlidersHorizontal size={15} aria-hidden="true" /> Showing <strong class="text-navy-900" data-count>{cameras.length}</strong> of {cameras.length} cameras</p>
+        <div class="flex flex-wrap items-center gap-2" data-active></div>
+        <button type="button" data-reset data-clear-top hidden class="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline"><RotateCcw size={14} aria-hidden="true" /> Clear all</button>
+      </div>
+      <label class="flex items-center gap-2 text-sm text-slate-600">Sort by
+        <select name="sort" data-sort class={`${sel} w-auto cursor-pointer py-2`}><option value="newest">Newest first</option><option value="name">Name A–Z</option><option value="live">Live first</option></select>
+      </label>
+    </div>
+
+    <AdSlot position="listing" />
+
+    <h2 class="sr-only">Cameras</h2>
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-grid>
+      {first.map((c, i) => (
+        <div data-item data-added={c.addedDate} data-name={c.name.toLowerCase()} data-l={shownStatus(c) === 'live' ? 0 : 1}><CameraCard camera={c} eager={i < 4} /></div>
+      ))}
+    </div>
+    <div class="mt-8 text-center"><button type="button" data-more hidden class="btn-light">Show more cameras</button></div>
+
+    <div hidden data-empty class="card mt-6 flex flex-col items-center gap-3 p-10 text-center">
+      <SearchX size={36} aria-hidden="true" class="text-brand-600" />
+      <h2 class="text-xl font-bold">No cameras match these filters</h2>
+      <p class="max-w-md text-slate-600">Try removing a filter, or explore the <a href="/world-map/">world map</a>. Know a public live stream we should add? <a href="/contact/">Suggest a camera</a>.</p>
+      <button type="button" data-reset class="btn-primary mt-2"><RotateCcw size={15} aria-hidden="true" /> Clear all filters</button>
+    </div>
+
+    <section class="mt-12" aria-labelledby="by-country">
+      <h2 id="by-country" class="mb-3 text-lg font-bold">All cameras by country</h2>
+      <ul class="flex flex-wrap gap-2">
+        {usedCountries.map((c) => <li><a class="btn-light py-2" href={countryUrl(c)}>{c.flag} {c.name} <span class="text-xs opacity-80">{camerasInCountry(c.code).length}</span></a></li>)}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-explorer]')!;
+  const form = root.querySelector<HTMLFormElement>('[data-filters]')!;
+  const grid = root.querySelector<HTMLElement>('[data-grid]')!;
+  // Each camera is kept as plain data; its card element is only built the first time it has to be shown.
+  type Rec = { el?: HTMLElement; row?: Row; added: string; name: string; l: number; cc: string; ci: string; co: string; ca: string; a: string; s: string };
+  type Row = { id: string; n: string; h: string; p: string; pf: string; cc: string; ci: string; co: string; ca: string; v: string; a: string; s: string; d: string; t: string };
+  const template = grid.querySelector<HTMLElement>('[data-item]')!;
+  const items: Rec[] = [...grid.querySelectorAll<HTMLElement>('[data-item]')].map((el) => {
+    const c = el.querySelector<HTMLElement>('[data-camera]')!.dataset;
+    return { el, added: el.dataset.added!, name: el.dataset.name!, l: Number(el.dataset.l), cc: c.country!.toLowerCase(), ci: c.city ?? '', co: c.continent ?? '', ca: c.category ?? '', a: c.availability ?? '', s: c.search ?? '' };
+  });
+  const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
+  const PAGE_SIZE = items.length;
+  let limit = PAGE_SIZE;
+  /** Builds a card for a camera that is not in the page yet, from a copy of the first card. */
+  const makeItem = (r: Row) => {
+    const item = template.cloneNode(true) as HTMLElement;
+    Object.assign(item.dataset, { added: r.d, name: r.n.toLowerCase(), l: r.a === 'live' ? '0' : '1' });
+    const card = item.querySelector<HTMLElement>('[data-camera]')!;
+    Object.assign(card.dataset, { country: r.cc, city: r.ci, continent: r.co, category: r.ca, verification: r.v, availability: r.a, search: r.s });
+    const img = document.createElement('img');
+    Object.assign(img, { loading: 'lazy', decoding: 'async', width: 320, height: 180, alt: r.p ? `${r.h}, ${r.p}` : r.h });
+    img.addEventListener('error', () => { img.style.display = 'none'; });
+    if (r.t.endsWith('/mqdefault.jpg')) { img.srcset = `${r.t} 320w, ${r.t.replace('/mqdefault.jpg', '/hqdefault.jpg')} 480w`; img.sizes = '(min-width: 1280px) 300px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw'; }
+    img.src = r.t;
+    const badge = document.createElement('span');
+    badge.className = r.a === 'live' ? 'cam-badge cam-live' : 'cam-badge';
+    if (r.a === 'live') badge.append(Object.assign(document.createElement('i'), { ariaHidden: 'true' }), 'Last check: live'); else badge.textContent = 'Last check: offline';
+    card.querySelector('.cam-media')!.replaceChildren(img, ...(r.a === 'unknown' ? [] : [badge]));
+    const a = card.querySelector<HTMLAnchorElement>('.cam-title a')!;
+    a.href = `/camera/${r.id}/`;
+    a.textContent = r.n;
+    card.querySelector('.cam-place')!.textContent = r.pf;
+    return item;
+  };
+  const fromRow = (r: Row): Rec => ({ row: r, added: r.d, name: r.n.toLowerCase(), l: r.a === 'live' ? 0 : 1, cc: r.cc.toLowerCase(), ci: r.ci, co: r.co, ca: r.ca, a: r.a, s: r.s });
+  const elementOf = (x: Rec) => (x.el ??= makeItem(x.row!));
+  const countEl = root.querySelector('[data-count]')!;
+  const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+  const sort = root.querySelector<HTMLSelectElement>('[data-sort]')!;
+  const activeEl = root.querySelector<HTMLElement>('[data-active]')!;
+  const clearTop = root.querySelector<HTMLElement>('[data-clear-top]')!;
+  const fields = ['q', 'continent', 'country', 'city', 'category', 'status'] as const;
+  type Field = (typeof fields)[number];
+  const names: Record<Field, string> = { q: 'Search', continent: 'Continent', country: 'Country', city: 'City', category: 'Type', status: 'Status' };
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement | RadioNodeList;
+  const radio = (f: Field, v: string) => form.querySelector<HTMLInputElement>(`input[name="${f}"][value="${CSS.escape(v)}"]`);
+
+  // Only accept URL values that exist as a choice.
+  const valid = (f: Field, v: string) => {
+    if (f === 'q') return true;
+    if (f === 'category' || f === 'status') return !!radio(f, v);
+    return [...(el(f) as HTMLSelectElement).options].some((o) => o.value === v);
+  };
+  const params = new URLSearchParams(location.search);
+  fields.forEach((f) => { const v = params.get(f); if (v && valid(f, v)) el(f).value = v; });
+  if (params.get('sort') && [...sort.options].some((o) => o.value === params.get('sort'))) sort.value = params.get('sort')!;
+
+  const syncDependentOptions = () => {
+    const cont = el('continent').value;
+    const country = el('country') as HTMLSelectElement;
+    [...country.options].forEach((o) => (o.hidden = !!o.value && !!cont && o.dataset.continent !== cont));
+    if (country.selectedOptions[0]?.hidden) country.value = '';
+    const city = el('city') as HTMLSelectElement;
+    [...city.options].forEach((o) => (o.hidden = !!o.value && !!country.value && o.dataset.country !== country.value));
+    if (city.selectedOptions[0]?.hidden) city.value = '';
+  };
+
+  const displayValue = (f: Field, v: string) => {
+    if (f === 'q') return `“${v}”`;
+    if (f === 'category' || f === 'status') return radio(f, v)?.closest('label')?.textContent?.replace(/\d+\s*$/, '').trim() || v;
+    return (el(f) as HTMLSelectElement).selectedOptions[0]?.textContent?.trim() || v;
+  };
+
+  const renderActive = () => {
+    activeEl.replaceChildren();
+    let n = 0;
+    fields.forEach((f) => {
+      const v = el(f).value.trim();
+      if (!v) return;
+      n++;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'inline-flex items-center gap-1.5 rounded-full bg-brand-50 py-1 pr-2 pl-3 text-xs font-semibold text-brand-700 ring-1 ring-brand-200 hover:bg-brand-100';
+      b.setAttribute('aria-label', `Remove filter ${names[f]}: ${displayValue(f, v)}`);
+      b.innerHTML = '<span></span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+      b.firstElementChild!.textContent = displayValue(f, v);
+      b.addEventListener('click', () => { el(f).value = ''; apply(); });
+      activeEl.append(b);
+    });
+    clearTop.hidden = n < 2;
+  };
+
+  let sortedBy = '', sortedCount = -1, shownEls: HTMLElement[] = [];
+  const apply = () => {
+    syncDependentOptions();
+    const v = Object.fromEntries(fields.map((f) => [f, el(f).value.trim().toLowerCase()]));
+    const terms = v.q ? v.q.split(/\s+/) : [];
+    let shown = 0;
+    const key = sort.value;
+    // Sorting 750 cameras is only needed when the order or the list itself changes, not on every keystroke.
+    if (key !== sortedBy || items.length !== sortedCount) {
+      items.sort((a, b) => key === 'name' ? a.name.localeCompare(b.name)
+        : key === 'live' ? a.l - b.l || b.added.localeCompare(a.added)
+        : b.added.localeCompare(a.added));
+      sortedBy = key; sortedCount = items.length;
+    }
+    const visible: HTMLElement[] = [];
+    for (const c of items) {
+      const ok =
+        (!terms.length || terms.every((t) => c.s.includes(t))) &&
+        (!v.continent || c.co === v.continent) &&
+        (!v.country || c.cc === v.country) &&
+        (!v.city || c.ci === v.city) &&
+        (!v.category || c.ca === v.category) &&
+        (!v.status || c.a === v.status);
+      if (ok && ++shown <= limit) visible.push(elementOf(c));
+    }
+    if (visible.length !== shownEls.length || visible.some((e, i) => e !== shownEls[i])) grid.replaceChildren(...visible);
+    shownEls = visible;
+    more.hidden = shown <= limit;
+    countEl.textContent = String(shown);
+    empty.hidden = shown > 0;
+    renderActive();
+    const out = new URLSearchParams();
+    fields.forEach((f) => { const val = el(f).value.trim(); if (val) out.set(f, val); });
+    if (sort.value !== 'newest') out.set('sort', sort.value);
+    history.replaceState(null, '', out.toString() ? `?${out}` : location.pathname);
+  };  const restart = () => { limit = PAGE_SIZE; apply(); };
+  // Typing waits for a short pause, so each keystroke only updates the text box.
+  let typing = 0;
+  form.addEventListener('input', (e) => { clearTimeout(typing); if ((e.target as HTMLElement).id === 'f-q') typing = window.setTimeout(restart, 150); else restart(); });
+  form.addEventListener('change', restart);
+  sort.addEventListener('change', restart);
+  more.addEventListener('click', () => {
+    const next = limit;
+    limit += PAGE_SIZE;
+    apply();
+    shownEls[next]?.querySelector('a')?.focus({ preventScroll: true });
+  });
+  root.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', () => { form.reset(); sort.value = 'newest'; restart(); }));
+  fetch('/cameras/list.json').then((r) => r.json()).then((rows: Row[]) => { items.push(...rows.map(fromRow)); apply(); }, apply);
+</script>

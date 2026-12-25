@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchBox from '../components/SearchBox.astro';
+import WorldMap from '../components/WorldMap.astro';
+import CameraCard from '../components/CameraCard.astro';
+import CountryCard from '../components/CountryCard.astro';
+import CityCard from '../components/CityCard.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import CategoryIcon from '../components/CategoryIcon.astro';
+import FAQ from '../components/FAQ.astro';
+import HeroGlobe from '../components/HeroGlobe.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE } from '../config';
+import { cameras, mixedByCountry, countries, cities, categories, continents, isVerified, camerasInCountry, camerasInCity, countryByCode, cityUrl, categoryUrl, cameraUrl, cityBySlug, formatDate, lastUpdated, categoriesWithCameras, countryIndexable, cityIndexable, continentUrl, stateHubs, stateUrl } from '../lib/data';
+import { countrySilhouette } from '../lib/geo';
+import faqBase from '../data/faq-home.json';
+import { Compass, Map as MapIcon, ShieldCheck, Eye, Radio, ArrowRight, Sparkles } from '@lucide/astro';
+
+const verifiedTotal = cameras.filter(isVerified).length;
+// Totals shown in the hero: every listed camera and every country that has one, plus how many are verified.
+const totalCountries = new Set(cameras.map((c) => c.countryCode)).size;
+const featured = cameras.filter((c) => c.featured).slice(0, 8);
+// State, prefecture and region pages with the most cameras, grouped by country.
+const hubGroups = [...new Set(stateHubs().map((h) => h.country.code))].map((code) => ({ hubs: stateHubs().filter((h) => h.country.code === code).sort((a, b) => b.cameras.length - a.cameras.length) })).map((g) => ({ ...g, country: g.hubs[0].country })).sort((a, b) => b.hubs.length - a.hubs.length);
+// `cameras` is already sorted newest first.
+const recent = mixedByCountry(cameras.filter((c) => c.addedDate === cameras[0]?.addedDate)).slice(0, 8);
+const byListing = (a: { n: number }, b: { n: number }) => b.n - a.n;
+const countryCards = countries.filter((c) => countryIndexable(c.code)).map((c) => ({ c, n: camerasInCountry(c.code).length })).filter((x) => x.n > 0).sort(byListing).slice(0, 12).map((x) => x.c);
+// The 15 cities with the most cameras, verified ones only; every city is on /cities/.
+const cityCards = cities.filter((c) => countryByCode(c.countryCode) && cityIndexable(c.countryCode, c.slug)).map((c) => ({ c, n: camerasInCity(c.countryCode, c.slug).length })).sort(byListing).slice(0, 15).map((x) => x.c);
+const destinations = cityCards.slice(0, 3);
+const catCount = (slug: string) => cameras.filter((c) => c.category === slug).length;
+// Answers built from the camera database, so they stay true as cameras change.
+const verifiedCams = cameras.filter(isVerified);
+const landmarkCams = verifiedCams.filter((c) => c.category === 'tourist-attractions' || c.featured).slice(0, 6);
+const where = (c: typeof cameras[number]) => cityBySlug(c.countryCode, c.citySlug)?.name ?? countryByCode(c.countryCode)?.name ?? '';
+const timesSquare = verifiedCams.filter((c) => /times square/i.test(c.name));
+const updated = lastUpdated(cameras);
+// Streams found live by the check on that date (a dated fact, so it stays true even if the page is built later).
+const liveAtCheck = cameras.filter((c) => c.availabilityStatus === 'live' && c.lastChecked === updated).length;
+const listJoin = (a: string[]) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const faq = [
+  ...faqBase,
+  ...(landmarkCams.length ? [{ q: 'Which famous places can I watch live?', a: `Verified cameras on GlobeLiveCams include ${listJoin(landmarkCams.map((c) => `${c.name} (${where(c)})`))}. The full list is on the Explore page.` }] : []),
+  ...(timesSquare.length ? [{ q: 'Can I watch Times Square live?', a: `Yes. GlobeLiveCams lists ${timesSquare.length} verified Times Square camera${timesSquare.length === 1 ? '' : 's'}: ${listJoin(timesSquare.map((c) => c.name))}. They are public YouTube streams by ${listJoin([...new Set(timesSquare.map((c) => c.sourceName))])}, free to watch with no account.` }] : []),
+];
+const continentStats = continents.map((ct) => {
+  const cs = countries.filter((c) => c.continent === ct.slug && camerasInCountry(c.code).length > 0);
+  return { ct, countries: cs, listed: cs.reduce((n, c) => n + camerasInCountry(c.code).length, 0) };
+}).filter((x) => x.listed > 0);
+---
+<BaseLayout
+  title="Live Webcams Worldwide & Free Live Cams"
+  description="Explore free public live webcams around the world. Watch city streets, beaches, airports, mountains, wildlife and famous landmarks on GlobeLiveCams."
+  siteSchema>
+
+  <!-- HERO -->
+  <section class="relative isolate overflow-hidden bg-navy-900 text-white">
+    <noscript><img src="/images/world-dots.svg" alt="Dotted world map" aria-hidden="true" width="1000" height="520" fetchpriority="low" class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-[0.22]" /></noscript>
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(47,123,255,.35),transparent_60%)]"></div>
+    <HeroGlobe />
+    <div class="container-x py-20 text-center sm:py-28">
+      <p class="mx-auto mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm text-white/85 ring-1 ring-white/15"><Sparkles size={15} aria-hidden="true" class="text-brand-400" /> {SITE.tagline}</p>
+      <h1 class="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl">Live Webcams Around the World</h1>
+      <p class="mx-auto mt-5 max-w-2xl text-lg text-white/75 sm:text-xl">Watch public live webcams worldwide for free, with no GlobeLiveCams sign-up or app needed. Explore city streets, beaches, mountains, airports and famous landmarks. Find a camera by country, city or map, and check its source and last recorded availability before watching.</p>
+      <div class="mx-auto mt-9 max-w-2xl"><SearchBox id="hero-search" size="lg" /></div>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/cameras/" class="btn-primary px-6 py-3.5 text-base"><Compass size={18} aria-hidden="true" /> Explore Live Cameras</a>
+        <a href="/world-map/" class="btn-ghost-dark px-6 py-3.5 text-base"><MapIcon size={18} aria-hidden="true" /> Explore World Map</a>
+      </div>
+      {verifiedTotal > 0 && (
+        <p class="mt-8 text-sm text-white/70"><strong class="text-white">{cameras.length}</strong> cameras in <strong class="text-white">{totalCountries}</strong> countries · <strong class="text-white">{verifiedTotal}</strong> verified</p>
+      )}
+      <a id="globe-live" href="/cameras/" hidden class="mt-5 inline-flex max-w-full items-center gap-2 rounded-full bg-navy-900/85 px-4 py-2 text-sm text-white/90 ring-1 ring-white/15 [&[hidden]]:hidden hover:bg-navy-900/90 hover:ring-white/30">
+        <span class="relative flex h-2 w-2 shrink-0"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-live opacity-75 motion-reduce:animate-none"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-live"></span></span>
+        <span class="font-semibold tracking-wide text-white">LIVE</span>
+        <span data-name class="truncate"></span>
+        <span data-time class="shrink-0 text-white/60 tabular-nums"></span>
+      </a>
+    </div>
+  </section>
+
+  <AdSlot position="homeTop" class="container-x" />
+
+  <!-- WHAT IS GLOBELIVECAMS: a plain explanation for visitors, search engines and AI assistants -->
+  <section class="pt-14 sm:pt-20" aria-labelledby="about-h">
+    <div class="container-x grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-start">
+      <div>
+        <p class="eyebrow mb-2">About the directory</p>
+        <h2 id="about-h" class="section-title">What is GlobeLiveCams?</h2>
+        <p class="mt-4 text-lg leading-relaxed text-slate-700">GlobeLiveCams is a free directory of public live webcams from around the world. It lists {cameras.length} cameras in {new Set(cameras.map((c) => c.countryCode)).size} countries, {verifiedCams.length} of them verified, organised by <a href="/countries/">country</a>, <a href="/cities/">city</a> and <a href="/live-cams/">type of view</a>.</p>
+        <p class="mt-3 leading-relaxed text-slate-600">Every stream belongs to its owner, such as a city, a hotel, a nature reserve or a webcam channel, and plays in YouTube's standard player. GlobeLiveCams does not host or record video. Each camera page names its source and says what we checked and when.</p>
+      </div>
+      <ol class="grid gap-4">
+        <li class="card flex gap-4 p-5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-600 font-bold text-white">1</span><div><h3 class="font-semibold">Find a place</h3><p class="mt-1 text-sm text-slate-600">Search, use the world map, or browse countries, cities and {categoriesWithCameras().length} types of view.</p></div></li>
+        <li class="card flex gap-4 p-5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-600 font-bold text-white">2</span><div><h3 class="font-semibold">Check the labels</h3><p class="mt-1 text-sm text-slate-600">See who runs the camera, whether we verified it and whether it was live at our last check.</p></div></li>
+        <li class="card flex gap-4 p-5"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-600 font-bold text-white">3</span><div><h3 class="font-semibold">Press play</h3><p class="mt-1 text-sm text-slate-600">The stream loads from YouTube in your browser. No account or app needed.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container-x pt-10 pb-3">
+    <h2 class="section-title">Practical webcam viewing guides</h2>
+    <p class="mt-3 text-slate-600">Learn how to compare weather cues, city views and local viewing times.</p>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-3">
+      <li><a class="card block p-4 font-semibold" href="/guides/using-public-webcams/">Use public webcams before a trip</a></li>
+      <li><a class="card block p-4 font-semibold" href="/guides/best-time-to-watch-webcams/">Best time to watch webcams</a></li>
+      <li><a class="card block p-4 font-semibold" href="/guides/city-webcam-travel-guide/">Explore streets and skylines</a></li>
+    </ul>
+  </section>
+  <!-- MAP -->
+  <section class="section bg-navy-50/60" aria-labelledby="map-h">
+    <div class="container-x">
+      <SectionHeader id="map-h" eyebrow="Interactive world map" title="Pick a spot on the globe" text="Highlighted countries have cameras listed. Choose a continent to zoom in, then click a country to see its cameras." href="/world-map/" linkText="Open the full map" />
+      <WorldMap compact />
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="section" aria-labelledby="featured-h">
+    <div class="container-x">
+      <SectionHeader id="featured-h" eyebrow="Featured" title="Featured cameras" text="Hand-picked streams from our directory. Every card shows whether we have verified the stream yet." href="/cameras/" linkText="Explore all cameras" />
+      {featured.length ? (
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{featured.map((c) => <CameraCard camera={c} />)}</div>
+      ) : <p class="text-slate-600">New featured cameras are being verified and will appear here soon.</p>}
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="pb-6" aria-labelledby="cat-h">
+    <div class="container-x">
+      <div class="mb-4 flex items-baseline justify-between gap-4"><h2 id="cat-h" class="text-lg font-bold">Browse by type of view</h2><a href="/live-cams/" class="inline-flex min-h-6 items-center text-sm font-semibold">All types →</a></div>
+      <ul class="flex flex-wrap gap-2.5">
+        {categories.filter((cat) => catCount(cat.slug) > 0).map((cat) => {
+          const n = catCount(cat.slug);
+          return (
+            <li>
+              {n > 0 ? (
+                <a href={categoryUrl(cat)} class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-navy-900 no-underline ring-1 ring-slate-200 transition hover:bg-brand-50 hover:ring-brand-400">
+                  <CategoryIcon slug={cat.slug} size={16} class="text-brand-600" /> {cat.name} <span class="text-slate-500">({n})</span>
+                </a>
+              ) : (
+                <span class="inline-flex items-center gap-2 rounded-full bg-slate-50 px-4 py-2.5 text-sm text-slate-500 ring-1 ring-slate-200" title="No cameras listed in this category yet">
+                  <CategoryIcon slug={cat.slug} size={16} /> {cat.name}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- COUNTRIES -->
+  <section class="section cv-auto" aria-labelledby="countries-h">
+    <div class="container-x">
+      <SectionHeader id="countries-h" eyebrow="Countries" title="Explore live webcams by country" text="The countries with the most cameras on GlobeLiveCams. Each has its own page with every camera we list there." href="/countries/" linkText="All countries" />
+      <div class="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">{countryCards.map((c) => <CountryCard country={c} />)}</div>
+    </div>
+  </section>
+
+  <AdSlot position="homeMid" class="container-x" />
+
+  <!-- STATES AND REGIONS -->
+  <section class="section cv-auto" aria-labelledby="states-h">
+    <div class="container-x">
+      <SectionHeader id="states-h" eyebrow="States and regions" title="Live webcams by state and region" text="Where a state, prefecture or region has several cameras in different towns, it has its own page." />
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {hubGroups.map((g) => (
+          <section class="card p-5" aria-label={g.country.name}>
+            <h3 class="text-base font-bold"><a href={`/${g.country.slug}/`} class="inline-flex min-h-6 items-center no-underline hover:underline">{g.country.flag} {g.country.name}</a></h3>
+            <ul class="mt-2 flex flex-wrap gap-x-4 text-sm">{g.hubs.map((h) => <li><a href={stateUrl(h)} class="inline-flex min-h-6 min-w-6 items-center">{h.name}</a> <span class="text-slate-500">{h.cameras.length}</span></li>)}</ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CITIES -->
+  <section class="section bg-navy-50/60 cv-auto" aria-labelledby="cities-h">
+    <div class="container-x">
+      <SectionHeader id="cities-h" eyebrow="Cities" title="Live webcams by city" text="The cities with the most cameras on GlobeLiveCams, from Times Square in New York to the Chao Phraya River in Bangkok." href="/cities/" linkText="All cities" />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">{cityCards.map((c) => <CityCard city={c} />)}</div>
+    </div>
+  </section>
+
+  <!-- CONTINENTS -->
+  <section class="section cv-auto" aria-labelledby="cont-h">
+    <div class="container-x">
+      <SectionHeader id="cont-h" eyebrow="Continents" title="Explore by continent" />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {continentStats.map(({ ct, countries: cs, listed }) => (
+          <a href={continentUrl(ct.slug)} class="card card-hover group relative overflow-hidden p-6 no-underline">
+            <div class="absolute -top-6 -right-6 h-28 w-28 rounded-full bg-brand-50 transition-transform duration-500 group-hover:scale-125"></div>
+            <div class="relative">
+              <p class="text-2xl leading-none">{cs.slice(0, 5).map((c) => c.flag).join(' ')}</p>
+              <h3 class="mt-4 text-xl font-bold text-navy-900">{ct.name}</h3>
+              <p class="mt-1 text-sm text-slate-600">{ct.description}</p>
+              <p class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600">{`${listed} live camera${listed === 1 ? '' : 's'}`} <ArrowRight size={15} aria-hidden="true" /></p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENT -->
+  <section class="section bg-navy-50/60 cv-auto" aria-labelledby="recent-h">
+    <div class="container-x">
+      <SectionHeader id="recent-h" eyebrow="New" title="Recently added cameras" href="/cameras/" linkText="See newest" />
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{recent.map((c) => <CameraCard camera={c} />)}</div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="section cv-auto" aria-labelledby="dest-h">
+    <div class="container-x">
+      <SectionHeader id="dest-h" eyebrow="Destinations" title="Featured destinations" text="A little background on the cities with the most cameras." />
+      <div class="grid gap-6 lg:grid-cols-3">
+        {destinations.map((city) => {
+          const country = countryByCode(city.countryCode)!;
+          const shape = countrySilhouette(country.isoNumeric, 260, { lon: city.longitude, lat: city.latitude });
+          const n = camerasInCity(city.countryCode, city.slug).length;
+          return (
+            <article class="card overflow-hidden">
+              <div class="relative flex h-48 items-center justify-center bg-navy-900">
+                <svg viewBox="0 0 260 260" class="h-full" aria-hidden="true">
+                  <path d={shape!.d} fill="#173766" stroke="#5b98ff" stroke-width="1.2" />
+                  {shape!.pin && <><circle cx={shape!.pin[0]} cy={shape!.pin[1]} r="14" fill="#2f7bff" opacity=".3" /><circle cx={shape!.pin[0]} cy={shape!.pin[1]} r="6" fill="#fff" stroke="#2f7bff" stroke-width="3" /></>}
+                </svg>
+                <span class="absolute bottom-3 left-4 text-sm font-semibold text-white">{country.flag} {city.name}, {country.name}</span>
+              </div>
+              <div class="p-5">
+                <h3 class="text-lg font-bold">{city.name}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">{city.description}</p>
+                {n > 0
+                  ? <a href={cityUrl(city)} class="mt-3 inline-flex min-h-6 min-w-6 items-center gap-1 text-sm font-semibold no-underline">See {city.name} cameras <ArrowRight size={15} aria-hidden="true" /></a>
+                  : <p class="mt-3 text-sm text-slate-500">Cameras for {city.name} are being verified.</p>}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="section bg-navy-900 text-white cv-auto" aria-labelledby="trust-h">
+    <div class="container-x">
+      <div class="max-w-2xl">
+        <p class="eyebrow mb-2 text-brand-400">Why trust GlobeLiveCams</p>
+        <h2 id="trust-h" class="section-title text-white">Honest labels on every camera</h2>
+        <p class="mt-3 text-white/70">Plenty of sites say “live” on everything. We tell you what we have actually checked.</p>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10"><ShieldCheck size={26} aria-hidden="true" class="text-brand-400" /><h3 class="mt-4 text-lg font-semibold text-white">Verified sources</h3><p class="mt-2 text-sm text-white/70">A camera is marked verified only after we confirm who runs it, where it points and that its owner allows embedding.</p></div>
+        <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10"><Radio size={26} aria-hidden="true" class="text-brand-400" /><h3 class="mt-4 text-lg font-semibold text-white">No fake “live” badges</h3><p class="mt-2 text-sm text-white/70">We re-check every stream regularly. A camera is shown as live only when its stream is broadcasting, and if we do not know, we say so.{updated && <> At our latest check, on {formatDate(updated)}, {liveAtCheck} of {cameras.length} streams were live (<a href="/statistics/" class="text-white underline">statistics</a>).</>}</p></div>
+        <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10"><Eye size={26} aria-hidden="true" class="text-brand-400" /><h3 class="mt-4 text-lg font-semibold text-white">Owners stay in control</h3><p class="mt-2 text-sm text-white/70">Streams play from their owner's YouTube channel. We never record or re-upload them, and we remove listings on request.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section cv-auto" aria-labelledby="faq-h">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_2fr]">
+      <div>
+        <p class="eyebrow mb-2">FAQ</p>
+        <h2 id="faq-h" class="section-title">Questions about live webcams</h2>
+        <p class="mt-3 text-slate-600">Quick answers about watching cameras on GlobeLiveCams. There is more on our <a href="/faq/">FAQ page</a>.</p>
+      </div>
+      <FAQ items={faq} />
+    </div>
+  </section>
+</BaseLayout>

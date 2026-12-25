@@ -1,0 +1,26 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+---
+<PageLayout title="Copyright and Content Removal Policy" heading="Copyright and Removal Policy" updated="7 December 2026" description="How stream owners can request changes to or removal of a GlobeLiveCams camera listing.">
+  <p>GlobeLiveCams respects the rights of camera owners and content creators. We list only streams that are publicly available, and we embed them using YouTube's official player, which owners can switch off for their videos at any time.</p>
+  <h2>What we do and do not do</h2>
+  <ul>
+    <li>We do not download, record, store or re-upload video.</li>
+    <li>We show each stream's source and link back to it.</li>
+    <li>We use the preview image that YouTube provides for each video.</li>
+  </ul>
+  <h2>Requesting removal or changes</h2>
+  <p>If you own or represent a stream listed on GlobeLiveCams and want it removed or corrected, email {SITE.contactEmail ? <a href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent('[GlobeLiveCams] Removal request')}`}>{SITE.contactEmail}</a> : 'us via the contact page'} with:</p>
+  <ol>
+    <li>The GlobeLiveCams page address (URL) of the listing.</li>
+    <li>Your name and your relationship to the stream.</li>
+    <li>Something that shows you control the stream, such as the YouTube channel URL or an email from the channel's official domain.</li>
+    <li>What you would like us to do: remove the listing, stop embedding and link only, or correct details.</li>
+  </ol>
+  <p>We aim to act on genuine requests within a few working days and will confirm by email when it is done.</p>
+  <h2>Formal copyright notices</h2>
+  <p>If you believe material on GlobeLiveCams infringes your copyright, you may also send a formal notice identifying the work, the material on our site, your contact details and a statement that you are authorised to act. Because video plays from YouTube, you may also want to contact YouTube directly through its copyright tools.</p>
+  <h2>Privacy concerns about a camera</h2>
+  <p>If a camera we list shows you or your property in a way that concerns you, tell us. We will review the listing and remove it where appropriate, and we can tell you how to contact the stream's owner.</p>
+</PageLayout>

@@ -1,0 +1,29 @@
+---
+/** Camera card for translated pages: place, type and status in the page language; links to the (English) camera page. */
+import type { Camera } from '../../lib/data';
+import { cameraUrl, countryByCode, cityBySlug, cardImage, CARD_SIZES, shownStatus } from '../../lib/data';
+import { LOCALES, cityName, countryName, statusText } from '../../i18n/locales';
+import type { LocaleCode } from '../../i18n/locales';
+interface Props { camera: Camera; loc: LocaleCode; eager?: boolean }
+const { camera, loc, eager = false } = Astro.props;
+const L = LOCALES[loc];
+const country = countryByCode(camera.countryCode);
+const city = cityBySlug(camera.countryCode, camera.citySlug);
+const place = [city && cityName(loc, city), country && countryName(loc, country)].filter(Boolean).join(', ');
+const status = shownStatus(camera);
+const type = L.categories[camera.category];
+const img = cardImage(camera);
+---
+<article class="card card-hover cam-card">
+  <div class="cam-media">
+    <img src={img.src} srcset={img.srcset} sizes={img.srcset ? CARD_SIZES : undefined} alt={`${camera.name}${place ? ` (${place})` : ''}`} width="320" height="180"
+      loading={eager ? 'eager' : 'lazy'} decoding="async" onerror="this.style.display='none'" />
+    {status === 'live' ? <span class="cam-badge cam-live" data-live-checked={camera.lastChecked} title={statusText(loc, camera, status)}><i aria-hidden="true"></i>{L.status.live}</span>
+      : status === 'offline' ? <span class="cam-badge" title={statusText(loc, camera, status)}>{L.status.offline}</span> : null}
+  </div>
+  <div class="cam-body">
+    <h3 class="cam-title"><a href={cameraUrl(camera)} hreflang="en">{camera.name}</a></h3>
+    {place && <p class="cam-place">{country?.flag} {place}</p>}
+    {type && <span class="cam-more">{type}</span>}
+  </div>
+</article>

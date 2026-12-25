@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchBox from '../components/SearchBox.astro';
+---
+<BaseLayout title="Page not found" description="This page could not be found on GlobeLiveCams. Search or browse live cameras by country, city and map." noindex canonicalPath="/404/">
+  <section class="bg-navy-900 text-white"><div class="container-x py-24 text-center">
+    <p class="text-7xl font-extrabold text-brand-400">404</p>
+    <h1 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">This view is off the map</h1>
+    <p class="mx-auto mt-3 max-w-xl text-white/75">The page you were looking for does not exist or has moved. Cameras sometimes go away when their owners take them down.</p>
+    <div class="mx-auto mt-8 max-w-xl"><SearchBox id="nf-search" size="lg" /></div>
+    <div class="mt-8 flex flex-wrap justify-center gap-3"><a href="/" class="btn-primary">Go home</a><a href="/cameras/" class="btn-ghost-dark">Explore cameras</a><a href="/world-map/" class="btn-ghost-dark">World map</a></div>
+  </div></section>
+</BaseLayout>

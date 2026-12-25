@@ -1,0 +1,293 @@
+// Route-level SEO regression tests on the production build (run after `astro build`).
+// One representative page per route type and language: status (file exists), robots, canonical, sitemap membership,
+// hreflang, structured data and the camera player. Also covers intentionally excluded pages, a camera that was offline
+// at its last check (must stay indexable and offer alternatives) and a removed camera (must have no page: 404).
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+const SITE = 'https://globelivecams.com';
+const cams = JSON.parse(readFileSync(new URL('../src/data/cameras.json', import.meta.url), 'utf8'));
+const sitemap = readdirSync(DIST).filter((f) => /^sitemap.*\.xml$/.test(f)).map((f) => readFileSync(DIST + f, 'utf8')).join('\n');
+const fails = [];
+const check = (cond, msg) => { if (!cond) fails.push(msg); };
+const page = (path) => {
+  const f = `${DIST}${path.replace(/^\//, '')}index.html`;
+  if (!existsSync(f)) return null;
+  const h = readFileSync(f, 'utf8');
+  const metaRobots = [...h.matchAll(/<meta\s+name="(robots|googlebot)"\s+content="([^"]*)"/gi)].map((m) => m[2].toLowerCase());
+  return {
+    h, robots: metaRobots,
+    noindex: metaRobots.some((r) => /noindex|none/.test(r)),
+    canonical: (h.match(/<link rel="canonical" href="([^"]*)"/) ?? [])[1],
+    title: (h.match(/<title>([^<]*)<\/title>/) ?? [])[1] ?? '',
+    description: (h.match(/<meta name="description" content="([^"]*)"/) ?? [])[1] ?? '',
+    h1: (h.match(/<h1[\s>]/g) ?? []).length,
+    lang: (h.match(/<html[^>]*\blang="([^"]*)"/) ?? [])[1],
+    hreflang: [...h.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g)].map((m) => [m[1], m[2]]),
+    ld: [...h.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => { try { return JSON.parse(m[1]); } catch { return 'INVALID'; } }),
+  };
+};
+const types = (p) => p.ld.flatMap((x) => (x === 'INVALID' ? ['INVALID'] : x['@graph'] ?? [x])).flatMap((n) => [n['@type'], n.mainEntity?.['@type']]).filter(Boolean);
+const inSitemap = (path) => sitemap.includes(`<loc>${SITE}${path}</loc>`);
+
+// 1. Indexable route types: 200, one robots directive allowing indexing, self canonical, title/description/H1, in sitemap.
+const indexable = {
+  home: '/', countries: '/countries/', continent: '/countries/europe/', country: '/japan-live-cams/', city: '/japan-live-cams/tokyo/',
+  region: '/usa-live-cams/state/california/', categories: '/live-cams/', category: '/live-cams/beaches/', cameraIndex: '/cameras/',
+  camera: '/camera/dublin-temple-bar-earthcam/', guides: '/guides/', guide: '/guides/best-time-to-watch-webcams/',
+  ja: '/ja/', es: '/es/', it: '/it/', fr: '/fr/', de: '/de/', ptBR: '/pt-br/', jaCountry: '/ja/japan-live-cams/',
+};
+for (const [name, path] of Object.entries(indexable)) {
+  const p = page(path);
+  if (!p) { fails.push(`${name} ${path}: page missing`); continue; }
+  check(!p.noindex, `${name} ${path}: has noindex (${p.robots.join(' | ')})`);
+  check(p.canonical === SITE + path, `${name} ${path}: canonical is ${p.canonical}`);
+  check(inSitemap(path), `${name} ${path}: not in sitemap`);
+  check(p.title.length >= 10 && p.title.length <= 70, `${name} ${path}: title length ${p.title.length}`);
+  check(p.description.length >= 50 && p.description.length <= 165, `${name} ${path}: description length ${p.description.length}`);
+  check(p.h1 === 1, `${name} ${path}: ${p.h1} H1 headings`);
+  check(!types(p).includes('INVALID'), `${name} ${path}: invalid JSON-LD`);
+  check(!/AggregateRating|"Review"/.test(p.h), `${name} ${path}: rating or review markup`);
+}
+
+// 2. Languages: correct lang attribute, own canonical (never English), reciprocal hreflang with x-default.
+const langs = { '/': 'en', '/ja/': 'ja', '/es/': 'es', '/it/': 'it', '/fr/': 'fr', '/de/': 'de', '/pt-br/': 'pt-BR' };
+for (const [path, lang] of Object.entries(langs)) {
+  const p = page(path);
+  if (!p) continue;
+  check(p.lang === lang, `${path}: html lang is ${p.lang}, expected ${lang}`);
+  const map = Object.fromEntries(p.hreflang);
+  check(map[lang] === SITE + path, `${path}: missing self hreflang ${lang}`);
+  check(map['x-default'] === SITE + '/', `${path}: x-default is ${map['x-default']}`);
+  for (const [l, href] of p.hreflang) {
+    const other = page(href.replace(SITE, ''));
+    check(other && Object.fromEntries(other.hreflang)[lang] === SITE + path, `${path}: hreflang ${l} -> ${href} does not link back`);
+  }
+}
+
+// 3. Camera watch page: the video is the main content and discoverable without JavaScript; VideoObject is truthful.
+{
+  const id = 'dublin-temple-bar-earthcam';
+  const cam = cams.find((c) => c.id === id);
+  const p = page(`/camera/${id}/`);
+  check(p && new RegExp(`<noscript><iframe src="https://www\\.youtube-nocookie\\.com/embed/${cam.youtubeVideoId}`).test(p.h), 'camera: embed iframe not in initial HTML');
+  const video = p && p.ld.flatMap((x) => x['@graph'] ?? [x]).map((n) => (n['@type'] === 'VideoObject' ? n : n.mainEntity)).find((n) => n?.['@type'] === 'VideoObject');
+  check(video, 'camera: no VideoObject');
+  if (video) {
+    check(video.uploadDate === cam.uploadDate, `camera: uploadDate ${video.uploadDate} is not the source value ${cam.uploadDate}`);
+    check(video.embedUrl === `https://www.youtube.com/embed/${cam.youtubeVideoId}`, 'camera: wrong embedUrl');
+    check([].concat(video.thumbnailUrl).every((u) => /^https:\/\/i\.ytimg\.com\/vi\//.test(u)), 'camera: thumbnail not from YouTube');
+    check(!('duration' in video) && !('interactionStatistic' in video), 'camera: invented duration or view count');
+    const pub = video.publication;
+    check(!pub || (cam.liveStartDate && pub.startDate === cam.liveStartDate), 'camera: BroadcastEvent without a real start date');
+  }
+  check(sitemap.includes(`<video:player_loc>https://www.youtube.com/embed/${cam.youtubeVideoId}</video:player_loc>`), 'camera: missing from the video sitemap');
+  check(p && !/data-viewers-n>\d/.test(p.h), 'camera: a viewer number is baked into the HTML');
+}
+
+// 4. Camera offline at its last check: stays indexable, says so with the date, offers live alternatives.
+{
+  const off = cams.find((c) => c.listed && c.availabilityStatus === 'offline');
+  if (off) {
+    const p = page(`/camera/${off.id}/`);
+    check(p && !p.noindex && inSitemap(`/camera/${off.id}/`), `offline ${off.id}: should stay indexable and in the sitemap`);
+    check(p && /offline when we last checked it on/.test(p.h), `offline ${off.id}: no dated offline notice`);
+    check(p && /Live at our last check:/.test(p.h), `offline ${off.id}: no live alternatives offered`);
+  }
+}
+
+// 4b. Every camera page: VideoObject exactly when the camera is in the video sitemap (live, embeddable, verified), so an
+// offline, private or non-embeddable stream is never described as a playable video, and BroadcastEvent only when live.
+{
+  const videoSitemap = existsSync(`${DIST}sitemap-videos.xml`) ? readFileSync(`${DIST}sitemap-videos.xml`, 'utf8') : '';
+  let withVideo = 0;
+  for (const c of cams.filter((x) => x.listed)) {
+    const p = page(`/camera/${c.id}/`);
+    if (!p) continue;
+    const video = p.ld.flatMap((x) => x['@graph'] ?? [x]).map((n) => (n['@type'] === 'VideoObject' ? n : n.mainEntity)).find((n) => n?.['@type'] === 'VideoObject');
+    const listedAsVideo = videoSitemap.includes(`<loc>${SITE}/camera/${c.id}/</loc>`);
+    if (video) withVideo++;
+    check(!!video === listedAsVideo, `camera ${c.id}: VideoObject ${video ? 'present' : 'absent'} but ${listedAsVideo ? 'in' : 'not in'} the video sitemap`);
+    check(!video || c.availabilityStatus === 'live', `camera ${c.id}: VideoObject on a stream that is ${c.availabilityStatus}`);
+    check(!video?.publication || c.availabilityStatus === 'live', `camera ${c.id}: BroadcastEvent on a stream that is not live`);
+    check(!video || c.embeddingPermission === 'allowed', `camera ${c.id}: VideoObject although embedding is not allowed`);
+  }
+  check(withVideo > 0, 'no camera page has a VideoObject');
+}
+
+// 4c. Homepage: the main landing page for "livecams" (GSC 2026-12: position 7.3). Guards against accidental changes to
+// its title, canonical, H1 and discovery links. Change HOME_TITLE here only as a deliberate, documented decision.
+{
+  const HOME_TITLE = 'Live Webcams Worldwide & Free Live Cams | GlobeLiveCams';
+  const p = page('/');
+  check(p && p.title.replace(/&amp;/g, '&') === HOME_TITLE, `home: title is "${p?.title}", expected "${HOME_TITLE}" (change deliberately)`);
+  check(p && /<h1[^>]*>Live Webcams Around the World<\/h1>/.test(p.h), 'home: H1 changed');
+  check(p && (p.h.match(/<meta property="og:url" content="([^"]*)"/) ?? [])[1] === `${SITE}/`, 'home: og:url is not the canonical');
+  for (const href of ['/countries/', '/cities/', '/live-cams/', '/cameras/', '/world-map/', '/usa-live-cams/', '/live-cams/nature/'])
+    check(p && p.h.includes(`href="${href}"`), `home: no link to ${href}`);
+  const countryLinks = new Set([...(p?.h ?? '').matchAll(/href="(\/[a-z-]+-live-cams\/)"/g)].map((m) => m[1]));
+  check(countryLinks.size >= 12, `home: links only ${countryLinks.size} country pages`);
+  check(p && /At our latest check, on [^<]+, \d+ of \d+ streams were live/.test(p.h.replace(/<!--.*?-->/g, '')), 'home: no dated live-check statement');
+}
+
+// 4d. Host migration (www -> non-www, 2026-12-14): no built page, sitemap or text file may name the www or http host,
+// and every indexable route type has og:url equal to its canonical.
+{
+  const bad = [];
+  (function walk(d) {
+    for (const f of readdirSync(d, { withFileTypes: true })) {
+      const full = d + f.name;
+      if (f.isDirectory()) walk(full + '/');
+      else if (/\.(html|xml|txt)$/.test(f.name) && /https?:\/\/www\.globelivecams\.com|http:\/\/globelivecams\.com/.test(readFileSync(full, 'utf8'))) bad.push(full.replace(DIST, '/'));
+    }
+  })(DIST);
+  check(bad.length === 0, `www or http host in built files: ${bad.slice(0, 5).join(', ')}`);
+  for (const [name, path] of Object.entries(indexable)) {
+    const p = page(path);
+    const og = p && (p.h.match(/<meta property="og:url" content="([^"]*)"/) ?? [])[1];
+    check(p && og === p.canonical, `${name} ${path}: og:url ${og} differs from canonical ${p?.canonical}`);
+  }
+}
+
+// 4e. Search Console "Page with redirect" export (2026-12-24): every www/http URL's https non-www equivalent must exist,
+// be indexable, self-canonical and in the sitemap (the redirect itself is checked on production by check:live).
+{
+  const redirected = JSON.parse(readFileSync(new URL('../docs/seo/gsc-page-with-redirect-2026-12-24.json', import.meta.url), 'utf8'));
+  for (const { url } of redirected) {
+    const path = new URL(url).pathname, p = page(path);
+    check(p && !p.noindex && p.canonical === SITE + path && inSitemap(path), `redirect destination ${path} (from ${url}): missing, noindex, wrong canonical or not in sitemap`);
+  }
+  check(!/www\.globelivecams\.com/.test(sitemap), 'a sitemap lists a www URL');
+}
+
+// 4f. Mount Fuji hub: one indexable page built from the camera inventory. Each Fuji camera appears once, keeps its own
+// /camera/ canonical, and links back; the Japan page, a Fuji town page and the best-time guide link the hub.
+{
+  const HUB = '/japan-live-cams/mount-fuji/';
+  const p = page(HUB);
+  check(p && !p.noindex && p.canonical === SITE + HUB && inSitemap(HUB), 'fuji hub: missing, noindex, wrong canonical or not in sitemap');
+  check(p && /Mount Fuji/.test(p.title) && /<h1[^>]*>Mount Fuji Live Webcams<\/h1>/.test(p.h), 'fuji hub: title or H1 changed');
+  check(p && p.h1 === 1 && p.description.length >= 50 && p.description.length <= 165, 'fuji hub: H1 count or description length');
+  check(p && /BreadcrumbList/.test(JSON.stringify(p.ld)) && !types(p).includes('INVALID'), 'fuji hub: no breadcrumbs or invalid JSON-LD');
+  const body = (p?.h ?? '').replace(/<script[\s\S]*?<\/script>/g, '');
+  const linked = [...new Set([...body.matchAll(/href="\/camera\/([a-z0-9-]+)\/"/g)].map((m) => m[1]))];
+  const list = p?.ld.flatMap((x) => x['@graph'] ?? [x]).find((n) => n['@type'] === 'CollectionPage' || n.mainEntity?.['@type'] === 'ItemList');
+  const items = (list?.mainEntity ?? list)?.itemListElement ?? [];
+  const itemIds = items.map((i) => (i.url ?? i.item?.url ?? i.item ?? '').replace(`${SITE}/camera/`, '').replace(/\/$/, ''));
+  check(itemIds.length >= 20, `fuji hub: only ${itemIds.length} cameras in the ItemList`);
+  check(new Set(itemIds).size === itemIds.length, 'fuji hub: duplicate camera in the ItemList');
+  check(itemIds.every((id) => linked.includes(id)), 'fuji hub: ItemList camera not linked on the page');
+  for (const id of itemIds) {
+    const c = cams.find((x) => x.id === id);
+    check(c && c.listed && c.countryCode === 'JP', `fuji hub: ${id} is not a listed Japanese camera`);
+    const cp = page(`/camera/${id}/`);
+    check(cp && cp.canonical === `${SITE}/camera/${id}/`, `fuji hub: ${id} camera page canonical is not its own URL`);
+    check(cp && cp.h.includes(`href="${HUB}"`), `fuji hub: camera ${id} does not link back to the hub`);
+  }
+  // Camera pages that link the hub must be exactly the cameras listed on it (no hidden or extra members).
+  const back = cams.filter((c) => c.listed && c.countryCode === 'JP' && page(`/camera/${c.id}/`)?.h.includes(`href="${HUB}"`)).map((c) => c.id);
+  check(back.length === itemIds.length && back.every((id) => itemIds.includes(id)), `fuji hub: ${back.length} camera pages link the hub but it lists ${itemIds.length}`);
+  check(!itemIds.includes('tokyo-odaiba-fuji-tv') && itemIds.every((id) => !/odaiba/.test(id)), 'fuji hub: Odaiba (Fuji TV, not the mountain) listed');
+  for (const from of ['/japan-live-cams/', '/guides/best-time-to-watch-webcams/'])
+    check(page(from)?.h.includes(`href="${HUB}"`), `fuji hub: ${from} does not link the hub`);
+  const townLinks = [...new Set([...body.matchAll(/href="(\/japan-live-cams\/[a-z0-9-]+\/)"/g)].map((m) => m[1]))].filter((u) => u !== HUB);
+  check(townLinks.length >= 3, 'fuji hub: fewer than 3 town pages linked');
+  check(townLinks.some((u) => page(u)?.h.includes(`href="${HUB}"`)), 'fuji hub: no linked town page links back');
+  check(!existsSync(`${DIST}ja/japan-live-cams/mount-fuji/index.html`), 'fuji hub: an untranslated Japanese copy was generated');
+}
+
+// 4g. Non-embeddable cameras (the owner disabled embedding): page stays, says viewing is on YouTube, offers the
+// YouTube link and embeddable nearby cameras, and has no VideoObject or video sitemap entry. No iframe of the stream.
+{
+  const videoSitemap = existsSync(`${DIST}sitemap-videos.xml`) ? readFileSync(`${DIST}sitemap-videos.xml`, 'utf8') : '';
+  const noEmbed = cams.filter((c) => c.listed && c.embeddingPermission === 'not-allowed');
+  for (const c of noEmbed) {
+    const path = `/camera/${c.id}/`, p = page(path);
+    if (!p) { fails.push(`no-embed ${c.id}: page missing`); continue; }
+    check(p.canonical === SITE + path, `no-embed ${c.id}: canonical`);
+    check(/Viewing on YouTube required/.test(p.h) && /data-no-embed/.test(p.h), `no-embed ${c.id}: no external-viewing notice`);
+    check(/Watch on YouTube/.test(p.h) && p.h.includes(`href="${c.sourceUrl}"`), `no-embed ${c.id}: no Watch on YouTube link to the source`);
+    check(!new RegExp(`embed/${c.youtubeVideoId}`).test(p.h.replace(/<script type="application\/ld\+json"[\s\S]*?<\/script>/g, '')), `no-embed ${c.id}: stream iframe present despite the owner's restriction`);
+    check(!types(p).includes('VideoObject') && !videoSitemap.includes(`<loc>${SITE}${path}</loc>`), `no-embed ${c.id}: VideoObject or video sitemap entry`);
+    check(/data-list="embeddable_alternatives"/.test(p.h), `no-embed ${c.id}: no embeddable nearby cameras offered`);
+    check(!p.noindex === inSitemap(path), `no-embed ${c.id}: indexing and sitemap disagree`);
+  }
+}
+
+// 4h. Freshness on built pages: a camera whose last check is older than 7 days never shows a live badge or BroadcastEvent.
+{
+  const now = Date.now();
+  for (const c of cams.filter((x) => x.listed)) {
+    const stale = !c.lastChecked || (now - Date.parse(`${c.lastChecked.slice(0, 10)}T00:00:00Z`)) / 864e5 > 7;
+    if (!stale) continue;
+    const p = page(`/camera/${c.id}/`);
+    if (!p) continue;
+    check(!/Live at last check/.test(p.h), `stale ${c.id}: live badge although last checked ${c.lastChecked}`);
+    check(!/"BroadcastEvent"/.test(p.h), `stale ${c.id}: BroadcastEvent although last checked ${c.lastChecked}`);
+  }
+  // On the deployed site the HTML does not change between deploys: every live badge must carry its check date so the
+  // browser removes it after 7 days (src/scripts/freshness.ts).
+  for (const path of ['/', '/japan-live-cams/mount-fuji/', '/ja/', '/camera/dublin-temple-bar-earthcam/', '/cameras/']) {
+    const h = page(path)?.h ?? '';
+    const badges = [...h.matchAll(/<span class="(?:cam-badge cam-live|chip bg-red-50[^"]*)"[^>]*>/g)].map((m) => m[0]);
+    check(badges.every((b) => /data-live-checked="\d{4}-\d{2}-\d{2}"/.test(b)), `${path}: a live badge has no data-live-checked date`);
+  }
+}
+
+// 4i. World map (homepage and /world-map/): built from the camera data. Country counts equal the listed cameras per
+// country, country links are the canonical country pages, every point is a listed camera with a verified location, and
+// the inline points and /map-cameras.json use the same order (a marker's first member is the camera it links to).
+{
+  const listed = cams.filter((c) => c.listed);
+  const verified = listed.filter((c) => c.locationVerified && typeof c.latitude === 'number' && typeof c.longitude === 'number');
+  const countries = JSON.parse(readFileSync(new URL('../src/data/countries.json', import.meta.url), 'utf8'));
+  const details = existsSync(`${DIST}map-cameras.json`) ? JSON.parse(readFileSync(`${DIST}map-cameras.json`, 'utf8')) : [];
+  check(details.length === verified.length, `map: ${details.length} cameras in map-cameras.json, ${verified.length} listed cameras have a verified location`);
+  check(details.every((d) => verified.some((c) => c.id === d[0])), 'map: map-cameras.json names a camera without a verified location');
+  for (const path of ['/', '/world-map/']) {
+    const h = page(path)?.h ?? '';
+    const svg = (h.match(/<svg[^>]*data-map-svg[\s\S]*?<\/svg>/) ?? [''])[0];
+    check(svg, `map ${path}: no map`);
+    const data = JSON.parse((h.match(/data-map-data>([\s\S]*?)<\/script>/) ?? [, '{"p":[]}'])[1]);
+    check(data.p.length === verified.length, `map ${path}: ${data.p.length} points, expected ${verified.length}`);
+    check(data.p.every(([x, y]) => x >= 0 && x <= 1000 && y >= 0 && y <= 520), `map ${path}: a point lies outside the map`);
+    check(new RegExp(`Camera location \\(${verified.length}\\)`).test(h), `map ${path}: legend count is not ${verified.length}`);
+    const badgeCount = (svg.match(/data-badge="/g) ?? []).length;
+    let badgesChecked = 0;
+    for (const m of svg.matchAll(/data-badge="([A-Z]{2})"[^>]*>\s*<circle[^>]*>(?:<\/circle>)?\s*<text[^>]*>(\d+)<\/text>/g)) {
+      const n = listed.filter((c) => c.countryCode === m[1]).length;
+      check(Number(m[2]) === n, `map ${path}: ${m[1]} badge says ${m[2]}, inventory has ${n}`);
+      badgesChecked++;
+    }
+    check(badgesChecked === badgeCount, `map ${path}: only ${badgesChecked} of ${badgeCount} badges could be checked`);
+    const withCams = new Set(listed.map((c) => c.countryCode)).size;
+    check(badgeCount > 0 && badgeCount <= withCams, `map ${path}: ${badgeCount} count badges for ${withCams} countries with cameras`);
+    for (const m of svg.matchAll(/<a href="([^"]+)"[^>]*data-country="([A-Z]{2})"[^>]*data-n="(\d+)"/g)) {
+      const c = countries.find((x) => x.code === m[2]);
+      check(c && m[1] === `/${c.slug}/` && page(m[1]) && inSitemap(m[1]), `map ${path}: ${m[2]} links to ${m[1]}, not its indexable country page`);
+      check(Number(m[3]) === listed.filter((x) => x.countryCode === m[2]).length, `map ${path}: ${m[2]} tooltip count ${m[3]} is wrong`);
+    }
+    for (const m of svg.matchAll(/<a href="\/camera\/([a-z0-9-]+)\/"[^>]*data-n="(\d+)/g)) {
+      check(details[Number(m[2])]?.[0] === m[1], `map ${path}: marker ${m[1]} does not match map-cameras.json order`);
+      check(page(`/camera/${m[1]}/`), `map ${path}: marker links to missing camera page ${m[1]}`);
+    }
+  }
+}
+
+// 5. Intentionally excluded: noindex and never in a sitemap.
+for (const path of ['/search/']) {
+  const p = page(path);
+  check(p && p.noindex, `${path}: should be noindex`);
+  check(!inSitemap(path), `${path}: should not be in the sitemap`);
+}
+check(/<meta name="robots" content="noindex/.test(readFileSync(`${DIST}404.html`, 'utf8')), '404.html: should be noindex');
+
+// 6. Removed or unlisted cameras: no page (the host answers 404) and no links to them.
+check(!existsSync(`${DIST}camera/no-such-camera/index.html`), 'a missing camera must not have a page');
+for (const c of cams.filter((x) => !x.listed)) {
+  check(!existsSync(`${DIST}camera/${c.id}/index.html`), `unlisted ${c.id}: page still generated`);
+  check(!sitemap.includes(`/camera/${c.id}/`), `unlisted ${c.id}: still in the sitemap`);
+}
+
+if (fails.length) { console.error(fails.map((f) => `  ✗ ${f}`).join('\n')); console.error(`\nRoute tests failed: ${fails.length}`); process.exit(1); }
+console.log(`Route tests passed: ${Object.keys(indexable).length} indexable route types, ${Object.keys(langs).length} languages, watch page, offline, homepage, host migration, excluded and removed cases.`);

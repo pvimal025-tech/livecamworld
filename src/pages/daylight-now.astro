@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FAQ from '../components/FAQ.astro';
+import { citiesWithCameras, cityIndexable, countryByCode, camerasInCity, cityUrl } from '../lib/data';
+import { collectionLd } from '../lib/seo';
+
+// Indexable cities, west to east, with their own coordinates and time zone.
+const cities = citiesWithCameras().filter((c) => cityIndexable(c.countryCode, c.slug)).sort((a, b) => a.longitude - b.longitude);
+const title = 'Where Is It Daytime Now? Live Webcams in Daylight';
+const description = `See which of ${cities.length} cities with live webcams have daylight right now, with the local time in each, and open a webcam where the sun is up.`;
+const faq = [
+  { q: 'Why does a live webcam show a dark picture?', a: 'Usually because it is night there. Most webcams have no extra lighting, so landscapes, beaches and wildlife are hard to see after dark. Pick a place marked Daylight in the list above, or a brightly lit city street, which stays worth watching at night.' },
+  { q: 'What is the best time to watch a live webcam?', a: 'For views, the local daytime, and the hour around sunrise or sunset for colour. City squares and nightlife streets are often busiest in the evening. At waterholes and bird feeders, early morning and late afternoon are usually the most active.' },
+  { q: 'How does this page know where it is light?', a: "Your browser works out the height of the sun above each city from the city's coordinates and the current time. Daylight means the sun is above the horizon, and Twilight means it is less than 6 degrees below it. It does not take clouds into account." },
+];
+---
+<BaseLayout title={title} description={description}
+  jsonLd={collectionLd({ path: '/daylight-now/', name: 'Where is it daytime now?', description, items: cities.map((c) => ({ name: `${c.name}, ${countryByCode(c.countryCode)!.name}`, path: cityUrl(c) })) })}>
+  <section class="border-b border-slate-200 bg-navy-50/60"><div class="container-x py-10">
+    <Breadcrumbs items={[{ name: 'Daylight now', href: '/daylight-now/' }]} />
+    <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl">Where is it daytime right now?</h1>
+    <p class="mt-2 max-w-2xl text-slate-600">A live webcam is usually best in daylight. This list shows the local time in {cities.length} cities with live webcams, and where the sun is up at this moment.</p>
+  </div></section>
+  <div class="container-x py-10">
+    <h2 class="section-title mb-2">Cities with live webcams</h2>
+    <p class="mb-6 text-sm text-slate-600" role="status" data-daylight-count>Cities are listed from west to east. Turn on JavaScript to see local times and daylight.</p>
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-daylight>
+      {cities.map((c) => {
+        const country = countryByCode(c.countryCode)!;
+        const n = camerasInCity(c.countryCode, c.slug).length;
+        return (
+          <li data-lat={c.latitude} data-lon={c.longitude} data-tz={c.timeZone}>
+            <a href={cityUrl(c)} class="card card-hover flex items-center justify-between gap-3 p-4 no-underline">
+              <span class="min-w-0"><span class="block truncate font-semibold text-navy-900">{country.flag} {c.name}</span><span class="block text-sm text-slate-600">{country.name} · {n} camera{n === 1 ? '' : 's'}</span></span>
+              <span class="shrink-0 text-right text-sm"><span class="block font-medium text-navy-900 tabular-nums" data-time></span><span class="chip mt-1 bg-slate-100 text-slate-700" data-light hidden></span></span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <section class="mt-14" aria-labelledby="dl-h">
+      <h2 id="dl-h" class="section-title mb-6">Choosing when to watch</h2>
+      <FAQ items={faq} />
+    </section>
+    <p class="mt-8 text-slate-600">Prefer to browse by place? See <a href="/countries/">all countries</a>, <a href="/live-cams/">types of live webcam</a> or the <a href="/world-map/">world map</a>.</p>
+  </div>
+</BaseLayout>
+<script>
+  /** Height of the sun above the horizon in degrees (low-precision solar position, good to a fraction of a degree). */
+  function sunHeight(lat: number, lon: number, date: Date) {
+    const r = Math.PI / 180;
+    const d = date.getTime() / 86400000 + 2440587.5 - 2451545;
+    const g = (357.529 + 0.98560028 * d) * r;
+    const L = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * r;
+    const e = (23.439 - 0.00000036 * d) * r;
+    const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L));
+    const dec = Math.asin(Math.sin(e) * Math.sin(L));
+    const ha = (280.46061837 + 360.98564736629 * d + lon) * r - ra;
+    return Math.asin(Math.sin(lat * r) * Math.sin(dec) + Math.cos(lat * r) * Math.cos(dec) * Math.cos(ha)) / r;
+  }
+  const items = [...document.querySelectorAll<HTMLElement>('[data-daylight] > li')];
+  const list = document.querySelector<HTMLElement>('[data-daylight]')!;
+  const count = document.querySelector<HTMLElement>('[data-daylight-count]')!;
+  const styles = { Daylight: 'bg-amber-100 text-amber-900', Twilight: 'bg-brand-100 text-brand-700', Night: 'bg-navy-900 text-white' };
+  const update = () => {
+    const now = new Date();
+    let light = 0;
+    for (const li of items) {
+      const h = sunHeight(Number(li.dataset.lat), Number(li.dataset.lon), now);
+      const state = h > -0.833 ? 'Daylight' : h > -6 ? 'Twilight' : 'Night';
+      if (state === 'Daylight') light++;
+      const chip = li.querySelector<HTMLElement>('[data-light]')!;
+      chip.textContent = state;
+      chip.className = `chip mt-1 ${styles[state]}`;
+      chip.hidden = false;
+      li.querySelector('[data-time]')!.textContent = new Intl.DateTimeFormat(undefined, { timeZone: li.dataset.tz, weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(now);
+      li.dataset.rank = state === 'Daylight' ? '0' : state === 'Twilight' ? '1' : '2';
+    }
+    // Daylight first, then twilight, then night; west to east inside each. Moves items only when the order changed.
+    const sorted = [...items].sort((a, b) => Number(a.dataset.rank) - Number(b.dataset.rank));
+    if (sorted.some((li, i) => li !== list.children[i])) list.append(...sorted);
+    count.textContent = `It is daytime in ${light} of these ${items.length} cities right now.`;
+  };
+  update();
+  setInterval(update, 60000);
+</script>

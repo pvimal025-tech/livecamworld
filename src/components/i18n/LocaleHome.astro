@@ -1,0 +1,90 @@
+---
+/** Translated home page for one language: real counts from the data, every visible sentence in that language. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FAQ from '../FAQ.astro';
+import LocaleCameraCard from './LocaleCameraCard.astro';
+import {
+  cameras, camerasInCountry, countriesWithCameras, countryIndexable, countryUrl, countryByCode, isVerified, mixedByCountry,
+  categoriesWithCameras, categoryIndexable, categoryUrl, camerasInCategory,
+} from '../../lib/data';
+import { LOCALES, countryName } from '../../i18n/locales';
+import type { LocaleCode } from '../../i18n/locales';
+import { localeCountries, localeCountryUrl, localeHome } from '../../i18n/routes';
+import { collectionLd, cameraItems } from '../../lib/seo';
+interface Props { loc: LocaleCode }
+const { loc } = Astro.props;
+const L = LOCALES[loc];
+const H = L.home;
+const n = cameras.length;
+const own = localeCountries(loc);
+const ownCodes = new Set(own.map((c) => c.code));
+const listCountries = countriesWithCameras().filter((c) => countryIndexable(c.code))
+  .sort((a, b) => camerasInCountry(b.code).length - camerasInCountry(a.code).length || countryName(loc, a).localeCompare(countryName(loc, b), L.hreflang));
+// Count every country with a listed camera, to match n (all listed cameras).
+const c = countriesWithCameras().length;
+// Featured: the language's home market (its translated page when there is one), otherwise its main country.
+const featured = own[0] ?? countryByCode(({ 'pt-br': 'BR' } as Record<string, string>)[loc] ?? '') ?? null;
+const featuredCams = featured ? mixedByCountry(camerasInCountry(featured.code).filter(isVerified), (x) => x.citySlug ?? '').slice(0, 8) : [];
+const featuredHref = featured ? (ownCodes.has(featured.code) ? localeCountryUrl(loc, featured) : countryUrl(featured)) : null;
+// Elsewhere: a few cameras from other countries, one per country.
+const world = mixedByCountry(cameras.filter((x) => isVerified(x) && x.countryCode !== featured?.code)).slice(0, 8);
+const cats = categoriesWithCameras().filter((x) => categoryIndexable(x.slug));
+const path = localeHome(loc);
+const ld = collectionLd({ path, name: H.h1, description: H.description(n, c), inLanguage: L.hreflang, items: cameraItems([...featuredCams, ...world]) });
+---
+<BaseLayout lang={loc} title={H.title} description={H.description(n, c)} canonicalPath={path} jsonLd={ld}>
+  <section class="bg-navy-900 text-white">
+    <div class="container-x py-12 sm:py-16">
+      <h1 class="text-3xl font-extrabold text-white sm:text-5xl">{H.h1}</h1>
+      <p class="mt-4 max-w-3xl text-lg text-white/80">{H.intro(n, c)}</p>
+      <p class="mt-3 max-w-3xl text-sm text-white/60">{L.englishNote}</p>
+    </div>
+  </section>
+
+  <div class="container-x py-10">
+    {featured && featuredCams.length > 0 && (
+      <section aria-labelledby="ft-h">
+        <h2 id="ft-h" class="section-title mb-6">{featured.flag} {H.featured(countryName(loc, featured))}</h2>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{featuredCams.map((x, i) => <LocaleCameraCard camera={x} loc={loc} eager={i < 4} />)}</div>
+        <p class="mt-6"><a href={featuredHref} hreflang={ownCodes.has(featured.code) ? L.hreflang : 'en'} class="btn-light">{H.seeAll(countryName(loc, featured))}</a></p>
+      </section>
+    )}
+
+    <section class="mt-14" aria-labelledby="bc-h">
+      <h2 id="bc-h" class="section-title mb-6">{H.byCountry}</h2>
+      <ul class="columns-2 gap-6 text-sm sm:columns-3 lg:columns-4">
+        {listCountries.map((x) => (
+          <li class="mb-2 break-inside-avoid">
+            <a href={ownCodes.has(x.code) ? localeCountryUrl(loc, x) : countryUrl(x)} hreflang={ownCodes.has(x.code) ? L.hreflang : 'en'} class="inline-flex min-h-6 min-w-6 items-center gap-1.5">
+              <span aria-hidden="true">{x.flag}</span>{countryName(loc, x)}
+            </a> <span class="text-slate-500">{L.cams(camerasInCountry(x.code).length)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {world.length > 0 && (
+      <section class="mt-14" aria-labelledby="wd-h">
+        <h2 id="wd-h" class="section-title mb-6">{H.h1}</h2>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{world.map((x) => <LocaleCameraCard camera={x} loc={loc} />)}</div>
+      </section>
+    )}
+
+    <section class="mt-14" aria-labelledby="bt-h">
+      <h2 id="bt-h" class="section-title mb-6">{H.byType}</h2>
+      <ul class="flex flex-wrap gap-2">
+        {cats.map((x) => <li><a href={categoryUrl(x)} hreflang="en" class="btn-light py-2">{L.categories[x.slug] ?? x.name} <span class="text-slate-500">{camerasInCategory(x.slug).length}</span></a></li>)}
+      </ul>
+    </section>
+
+    <section class="prose-lcw mt-14 max-w-3xl" aria-labelledby="hw-h">
+      <h2 id="hw-h">{H.howTitle}</h2>
+      {H.how.map((p) => <p>{p}</p>)}
+    </section>
+
+    <section class="mt-14 pb-6" aria-labelledby="fq-h">
+      <h2 id="fq-h" class="section-title mb-6">{H.faqTitle}</h2>
+      <FAQ items={H.faq(n, c)} />
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,111 @@
+---
+/**
+ * Directory statistics, built from the camera database on every build. Nothing on this page is typed in by hand,
+ * so the numbers cannot drift from the listings.
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import {
+  cameras, continents, countryByCode, countriesWithCameras, countryUrl, countryIndexable, citiesWithCameras,
+  categoriesWithCameras, categoryUrl, camerasInCategory, camerasInCountry, camerasInContinent, continentHasPage, continentUrl,
+  isVerified, verifiedCount, cameraUrl, cityBySlug, formatDate, lastUpdated,
+} from '../lib/data';
+import { SITE } from '../config';
+
+const verified = cameras.filter(isVerified);
+const liveAtCheck = cameras.filter((c) => c.availabilityStatus === 'live').length;
+const offlineAtCheck = cameras.filter((c) => c.availabilityStatus === 'offline').length;
+const countries = countriesWithCameras();
+const cities = citiesWithCameras();
+const types = categoriesWithCameras();
+const operators = new Set(cameras.map((c) => c.sourceName)).size;
+const checks = cameras.map((c) => c.lastChecked).filter((d): d is string => !!d).sort();
+const updated = lastUpdated(cameras);
+const pct = (n: number) => `${Math.round((n / cameras.length) * 100)}%`;
+const n = (x: number) => x.toLocaleString('en-GB');
+
+const byContinent = continents
+  .map((ct) => ({ ct, list: camerasInContinent(ct.slug) }))
+  .filter((x) => x.list.length > 0)
+  .sort((a, b) => b.list.length - a.list.length);
+const byCountry = countries
+  .map((c) => ({ c, list: camerasInCountry(c.code) }))
+  .sort((a, b) => b.list.length - a.list.length || a.c.name.localeCompare(b.c.name));
+const byType = types
+  .map((t) => ({ t, list: camerasInCategory(t.slug) }))
+  .sort((a, b) => b.list.length - a.list.length);
+const recent = cameras.slice(0, 10);
+
+const description = `GlobeLiveCams in numbers: ${n(cameras.length)} public live webcams in ${countries.length} countries and ${cities.length} places, ${n(verified.length)} of them verified.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${SITE.url}/statistics/#webpage`,
+  url: `${SITE.url}/statistics/`,
+  name: 'GlobeLiveCams directory statistics',
+  description,
+  ...(updated ? { dateModified: updated } : {}),
+  isPartOf: { '@id': `${SITE.url}/#website` },
+};
+---
+<PageLayout title="Live Webcam Directory Statistics" heading="Directory statistics" description={description}
+  lede="How many cameras GlobeLiveCams lists, where they are, and when we last checked them. These figures are rebuilt from our camera database every time the site is published."
+  updated={updated ? formatDate(updated) : undefined} jsonLd={jsonLd}>
+  <p><strong>GlobeLiveCams lists {n(cameras.length)} public live webcams in {countries.length} countries and territories and {cities.length} cities and towns. {n(verified.length)} of them ({pct(verified.length)}) are verified.</strong> They come from {operators} different operators, from city councils and tourist offices to hotels, nature reserves and webcam networks.</p>
+
+  <h2>At a glance</h2>
+  <table>
+    <tbody>
+      <tr><th scope="row">Cameras listed</th><td>{n(cameras.length)}</td></tr>
+      <tr><th scope="row">Verified cameras</th><td>{n(verified.length)} ({pct(verified.length)})</td></tr>
+      <tr><th scope="row">Live at their last check</th><td>{n(liveAtCheck)} ({pct(liveAtCheck)})</td></tr>
+      <tr><th scope="row">Offline at their last check</th><td>{n(offlineAtCheck)}</td></tr>
+      <tr><th scope="row">Countries and territories</th><td>{countries.length}</td></tr>
+      <tr><th scope="row">Cities and towns</th><td>{cities.length}</td></tr>
+      <tr><th scope="row">Types of view</th><td>{types.length}</td></tr>
+      <tr><th scope="row">Camera operators</th><td>{operators}</td></tr>
+      {checks.length > 0 && <tr><th scope="row">Stream checks</th><td>{checks[0] === checks[checks.length - 1] ? formatDate(checks[0]) : `${formatDate(checks[0])} to ${formatDate(checks[checks.length - 1])}`}</td></tr>}
+    </tbody>
+  </table>
+  <p>"Verified" means we confirmed who runs the camera, where it is and that its owner allows embedding. "Live at the last check" describes the moment we checked, not right now: owners can pause a stream at any time. Our method is on the <a href="/about/#verification">About page</a>.</p>
+
+  <h2>By continent</h2>
+  <table>
+    <thead><tr><th scope="col">Continent</th><th scope="col">Cameras</th><th scope="col">Verified</th><th scope="col">Countries</th></tr></thead>
+    <tbody>
+      {byContinent.map(({ ct, list }) => (
+        <tr>
+          <td>{continentHasPage(ct.slug) ? <a href={continentUrl(ct.slug)}>{ct.name}</a> : ct.name}</td>
+          <td>{list.length}</td><td>{verifiedCount(list)}</td><td>{new Set(list.map((c) => c.countryCode)).size}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>By type of view</h2>
+  <table>
+    <thead><tr><th scope="col">Type</th><th scope="col">Cameras</th><th scope="col">Verified</th></tr></thead>
+    <tbody>{byType.map(({ t, list }) => <tr><td><a href={categoryUrl(t)}>{t.name}</a></td><td>{list.length}</td><td>{verifiedCount(list)}</td></tr>)}</tbody>
+  </table>
+
+  <h2>By country</h2>
+  <table>
+    <thead><tr><th scope="col">Country</th><th scope="col">Cameras</th><th scope="col">Verified</th></tr></thead>
+    <tbody>
+      {byCountry.map(({ c, list }) => (
+        <tr><td>{c.flag} {countryIndexable(c.code) ? <a href={countryUrl(c)}>{c.name}</a> : c.name}</td><td>{list.length}</td><td>{verifiedCount(list)}</td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Recently added</h2>
+  <ul>
+    {recent.map((c) => {
+      const place = [cityBySlug(c.countryCode, c.citySlug)?.name, countryByCode(c.countryCode)?.name].filter(Boolean).join(', ');
+      return <li><a href={cameraUrl(c)}>{c.name}</a>{place && `, ${place}`} (added {formatDate(c.addedDate)})</li>;
+    })}
+  </ul>
+  <p>See every camera, newest first, on the <a href="/cameras/">Explore page</a>.</p>
+
+  <h2>Using these figures</h2>
+  <p>You are welcome to quote these numbers with a link to this page. They change whenever cameras are added, removed or re-checked, so please give the date shown at the top.</p>
+</PageLayout>

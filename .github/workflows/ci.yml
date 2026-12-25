@@ -1,0 +1,27 @@
+# Build and test gate. Runs every check in `npm run build` (data validation, indexing, camera-check tests, Astro build,
+# page budgets and links, routes, sitemaps, editorial SEO) on every push to main and every pull request.
+# Deployment is NOT done here: Vercel's Git integration builds and deploys main by itself, and also runs
+# `npm run build`, so a failing test stops the deploy there too. This workflow shows the result on GitHub.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build

@@ -1,0 +1,56 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+import { cameras, isVerified, countriesWithCameras, citiesWithCameras, categoriesWithCameras, lastUpdated, formatDate } from '../lib/data';
+const verified = cameras.filter(isVerified).length;
+const updated = lastUpdated(cameras);
+const facts = [
+  { k: 'Name', v: SITE.name },
+  { k: 'Website', v: SITE.url.replace('https://', '') },
+  { k: 'What it is', v: 'An independent, free directory of public live webcams' },
+  { k: 'Video hosting', v: "None: streams play from their owners' YouTube channels" },
+  { k: 'Cameras listed', v: `${cameras.length} (${verified} verified)` },
+  { k: 'Coverage', v: `${countriesWithCameras().length} countries, ${citiesWithCameras().length} cities, ${categoriesWithCameras().length} types of view` },
+  { k: 'Online since', v: SITE.founded },
+  ...(SITE.contactEmail ? [{ k: 'Contact', v: SITE.contactEmail }] : []),
+];
+const ld = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About GlobeLiveCams', url: `${SITE.url}/about/`, about: { '@id': `${SITE.url}/#organization` } };
+---
+<PageLayout title="About GlobeLiveCams" heading="About GlobeLiveCams" lede="GlobeLiveCams helps you discover publicly available live webcams around the world, with honest information about every stream." description="What GlobeLiveCams is, how we choose and verify live webcams, and how we work with camera owners." jsonLd={ld}>
+  <h2>GlobeLiveCams at a glance</h2>
+  <dl class="not-prose grid gap-x-6 gap-y-2 rounded-2xl bg-navy-50/60 p-5 text-sm sm:grid-cols-[auto_1fr]">
+    {facts.map((f) => <><dt class="font-semibold text-navy-900">{f.k}</dt><dd class="text-slate-700">{f.v}</dd></>)}
+  </dl>
+  <p>The full breakdown by continent, country and type is on our <a href="/statistics/">directory statistics</a> page.</p>
+
+  <h2>What we do</h2>
+  <p>GlobeLiveCams is an independent directory of live cameras. We organise publicly available streams by country, city, continent and type of view so you can travel the world from your screen: check the weather at a beach, watch a busy city square, or see what a mountain looks like right now.</p>
+  <p>We do not operate cameras, and we never download, record or re-upload anyone's video. Streams play from their owner's YouTube channel using YouTube's standard embedded player, and every camera page names and links to its source.</p>
+
+  <p>Our scope is public-place views intended for viewing by the general public. We do not list private feeds or video-chat services. We separate the camera publisher from GlobeLiveCams, and do not guarantee uninterrupted playback.</p>
+  <h2 id="verification">How we verify cameras</h2>
+  <p>Many webcam sites label everything “live”. We prefer to tell you exactly what we know. We check four separate things for each camera:</p>
+  <ul>
+    <li><strong>Verification status.</strong> “Verified” means a person on our team has confirmed who publishes the stream and that the listing details are correct. “Unverified” means we have not done that yet.</li>
+    <li><strong>Location.</strong> We confirm a camera's location from the owner's own description, recognisable landmarks or official sources. Only cameras with a confirmed location get a marker on the world map.</li>
+    <li><strong>Embedding permission.</strong> We check that the owner allows the video to be played on other websites. If they do not, we link to the source instead of embedding it.</li>
+    <li><strong>Availability.</strong> We re-check every stream regularly and show whether it is live or offline. A camera can go offline at any time, so treat this as a guide, not a promise. {updated && <>The latest check of the directory was on {formatDate(updated)}.</>}</li>
+  </ul>
+  <p>Search eligibility is separate from exact location verification. A reviewed, source-attributed listing can be offered to search engines when its publisher, stream link, availability check and useful description are documented, with any location uncertainty clearly disclosed. Unreviewed or failed listings remain excluded. Search engines decide whether to index each page.</p>
+
+  <p>We do not list private security cameras, streams that were not meant for the public, or re-uploads of someone else's camera. When a stream goes offline we keep its page, say so, and suggest live cameras instead.</p>
+
+  <h2 id="corrections">Corrections and removals</h2>
+  <p>If a location, owner name or label is wrong, <a href="/contact/">tell us</a> which camera it is. We check the report against the owner's own information and correct or remove the listing. Stream owners can ask for removal at any time.</p>
+
+  <h2>Our principles</h2>
+  <ul>
+    <li>No fake live indicators, invented locations or made-up camera counts.</li>
+    <li>No intrusive pop-ups, and advertising never covers a video player or navigation.</li>
+    <li>Owners stay in control: we remove listings promptly when the owner asks. See our <a href="/copyright-removal/">Copyright and Removal Policy</a>.</li>
+    <li>Fast, lightweight pages that respect your privacy. {SITE.autoStartPlayer ? 'Camera players start by themselves, muted; in Europe only after you accept cookies.' : SITE.loadPlayerOnClick && 'Video players load only when you press play.'}</li>
+  </ul>
+
+  <h2>Suggest a camera</h2>
+  <p>If you know a public live stream that belongs on GlobeLiveCams, or you run one and would like it listed, please <a href="/contact/">get in touch</a>. Camera operators can read <a href="/contact/#operators">what we need and what you get</a>.</p>
+</PageLayout>

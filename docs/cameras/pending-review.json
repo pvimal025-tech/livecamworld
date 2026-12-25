@@ -1,0 +1,225 @@
+{
+  "updated": "2026-12-14",
+  "note": "Streams reviewed during the December 2026 expansion and NOT published. \"rejected\" must not be added unless the owner gives written permission. \"pending\" needs the decision or check named in \"needs\".",
+  "rejected": [
+    {
+      "source": "Taipei Travel",
+      "reason": "Owner does not allow embedding",
+      "streams": [
+        "https://www.youtube.com/watch?v=215ahZ_0rTg",
+        "https://www.youtube.com/watch?v=34h_Cy_n0Ok",
+        "https://www.youtube.com/watch?v=uvwfYzwY8tg",
+        "https://www.youtube.com/watch?v=fP4ecxfsJos",
+        "https://www.youtube.com/watch?v=Ndo_8RuefH4",
+        "https://www.youtube.com/watch?v=z_fY1pj1VBw"
+      ]
+    },
+    {
+      "source": "Tri-Mountain National Scenic Area, Emei Lake",
+      "reason": "Owner prohibits reuse",
+      "streams": [
+        "https://www.youtube.com/watch?v=L9y1pwGktQg"
+      ]
+    },
+    {
+      "source": "Amos YANG",
+      "reason": "Owner prohibits reuse",
+      "streams": [
+        "https://www.youtube.com/watch?v=woENxW8O050",
+        "https://www.youtube.com/watch?v=K25ISlukXxg"
+      ]
+    },
+    {
+      "source": "Paesaggi Digitali (about 30 Italian cameras)",
+      "reason": "Duplication and distribution prohibited",
+      "streams": []
+    },
+    {
+      "source": "Umbria Webcam",
+      "reason": "Owner prohibits reuse",
+      "streams": [
+        "https://www.youtube.com/watch?v=1Ho6SNEiOlk",
+        "https://www.youtube.com/watch?v=CkNeltsc5ps"
+      ]
+    },
+    {
+      "source": "RAMSAT",
+      "reason": "Owner prohibits reuse",
+      "streams": [
+        "https://www.youtube.com/watch?v=NMC7TRAalOo"
+      ]
+    },
+    {
+      "source": "The Real Samui Webcam",
+      "reason": "Duplication and distribution prohibited",
+      "streams": [
+        "https://www.youtube.com/watch?v=DwKCna1mumk"
+      ]
+    },
+    {
+      "source": "Virtual Railfan",
+      "reason": "Owner prohibits reuse",
+      "streams": [
+        "https://www.youtube.com/watch?v=fIMbMz2P7Bs",
+        "https://www.youtube.com/watch?v=X-ir2KfXMX0",
+        "https://www.youtube.com/watch?v=TjMwpB8JRw8"
+      ]
+    },
+    {
+      "source": "Vatican Media; Mallorca Webcam; PTZtv; San Diego Web Cam; Flightradar24; Flight Focus 365; TokAir Iceland; Sen; SkylineWebcams",
+      "reason": "Terms or descriptions prohibit reuse or embedding",
+      "streams": []
+    },
+    {
+      "source": "feratel panoramas, PanoCloud, livespotting shows, Norway Live TV, OnTheSnow, Earth Now, WorldCam, RUV mosaic, Africam Wildlife Watch, Surfline TV, multi-cam mixes, walking tours",
+      "reason": "Compilations, rotating mixes or recordings, not one fixed live camera",
+      "streams": []
+    },
+    {
+      "source": "Coast Cams \"Members\", SlowTV \"Premium\"",
+      "reason": "Paid members only",
+      "streams": []
+    }
+  ],
+  "pending": [
+    {
+      "source": "KT GiGAeyes (10 South Korean cameras)",
+      "needs": "Owner decision: embedding is allowed, commercial use is not, and the site plans to show ads",
+      "streams": [
+        "https://www.youtube.com/watch?v=YdIEGiAV9hU",
+        "https://www.youtube.com/watch?v=JQQHqgUcjrY",
+        "https://www.youtube.com/watch?v=UYUDqPD8uCM",
+        "https://www.youtube.com/watch?v=IcTMxC_k57A",
+        "https://www.youtube.com/watch?v=r06QHbh05qM",
+        "https://www.youtube.com/watch?v=AKcsJqkcRP0",
+        "https://www.youtube.com/watch?v=GRwcf4_ZDYo",
+        "https://www.youtube.com/watch?v=C3hW1VrwmNc",
+        "https://www.youtube.com/watch?v=OCfFNf1oUFo",
+        "https://www.youtube.com/watch?v=CQO1Ka7HqCg"
+      ]
+    },
+    {
+      "source": "Shifen Waterfall, Taiwan",
+      "needs": "Owner decision: no commercial use",
+      "streams": [
+        "https://www.youtube.com/watch?v=HirBQsQEUeA"
+      ]
+    },
+    {
+      "source": "Vindøldalen, Norway (Live Norway)",
+      "needs": "Exact location; the stream has no description",
+      "streams": [
+        "https://www.youtube.com/watch?v=TRcvF87YVK0"
+      ]
+    },
+    {
+      "source": "Mahakal temple, Ujjain (divyadarshan)",
+      "needs": "Proof that the channel is official or authorised",
+      "streams": [
+        "https://www.youtube.com/watch?v=cjpJ-fByHa0",
+        "https://www.youtube.com/watch?v=-BdYhAVkykw",
+        "https://www.youtube.com/watch?v=1B0sa1n3qMA",
+        "https://www.youtube.com/watch?v=YeG8sUY8Vss"
+      ]
+    },
+    {
+      "source": "Shirdi and Kashi Vishwanath darshan",
+      "needs": "An official stream; only re-uploaders were found",
+      "streams": []
+    },
+    {
+      "source": "Kannur, Kerala",
+      "needs": "Operator and exact location",
+      "streams": [
+        "https://www.youtube.com/watch?v=S_sOZPbG1oY"
+      ]
+    },
+    {
+      "source": "Liyu Lake, Taiwan",
+      "needs": "Proof of rights; an individual is re-streaming it",
+      "streams": [
+        "https://www.youtube.com/watch?v=aaKOV4qkDHw"
+      ]
+    },
+    {
+      "source": "Dunedin; Vancouver",
+      "needs": "A stable stream; the video id changes every 12 to 24 hours",
+      "streams": [
+        "https://www.youtube.com/watch?v=FWaAo2vVkJU",
+        "https://www.youtube.com/watch?v=yopj7aBvwe0"
+      ]
+    },
+    {
+      "source": "I love Lx, Lisbon",
+      "needs": "A single-camera stream; this one rotates",
+      "streams": [
+        "https://www.youtube.com/watch?v=tKIgNtEgLN0"
+      ]
+    },
+    {
+      "source": "Kråkenes Lighthouse",
+      "needs": "Re-check; offline on 14 December 2026",
+      "streams": [
+        "https://www.youtube.com/watch?v=FwkM8B3ZiPQ"
+      ]
+    },
+    {
+      "source": "Private ranch camera",
+      "needs": "Privacy review of the location",
+      "streams": [
+        "https://www.youtube.com/watch?v=Sc8wb-8CfpU"
+      ]
+    },
+    {
+      "source": "Near-duplicate viewpoints of published cameras",
+      "needs": "Use as replacements if the published camera goes offline",
+      "streams": [
+        "https://www.youtube.com/watch?v=0V59F4M3o88",
+        "https://www.youtube.com/watch?v=RcY-voZpbq0",
+        "https://www.youtube.com/watch?v=X7_o1eJmOLA",
+        "https://www.youtube.com/watch?v=zKGzYuT5tg0",
+        "https://www.youtube.com/watch?v=-wMWwWQiFgI",
+        "https://www.youtube.com/watch?v=0ImA9IcyQwA",
+        "https://www.youtube.com/watch?v=47Ze6Cp3CWQ",
+        "https://www.youtube.com/watch?v=ZWhvO6R37ck",
+        "https://www.youtube.com/watch?v=jKzxWzCk8F0",
+        "https://www.youtube.com/watch?v=PY-3W9aqatI",
+        "https://www.youtube.com/watch?v=0zyvh41bsxo",
+        "https://www.youtube.com/watch?v=0P_LBKqVbfs",
+        "https://www.youtube.com/watch?v=0IgjqQzibqE",
+        "https://www.youtube.com/watch?v=GHEmhcWjiTE",
+        "https://www.youtube.com/watch?v=OJPHriWxhZg"
+      ]
+    }
+  ],
+  "publishedButReview": [
+    {
+      "camera": "bangkok-sukhumvit-soi-19-el-gaucho",
+      "source": "The Real Samui Webcam",
+      "url": "https://www.youtube.com/watch?v=Q71sLS8h9a4",
+      "reason": "Owner now says duplication and distribution are prohibited",
+      "needs": "Owner decision: ask permission or unlist"
+    },
+    {
+      "camera": "bangkok-sukhumvit-soi-11-el-gaucho",
+      "source": "The Real Samui Webcam",
+      "url": "https://www.youtube.com/watch?v=UemFRPrl1hk",
+      "reason": "Owner now says duplication and distribution are prohibited",
+      "needs": "Owner decision: ask permission or unlist"
+    },
+    {
+      "camera": "koh-samui-chaweng-bondi-aussie-bar",
+      "source": "The Real Samui Webcam",
+      "url": "https://www.youtube.com/watch?v=Jv_2vPCbZUo",
+      "reason": "Owner now says duplication and distribution are prohibited",
+      "needs": "Owner decision: ask permission or unlist"
+    },
+    {
+      "camera": "fujikawaguchiko-oishi-park-mount-fuji",
+      "source": "Cable TV Kawaguchiko (KTV)",
+      "url": "https://www.youtube.com/watch?v=bdUbACCWmoY",
+      "reason": "Owner now warns against unauthorised use",
+      "needs": "Owner decision: ask permission or unlist"
+    }
+  ]
+}

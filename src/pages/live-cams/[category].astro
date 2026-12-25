@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CameraCard from '../../components/CameraCard.astro';
+import CategoryIcon from '../../components/CategoryIcon.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import FAQ from '../../components/FAQ.astro';
+import type { Category } from '../../lib/data';
+import {
+  categoriesWithCameras, camerasInCategory, categoryIndexable, categoryUrl, verifiedCount, listingStatusSummary, isVerified, countryByCode,
+  cityBySlug, countryUrl, cityUrl, lastUpdated, formatDate, countryInSentence, CATEGORY_MIN_INDEXABLE, stateHubs, stateUrl,
+} from '../../lib/data';
+import guides from '../../data/guides.json';
+import { collectionLd, cameraItems, fitTitle } from '../../lib/seo';
+import { ShieldAlert } from '@lucide/astro';
+
+// A page is built only for a category with at least one listed camera; it is indexed only with enough indexable ones.
+export function getStaticPaths() {
+  return categoriesWithCameras().map((category) => ({ params: { category: category.slug }, props: { category } }));
+}
+const { category } = Astro.props as { category: Category };
+// Verified cameras first, then the rest in their usual order.
+const list = [...camerasInCategory(category.slug)].sort((a, b) => Number(isVerified(b)) - Number(isVerified(a)));
+const verified = verifiedCount(list);
+const indexable = categoryIndexable(category.slug);
+const updated = lastUpdated(list);
+const path = categoryUrl(category);
+const lower = category.title.toLowerCase();
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const join = (a: string[]) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+
+// Places covered, from the cameras' own country and city records.
+const countryList = [...new Set(list.map((c) => c.countryCode))].map((code) => countryByCode(code)!).filter(Boolean);
+const placeLinks = list.map((c) => {
+  const city = cityBySlug(c.countryCode, c.citySlug);
+  const country = countryByCode(c.countryCode)!;
+  return city ? { name: `${city.name}, ${country.name}`, href: cityUrl(city) } : { name: country.name, href: countryUrl(country) };
+}).filter((p, i, all) => all.findIndex((q) => q.href === p.href) === i);
+// A long list of places is hard to read as a sentence, so big categories name their countries instead.
+const introLinks = placeLinks.length > 20 ? countryList.map((c) => ({ name: countryInSentence(c), href: countryUrl(c) })) : placeLinks;
+const placeNames = countryList.map((c) => countryInSentence(c));
+const others = categoriesWithCameras().filter((c) => c.slug !== category.slug);
+// Hand-written guide (src/data/guides.json) and where this type of camera is found: countries and state pages by count.
+const guide = (guides.categories as Record<string, string[]>)[category.slug] ?? [];
+const byCountry = countryList.map((c) => ({ c, n: list.filter((x) => x.countryCode === c.code).length })).sort((a, b) => b.n - a.n || a.c.name.localeCompare(b.c.name));
+const byState = stateHubs().map((h) => ({ h, n: h.cameras.filter((x) => x.category === category.slug).length })).filter((x) => x.n >= 2).sort((a, b) => b.n - a.n).slice(0, 12);
+
+const title = fitTitle([`${category.title} Worldwide`, `${category.title}: Watch Free`, `${category.title}`]);
+const description = [
+  `Watch ${plural(list.length, `free ${lower.replace(/ live webcams$/, '')} live webcam`)} from ${placeNames.length > 4 ? `${placeNames.slice(0, 4).join(', ')} and more` : join(placeNames)}. See locations and source credits. No sign-up.`,
+  `Watch ${plural(list.length, `free ${lower.replace(/ live webcams$/, '')} live webcam`)} from ${placeNames.slice(0, 2).join(', ')} and more. Every stream is credited to its owner.`,
+  `Watch ${plural(list.length, `free ${lower.replace(/ live webcams$/, '')} live webcam`)} from around the world. Every stream is credited to its owner.`,
+].find((d) => d.length <= 155)!;
+
+const liveNow = list.filter((c) => isVerified(c) && c.availabilityStatus === 'live' && c.lastChecked);
+const liveDate = liveNow.map((c) => c.lastChecked!).sort().at(-1);
+const faq = [
+  ...(liveNow.length ? [{ q: `Which ${lower} are live?`, a: `At our latest check, ${liveNow.length === list.length ? (list.length === 1 ? 'the only camera in this list was' : `all ${list.length} cameras in this list were`) : `${liveNow.length} of the ${list.length} cameras in this list ${liveNow.length === 1 ? 'was' : 'were'}`} live${liveNow.length <= 6 ? `: ${join(liveNow.map((c) => c.name))}` : ''}. A stream can stop at any time, so press play to see its current state.` }] : []),
+  { q: `Where can I watch ${lower} for free?`, a: `On this page. GlobeLiveCams lists ${plural(list.length, 'camera')} in this category, from ${join(countryList.map((c) => c.name))}. Each one is a public YouTube stream that plays here for free, with no account needed.` },
+  { q: `Are these ${lower} live right now?`, a: `Each camera page shows whether its stream is live or offline, and we re-check every stream regularly. Owners can pause a stream at any time, so press play to see its current state.` },
+  { q: `Who runs these cameras?`, a: `Each stream belongs to its owner, such as a city, business, nature reserve or webcam channel, and is credited on its camera page. GlobeLiveCams embeds the streams with YouTube's player and does not host or record any video.` },
+  { q: `Can I suggest a camera for this list?`, a: 'Yes. Send the link to a public YouTube live stream through the contact page. We check who runs it, where it points and whether embedding is allowed before listing it.' },
+];
+const ld = collectionLd({ path, name: category.title, description, items: cameraItems(list) });
+---
+<BaseLayout title={title} description={description} noindex={!indexable} ads={indexable && verified >= CATEGORY_MIN_INDEXABLE} jsonLd={ld}>
+  <section class="bg-navy-900 text-white">
+    <div class="container-x py-12 sm:py-16">
+      <Breadcrumbs dark items={[{ name: 'live webcams by type', href: '/live-cams/' }, { name: category.title, href: path }]} />
+      <p class="mt-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20"><CategoryIcon slug={category.slug} size={28} class="text-brand-400" /></p>
+      <h1 class="mt-4 text-3xl font-extrabold text-white sm:text-5xl">{category.title}</h1>
+      <p class="mt-3 max-w-2xl text-lg text-white/75">{category.intro}</p>
+      <p class="mt-5 flex flex-wrap gap-2 text-sm">
+        <span class="chip bg-white/10 px-3 py-1.5 text-white ring-1 ring-white/20">{list.length} listed</span>
+        <span class="chip bg-white/10 px-3 py-1.5 text-white ring-1 ring-white/20">{verified} verified</span>
+        <span class="chip bg-white/10 px-3 py-1.5 text-white ring-1 ring-white/20">{countryList.length} {countryList.length === 1 ? 'country' : 'countries'}</span>
+      </p>
+    </div>
+  </section>
+
+  <div class="container-x py-10">
+    {verified === 0 && (
+      <p class="mb-6 flex items-start gap-2 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200"><ShieldAlert size={18} aria-hidden="true" class="mt-0.5 shrink-0" /> Exact camera positions for these listings are unconfirmed. Check the source and the dated availability result on each camera page.</p>
+    )}
+    <p class="mb-8 max-w-3xl text-lg font-medium text-navy-900">
+      GlobeLiveCams lists {plural(list.length, 'camera')} in this category{verified > 0 && verified < list.length ? ` (${verified} verified)` : ''}, in {introLinks.map((p, i) => <>{i > 0 && (i === introLinks.length - 1 ? ' and ' : ', ')}<a href={p.href}>{p.name}</a></>)}.
+    </p>
+    <p class="mb-5 text-sm text-slate-600"><strong>Stream availability:</strong> {listingStatusSummary(list)}</p>
+    <h2 class="section-title mb-6">All {lower}</h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map((c, i) => <CameraCard camera={c} eager={i < 4} />)}</div>
+    {!indexable && verified > 0 && (
+      <p class="mt-6 text-sm text-slate-500">This list is still growing. It will be offered to search engines once at least {CATEGORY_MIN_INDEXABLE} of its listings are eligible for indexing.</p>
+    )}
+
+    <AdSlot position="category" eligible={indexable && verified >= CATEGORY_MIN_INDEXABLE} />
+
+    <section class="mt-12 grid gap-10 lg:grid-cols-[2fr_1fr]" aria-labelledby="guide-h">
+      <div class="prose-lcw max-w-none">
+        <h2 id="guide-h" class="!mt-0">About {lower}</h2>
+        {guide.map((p) => <p>{p}</p>)}
+        <h3>Where to find {lower}</h3>
+        <p>The most {lower} on GlobeLiveCams are in {byCountry.slice(0, 6).map((x, i) => <>{i > 0 && (i === Math.min(6, byCountry.length) - 1 ? ' and ' : ', ')}<a href={countryUrl(x.c)}>{x.c.name}</a> ({x.n})</>)}{byCountry.length > 6 && <>, with {byCountry.length - 6} more {byCountry.length - 6 === 1 ? 'country' : 'countries'} in the list above</>}.</p>
+        {byState.length > 0 && <p>By state and region: {byState.map((x, i) => <>{i > 0 && ', '}<a href={stateUrl(x.h)}>{x.h.name}</a> ({x.n})</>)}.</p>}
+      </div>
+      <dl class="card h-fit space-y-3 p-5 text-sm">
+        <div><dt class="text-slate-500">Cameras</dt><dd class="font-medium text-navy-900">{list.length} ({verified} verified)</dd></div>
+        <div><dt class="text-slate-500">Countries</dt><dd class="font-medium text-navy-900">{countryList.length}</dd></div>
+        {updated && <div><dt class="text-slate-500">Last checked</dt><dd class="font-medium text-navy-900">{formatDate(updated)}</dd></div>}
+      </dl>
+    </section>
+
+    {others.length > 0 && (
+      <section class="mt-12" aria-labelledby="other-h">
+        <h2 id="other-h" class="mb-4 text-xl font-bold">Other types of live webcams</h2>
+        <ul class="flex flex-wrap gap-2.5">
+          {others.map((c) => (
+            <li><a href={categoryUrl(c)} class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-navy-900 no-underline ring-1 ring-slate-200 transition hover:bg-brand-50 hover:ring-brand-400"><CategoryIcon slug={c.slug} size={16} class="text-brand-600" /> {c.title} <span class="text-slate-500">({camerasInCategory(c.slug).length})</span></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="mt-14 pb-6" aria-labelledby="catfaq-h">
+      <h2 id="catfaq-h" class="section-title mb-6">{category.title} FAQ</h2>
+      <FAQ items={faq} schema={indexable} />
+    </section>
+  </div>
+</BaseLayout>

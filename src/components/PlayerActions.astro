@@ -1,0 +1,111 @@
+---
+// The bar under a camera player: YouTube's real "watching now" figure, a Like button and a Share menu.
+// The figure is YouTube's own concurrentViewers value, fetched by the visitor's browser (SITE.youtubeBrowserKey).
+// It appears only when YouTube returns one (stream live and the owner shows its count) and is never invented,
+// never stored and never put into the HTML or structured data.
+import { Heart, Share2, Link, Check, Eye } from '@lucide/astro';
+import type { Camera } from '../lib/data';
+import { SITE } from '../config';
+interface Props { camera: Camera; url: string }
+const { camera, url } = Astro.props;
+const viewerKey = SITE.youtubeBrowserKey && camera.availabilityStatus !== 'offline' ? SITE.youtubeBrowserKey : '';
+const enc = encodeURIComponent;
+const title = camera.name;
+const item = 'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-navy-900 no-underline hover:bg-slate-100';
+---
+<div class="mt-3 flex items-center justify-end gap-2 rounded-2xl bg-white px-3 py-2 ring-1 ring-slate-200">
+  {viewerKey && (
+    <p class="flex min-w-0 items-center gap-2 text-sm text-slate-700" data-viewers={camera.youtubeVideoId} data-key={viewerKey} hidden title="Live viewer count reported by YouTube">
+      <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-live opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-live"></span></span>
+      <Eye size={16} aria-hidden="true" class="shrink-0 text-slate-500" />
+      <span class="truncate"><span class="font-semibold text-navy-900 tabular-nums" data-viewers-n></span> watching now</span>
+    </p>
+  )}
+  <div class="ml-auto flex shrink-0 items-center gap-2">
+    <button type="button" class="btn-light px-3 py-2" data-like={camera.id} aria-pressed="false" aria-label="Like this camera">
+      <Heart size={16} aria-hidden="true" data-like-icon /> <span data-like-label class="hidden sm:inline">Like</span>
+    </button>
+    <div class="relative" data-share data-url={url} data-title={title}>
+      <button type="button" class="btn-light px-3 py-2" data-share-toggle data-method="open" aria-expanded="false" aria-haspopup="true" aria-label="Share this camera">
+        <Share2 size={16} aria-hidden="true" /> <span class="hidden sm:inline">Share</span>
+      </button>
+      <div class="absolute right-0 z-20 mt-2 hidden w-48 rounded-xl bg-white p-1.5 shadow-lg ring-1 ring-slate-200" data-share-menu>
+        <button type="button" class={item} data-copy data-method="copy_link"><Link size={16} aria-hidden="true" data-icon-copy /><Check size={16} aria-hidden="true" class="hidden text-ok" data-icon-done /> <span data-copy-label>Copy link</span></button>
+        <a class={item} data-method="x" href={`https://x.com/intent/post?url=${enc(url)}&text=${enc(title)}`} target="_blank" rel="noopener nofollow">Post on X</a>
+        <a class={item} data-method="facebook" href={`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`} target="_blank" rel="noopener nofollow">Facebook</a>
+        <a class={item} data-method="whatsapp" href={`https://wa.me/?text=${enc(title + ' ' + url)}`} target="_blank" rel="noopener nofollow">WhatsApp</a>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+    </div>
+  </div>
+</div>
+<script>
+  // Real "watching now" figure from the YouTube Data API: once on load, then every 3 minutes while the tab is visible,
+  // at most 10 times per page view (1 quota unit each). Shown only when YouTube returns a number; hidden on any error.
+  document.querySelectorAll<HTMLElement>('[data-viewers]').forEach((el) => {
+    const id = el.dataset.viewers!; const key = el.dataset.key!;
+    const out = el.querySelector('[data-viewers-n]')!;
+    const fmt = new Intl.NumberFormat(document.documentElement.lang || 'en');
+    let calls = 0;
+    const load = async () => {
+      if (document.hidden || calls >= 10) return;
+      calls++;
+      try {
+        const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=liveStreamingDetails&fields=items(liveStreamingDetails(concurrentViewers,actualEndTime))&id=${encodeURIComponent(id)}&key=${encodeURIComponent(key)}`, { credentials: 'omit' });
+        const d = r.ok ? (await r.json()).items?.[0]?.liveStreamingDetails : undefined;
+        const n = d && !d.actualEndTime ? Number(d.concurrentViewers) : NaN;
+        if (Number.isFinite(n) && n > 0) { out.textContent = fmt.format(n); el.hidden = false; } else el.hidden = true;
+      } catch { el.hidden = true; }
+    };
+    load();
+    setInterval(load, 180_000);
+  });
+
+  // Likes stay on this device only (no account, nothing stored on our side); GTM receives an anonymous event.
+  const KEY = 'glc-likes';
+  const read = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]'); } catch { return []; } };
+  document.querySelectorAll<HTMLButtonElement>('[data-like]').forEach((b) => {
+    const id = b.dataset.like!;
+    const icon = b.querySelector('[data-like-icon]')!;
+    const paint = (on: boolean) => {
+      b.setAttribute('aria-pressed', String(on));
+      b.querySelector('[data-like-label]')!.textContent = on ? 'Liked' : 'Like';
+      icon.classList.toggle('fill-red-500', on);
+      icon.classList.toggle('text-red-500', on);
+    };
+    paint(read().includes(id));
+    b.addEventListener('click', () => {
+      const list = read(); const on = !list.includes(id);
+      try { localStorage.setItem(KEY, JSON.stringify(on ? [...list, id].slice(-500) : list.filter((x) => x !== id))); } catch { /* private mode */ }
+      paint(on);
+    });
+  });
+
+  // Share: the device's own share sheet where there is one (most phones), otherwise a small menu.
+  document.querySelectorAll<HTMLElement>('[data-share]').forEach((box) => {
+    const toggle = box.querySelector<HTMLButtonElement>('[data-share-toggle]');
+    const menu = box.querySelector<HTMLElement>('[data-share-menu]');
+    if (!toggle || !menu) return;
+    const { url, title } = box.dataset as { url: string; title: string };
+    const native = !!navigator.share && matchMedia('(pointer: coarse)').matches;
+    toggle.dataset.method = native ? 'native' : 'open'; // 'open' only opens the menu and is not counted as a share.
+    const show = (on: boolean) => { menu.classList.toggle('hidden', !on); toggle.setAttribute('aria-expanded', String(on)); };
+    toggle.addEventListener('click', () => {
+      if (native) { navigator.share({ title, url }).catch(() => {}); return; }
+      show(menu.classList.contains('hidden'));
+    });
+    document.addEventListener('click', (e) => { if (!box.contains(e.target as Node)) show(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
+    box.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(url); } catch {
+        const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+      }
+      const label = box.querySelector('[data-copy-label]')!;
+      label.textContent = 'Link copied';
+      box.querySelector('[data-icon-copy]')!.classList.add('hidden');
+      box.querySelector('[data-icon-done]')!.classList.remove('hidden');
+      box.querySelector('[data-copy-status]')!.textContent = 'Link copied to clipboard';
+      setTimeout(() => { label.textContent = 'Copy link'; box.querySelector('[data-icon-copy]')!.classList.remove('hidden'); box.querySelector('[data-icon-done]')!.classList.add('hidden'); show(false); }, 1500);
+    });
+  });
+</script>

@@ -1,0 +1,19 @@
+---
+// Availability label for a camera page, from the latest stream check. Verification is not shown as a badge.
+import type { Camera } from '../lib/data';
+import { shownStatus, formatDate } from '../lib/data';
+interface Props { camera: Camera }
+const { camera } = Astro.props;
+const status = shownStatus(camera);
+const live = status === 'live';
+const when = camera.lastChecked ? ` at our last check, ${formatDate(camera.lastChecked)}` : '';
+---
+{(live || status === 'offline') && (
+  <span class="inline-flex flex-wrap items-center gap-1.5">
+    {live ? (
+      <span class="chip bg-red-50 text-red-700 ring-1 ring-red-200" data-live-checked={camera.lastChecked} title={`Live${when}`}><span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-live opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-live"></span></span> Live at last check</span>
+    ) : (
+      <span class="chip bg-slate-100 text-slate-600 ring-1 ring-slate-200" title={`Offline${when}`}>Offline at last check</span>
+    )}
+  </span>
+)}

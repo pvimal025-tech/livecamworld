@@ -1,0 +1,8 @@
+[
+  { "q": "What are live webcams?", "a": "Live webcams are cameras that stream video of a place to the internet as it happens. Many are run by tourism boards, cities, hotels, ski resorts, ports, airports and wildlife organisations so that anyone can check the view, the weather or the crowds from anywhere." },
+  { "q": "How can I watch cameras around the world?", "a": "Use the search bar, the world map or the country and city pages to find a camera, then open its page and press play. Each camera page shows where the stream comes from and what we have verified about it." },
+  { "q": "Are the cameras free to watch?", "a": "Yes. GlobeLiveCams only lists streams that their owners make publicly available, and the site itself is free to use. You do not need an account." },
+  { "q": "Can I watch cameras on my phone?", "a": "Yes. The site and the embedded YouTube player work on phones and tablets. Turn your phone sideways or use the player's full-screen button for a bigger picture." },
+  { "q": "Why might a camera be offline?", "a": "Owners switch cameras off for maintenance, bad weather, power or network problems, local rules or the end of a season. A stream can also be replaced by a new video link. If a camera you expected is offline, try again later or tell us so we can re-check it." },
+  { "q": "Where do the camera streams come from?", "a": "Every stream is hosted by its owner, usually on YouTube, and is embedded with YouTube's standard player. GlobeLiveCams does not record, download or rebroadcast any video. The source of each camera is named on its page." }
+]

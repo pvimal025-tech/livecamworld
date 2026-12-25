@@ -1,0 +1,258 @@
+---
+/**
+ * Homepage hero background: a slowly turning dotted Earth with a beacon at every place with a camera whose
+ * position is verified, light arcs between them and a "live now" pill for the camera facing the viewer.
+ * Plain canvas 2D, no 3D library. It pauses off-screen or in a hidden tab, and draws one still
+ * frame for visitors who ask for reduced motion.
+ */
+import { cameras, hasVerifiedLocation, cameraUrl, cameraTimeZone, cityBySlug, countryByCode, shownStatus } from '../lib/data';
+
+// Only cameras that were live at a recent check, because the caption says "LIVE". One beacon per area of about 100 km: closer ones would draw on top of each other at this size.
+const spots = new Map(cameras.filter((c) => hasVerifiedLocation(c) && shownStatus(c) === 'live').map((c) => [`${c.latitude!.toFixed(0)},${c.longitude!.toFixed(0)}`, c]));
+const markers = [...spots.values()].map((c) => {
+  const city = cityBySlug(c.countryCode, c.citySlug);
+  const country = countryByCode(c.countryCode);
+  return {
+    lat: c.latitude!,
+    lon: c.longitude!,
+    name: c.name,
+    place: [city && !c.name.includes(city.name) ? city.name : null, country?.name].filter(Boolean).join(', '),
+    url: cameraUrl(c),
+    tz: cameraTimeZone(c),
+  };
+});
+---
+<canvas id="hero-globe" aria-hidden="true" data-markers={JSON.stringify(markers)} class="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-0 transition-opacity duration-700"></canvas>
+
+<script>
+  type Marker = { lat: number; lon: number; name: string; place: string; url: string; tz: string | null };
+
+  const canvas = document.getElementById('hero-globe') as HTMLCanvasElement | null;
+  const ctx = canvas?.getContext('2d');
+  if (canvas && ctx) {
+    const hero = canvas.parentElement as HTMLElement;
+    const pill = document.getElementById('globe-live') as HTMLAnchorElement | null;
+    const pillName = pill?.querySelector('[data-name]');
+    const pillTime = pill?.querySelector('[data-time]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rad = Math.PI / 180;
+
+    const markers: (Marker & { sl: number; cl: number; ln: number })[] = JSON.parse(canvas.dataset.markers || '[]').map((m: Marker) => ({
+      ...m, sl: Math.sin(m.lat * rad), cl: Math.cos(m.lat * rad), ln: m.lon * rad,
+    }));
+
+    let sinLat = new Float32Array(0), cosLat = new Float32Array(0), lonR = new Float32Array(0);
+    let w = 0, h = 0, dpr = 1, R = 0, cx = 0, cy = 0;
+    let lon0 = -20, phi0 = 18; // start over the Atlantic, tilted to show the north, where most cameras are
+    let tiltX = 0, tiltY = 0, aimX = 0, aimY = 0;
+    let running = false, visible = true, raf = 0, last = 0, lastPill = 0, currentPill = -1;
+
+    // Unit vector of a point, then the same point turned to the current view.
+    const view = (sl: number, cl: number, ln: number, lam: number, sp: number, cp: number) => {
+      const d = ln - lam, cd = Math.cos(d);
+      return [cl * Math.sin(d), cp * sl - sp * cl * cd, sp * sl + cp * cl * cd];
+    };
+
+    function resize() {
+      const r = hero.getBoundingClientRect();
+      w = r.width; h = r.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas!.width = Math.round(w * dpr); canvas!.height = Math.round(h * dpr);
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      R = w < 640 ? w * 0.92 : Math.min(w * 0.4, h * 0.95, 600);
+      cx = w / 2; cy = h + R * 0.3;
+    }
+
+    // Arcs: a light travelling along the great circle between two cameras.
+    type Arc = { a: number; b: number; t: number; dur: number };
+    const arcs: Arc[] = [];
+    function newArc(): Arc | null {
+      if (markers.length < 2) return null;
+      const a = Math.floor(Math.random() * markers.length);
+      let b = Math.floor(Math.random() * markers.length);
+      if (b === a) b = (b + 1) % markers.length;
+      return { a, b, t: 0, dur: 2600 + Math.random() * 1800 };
+    }
+    const toVec = (m: { sl: number; cl: number; ln: number }) => [m.cl * Math.cos(m.ln), m.cl * Math.sin(m.ln), m.sl];
+
+    function slerpPoint(p: number[], q: number[], t: number) {
+      const dot = Math.min(1, Math.max(-1, p[0] * q[0] + p[1] * q[1] + p[2] * q[2]));
+      const om = Math.acos(dot);
+      if (om < 1e-4) return p;
+      const s = Math.sin(om), k1 = Math.sin((1 - t) * om) / s, k2 = Math.sin(t * om) / s;
+      return [p[0] * k1 + q[0] * k2, p[1] * k1 + q[1] * k2, p[2] * k1 + q[2] * k2];
+    }
+
+    function draw(now: number, dt: number) {
+      tiltX += (aimX - tiltX) * 0.05; tiltY += (aimY - tiltY) * 0.05;
+      const lam = (lon0 + tiltX * 14) * rad, phi = (phi0 + tiltY * 8) * rad;
+      const sp = Math.sin(phi), cp = Math.cos(phi);
+      ctx!.clearRect(0, 0, w, h);
+
+      // Atmosphere glow and the dark body of the planet.
+      const glow = ctx!.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.22);
+      glow.addColorStop(0, 'rgba(47,123,255,0.28)'); glow.addColorStop(1, 'rgba(47,123,255,0)');
+      ctx!.fillStyle = glow; ctx!.beginPath(); ctx!.arc(cx, cy, R * 1.22, 0, 7); ctx!.fill();
+      const body = ctx!.createRadialGradient(cx - R * 0.3, cy - R * 0.5, R * 0.1, cx, cy, R);
+      body.addColorStop(0, '#12305e'); body.addColorStop(1, '#081833');
+      ctx!.fillStyle = body; ctx!.beginPath(); ctx!.arc(cx, cy, R, 0, 7); ctx!.fill();
+      ctx!.strokeStyle = 'rgba(91,152,255,0.35)'; ctx!.lineWidth = 1.2; ctx!.stroke();
+
+      // Land dots, brighter towards the viewer; grouped by brightness to keep fillStyle changes few.
+      if (landStart && landFade < 1) landFade = reduce ? 1 : Math.min(1, (now - landStart) / 900);
+      const size = Math.max(1.4, R / 330);
+      const buckets: number[][] = [[], [], [], [], []];
+      for (let i = 0; i < sinLat.length; i++) {
+        const d = lonR[i] - lam, cd = Math.cos(d);
+        const z = sp * sinLat[i] + cp * cosLat[i] * cd;
+        if (z <= 0.02) continue;
+        const x = cx + R * cosLat[i] * Math.sin(d);
+        const y = cy - R * (cp * sinLat[i] - sp * cosLat[i] * cd);
+        if (y < -4 || y > h + 4) continue;
+        buckets[Math.min(4, Math.floor(z * 5))].push(x, y);
+      }
+      for (let b = 0; b < 5; b++) {
+        ctx!.fillStyle = `rgba(110,165,255,${(0.3 + b * 0.16) * landFade})`;
+        const arr = buckets[b];
+        for (let j = 0; j < arr.length; j += 2) ctx!.fillRect(arr[j] - size / 2, arr[j + 1] - size / 2, size, size);
+      }
+
+      // Arcs.
+      if (!reduce) {
+        while (arcs.length < 3) { const a = newArc(); if (!a) break; arcs.push(a); }
+        for (let i = arcs.length - 1; i >= 0; i--) {
+          const arc = arcs[i];
+          arc.t += dt / arc.dur;
+          if (arc.t >= 1.35) { arcs.splice(i, 1); continue; }
+          const p = toVec(markers[arc.a]), q = toVec(markers[arc.b]);
+          const head = Math.min(arc.t, 1), tail = Math.max(0, arc.t - 0.35);
+          const steps = 28;
+          let prev: number[] | null = null;
+          for (let s = 0; s <= steps; s++) {
+            const t = tail + ((head - tail) * s) / steps;
+            const v = slerpPoint(p, q, t);
+            const lift = 1 + 0.18 * Math.sin(Math.PI * t);
+            const lat = Math.asin(v[2]), lon = Math.atan2(v[1], v[0]);
+            const [x, y, z] = view(Math.sin(lat), Math.cos(lat), lon, lam, sp, cp);
+            const sx = cx + R * lift * x, sy = cy - R * lift * y;
+            const shown = z > 0 || Math.hypot(x * lift, y * lift) > 1;
+            if (prev && shown) {
+              ctx!.strokeStyle = `rgba(150,195,255,${(s / steps) * 0.85})`;
+              ctx!.lineWidth = 1.4;
+              ctx!.beginPath(); ctx!.moveTo(prev[0], prev[1]); ctx!.lineTo(sx, sy); ctx!.stroke();
+            }
+            prev = shown ? [sx, sy] : null;
+          }
+        }
+      }
+
+      // Camera beacons; remember the one nearest the centre of view for the "live now" pill.
+      let best = -1, bestZ = 0.35;
+      const pulse = (now % 2200) / 2200;
+      markers.forEach((m, i) => {
+        const [x, y, z] = view(m.sl, m.cl, m.ln, lam, sp, cp);
+        if (z <= 0.05) return;
+        const sx = cx + R * x, sy = cy - R * y;
+        if (sy > h + 10) return;
+        if (sy < h - 20 && z > bestZ) { bestZ = z; best = i; }
+        const a = Math.min(1, z * 1.6);
+        if (!reduce) {
+          ctx!.strokeStyle = `rgba(229,56,59,${(1 - pulse) * 0.7 * a})`;
+          ctx!.lineWidth = 1.5;
+          ctx!.beginPath(); ctx!.arc(sx, sy, 3 + pulse * 14, 0, 7); ctx!.stroke();
+        }
+        ctx!.fillStyle = `rgba(255,90,92,${a})`;
+        ctx!.beginPath(); ctx!.arc(sx, sy, 3, 0, 7); ctx!.fill();
+        ctx!.fillStyle = `rgba(255,255,255,${a * 0.9})`;
+        ctx!.beginPath(); ctx!.arc(sx, sy, 1.2, 0, 7); ctx!.fill();
+      });
+      if (best !== currentPill && (now - lastPill > 2500 || currentPill === -1)) { setPill(best); lastPill = now; }
+    }
+
+    function localTime(tz: string | null) {
+      if (!tz) return '';
+      try { return new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(new Date()); }
+      catch { return ''; }
+    }
+    function setPill(i: number) {
+      if (!pill || i < 0 || !markers[i]) return;
+      currentPill = i;
+      const m = markers[i];
+      pill.href = m.url;
+      if (pillName) pillName.textContent = m.place ? `${m.name} · ${m.place}` : m.name;
+      if (pillTime) pillTime.textContent = localTime(m.tz) ? `· ${localTime(m.tz)}` : '';
+      pill.hidden = false;
+      pill.animate?.([{ opacity: 0.3, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'ease-out' });
+    }
+
+    function frame(now: number) {
+      raf = 0;
+      if (!running) return;
+      // While the visitor is tapping, clicking or typing, skip drawing so their input is handled at once.
+      if (now < quietUntil) { raf = requestAnimationFrame(frame); return; }
+      const dt = Math.min(now - (last || now), 200);
+      // About 20 frames a second: smooth enough for a slow turn, and it leaves the main thread free for taps and scrolling.
+      if (dt >= gap || !last) {
+        last = now;
+        lon0 -= dt * 0.0042; // about one turn every 85 seconds, west to east like the real Earth
+        const t0 = performance.now();
+        draw(now, dt);
+        // Slow devices: draw less often, and if even that is too costly, leave a still globe so taps stay responsive.
+        cost = cost * 0.8 + (performance.now() - t0) * 0.2;
+        if (++frames > 10) {
+          if (cost > 30) { tooSlow = true; running = false; return; }
+          gap = Math.max(gap, cost > 12 ? 100 : 50);
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    let gap = 50, cost = 0, frames = 0, tooSlow = false, quietUntil = 0;
+    // Phones and tablets: 10 frames a second is enough for a slow turn and halves the work.
+    if (matchMedia('(pointer: coarse)').matches) gap = 100;
+    const hush = () => { quietUntil = performance.now() + 1500; };
+    for (const t of ['pointerdown', 'keydown', 'touchstart']) addEventListener(t, hush, { capture: true, passive: true });
+    function setRunning(on: boolean) {
+      running = on && visible && !document.hidden && !reduce && !tooSlow;
+      if (running && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+    }
+
+    // Land dots load in parallel; the globe, beacons and arcs start straight away and the land fades in.
+    let landFade = 0, landStart = 0;
+    async function loadLand() {
+      try {
+        const res = await fetch('/images/globe-land.json');
+        const flat: number[] = await res.json();
+        const n = flat.length / 2;
+        sinLat = new Float32Array(n); cosLat = new Float32Array(n); lonR = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          sinLat[i] = Math.sin(flat[2 * i] * rad); cosLat[i] = Math.cos(flat[2 * i] * rad); lonR[i] = flat[2 * i + 1] * rad;
+        }
+        landStart = performance.now();
+        if (!running) { landFade = 1; draw(performance.now(), 0); }
+      } catch { /* the globe still turns, just without land */ }
+    }
+
+    function start() {
+      resize();
+      draw(performance.now(), 0);
+      canvas!.classList.replace('opacity-0', 'opacity-100');
+      new ResizeObserver(() => { resize(); if (!running) draw(performance.now(), 0); }).observe(hero);
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; setRunning(true); }).observe(hero);
+      document.addEventListener('visibilitychange', () => setRunning(true));
+      if (!reduce && matchMedia('(pointer: fine)').matches) {
+        hero.addEventListener('pointermove', (e) => {
+          const r = hero.getBoundingClientRect();
+          aimX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          aimY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        });
+        hero.addEventListener('pointerleave', () => { aimX = 0; aimY = 0; });
+      }
+      setInterval(() => { if (pillTime && currentPill >= 0) { const t = localTime(markers[currentPill].tz); pillTime.textContent = t ? `· ${t}` : ''; } }, 20000);
+      setRunning(true);
+    }
+
+    // The globe is decoration: it fades in once the page has loaded, so it never competes with the first render.
+    const begin = () => { loadLand(); start(); };
+    if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
+  }
+</script>

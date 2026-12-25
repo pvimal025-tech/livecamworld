@@ -1,0 +1,31 @@
+---
+import type { Country } from '../lib/data';
+import { camerasInCountry, countryUrl, continentBySlug } from '../lib/data';
+import { ArrowRight } from '@lucide/astro';
+interface Props { country: Country }
+const { country } = Astro.props;
+const list = camerasInCountry(country.code);
+const hasPage = list.length > 0;
+const continent = continentBySlug(country.continent);
+const Tag = hasPage ? 'a' : 'div';
+---
+<Tag href={hasPage ? countryUrl(country) : undefined} class:list={['card group relative flex flex-col overflow-hidden no-underline', hasPage ? 'card-hover' : 'opacity-90']}>
+  <div class="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-navy-900">
+    {country.image ? (
+      <img src={country.image} alt={`Scenery in ${country.name}`} loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+    ) : (
+      <img src={`/shapes/dots/${country.isoNumeric}.svg`} alt={`Outline map of ${country.name}`} width="200" height="200" loading="lazy" decoding="async" class="h-[78%] w-[78%] object-contain transition-transform duration-500 group-hover:scale-105" />
+    )}
+    <span class="absolute top-3 left-3 text-3xl leading-none drop-shadow" role="img" aria-label={`Flag of ${country.name}`}>{country.flag}</span>
+    <span class="chip absolute top-3 right-3 bg-white/10 text-white/90 ring-1 ring-white/20">{continent?.name}</span>
+  </div>
+  <div class="flex flex-1 flex-col gap-1 p-4">
+    <h3 class="text-lg font-bold text-navy-900">{country.name}</h3>
+    <p class="text-sm text-slate-600">
+      {hasPage
+        ? `${list.length} camera${list.length === 1 ? '' : 's'}`
+        : 'Cameras coming soon'}
+    </p>
+    {hasPage && <span class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-600">Explore cameras <ArrowRight size={15} aria-hidden="true" /></span>}
+  </div>
+</Tag>

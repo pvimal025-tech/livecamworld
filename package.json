@@ -1,0 +1,39 @@
+{
+  "name": "livecamworld",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GlobeLiveCams: static Astro directory of publicly available live webcams.",
+  "scripts": {
+    "dev": "astro dev",
+    "validate:data": "node scripts/validate-data.mjs",
+    "verify:youtube": "node scripts/verify-youtube.mjs",
+    "build": "node scripts/validate-data.mjs && node scripts/test-indexing.mjs && node scripts/test-camera-check.mjs && astro build && node scripts/test-dist.mjs && node scripts/test-routes.mjs && node scripts/check-sitemaps.mjs && node scripts/test-seo-editorial.mjs",
+    "preview": "astro preview",
+    "test:dist": "node scripts/test-dist.mjs",
+    "seo:health": "node scripts/test-dist.mjs --report",
+    "check:live": "node scripts/check-live.mjs",
+    "check:sitemaps": "node scripts/check-sitemaps.mjs",
+    "check:sitemaps:live": "node scripts/check-sitemaps.mjs --live",
+    "test:routes": "node scripts/test-routes.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "make:globe": "node scripts/make-globe-dots.mjs",
+    "test:indexing": "node scripts/test-indexing.mjs",
+    "check:gsc": "node scripts/check-gsc.mjs",
+    "test:seo-editorial": "node scripts/test-seo-editorial.mjs",
+    "test:maintenance": "node scripts/test-camera-check.mjs",
+    "maintain": "node scripts/maintain-cameras.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "@lucide/astro": "^1.88.0",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

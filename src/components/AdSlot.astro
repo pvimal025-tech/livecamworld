@@ -1,0 +1,40 @@
+---
+/**
+ * One advertising placement. Renders a responsive AdSense display unit only when ads are live, the placement has a
+ * slot id, it is switched on and the page is eligible (src/lib/ads.ts); otherwise nothing at all, so visitors never
+ * see empty boxes. In preview mode (dev only) it shows a labelled dashed box instead. Never put it inside or over a
+ * player, next to share buttons or among camera cards.
+ *
+ * The AdSense library itself is loaded once per page by BaseLayout; each unit only queues itself with push({}).
+ */
+import { ADS } from '../config';
+import { placement } from '../lib/ads';
+interface Props {
+  position: string;
+  /** Whether this page may carry ads at all (see src/lib/ads.ts). */
+  eligible?: boolean;
+  format?: 'horizontal' | 'rectangle';
+  /** 'desktop': only shown from the lg breakpoint (sidebars that have no room on phones). */
+  only?: 'desktop';
+  class?: string;
+}
+const { position, eligible = true, format = 'horizontal', only, class: cls = '' } = Astro.props;
+const p = placement(position, eligible);
+// Space is reserved before the ad arrives, so content below does not jump (CLS).
+const minH = format === 'rectangle' ? 'min-h-[280px]' : 'min-h-[100px] sm:min-h-[120px]';
+const visibility = only === 'desktop' ? 'hidden lg:flex' : 'flex';
+---
+{p.kind === 'ad' ? (
+  <aside class:list={['my-10 flex-col items-center', visibility, cls]} aria-label="Advertisement">
+    <span class="mb-1 text-xs tracking-widest text-slate-500 uppercase">Advertisement</span>
+    <ins class:list={['adsbygoogle block w-full', minH]} style="display:block" data-ad-client={ADS.client} data-ad-slot={p.slot}
+      data-ad-format={format === 'rectangle' ? 'rectangle' : 'auto'} data-full-width-responsive="true"></ins>
+    <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </aside>
+) : p.kind === 'preview' ? (
+  <div data-ad-preview={position} class:list={['my-10 flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed p-4 text-center text-xs', p.eligible ? 'border-amber-400 bg-amber-50/60 text-amber-900' : 'border-slate-300 bg-slate-50 text-slate-500', minH, visibility, cls]} aria-hidden="true">
+    <strong class="text-sm">Ad placement preview: {position}</strong>
+    <span>{format === 'rectangle' ? 'Rectangle, about 300×250' : 'Responsive banner, full width'} · {only === 'desktop' ? 'desktop only (hidden on phones and tablets)' : 'all screen sizes'}</span>
+    <span>{p.eligible ? (p.slot ? `Slot ${p.slot}` : 'No slot id yet: renders nothing in production') : 'This page is not eligible: no ad in production'}</span>
+  </div>
+) : null}

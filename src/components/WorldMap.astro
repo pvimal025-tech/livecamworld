@@ -1,0 +1,569 @@
+---
+/**
+ * Interactive world map of listed cameras. Rendered at build time as one SVG (no map library): country outlines from
+ * Natural Earth via world-atlas, camera points from the camera data (verified locations only), counts from the
+ * inventory. The script adds pan/zoom, continent views, marker grouping by on-screen distance and tooltips; without
+ * JavaScript the map, its country links and the first markers still work.
+ */
+import { worldPathsFine, countryLabelPoint, countryPoint, inSmallWorld, viewBoxFor, graticulePath, arcPath, MAP_W, MAP_H } from '../lib/geo';
+import { countries, continents, camerasInCountry, countryUrl, cameraUrl } from '../lib/data';
+import { mapCameras, mapPoints } from '../lib/map-data';
+import { clusterPoints, visibleBadges } from '../lib/map-layout.mjs';
+import { Info, Plus, Minus, RotateCcw } from '@lucide/astro';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+
+// Map units per screen pixel for the first, server-rendered layout (a desktop-width map); the script redoes the
+// layout for the real width.
+const U0 = MAP_W / 1180;
+
+const listed = new Map(countries.filter((c) => camerasInCountry(c.code).length > 0).map((c) => [c.isoNumeric, c]));
+// The compact (homepage) map uses whole-unit outlines and zooms to continent level; the full map page is finer.
+const paths = worldPathsFine(compact ? 1 : 0.1);
+const maxZoom = compact ? 5 : 14;
+// Countries without cameras are not interactive: three combined shapes in slightly different tones.
+const tones = [0, 1, 2].map((t) => paths.filter((p, i) => !listed.has(p.id) && i % 3 === t).map((p) => p.d).join(''));
+const linked = paths.filter((p) => listed.has(p.id)).map((p) => ({ p, c: listed.get(p.id)! }));
+const smallCountries = [...listed.values()].filter((c) => !inSmallWorld(c.isoNumeric)).map((c) => ({ c, p: countryPoint(c.isoNumeric) })).filter((x) => x.p);
+const badges = [...listed.values()]
+  .map((c) => ({ c, p: countryLabelPoint(c.isoNumeric) ?? countryPoint(c.isoNumeric), n: camerasInCountry(c.code).length }))
+  .filter((b) => b.p)
+  .map((b) => ({ ...b, x: b.p![0], y: b.p![1] }));
+const badgeVis = visibleBadges(badges, U0);
+
+const contSlugs = continents.map((c) => c.slug);
+// Cameras with an independently verified position only, in the order shared with /map-cameras.json.
+const located = mapCameras();
+const pts = located.map((m) => m.p);
+const groups = clusterPoints(pts, U0);
+// Featured cameras live at their last check pulse gently (the script drops any whose check is over 7 days old).
+const pulses = located.filter((m) => m.cam.featured && m.live);
+
+const views: Record<string, string> = { all: `0 0 ${MAP_W} ${MAP_H}` };
+continents.forEach((c) => (views[c.slug] = viewBoxFor(c.bounds)));
+// Decorative lines across open ocean (they join no cameras): Pacific, North Atlantic, mid-Atlantic, Indian Ocean.
+const arcs = [
+  arcPath([-158, 16], [-128, 31]),
+  arcPath([-58, 40], [-22, 49]),
+  arcPath([-54, 23], [-26, 31]),
+  arcPath([58, -8], [94, -22]),
+];
+const panel = continents.map((ct) => ({ ct, list: countries.filter((c) => c.continent === ct.slug && camerasInCountry(c.code).length > 0) })).filter((g) => g.list.length > 0);
+const mapData = {
+  p: mapPoints(),
+  b: badges.map((b) => ({ x: b.x, y: b.y, n: b.n })),
+  c: contSlugs,
+  v: Object.fromEntries(Object.entries(views).map(([k, v]) => [k, v.split(' ').map(Number)])),
+};
+const plural = (n: number) => `${n} camera${n === 1 ? '' : 's'}`;
+---
+<div class="wm" data-map data-continent="all">
+  <div class="wm-card">
+    <div class="wm-filters" role="toolbar" aria-label="Filter map by continent">
+      <button type="button" class="wm-pill" data-continent-btn="all" aria-pressed="true">All continents</button>
+      {continents.map((c) => <button type="button" class="wm-pill" data-continent-btn={c.slug} aria-pressed="false">{c.name}</button>)}
+    </div>
+
+    <div class="wm-viewport">
+      <div class="wm-stage">
+      <svg viewBox={views.all} class="wm-svg" style={`--u:${U0.toFixed(4)}`} data-u0={U0.toFixed(4)} data-max-zoom={maxZoom} role="group" tabindex="0"
+        aria-label="World map of countries with listed live cameras. Arrow keys pan, plus and minus zoom, 0 resets."
+        data-map-svg>
+        <defs>
+          <radialGradient id="wm-ocean" gradientUnits="userSpaceOnUse" cx="330" cy="120" r="900">
+            <stop offset="0" stop-color="#F4F9FC" />
+            <stop offset=".55" stop-color="#E5F1F8" />
+            <stop offset="1" stop-color="#D5E7F1" />
+          </radialGradient>
+        </defs>
+        <rect x="-1000" y="-1000" width="3000" height="2520" fill="url(#wm-ocean)" aria-hidden="true" />
+        <path d={graticulePath()} class="wm-grat" aria-hidden="true" />
+        <g class="wm-arcs" aria-hidden="true">{arcs.map((d) => <path d={d} />)}</g>
+        <g class="wm-landg" aria-hidden="true">{tones.map((d, i) => <path d={d} class={`wm-land wm-t${i + 1}`} />)}</g>
+        <g class="wm-active">
+          {linked.map(({ p, c }) => {
+            const n = camerasInCountry(c.code).length;
+            return (
+              <a href={countryUrl(c)} aria-label={`${c.name}: ${plural(n)} listed`} data-country={c.code} data-name={c.name} data-n={n} data-continent={c.continent}>
+                <path d={p.d} class="wm-ctry" />
+              </a>
+            );
+          })}
+          {smallCountries.map(({ c, p }) => {
+            const n = camerasInCountry(c.code).length;
+            return (
+              <a href={countryUrl(c)} aria-label={`${c.name}: ${plural(n)} listed`} data-country={c.code} data-name={c.name} data-n={n} data-continent={c.continent}>
+                <circle cx={p![0]} cy={p![1]} r="4" class="wm-ctry wm-dotc" />
+              </a>
+            );
+          })}
+        </g>
+        <g class="wm-markers" aria-hidden="true" data-markers>
+          {groups.map((g) => {
+            const m = located[g.i];
+            return (
+              <a href={cameraUrl(m.cam)} tabindex="-1" class={g.n.length > 1 ? 'wm-c' : 'wm-m'} data-n={g.n.join(',')}>
+                {g.n.length > 1 && <circle cx={m.p[0]} cy={m.p[1]} r="7" class="wm-ring" />}
+                <circle cx={m.p[0]} cy={m.p[1]} r="4.5" class="wm-dot" />
+              </a>
+            );
+          })}
+        </g>
+        <g class="wm-pulses" aria-hidden="true">
+          {pulses.map((m) => <circle cx={m.p[0]} cy={m.p[1]} r="5" class="wm-pulse" data-checked={m.cam.lastChecked} />)}
+        </g>
+        <g class="wm-badges" aria-hidden="true">
+          {badges.map((b, i) => (
+            <g class:list={['wm-b', b.n >= 100 && 'wm-bw']} data-continent={b.c.continent} data-badge={b.c.code} display={badgeVis[i] ? 'inline' : 'none'}>
+              <circle cx={b.x} cy={b.y} r="11" />
+              <text x={b.x} y={b.y} text-anchor="middle" dominant-baseline="central">{b.n}</text>
+            </g>
+          ))}
+        </g>
+      </svg>
+
+      <div class="wm-controls">
+        <button type="button" class="wm-ctl" data-zoom="in" aria-label="Zoom in"><Plus size={18} aria-hidden="true" /></button>
+        <button type="button" class="wm-ctl" data-zoom="out" aria-label="Zoom out"><Minus size={18} aria-hidden="true" /></button>
+        <button type="button" class="wm-ctl" data-zoom="reset" aria-label="Reset map view"><RotateCcw size={16} aria-hidden="true" /></button>
+      </div>
+      <p class="wm-hint" data-hint hidden>Hold Ctrl (⌘ on a Mac) and scroll to zoom the map</p>
+      <div class="wm-tip" data-tip hidden></div>
+      </div>
+
+      <div class="wm-legend">
+        <span><i class="wm-key wm-key-ctry"></i> Country with listed cameras (click to open)</span>
+        <span><i class="wm-key wm-key-badge"></i> Number of listed cameras</span>
+        <span><i class="wm-key wm-key-cam"></i> Camera location ({located.length})</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-3 flex items-start gap-2 text-sm text-slate-600"><Info size={16} aria-hidden="true" class="mt-0.5 shrink-0 text-brand-600" /> Exact camera markers appear only after a camera's location has been independently verified. We never place a camera on the map from guesswork. Nearby cameras are grouped until you zoom in. Boundaries: Natural Earth (public domain).</p>
+
+  {!compact && (
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-map-panel>
+      {panel.map(({ ct, list }) => (
+        <section class="card p-5" data-panel-continent={ct.slug}>
+          <h3 class="text-lg font-bold">{ct.name}</h3>
+          <p class="mt-1 text-sm text-slate-600">{ct.description}</p>
+          <ul class="mt-3 space-y-0.5 text-sm">
+            {list.map((c) => {
+              const n = camerasInCountry(c.code).length;
+              return (
+                <li class="flex items-center justify-between gap-2">
+                  <a href={countryUrl(c)} class="inline-block py-0.5 font-medium no-underline hover:underline">{c.flag} {c.name}</a>
+                  <span class="text-xs text-slate-500">{plural(n)}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )}
+  <script type="application/json" data-map-data set:html={JSON.stringify(mapData)} />
+</div>
+
+<style is:global>
+  .wm-card { border-radius: 20px; border: 1px solid #d3dde5; background: linear-gradient(180deg, #fbfdfe, #f5f9fc); padding: 14px; box-shadow: 0 1px 2px rgb(20 46 73 / .05), 0 18px 40px -18px rgb(20 46 73 / .25); }
+  @media (min-width: 640px) { .wm-card { padding: 20px 22px 22px; } }
+  .wm-filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 14px; margin: -2px -2px 0; }
+  .wm-filters::-webkit-scrollbar { display: none; }
+  .wm-pill { flex: none; min-height: 40px; padding: 0 17px; border-radius: 999px; border: 1px solid #d3dde5; background: #fff; color: #142e49; font-size: 14px; font-weight: 500; cursor: pointer; box-shadow: 0 1px 2px rgb(20 46 73 / .06); transition: background-color .15s, border-color .15s, color .15s; }
+  .wm-pill:hover { background: #f1f6fa; border-color: #b8c8d5; }
+  .wm-pill[aria-pressed='true'] { background: #142e49; border-color: #142e49; color: #fff; box-shadow: 0 3px 8px -2px rgb(20 46 73 / .45); }
+  .wm-stage { position: relative; }
+  .wm-viewport { overflow: hidden; border-radius: 14px; border: 1px solid #d3dde5; background: #e3f0f7; box-shadow: inset 0 1px 0 rgb(255 255 255 / .7); }
+  .wm-svg { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 520; background: #e3f0f7; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .wm-svg:focus { outline: none; }
+  .wm-svg:focus-visible { outline: 3px solid #2f7bff; outline-offset: -3px; }
+  @media (max-width: 639px) { .wm-svg { aspect-ratio: 16 / 11; } }
+  .wm-svg.wm-zoomed { touch-action: none; }
+  .wm-svg.wm-dragging { cursor: grabbing; }
+  .wm-grat { fill: none; stroke: #fff; stroke-opacity: .6; stroke-width: .7px; vector-effect: non-scaling-stroke; }
+  .wm-arcs path { fill: none; stroke: #142e49; stroke-opacity: .32; stroke-width: 1.1px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+  .wm-land { stroke: #a9b4b0; stroke-width: .6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .wm-t1 { fill: #ece9da; } .wm-t2 { fill: #e4e8d6; } .wm-t3 { fill: #e9e5d3; }
+  .wm-ctry { fill: #91b7dc; stroke: #6389ad; stroke-width: .8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .15s, opacity .3s; }
+  .wm-dotc { r: calc(var(--u) * 4.5px); }
+  .wm-active a:hover .wm-ctry, .wm-active a:focus-visible .wm-ctry { fill: #6e9fd2; stroke: #2f5f8f; stroke-width: 1.4px; }
+  .wm-active a:focus-visible { outline: none; }
+  .wm-dim { opacity: .35; }
+  .wm-active a.wm-dim { opacity: 1; }
+  .wm-active a.wm-dim .wm-ctry { fill: #c4d5e5; stroke: #9cb2c7; }
+  /* No CSS filters on the marker or badge layers: a drop-shadow over a whole SVG layer is expensive to repaint on
+     phones. Markers keep their white edge; clusters keep their translucent ring. */
+  .wm-dot { r: calc(var(--u) * 4.5px); fill: #e94c50; stroke: #fff; stroke-width: 1.6px; vector-effect: non-scaling-stroke; cursor: pointer; }
+  .wm-c .wm-dot { r: calc(var(--u) * 5.3px); stroke-width: 1.8px; }
+  .wm-ring { r: calc(var(--u) * 8.5px); fill: rgb(233 76 80 / .16); stroke: none; }
+  .wm-markers a:hover .wm-dot, .wm-sel .wm-dot { fill: #c9282d; }
+  .wm-sel .wm-dot { r: calc(var(--u) * 6px); }
+  .wm-pulse { r: calc(var(--u) * 5px); fill: rgb(233 76 80 / .25); stroke: #e94c50; stroke-width: 1.5px; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: wm-pulse 2.6s ease-out infinite; pointer-events: none; }
+  @keyframes wm-pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(3.2); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .wm-pulse { animation: none; transform: scale(1.9); opacity: .45; } }
+  .wm-badges { pointer-events: none; }
+  .wm-b circle { r: calc(var(--u) * 11px); fill: #142e49; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; transition: opacity .3s; }
+  .wm-bw circle { r: calc(var(--u) * 13px); }
+  .wm-b text { fill: #fff; font-size: calc(var(--u) * 10.5px); font-weight: 700; font-family: inherit; }
+  .wm-controls { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .wm-ctl { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid #d3dde5; background: rgb(255 255 255 / .92); color: #142e49; cursor: pointer; box-shadow: 0 2px 6px -2px rgb(20 46 73 / .3); }
+  .wm-ctl:hover { background: #fff; border-color: #b8c8d5; }
+  @media (max-width: 639px) { .wm-controls { top: auto; right: auto; bottom: 8px; left: 8px; flex-direction: row; } .wm-ctl { width: 36px; height: 36px; } }
+  .wm-hint { position: absolute; inset: auto 0 18px; margin: 0 auto; width: max-content; max-width: 90%; padding: 8px 14px; border-radius: 999px; background: rgb(20 46 73 / .85); color: #fff; font-size: 13px; pointer-events: none; }
+  .wm-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 11px 16px; border-top: 1px solid #d3dde5; background: rgb(248 251 253 / .92); font-size: 13px; color: #42566b; }
+  .wm-legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .wm-key { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+  .wm-key-ctry { background: #91b7dc; box-shadow: inset 0 0 0 1px #6389ad; }
+  .wm-key-badge { background: #142e49; }
+  .wm-key-cam { background: #e94c50; box-shadow: 0 0 0 1.5px #fff, 0 1px 2px 1.5px rgb(120 25 30 / .3); }
+  .wm-tip { position: absolute; z-index: 5; width: 248px; padding: 10px; border-radius: 12px; border: 1px solid #d3dde5; background: #fff; color: #142e49; font-size: 13px; line-height: 1.35; box-shadow: 0 12px 28px -10px rgb(20 46 73 / .4); }
+  .wm-tip.wm-tip-ctry { width: auto; max-width: 240px; padding: 7px 11px; pointer-events: none; }
+  .wm-tip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #e3f0f7; }
+  .wm-tip strong { display: block; font-weight: 600; }
+  .wm-tip .wm-tip-place { color: #5a6b7c; font-size: 12px; }
+  .wm-tip .wm-tip-st { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: #42566b; }
+  .wm-tip .wm-tip-st i { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+  .wm-tip .wm-tip-st.live i { background: #e94c50; }
+  .wm-tip a.wm-tip-go { display: inline-flex; margin-top: 8px; font-weight: 600; color: #1452c9; }
+  .wm-tip ul { margin: 6px 0 0; padding: 0; list-style: none; }
+  .wm-tip li a { display: block; padding: 3px 0; color: #1452c9; }
+  .wm-tip button { margin-top: 6px; font-weight: 600; color: #1452c9; cursor: pointer; }
+  .wm-tip-close { position: absolute; top: 4px; right: 6px; width: 28px; height: 28px; margin: 0 !important; color: #5a6b7c !important; font-size: 18px; line-height: 1; }
+</style>
+
+<script>
+  import { clusterPoints, visibleBadges } from '../lib/map-layout.mjs';
+  import { LIVE_FRESH_DAYS, checkedWithinAt } from '../lib/freshness.mjs';
+
+  type View = { x: number; y: number; w: number; h: number };
+  type Detail = [id: string, name: string, flag: string, place: string, status: string, checked: string, thumb: string];
+  const NS = 'http://www.w3.org/2000/svg';
+  const W = 1000, H = 520;
+  let details: Detail[] | null = null;
+  let loading: Promise<void> | null = null;
+  const loadDetails = () => (loading ??= fetch('/map-cameras.json').then((r) => r.json()).then((d: Detail[]) => {
+    details = d;
+    // Markers drawn before the ids arrived become ordinary links now.
+    document.querySelectorAll<SVGAElement>('[data-markers] a[data-i]:not([href])').forEach((a) => a.setAttribute('href', `/camera/${d[Number(a.dataset.i)][0]}/`));
+  }).catch(() => { loading = null; }));
+  const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const statusOf = (s: string, d: string) =>
+    s === 'live' && checkedWithinAt(d, LIVE_FRESH_DAYS, Date.now()) ? { live: true, text: `Live at our last check, ${fmt(d)}` }
+      : s === 'offline' && d ? { live: false, text: `Offline at our last check, ${fmt(d)}` }
+      : { live: false, text: 'Availability unknown' };
+  const make = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, string> = {}, text?: string) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) el.setAttribute(k, v);
+    if (text) el.textContent = text;
+    return el;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((root) => {
+    const svg = root.querySelector<SVGSVGElement>('[data-map-svg]')!;
+    const data = JSON.parse(root.querySelector('[data-map-data]')!.textContent!) as { p: [number, number, number][]; b: { x: number; y: number; n: number }[]; c: string[]; v: Record<string, number[]> };
+    const pts = data.p.map((p) => [p[0], p[1]] as [number, number]);
+    const markersG = root.querySelector<SVGGElement>('[data-markers]')!;
+    const badgeEls = [...root.querySelectorAll<SVGGElement>('.wm-b')];
+    const countryEls = [...root.querySelectorAll<SVGAElement>('[data-country]')];
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-continent-btn]');
+    const panels = root.querySelectorAll<HTMLElement>('[data-panel-continent]');
+    const tip = root.querySelector<HTMLElement>('[data-tip]')!;
+    const hint = root.querySelector<HTMLElement>('[data-hint]')!;
+    const viewport = svg.parentElement!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const maxZoom = Number(svg.dataset.maxZoom) || 14;
+    let continent = 'all';
+
+    // Featured pulses only while their live result is fresh at view time (the HTML may be days old).
+    root.querySelectorAll<SVGCircleElement>('.wm-pulse').forEach((c) => { if (!checkedWithinAt(c.dataset.checked, LIVE_FRESH_DAYS, Date.now())) c.remove(); });
+
+    // ---- view geometry ----
+    const aspect = () => (svg.clientWidth && svg.clientHeight ? svg.clientWidth / svg.clientHeight : W / H);
+    const fit = (b: View): View => {
+      const a = aspect();
+      let { x, y, w, h } = b;
+      if (w / h > a) { const nh = w / a; y -= (nh - h) / 2; h = nh; } else { const nw = h * a; x -= (nw - w) / 2; w = nw; }
+      return { x, y, w, h };
+    };
+    const narrow = () => svg.clientWidth < 600;
+    // On a phone the whole-world view trims the empty Pacific edges a little so the land is larger.
+    const home = (): View => fit(narrow() ? { x: 95, y: 20, w: 870, h: 480 } : { x: 0, y: 0, w: W, h: H });
+    const target = (slug: string): View => (slug === 'all' ? home() : fit(Object.fromEntries(['x', 'y', 'w', 'h'].map((k, i) => [k, data.v[slug][i]])) as View));
+    const clamp = (v: View): View => {
+      const full = home();
+      const w = Math.min(Math.max(v.w, W / maxZoom), Math.max(full.w, W)), h = w * (v.h / v.w);
+      const bx0 = Math.min(full.x, -30), bx1 = Math.max(full.x + full.w, W + 30), by0 = Math.min(full.y, -30), by1 = Math.max(full.y + full.h, H + 30);
+      const x = w >= bx1 - bx0 ? (bx0 + bx1 - w) / 2 : Math.min(Math.max(v.x, bx0), bx1 - w);
+      const y = h >= by1 - by0 ? (by0 + by1 - h) / 2 : Math.min(Math.max(v.y, by0), by1 - h);
+      return { x, y, w, h };
+    };
+    let view: View = { x: 0, y: 0, w: W, h: H };
+    // Map units per drawn pixel of marker size: markers and badges are 20 % smaller on phones.
+    const unitsPerPx = () => (view.w / (svg.clientWidth || 1000)) * (narrow() ? 0.8 : 1);
+    const apply = (v: View) => {
+      view = v;
+      svg.setAttribute('viewBox', `${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.w.toFixed(2)} ${v.h.toFixed(2)}`);
+      svg.style.setProperty('--u', unitsPerPx().toFixed(4));
+      svg.classList.toggle('wm-zoomed', v.w < home().w * 0.97);
+    };
+
+    // ---- markers and badges for the current zoom ----
+    const relayout = () => {
+      const u = unitsPerPx();
+      const groups = clusterPoints(pts, u, view);
+      const frag = document.createDocumentFragment();
+      for (const g of groups) {
+        const [x, y, ci] = data.p[g.i];
+        const a = document.createElementNS(NS, 'a');
+        // Camera ids arrive with the details file; until then a click looks them up first (see the click handler).
+        if (details) a.setAttribute('href', `/camera/${details[g.i][0]}/`);
+        a.dataset.i = String(g.i);
+        a.setAttribute('tabindex', '-1');
+        a.setAttribute('class', `${g.n.length > 1 ? 'wm-c' : 'wm-m'}${continent !== 'all' && data.c[ci] !== continent ? ' wm-dim' : ''}`);
+        a.dataset.n = g.n.join(',');
+        if (g.n.length > 1) a.append(circle(x, y, 'wm-ring'));
+        a.append(circle(x, y, 'wm-dot'));
+        frag.append(a);
+      }
+      markersG.replaceChildren(frag);
+      const vis = visibleBadges(data.b, u, narrow() ? 1 : 0.78);
+      badgeEls.forEach((b, i) => b.setAttribute('display', vis[i] ? 'inline' : 'none'));
+    };
+    const circle = (x: number, y: number, cls: string) => {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', String(x)); c.setAttribute('cy', String(y)); c.setAttribute('class', cls);
+      return c;
+    };
+    let relayoutTimer = 0;
+    const settle = () => { clearTimeout(relayoutTimer); relayoutTimer = window.setTimeout(() => { svg.classList.remove('wm-moving'); relayout(); }, 90); };
+
+    // ---- animation ----
+    let frame = 0;
+    const animateTo = (to: View) => {
+      to = clamp(to);
+      cancelAnimationFrame(frame);
+      hideTip();
+      if (reduce) { apply(to); return settle(); }
+      const from = { ...view }, start = performance.now();
+      let prev = start;
+      svg.classList.add('wm-moving');
+      const step = (t: number) => {
+        // If a frame took over 50 ms the device is struggling: jump to the end instead of keeping the main thread busy.
+        const k = t - prev > 50 ? 1 : Math.min(1, (t - start) / 480);
+        prev = t;
+        const e = 1 - Math.pow(1 - k, 3);
+        apply({ x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, w: from.w + (to.w - from.w) * e, h: from.h + (to.h - from.h) * e });
+        if (k < 1) frame = requestAnimationFrame(step); else settle();
+      };
+      frame = requestAnimationFrame(step);
+    };
+    const zoomAt = (factor: number, cx: number, cy: number, animate = false) => {
+      const w = view.w / factor, h = view.h / factor;
+      const next = clamp({ x: cx - (cx - view.x) / factor, y: cy - (cy - view.y) / factor, w, h });
+      if (animate) animateTo(next); else { svg.classList.add('wm-moving'); apply(next); settle(); }
+    };
+    const toMap = (clientX: number, clientY: number) => {
+      const r = svg.getBoundingClientRect();
+      return [view.x + ((clientX - r.left) / r.width) * view.w, view.y + ((clientY - r.top) / r.height) * view.h];
+    };
+
+    // ---- continent filter ----
+    const select = (slug: string, fromHash = false) => {
+      if (!data.v[slug]) slug = 'all';
+      continent = slug;
+      root.dataset.continent = slug;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.continentBtn === slug)));
+      panels.forEach((p) => (p.hidden = slug !== 'all' && p.dataset.panelContinent !== slug));
+      countryEls.forEach((a) => a.classList.toggle('wm-dim', slug !== 'all' && a.dataset.continent !== slug));
+      badgeEls.forEach((b) => b.classList.toggle('wm-dim', slug !== 'all' && b.dataset.continent !== slug));
+      animateTo(target(slug));
+      if (!fromHash && root.closest('[data-map-page]')) history.replaceState(null, '', slug === 'all' ? location.pathname : `#${slug}`);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => select(b.dataset.continentBtn!)));
+    root.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
+      const z = b.dataset.zoom;
+      if (z === 'reset') return select('all');
+      zoomAt(z === 'in' ? 1.8 : 1 / 1.8, view.x + view.w / 2, view.y + view.h / 2, true);
+    }));
+
+    // ---- tooltips ----
+    let tipFor: Element | null = null, pinned = false, hideTimer = 0;
+    const hideTip = () => { tip.hidden = true; tip.className = 'wm-tip'; tipFor?.classList.remove('wm-sel'); tipFor = null; pinned = false; };
+    const place = (clientX: number, clientY: number) => {
+      const r = viewport.getBoundingClientRect();
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let left = clientX - r.left - tw / 2, top = clientY - r.top - th - 14;
+      if (top < 6) top = clientY - r.top + 14;
+      left = Math.max(6, Math.min(left, r.width - tw - 6));
+      top = Math.max(6, Math.min(top, r.height - th - 6));
+      tip.style.left = `${left}px`; tip.style.top = `${top}px`;
+    };
+    const showCountry = (a: SVGAElement, e: PointerEvent) => {
+      if (pinned) return;
+      clearTimeout(hideTimer);
+      tipFor?.classList.remove('wm-sel');
+      const n = Number(a.dataset.n);
+      tip.className = 'wm-tip wm-tip-ctry';
+      tip.replaceChildren(make('strong', {}, a.dataset.name!), make('span', { class: 'wm-tip-place' }, `${n} camera${n === 1 ? '' : 's'} listed · click to open`));
+      tip.hidden = false; tipFor = a;
+      place(e.clientX, e.clientY);
+    };
+    const showCameras = async (a: SVGAElement, pin: boolean) => {
+      clearTimeout(hideTimer);
+      tipFor?.classList.remove('wm-sel');
+      tipFor = a; pinned = pin;
+      a.classList.add('wm-sel');
+      const members = a.dataset.n!.split(',').map(Number);
+      await loadDetails();
+      if (tipFor !== a) return;
+      const kids: Node[] = [];
+      if (pin) { const x = make('button', { type: 'button', class: 'wm-tip-close', 'aria-label': 'Close' }, '×'); x.addEventListener('click', hideTip); kids.push(x); }
+      if (members.length === 1) {
+        const d = details?.[members[0]];
+        const href = d ? `/camera/${d[0]}/` : a.getAttribute('href') ?? '/cameras/';
+        if (d) {
+          const img = make('img', { src: d[6], alt: '', width: '320', height: '180', loading: 'lazy', decoding: 'async' });
+          img.addEventListener('error', () => img.remove());
+          const st = statusOf(d[4], d[5]);
+          kids.push(img, make('strong', { style: 'margin-top:8px' }, d[1]), make('span', { class: 'wm-tip-place' }, `${d[2]} ${d[3]}`.trim()));
+          const s = make('span', { class: `wm-tip-st${st.live ? ' live' : ''}` }); s.append(make('i'), st.text); kids.push(make('div'), s);
+        }
+        kids.push(make('a', { href, class: 'wm-tip-go' }, 'View camera →'));
+      } else {
+        kids.push(make('strong', {}, `${members.length} cameras here`));
+        const ul = make('ul');
+        for (const i of members.slice(0, 5)) {
+          const d = details?.[i];
+          if (!d) continue;
+          const li = make('li'); li.append(make('a', { href: `/camera/${d[0]}/` }, d[1])); ul.append(li);
+        }
+        kids.push(ul);
+        if (members.length > 5) kids.push(make('span', { class: 'wm-tip-place' }, `and ${members.length - 5} more`));
+        const z = make('button', { type: 'button' }, 'Zoom in here');
+        z.addEventListener('click', () => zoomToMembers(members));
+        kids.push(make('div'), z);
+      }
+      tip.className = 'wm-tip';
+      tip.replaceChildren(...kids);
+      tip.hidden = false;
+      const r = a.getBoundingClientRect();
+      place(r.left + r.width / 2, r.top + r.height / 2);
+    };
+    const zoomToMembers = (members: number[]) => {
+      const xs = members.map((i) => pts[i][0]), ys = members.map((i) => pts[i][1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      const pad = Math.max(6, (x1 - x0) * 0.25, (y1 - y0) * 0.25);
+      animateTo(fit({ x: x0 - pad, y: y0 - pad, w: x1 - x0 + pad * 2, h: y1 - y0 + pad * 2 }));
+    };
+    tip.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+    tip.addEventListener('pointerleave', () => { if (!pinned) hideTimer = window.setTimeout(hideTip, 200); });
+
+    // ---- pointer: pan, pinch, hover, tap ----
+    const active = new Map<number, { x: number; y: number }>();
+    let drag: { x: number; y: number; view: View; moved: boolean } | null = null;
+    let pinch: { d: number; view: View; mx: number; my: number } | null = null;
+    let suppressClick = false, lastPointer = 'mouse';
+    svg.addEventListener('pointerenter', () => loadDetails(), { once: true });
+    svg.addEventListener('focusin', () => loadDetails(), { once: true });
+    svg.addEventListener('pointerdown', (e) => {
+      lastPointer = e.pointerType;
+      loadDetails();
+      active.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (active.size === 2) {
+        const [a, b] = [...active.values()];
+        const [mx, my] = toMap((a.x + b.x) / 2, (a.y + b.y) / 2);
+        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), view: { ...view }, mx, my };
+        drag = null;
+        svg.setPointerCapture(e.pointerId);
+      } else if (e.pointerType === 'mouse' ? e.button === 0 : svg.classList.contains('wm-zoomed')) {
+        drag = { x: e.clientX, y: e.clientY, view: { ...view }, moved: false };
+      }
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (active.has(e.pointerId)) active.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch && active.size === 2) {
+        const [a, b] = [...active.values()];
+        const f = Math.hypot(a.x - b.x, a.y - b.y) / pinch.d;
+        const v = pinch.view, w = v.w / f, hh = v.h / f;
+        svg.classList.add('wm-moving');
+        apply(clamp({ x: pinch.mx - (pinch.mx - v.x) / f, y: pinch.my - (pinch.my - v.y) / f, w, h: hh }));
+        hideTip();
+        return;
+      }
+      if (drag) {
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+        if (!drag.moved) { drag.moved = true; svg.setPointerCapture(e.pointerId); svg.classList.add('wm-dragging', 'wm-moving'); hideTip(); }
+        const k = view.w / svg.clientWidth;
+        apply(clamp({ ...drag.view, x: drag.view.x - dx * k, y: drag.view.y - dy * k }));
+      }
+    });
+    const end = (e: PointerEvent) => {
+      active.delete(e.pointerId);
+      if (pinch && active.size < 2) { pinch = null; settle(); }
+      if (drag) { if (drag.moved) { suppressClick = true; settle(); } drag = null; svg.classList.remove('wm-dragging'); }
+    };
+    svg.addEventListener('pointerup', end);
+    svg.addEventListener('pointercancel', end);
+    svg.addEventListener('click', (e) => {
+      if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopPropagation(); return; }
+      const m = (e.target as Element).closest<SVGAElement>('.wm-m, .wm-c');
+      if (!m) return;
+      // Touch: first tap shows the preview (its link opens the camera). Mouse: a group zooms in, one camera opens.
+      if (lastPointer !== 'mouse') { e.preventDefault(); showCameras(m, true); return; }
+      if (m.classList.contains('wm-c')) { e.preventDefault(); zoomToMembers(m.dataset.n!.split(',').map(Number)); return; }
+      if (!m.hasAttribute('href')) { e.preventDefault(); loadDetails().then(() => { if (details) location.href = `/camera/${details[Number(m.dataset.i)][0]}/`; }); }
+    }, true);
+    svg.addEventListener('pointerover', (e) => {
+      if (e.pointerType !== 'mouse' || drag?.moved) return;
+      const m = (e.target as Element).closest<SVGAElement>('.wm-m, .wm-c');
+      if (m) { if (!pinned) showCameras(m, false); return; }
+      const c = (e.target as Element).closest<SVGAElement>('[data-country]');
+      if (c) showCountry(c, e);
+    });
+    svg.addEventListener('pointermove', (e) => { if (tipFor?.matches('[data-country]') && !pinned) place(e.clientX, e.clientY); });
+    svg.addEventListener('pointerout', (e) => {
+      if (e.pointerType !== 'mouse' || pinned) return;
+      const from = (e.target as Element).closest('.wm-m, .wm-c, [data-country]');
+      if (from && !from.contains(e.relatedTarget as Node)) { clearTimeout(hideTimer); hideTimer = window.setTimeout(hideTip, from.matches('[data-country]') ? 0 : 220); }
+    });
+    document.addEventListener('pointerdown', (e) => { if (pinned && !tip.contains(e.target as Node) && !(e.target as Element).closest?.('.wm-m, .wm-c')) hideTip(); });
+
+    // ---- wheel: zoom only with Ctrl/⌘ (or a trackpad pinch), so scrolling the page never zooms the map ----
+    let hintTimer = 0;
+    svg.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey && !e.metaKey) { hint.hidden = false; clearTimeout(hintTimer); hintTimer = window.setTimeout(() => (hint.hidden = true), 1400); return; }
+      e.preventDefault();
+      const [mx, my] = toMap(e.clientX, e.clientY);
+      zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0025)), mx, my);
+    }, { passive: false });
+
+    // ---- keyboard on the focused map ----
+    svg.addEventListener('keydown', (e) => {
+      if (e.target !== svg) return;
+      const step = 0.15;
+      const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      if (moves[e.key]) { e.preventDefault(); const [dx, dy] = moves[e.key]; animateTo({ ...view, x: view.x + dx * view.w, y: view.y + dy * view.h }); }
+      else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomAt(1.6, view.x + view.w / 2, view.y + view.h / 2, true); }
+      else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomAt(1 / 1.6, view.x + view.w / 2, view.y + view.h / 2, true); }
+      else if (e.key === '0') { e.preventDefault(); select('all'); }
+    });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
+
+    // ---- size changes (rotation, window resize) keep the centre and zoom ----
+    let lastW = svg.clientWidth;
+    new ResizeObserver(() => {
+      if (!svg.clientWidth || svg.clientWidth === lastW) return;
+      lastW = svg.clientWidth;
+      apply(continent === 'all' && !svg.classList.contains('wm-zoomed') ? home() : clamp(fit(view)));
+      relayout();
+    }).observe(svg);
+
+    // ---- start ----
+    // The server-rendered markers were laid out for a desktop-width map; redo them only if this map's scale differs.
+    apply(home());
+    if (Math.abs(unitsPerPx() / Number(svg.dataset.u0) - 1) > 0.04) relayout();
+    if (location.hash && root.closest('[data-map-page]')) select(location.hash.slice(1), true);
+  });
+</script>

@@ -1,0 +1,20 @@
+[
+  { "slug": "europe", "name": "Europe", "description": "Historic capitals, alpine resorts and Mediterranean coasts.",
+    "intro": "Europe packs many countries, climates and time zones into a small area, from Atlantic harbours and alpine valleys to Mediterranean beaches and northern capitals. Winter days are short in the north and summer evenings are long, so the same view can look very different from one season to the next.",
+    "bounds": [[-25, 34], [45, 71]] },
+  { "slug": "asia", "name": "Asia", "description": "Megacities, temples, tropical islands and the Himalaya.",
+    "intro": "Asia is the largest continent and stretches from the eastern Mediterranean to the Pacific. Its views range from some of the biggest cities in the world to volcanoes, rivers and islands. Clocks in Tokyo and Jerusalem are six or seven hours apart, so it is often day at one end of the continent and night at the other.",
+    "bounds": [[34, -11], [150, 55]] },
+  { "slug": "north-america", "name": "North America", "description": "Big-city skylines, national parks and two ocean coasts.",
+    "intro": "North America runs from the Arctic to the Caribbean. City squares, boardwalks, harbours and ski towns here are spread over several time zones, so when it is already evening on the Atlantic coast it can still be mid-afternoon on the Pacific side.",
+    "bounds": [[-170, 7], [-50, 72]] },
+  { "slug": "south-america", "name": "South America", "description": "The Andes, the Amazon and Atlantic beaches.",
+    "intro": "South America stretches from the Caribbean coast to Tierra del Fuego, with the Andes down one side and Atlantic beaches down the other. South of the equator, the seasons are the opposite of those in Europe and North America.",
+    "bounds": [[-82, -56], [-34, 13]] },
+  { "slug": "africa", "name": "Africa", "description": "Savannas, deserts, coastlines and wildlife reserves.",
+    "intro": "Africa spans deserts, savanna and long coastlines on two oceans. At a waterhole, what you see depends on the time of day and the season: animals tend to come to drink more often in the dry months, and early morning and late afternoon are usually better than the midday heat.",
+    "bounds": [[-18, -35], [52, 37]] },
+  { "slug": "oceania", "name": "Oceania", "description": "Harbour cities, reefs, islands and southern alps.",
+    "intro": "Oceania covers Australia, New Zealand and the islands of the South Pacific. Its days start many hours before those in Europe and the Americas, and its summer runs from December to February.",
+    "bounds": [[110, -48], [180, -9]] }
+]

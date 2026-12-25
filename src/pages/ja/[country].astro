@@ -1,0 +1,12 @@
+---
+import LocaleCountry from '../../components/i18n/LocaleCountry.astro';
+import { localeCountries } from '../../i18n/routes';
+import { countryUrl } from '../../lib/data';
+import type { Country } from '../../lib/data';
+
+export function getStaticPaths() {
+  return localeCountries('ja').map((country) => ({ params: { country: countryUrl(country).replaceAll('/', '') }, props: { country } }));
+}
+const { country } = Astro.props as { country: Country };
+---
+<LocaleCountry loc="ja" country={country} />

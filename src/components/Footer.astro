@@ -1,0 +1,65 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../config';
+import { countriesWithCameras, countryIndexable, camerasInCountry, countryUrl, continentsWithPages, continentUrl } from '../lib/data';
+import { LOCALES, LOCALE_CODES } from '../i18n/locales';
+import type { LocaleCode } from '../i18n/locales';
+interface Props { lang?: 'en' | LocaleCode }
+const { lang = 'en' } = Astro.props;
+const L = lang === 'en' ? null : LOCALES[lang];
+// Crawlable language switcher: every language home page, in its own language.
+const langLinks = [{ href: '/', name: 'English', hreflang: 'en', key: 'en' }, ...LOCALE_CODES.map((k) => ({ href: `/${k}/`, name: LOCALES[k].name, hreflang: LOCALES[k].hreflang, key: k }))];
+const year = new Date().getFullYear();
+// The countries with the most cameras, verified ones only.
+const listedCountries = countriesWithCameras().filter((c) => countryIndexable(c.code)).sort((a, b) => camerasInCountry(b.code).length - camerasInCountry(a.code).length).slice(0, 8);
+const cols = [
+  { title: 'Explore', links: [
+    { href: '/cameras/', label: 'All cameras' }, { href: '/countries/', label: 'Countries' }, { href: '/cities/', label: 'Cities' }, { href: '/live-cams/', label: 'live webcams by type' },
+    { href: '/world-map/', label: 'World map' }, { href: '/daylight-now/', label: 'Where it is daytime now' }, { href: '/statistics/', label: 'Directory statistics' }, { href: '/guides/', label: 'Viewing guides' }, { href: '/search/', label: 'Search' } ] },
+  { title: 'GlobeLiveCams', links: [
+    { href: '/about/', label: 'About us' }, { href: '/contact/', label: 'Contact us' }, { href: '/faq/', label: 'FAQ' }, { href: '/sitemap/', label: 'Sitemap' } ] },
+  { title: 'Legal', links: [
+    { href: '/privacy-policy/', label: 'Privacy Policy' }, { href: '/terms/', label: 'Terms and Conditions' },
+    { href: '/copyright-removal/', label: 'Copyright and Removal Policy' } ] },
+];
+// Translated pages: translated labels for the main sections; policy pages are English and say so with hreflang.
+const shownCols = L ? [
+  { title: 'GlobeLiveCams', links: [
+    { href: `/${lang}/`, label: L.nav.home }, { href: '/cameras/', label: L.nav.cameras }, { href: '/countries/', label: L.nav.countries },
+    { href: '/cities/', label: L.nav.cities }, { href: '/world-map/', label: L.nav.map }, { href: '/about/', label: L.nav.about } ] },
+  { title: `English`, links: cols[1].links.concat(cols[2].links) },
+] : cols;
+---
+<footer class="mt-auto bg-navy-950 text-white/75">
+  <div class={`container-x grid gap-10 py-14 ${L ? 'md:grid-cols-[1.4fr_repeat(2,1fr)]' : 'md:grid-cols-[1.4fr_repeat(3,1fr)]'}`}>
+    <div>
+      <a href={L ? `/${lang}/` : '/'} class="inline-block py-1 no-underline" aria-label="GlobeLiveCams"><Logo dark /></a>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed">{L ? L.footerAbout : `${SITE.tagline} GlobeLiveCams is an independent directory that links to and embeds publicly available streams. We do not own, record or rebroadcast the cameras we list.`}</p>
+      <nav aria-label={L?.languages ?? 'Languages'} class="mt-4 text-sm">
+        <p class="mb-1 font-semibold text-white">{L?.languages ?? 'Languages'}</p>
+        <ul class="flex flex-wrap gap-x-3">{langLinks.map((l) => <li><a href={l.href} hreflang={l.hreflang} lang={l.hreflang} aria-current={l.key === lang ? 'true' : undefined} class="inline-block py-1 text-white/80 no-underline hover:text-white hover:underline aria-[current]:text-white aria-[current]:underline">{l.name}</a></li>)}</ul>
+      </nav>
+      {!L && listedCountries.length > 0 && (
+        <p class="mt-4 text-sm">Cameras in: {listedCountries.map((c, i) => <>{i > 0 && ', '}<a href={countryUrl(c)} class="text-white/90 no-underline hover:underline">{c.name}</a></>)}</p>
+      )}
+      {SITE.social.length > 0 && (
+        <ul class="mt-4 flex gap-3 text-sm">{SITE.social.map((s) => <li><a href={s.url} rel="me noopener" class="text-white/90">{s.name}</a></li>)}</ul>
+      )}
+    </div>
+    {shownCols.map((col) => (
+      <nav aria-label={col.title}>
+        <p class="mb-3 text-sm font-semibold tracking-tight text-white">{col.title}</p>
+        <ul class="space-y-0.5 text-sm">
+          {col.links.map((l) => <li><a href={l.href} hreflang={L && !l.href.startsWith(`/${lang}/`) ? 'en' : undefined} class="inline-block py-1 text-white/70 no-underline hover:text-white">{l.label}</a></li>)}
+        </ul>
+      </nav>
+    ))}
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-x flex flex-col gap-2 py-5 text-xs text-white/55 sm:flex-row sm:justify-between">
+      <p>© {year} {SITE.name}. Camera streams belong to their respective owners. Flag images: <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener nofollow">Twemoji</a>, CC-BY 4.0.</p>
+      <p><button type="button" data-consent-open class="cursor-pointer text-white/60 underline hover:text-white">{L?.consent.settings ?? 'Cookie settings'}</button></p>
+      {!L && <p>Continents: {continentsWithPages().map((c, i) => <>{i > 0 && ' · '}<a href={continentUrl(c.slug)} class="text-white/60 no-underline hover:text-white hover:underline">{c.name}</a></>)}</p>}
+    </div>
+  </div>
+</footer>

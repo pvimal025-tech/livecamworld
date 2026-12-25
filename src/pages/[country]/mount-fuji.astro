@@ -1,0 +1,132 @@
+---
+/**
+ * Mount Fuji hub: one page that brings together every Japanese camera whose own data says Mount Fuji is in view,
+ * grouped by prefecture and town. It is a cross-location browsing page for the mountain; each camera keeps its own
+ * canonical page, and the town pages stay the place for "live webcams in <town>".
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CameraCard from '../../components/CameraCard.astro';
+import FAQ from '../../components/FAQ.astro';
+import type { Camera, Country } from '../../lib/data';
+import {
+  countryByCode, countryUrl, cityBySlug, cityUrl, fujiViewCameras, isFujiDistantView, fujiHubUrl, listingStatusSummary,
+  continentBySlug, continentHasPage, continentUrl, stateHubFor, stateUrl, lastUpdated, formatDate,
+} from '../../lib/data';
+import { collectionLd, cameraItems, countryLd } from '../../lib/seo';
+import { Clock, CloudSun, MapPin } from '@lucide/astro';
+
+export function getStaticPaths() {
+  const japan = countryByCode('JP');
+  return japan && fujiViewCameras().length ? [{ params: { country: japan.slug }, props: { country: japan } }] : [];
+}
+const { country } = Astro.props as { country: Country };
+const all = fujiViewCameras();
+const main = all.filter((c) => !isFujiDistantView(c));
+const distant = all.filter(isFujiDistantView);
+const path = fujiHubUrl();
+
+// Group the main views by prefecture, then town, both by number of cameras (largest first).
+const cityOf = (c: Camera) => cityBySlug(c.countryCode, c.citySlug);
+const byCount = <T,>(m: Map<T, Camera[]>) => [...m].sort((a, b) => b[1].length - a[1].length);
+const prefectures = new Map<string, Map<string, Camera[]>>();
+for (const c of main) {
+  const city = cityOf(c);
+  const pref = city?.region ?? 'Other places';
+  if (!prefectures.has(pref)) prefectures.set(pref, new Map());
+  const towns = prefectures.get(pref)!;
+  towns.set(c.citySlug ?? '', [...(towns.get(c.citySlug ?? '') ?? []), c]);
+}
+const groups = [...prefectures].map(([pref, towns]) => ({ pref, towns: byCount(towns), n: [...towns.values()].flat().length })).sort((a, b) => b.n - a.n);
+// The order shown on the page, which the ItemList must follow.
+const shown = [...groups.flatMap((g) => g.towns.flatMap(([, cams]) => cams)), ...distant];
+// Towns in the order shown: prefecture with most cameras first, then town with most cameras first.
+const townNames = [...new Set(groups.flatMap((g) => g.towns.map(([, cams]) => cityOf(cams[0])?.name)).filter(Boolean))] as string[];
+const updated = lastUpdated(all);
+const continent = continentBySlug(country.continent);
+const crumbs = [
+  { name: 'Countries', href: '/countries/' },
+  ...(continent && continentHasPage(continent.slug) ? [{ name: continent.name, href: continentUrl(continent.slug) }] : []),
+  { name: country.name, href: countryUrl(country) },
+  { name: 'Mount Fuji', href: path },
+];
+const listNames = (a: string[]) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const title = 'Mount Fuji Live Webcams from Lakes & Towns';
+const description = [
+  `${all.length} Mount Fuji webcams from ${listNames(townNames.slice(0, 4))}, with each stream's source and whether it was live at our last check.`,
+  `${all.length} Mount Fuji webcams from ${listNames(townNames.slice(0, 3))}, with each stream's source and whether it was live at our last check.`,
+  `${all.length} Mount Fuji webcams from lakes, towns and viewpoints in Japan, with each stream's source and its status at our last check.`,
+].find((d) => d.length <= 155)!;
+const faq = [
+  { q: 'Where can I watch Mount Fuji live?', a: `This page lists ${all.length} public webcams that show Mount Fuji, from ${listNames(townNames.slice(0, 6))}${townNames.length > 6 ? ' and more' : ''}. Each one plays the owner's YouTube stream on its camera page.` },
+  { q: 'Why can I not see Mount Fuji on the webcam?', a: 'Cloud and haze often hide the mountain, and at night most cameras show little or nothing. If one camera shows cloud, try a camera in another prefecture or town on this page, or come back at a different local time.' },
+  { q: 'Are the Mount Fuji webcams free?', a: 'Yes. They are public YouTube live streams, free to watch with no account. GlobeLiveCams credits each stream to its owner and does not host the video.' },
+];
+const ld = collectionLd({
+  path, name: 'Mount Fuji live webcams', description,
+  about: { '@type': 'Mountain', name: 'Mount Fuji', containedInPlace: countryLd(country) },
+  items: cameraItems(shown),
+});
+---
+<BaseLayout title={title} description={description} jsonLd={ld}>
+  <section class="bg-navy-900 text-white">
+    <div class="container-x py-12 sm:py-16">
+      <Breadcrumbs dark items={crumbs} />
+      <h1 class="mt-6 text-3xl font-extrabold text-white sm:text-5xl">Mount Fuji Live Webcams</h1>
+      <p class="mt-3 max-w-2xl text-lg text-white/75">{all.length} public webcams in {country.name} with Mount Fuji in view: {main.length} pointed at the mountain from {townNames.length} towns and lakeside viewpoints, and {distant.length} farther away where it appears only on clear days.</p>
+      <p class="mt-5 inline-flex items-center gap-2 text-sm text-white/80"><Clock size={16} aria-hidden="true" /> Local time in Japan: <strong class="text-white" data-localtime="Asia/Tokyo">Asia/Tokyo</strong></p>
+    </div>
+  </section>
+  <div class="container-x py-10">
+    <p class="mb-3 text-sm text-slate-600"><strong>Stream availability:</strong> {listingStatusSummary(all)}</p>
+    <p class="mb-8 text-sm text-slate-600">Jump to: {groups.map((g, i) => <>{i > 0 && ' · '}<a href={`#${g.pref.toLowerCase().replace(/[^a-z]+/g, '-')}`}>{g.pref}</a></>)}{distant.length > 0 && <> · <a href="#distant">Distant views</a></>}</p>
+
+    {groups.map((g) => {
+      const hub = stateHubFor(country.code, g.pref);
+      return (
+        <section class="mb-12" id={g.pref.toLowerCase().replace(/[^a-z]+/g, '-')} aria-labelledby={`h-${g.pref.toLowerCase().replace(/[^a-z]+/g, '-')}`}>
+          <h2 id={`h-${g.pref.toLowerCase().replace(/[^a-z]+/g, '-')}`} class="section-title mb-2">Mount Fuji from {g.pref}</h2>
+          <p class="mb-6 text-sm text-slate-600">{g.n} camera{g.n === 1 ? '' : 's'}{hub && <>. All cameras in the prefecture: <a href={stateUrl(hub)}>{hub.name} live webcams</a></>}</p>
+          {g.towns.map(([slug, cams]) => {
+            const city = cityOf(cams[0]);
+            return (
+              <div class="mb-8">
+                <h3 class="mb-4 flex items-center gap-2 text-lg font-bold"><MapPin size={18} aria-hidden="true" class="text-brand-600" />{city ? <a href={cityUrl(city)} class="no-underline">{city.name}</a> : 'Other'} <span class="text-sm font-normal text-slate-500">{cams.length} camera{cams.length === 1 ? '' : 's'}</span></h3>
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{cams.map((c, i) => <CameraCard camera={c} eager={i < 2 && g === groups[0]} />)}</div>
+              </div>
+            );
+          })}
+        </section>
+      );
+    })}
+
+    {distant.length > 0 && (
+      <section class="mb-12" id="distant" aria-labelledby="h-distant">
+        <h2 id="h-distant" class="section-title mb-2">Distant views: Mount Fuji on clear days</h2>
+        <p class="mb-6 text-sm text-slate-600">These cameras show another main view; their owners say Mount Fuji can appear on the horizon in clear weather.</p>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{distant.map((c) => <CameraCard camera={c} />)}</div>
+      </section>
+    )}
+
+    <section class="prose-lcw mt-4 max-w-3xl" aria-labelledby="tips-h">
+      <h2 id="tips-h" class="flex items-center gap-2"><CloudSun size={22} aria-hidden="true" class="text-brand-600" /> Seeing the mountain</h2>
+      <p>Mount Fuji is often hidden by cloud or haze, so a working stream can still show a blank sky. The cameras here look at the mountain from different prefectures and towns; when one view is clouded over, another may be clearer. Daylight in Japan makes the mountain easiest to see; check the local time above before you start.</p>
+      <p>Each card shows whether the stream was live at our last check{updated && <>, most recently on {formatDate(updated)}</>}. Open a camera to see its owner, location and the time of that check. More about timing in our guide <a href="/guides/best-time-to-watch-webcams/">the best local times to watch live webcams</a>.</p>
+      <p>More in {country.name}: <a href={countryUrl(country)}>all {country.name} live webcams</a>{townNames.length > 0 && <>, or the town pages above</>}.</p>
+    </section>
+
+    <section class="mt-12" aria-labelledby="fujifaq-h">
+      <h2 id="fujifaq-h" class="section-title mb-6">Mount Fuji webcam FAQ</h2>
+      <FAQ items={faq} schema />
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-localtime]').forEach((el) => {
+    try {
+      const fmt = new Intl.DateTimeFormat(undefined, { timeZone: el.dataset.localtime, hour: '2-digit', minute: '2-digit', weekday: 'long' });
+      const tick = () => (el.textContent = fmt.format(new Date()));
+      tick(); setInterval(tick, 30000);
+    } catch {}
+  });
+</script>

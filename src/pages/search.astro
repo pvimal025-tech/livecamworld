@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SearchBox from '../components/SearchBox.astro';
+import { categoriesWithCameras, categoryUrl, citiesWithCameras, camerasInCity, cityUrl } from '../lib/data';
+const cities = citiesWithCameras().sort((a, b) => camerasInCity(b.countryCode, b.slug).length - camerasInCity(a.countryCode, a.slug).length).slice(0, 6);
+const browse = [...cities.map((c) => ({ name: c.name, href: cityUrl(c) })), ...categoriesWithCameras().slice(0, 5).map((c) => ({ name: c.title, href: categoryUrl(c) }))];
+---
+<BaseLayout title="Search Live Cameras" description="Search GlobeLiveCams for live webcams by country, city, camera name or type of view." noindex>
+  <section class="border-b border-slate-200 bg-navy-50/60"><div class="container-x py-10">
+    <Breadcrumbs items={[{ name: 'Search', href: '/search/' }]} />
+    <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl" data-search-heading>Search</h1>
+    <div class="mt-5 max-w-2xl"><SearchBox id="page-search" /></div>
+  </div></section>
+  <div class="container-x py-10">
+    <p class="text-sm text-slate-600" role="status" aria-live="polite" data-results-status>Type a country, city, camera name or category.</p>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-results></ul>
+    <div hidden data-noresults class="card mt-6 p-8">
+      <h2 class="text-xl font-bold">No matches found</h2>
+      <p class="mt-2 text-slate-600">We could not find anything for that search. Check the spelling, try a broader place name, or browse instead:</p>
+      <div class="mt-4 flex flex-wrap gap-2"><a href="/cameras/" class="btn-primary py-2.5">All cameras</a><a href="/countries/" class="btn-light py-2.5">Countries</a><a href="/world-map/" class="btn-light py-2.5">World map</a></div>
+      <p class="mt-4 text-sm text-slate-600">Know a public live stream we should list? <a href="/contact/">Suggest a camera</a>.</p>
+    </div>
+    <section class="mt-12">
+      <h2 class="mb-3 text-lg font-bold">Places to start</h2>
+      <ul class="flex flex-wrap gap-2">
+        {browse.map((b) => <li><a class="btn-light py-2" href={b.href}>{b.name}</a></li>)}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  import { loadIndex, searchIndex } from '../scripts/search';
+  const q = new URLSearchParams(location.search).get('q')?.trim() ?? '';
+  const status = document.querySelector('[data-results-status]')!;
+  const results = document.querySelector('[data-results]')!;
+  const none = document.querySelector<HTMLElement>('[data-noresults]')!;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  if (q) {
+    (document.getElementById('page-search') as HTMLInputElement).value = q;
+    document.querySelector('[data-search-heading]')!.textContent = `Results for “${q}”`;
+    document.title = `Search: ${q} | GlobeLiveCams`;
+    loadIndex().then((idx) => {
+      const found = searchIndex(idx, q, 60);
+      const linked = found.filter((e) => e.u);
+      status.textContent = linked.length ? `${linked.length} result${linked.length === 1 ? '' : 's'}` : '';
+      results.innerHTML = found.map((e) => e.u
+        ? `<li><a href="${esc(e.u)}" class="card card-hover block p-4 no-underline"><span class="text-xs font-semibold uppercase tracking-wider text-brand-600">${esc(e.t)}</span><span class="mt-1 block font-semibold text-navy-900">${esc(e.n)}</span><span class="block text-sm text-slate-600">${esc(e.s)}</span></a></li>`
+        : `<li class="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200"><span class="text-xs font-semibold uppercase tracking-wider text-slate-500">${esc(e.t)}</span><span class="mt-1 block font-semibold text-slate-700">${esc(e.n)}</span><span class="block text-sm text-slate-500">No cameras listed yet. <a href="/contact/">Suggest one</a></span></li>`).join('');
+      none.hidden = found.length > 0;
+    });
+  }
+</script>

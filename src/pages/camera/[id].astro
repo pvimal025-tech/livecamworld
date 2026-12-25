@@ -1,0 +1,366 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { viewingAdvice } from '../../lib/viewing';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import YouTubePlayer from '../../components/YouTubePlayer.astro';
+import StatusBadges from '../../components/StatusBadges.astro';
+import CameraCard from '../../components/CameraCard.astro';
+import PlayerActions from '../../components/PlayerActions.astro';
+import FAQ from '../../components/FAQ.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import CategoryIcon from '../../components/CategoryIcon.astro';
+import { SITE } from '../../config';
+import type { Camera } from '../../lib/data';
+import {
+  cameras, countryByCode, cityBySlug, categoryBySlug, continentBySlug, relatedCameras, camerasInCountry,
+  countryUrl, cityUrl, isVerified, isPageIndexable, isVideoIndexable, isFujiView, fujiHubUrl, thumbnailFor, hasVerifiedLocation, canEmbed,
+  cameraHeading, contentDate, categoryUrl, countryInSentence, shownStatus, camerasInCategory, cameraTimeZone, nearbyCameras, cameraUrl, formatDate, inSentence,
+} from '../../lib/data';
+import { countrySilhouette } from '../../lib/geo';
+import { cameraAdEligible } from '../../lib/ads';
+import { cameraTitle, cityLd, countryLd, websiteRef } from '../../lib/seo';
+import { ShieldCheck, ShieldAlert, ExternalLink, MapPin, Clock, Eye, Globe } from '@lucide/astro';
+
+export function getStaticPaths() {
+  return cameras.map((camera) => ({ params: { id: camera.id }, props: { camera } }));
+}
+const { camera } = Astro.props as { camera: Camera };
+const country = countryByCode(camera.countryCode);
+const city = cityBySlug(camera.countryCode, camera.citySlug);
+const category = categoryBySlug(camera.category);
+const continent = country ? continentBySlug(country.continent) : undefined;
+const verified = isVerified(camera);
+const indexable = isPageIndexable(camera);
+const place = [city?.name, country?.name].filter(Boolean).join(', ');
+const url = new URL(`/camera/${camera.id}/`, SITE.url).href;
+const related = relatedCameras(camera, 4);
+// Really nearby cameras when there are any, otherwise others in the same country.
+const near = nearbyCameras(camera).map((x) => x.camera).filter((c) => !related.includes(c)).slice(0, 4);
+const sameCountry = near.length ? near : camerasInCountry(camera.countryCode).filter((c) => c.id !== camera.id && !related.includes(c)).slice(0, 4);
+const isOffline = camera.availabilityStatus === 'offline';
+// Live cameras to offer when this one is offline: nearest first, then related ones.
+// The same list is offered when the owner allows playback only on YouTube, so visitors can keep watching here.
+const noEmbed = !canEmbed(camera);
+const alternatives = isOffline || noEmbed ? [...new Set([...nearbyCameras(camera).map((x) => x.camera), ...relatedCameras(camera, 12)])].filter((c) => c.id !== camera.id && c.availabilityStatus === 'live' && canEmbed(c)).slice(0, 3) : [];
+const fujiView = isFujiView(camera);
+// Pin the city only once the camera's location is confirmed.
+const shape = country ? countrySilhouette(country.isoNumeric, 220, city && camera.locationVerified ? { lon: city.longitude, lat: city.latitude } : undefined) : null;
+
+const crumbs = [
+  ...(country ? [{ name: country.name, href: countryUrl(country) }] : []),
+  ...(city ? [{ name: city.name, href: cityUrl(city) }] : []),
+  { name: camera.name, href: `/camera/${camera.id}/` },
+];
+
+const title = cameraTitle(camera, city, country);
+const heading = cameraHeading(camera);
+const isLive = camera.availabilityStatus === 'live' && !!camera.lastChecked;
+const located = hasVerifiedLocation(camera);
+const advice = viewingAdvice[camera.category];
+const label = heading.replace(/Live Webcam/g, 'live webcam');
+const where = city && !camera.name.toLowerCase().includes(city.name.toLowerCase()) ? ', ' + city.name : '';
+const snippetStart = label + where;
+const see = camera.whatYouCanSee.map((s) => inSentence(s.replace(/[.!?]$/, '')));
+// For the snippet: skip items that only repeat the camera's own name, and put the city after "in".
+const seeNew = see.filter((s) => !camera.name.toLowerCase().includes(s.toLowerCase().replace(/^(the|a|an) /, '')));
+const watchWhat = label + (where ? ` in ${city!.name}` : '');
+const descriptionOptions = !verified ? [
+  snippetStart + '. Public stream by ' + camera.sourceName + '; exact location unconfirmed. Free, no sign-up.',
+  label + ': source credited; exact location unconfirmed. Check availability. Free, no sign-up.'
+] : [
+  // What the camera actually shows, in plain words, is more useful in a search snippet than a category phrase.
+  ...(seeNew[0] && !isOffline && seeNew[1] ? [`Watch the ${watchWhat} free: ${seeNew[0]} and ${seeNew[1]}. Stream by ${camera.sourceName}, no sign-up.`] : []),
+  ...(seeNew[0] && !isOffline ? [`Watch the ${watchWhat} free: ${seeNew[0]}. Stream by ${camera.sourceName}, no sign-up.`, `Watch the ${watchWhat} free: ${seeNew[0]}. No sign-up.`] : []),
+  ...(isOffline ? [snippetStart + ': offline at the last check. View the credited source and alternatives. Free, no sign-up.'] : []),
+  'Explore ' + snippetStart + ' free. Check ' + advice.benefit + ' when available. No sign-up.',
+  snippetStart + ': free public webcam. ' + camera.sourceName + ' stream; check availability. No sign-up.',
+  label + ': free, no sign-up. See source and availability.'
+];
+const description = descriptionOptions.find((d) => d.length <= 155) ?? descriptionOptions[descriptionOptions.length - 1];
+
+// The title is optimized for snippets; the visible H1 identifies the full place.
+const h1 = heading + (place && !camera.name.toLowerCase().includes(place.toLowerCase()) ? ' – ' + place : '');
+
+// Geo meta only for a confirmed camera position.
+const geo = located && country ? { lat: camera.latitude!, lon: camera.longitude!, placename: place, region: country.code } : undefined;
+
+// VideoObject only when the stream is verified, embeddable, live at the last check and has the fields Google requires:
+// the same rule as the video sitemap (isVideoIndexable). An offline stream is often private or deleted on YouTube
+// (three were on 2026-12-24), so describing it as a playable video would be wrong; the page itself stays indexable.
+const videoLd = isVideoIndexable(camera) ? {
+  '@type': 'VideoObject', '@id': `${url}#video`, name: heading, description: camera.description,
+  thumbnailUrl: [thumbnailFor(camera)], uploadDate: camera.uploadDate,
+  // No contentUrl: Google wants the video file there, and only YouTube has it.
+  embedUrl: `https://www.youtube.com/embed/${camera.youtubeVideoId}`, creditText: camera.sourceName,
+  ...(located ? {
+    contentLocation: {
+      '@type': 'Place', name: place || camera.name,
+      address: { '@type': 'PostalAddress', ...(city ? { addressLocality: city.name } : {}), addressCountry: camera.countryCode },
+      geo: { '@type': 'GeoCoordinates', latitude: camera.latitude, longitude: camera.longitude },
+      ...(city ? { containedInPlace: cityLd(city) } : country ? { containedInPlace: countryLd(country) } : {}),
+    },
+  } : {}),
+  ...(shownStatus(camera) === 'live' && camera.liveStartDate ? {
+    publication: { '@type': 'BroadcastEvent', isLiveBroadcast: true, startDate: camera.liveStartDate },
+  } : {}),
+} : null;
+const pageLd = {
+  '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description,
+  inLanguage: SITE.locale, isPartOf: websiteRef,
+  dateModified: contentDate(camera),
+  ...(camera.lastChecked ? { lastReviewed: camera.lastChecked } : {}),
+  ...(located && city ? { about: cityLd(city) } : located && country ? { about: countryLd(country) } : {}),
+  citation: camera.sourceUrl,
+  ...(videoLd ? { mainEntity: videoLd } : {}),
+};
+
+// Only facts we actually have.
+const timeZone = cameraTimeZone(camera);
+// Sunrise and sunset, calculated in the browser (no request): the camera's verified position, otherwise its city centre.
+const sunAt = !timeZone ? null : located ? { lat: camera.latitude!, lon: camera.longitude! } : city ? { lat: city.latitude, lon: city.longitude } : null;
+const details = [
+  place && { k: located ? 'Location' : 'Listed location', v: place },
+  timeZone && { k: 'Local time', v: timeZone.replaceAll('_', ' '), clock: timeZone },
+  sunAt && { k: 'Daylight', v: '', sun: sunAt },
+  // Source, check date and status are already shown beside the player, in the summary and in the status badge.
+].filter(Boolean) as { k: string; v: string; clock?: string; sun?: { lat: number; lon: number } }[];
+
+const viewSummary = see.slice(0, 2).join('; ');
+const answer = [
+  `The ${heading} is a free public webcam listing for a YouTube stream by ${camera.sourceName}${located && place ? ` in ${place}` : place ? `, listed under ${place}` : ''}.`,
+  viewSummary && (verified ? `It shows ${viewSummary}.` : `The listing describes views of ${viewSummary}.`),
+  !verified && `The exact camera position has not been independently confirmed; treat the listed view and location as provisional.`,
+  isLive ? `The stream was live when we last checked it on ${formatDate(camera.lastChecked)}, and is free to watch with no account.` : isOffline ? `The stream was offline when we last checked it on ${formatDate(camera.lastChecked)}.` : '',
+  noEmbed && 'Its owner allows it to play only on YouTube, so use the Watch on YouTube button.',
+].filter(Boolean).join(' ');
+const categoryPeers = category ? camerasInCategory(category.slug).length : 0;
+// Ads only on indexable, playable camera pages with enough of our own text (YouTube API policy III.G.1.d).
+const adEligible = cameraAdEligible(camera);
+
+const faq = [
+  { q: `Is the ${camera.name} camera live right now?`, a: camera.availabilityStatus === 'live' && camera.lastChecked
+      ? `It is a live stream and was broadcasting when we last checked it on ${formatDate(camera.lastChecked)}. Owners can pause a stream at any time, so ${noEmbed ? 'open it on YouTube' : 'press play'} to see the current picture.`
+      : camera.availabilityStatus === 'offline'
+      ? `It was offline when we last checked it on ${formatDate(camera.lastChecked)}. Press play to see whether it has come back.`
+      : `We have not confirmed its availability yet. Press play to load the player and see the stream's current state directly from YouTube.` },
+  { q: 'Who runs this camera?', a: `The stream is published on YouTube by ${camera.sourceName}. GlobeLiveCams embeds it with YouTube's standard player and does not host the video.` },
+  { q: 'Is the ' + camera.name + ' webcam free?', a: 'Yes. The public stream is free to watch when available, without a GlobeLiveCams account or app. The video comes from the credited publisher through YouTube. If embedding is not allowed, use the source link.' },
+  { q: 'Can I watch this webcam on my phone?', a: 'Yes. Open this page in a mobile browser and press play if needed. Playback quality depends on your connection, device and the stream settings. No GlobeLiveCams app is required.' },
+  ...(verified ? [{ q: 'When is the best time to watch ' + camera.name + '?', a: advice.time + ' Check the local time on this page and the source for availability.' }] : []),
+  { q: 'Why is the picture frozen or not loading?', a: 'The owner may have paused the camera, changed the stream link, or be having network trouble. Weather, darkness and maintenance also affect what you see. Try again later, or let us know through the contact page so we can re-check it.' },
+  { q: 'Can I report a problem or ask for removal?', a: 'Yes. Use the contact page to report a broken stream or wrong details. Stream owners can ask for removal under our Copyright and Removal Policy and we act on genuine requests promptly.' },
+];
+---
+<BaseLayout title={title} description={description} geo={geo} noindex={!indexable} ads={adEligible} ogType={verified && canEmbed(camera) ? "video.other" : "website"} image={thumbnailFor(camera)} imageAlt={`${heading}${place ? `, ${place}` : ''}`} jsonLd={pageLd}>
+  <section class="bg-navy-50/60" data-camera-page={camera.id} data-country={camera.countryCode} data-city={camera.citySlug ?? ''} data-category={camera.category} data-status={camera.availabilityStatus}>
+    <div class="container-x pt-6 pb-10">
+      <Breadcrumbs items={crumbs} />
+      <div class="mt-5 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h1 class="text-2xl font-extrabold sm:text-4xl">{h1}</h1>
+          <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-600">
+            {place && <span class="inline-flex items-center gap-1.5">{country?.flag} {place}</span>}
+            {category && <a href={categoryUrl(category)} class="inline-flex items-center gap-1.5 text-slate-600 no-underline hover:text-brand-600"><CategoryIcon slug={category.slug} size={16} class="text-brand-600" /> {category.name}</a>}
+          </p>
+        </div>
+        <StatusBadges camera={camera} />
+      </div>
+
+      <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div class="min-w-0">
+          <YouTubePlayer camera={camera} />
+          <PlayerActions camera={camera} url={url} />
+          <p class="mt-4 text-base font-medium leading-relaxed text-navy-900">{answer}</p>
+          {isOffline && (
+            <p class="mt-3 rounded-2xl bg-slate-100 p-4 text-sm text-slate-700 ring-1 ring-slate-200" data-list="offline_alternatives">This stream was offline when we last checked it on {formatDate(camera.lastChecked)}. It may come back, so press play to try it.{alternatives.length > 0 && <> Live at our last check: {alternatives.map((c, i) => <>{i > 0 && ', '}<a href={cameraUrl(c)}>{c.name}</a></>)}.</>}</p>
+          )}
+          {noEmbed && !isOffline && alternatives.length > 0 && (
+            <p class="mt-3 rounded-2xl bg-slate-100 p-4 text-sm text-slate-700 ring-1 ring-slate-200" data-list="embeddable_alternatives">Nearby cameras that play on this page: {alternatives.map((c, i) => <>{i > 0 && ', '}<a href={cameraUrl(c)}>{c.name}</a></>)}.</p>
+          )}
+          <p class="mt-3 flex flex-wrap items-center gap-x-2 text-sm text-slate-600">
+            Source: <a href={camera.sourceUrl} target="_blank" rel="noopener" data-source-link class="inline-flex items-center gap-1 font-medium">{camera.sourceName} <ExternalLink size={13} aria-hidden="true" /></a>
+            <span aria-hidden="true">·</span> {noEmbed ? 'Plays on YouTube only, at the owner\'s choice.' : 'Embedded with YouTube\'s player.'} GlobeLiveCams does not host or record this video.
+          </p>
+        </div>
+
+        <aside class="space-y-4">
+          <div class="card p-5">
+            <h2 class="flex items-center gap-2 text-base font-bold">{verified ? <ShieldCheck size={18} class="text-ok" aria-hidden="true" /> : <ShieldAlert size={18} class="text-warn" aria-hidden="true" />} Camera details</h2>
+            {details.length > 0 && (
+              <dl class="mt-3 space-y-2 text-sm">
+                {details.map((d) => d.sun ? (
+                  // Hidden until the browser has calculated it, so it never shows as an empty row.
+                  <div class="flex justify-between gap-3" hidden data-sun={`${d.sun.lat},${d.sun.lon}`} data-tz={timeZone}><dt class="text-slate-500">{d.k}</dt><dd class="text-right font-medium tabular-nums" data-sun-value></dd></div>
+                ) : <div class="flex justify-between gap-3"><dt class="text-slate-500">{d.k}</dt><dd class="text-right font-medium">{d.clock ? <span data-clock={d.clock} class="tabular-nums" title={`Time zone: ${d.v}`}>{d.v}</span> : d.v}</dd></div>)}
+              </dl>
+            )}
+            {(city || (category && categoryPeers > 1)) && (
+              <ul class="mt-4 space-y-0.5 border-t border-slate-200 pt-3 text-sm">
+                {city && <li><a href={cityUrl(city)} class="inline-block py-1 font-semibold no-underline hover:underline">All {city.name} live webcams →</a></li>}
+                {category && categoryPeers > 1 && <li><a href={categoryUrl(category)} class="inline-block py-1 font-semibold no-underline hover:underline">More {category.title.toLowerCase()} →</a></li>}
+              </ul>
+            )}
+            {!verified && <p class="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">Exact camera position not yet verified. <a href="/about/#verification">How we verify</a></p>}
+            {SITE.contactEmail && (
+              <p class="mt-3 border-t border-slate-200 pt-3 text-xs text-slate-500">Stream not working or details wrong? <a href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent(`[GlobeLiveCams] Problem with ${camera.name}`)}&body=${encodeURIComponent(`Camera page: ${url}\nWhat is wrong:\n`)}`} data-report-camera>Report a problem</a></p>
+            )}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="container-x">
+    <div class="grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <article class="prose-lcw max-w-none">
+        <h2 class="!mt-0">About this camera</h2>
+        <p>{camera.description}</p>
+        {!verified && <p>Source information: <a href={camera.sourceUrl} target="_blank" rel="noopener">{camera.sourceName} on YouTube</a>. {camera.lastChecked && <>Stream status last checked on <time datetime={camera.lastChecked}>{formatDate(camera.lastChecked)}</time>. </>}The local information below refers to the listed city or country, not a confirmed camera coordinate. <a href="/about/#verification">Read our verification method</a>.</p>}
+
+        {camera.whatYouCanSee.length > 0 && (
+          <>
+            <h2 class="flex items-center gap-2"><Eye size={22} aria-hidden="true" class="text-brand-600" /> What can you see on this webcam?</h2>
+            <ul>{camera.whatYouCanSee.map((w) => <li>{w}</li>)}</ul>
+          </>
+        )}
+
+        {verified && (
+          <>
+            <h2>Best time to watch and what to look for</h2>
+            <p>{advice.time} {timeZone && <>Check the local clock ({timeZone.replaceAll('_', ' ')}).</>}</p>
+            <p>{advice.tip}</p>
+            <p>See <a href="/guides/best-time-to-watch-webcams/">the best local times to watch live webcams</a>{camera.category === 'city-views' && <> and our <a href="/guides/city-webcam-travel-guide/">guide to city street and skyline webcams</a></>}{fujiView && <>, compare this view with <a href={fujiHubUrl()}>other Mount Fuji live webcams</a></>}, or read our <a href="/guides/using-public-webcams/">guide to interpreting public webcams</a>.</p>
+          </>
+        )}
+        {located && (
+          <>
+            <h2 class="flex items-center gap-2"><MapPin size={22} aria-hidden="true" class="text-brand-600" /> Location</h2>
+            <p>This camera is at approximately {camera.latitude!.toFixed(4)}, {camera.longitude!.toFixed(4)}{place ? `, in ${place}` : ''}{continent ? ` (${continent.name})` : ''}. <a href={`https://www.openstreetmap.org/?mlat=${camera.latitude}&mlon=${camera.longitude}#map=15/${camera.latitude}/${camera.longitude}`} target="_blank" rel="noopener">View on OpenStreetMap</a>.</p>
+          </>
+        )}
+
+        {(city || country) && (
+          <>
+            <h2 class="flex items-center gap-2"><Globe size={22} aria-hidden="true" class="text-brand-600" /> About {city ? city.name : country!.name}</h2>
+            {city && <p>{city.description}</p>}
+            {country?.intro && <p>{country.intro}</p>}
+            {city?.timeZone && <p class="flex items-center gap-2 text-sm text-slate-500"><Clock size={15} aria-hidden="true" /> Local time in {city.name}: <span data-localtime={city.timeZone}>{city.timeZone.replaceAll('_', ' ')}</span></p>}
+          </>
+        )}
+      </article>
+
+      <aside class="space-y-4">
+        {country && shape && (
+          <a href={countryUrl(country)} class="card card-hover block overflow-hidden no-underline">
+            <div class="flex h-44 items-center justify-center bg-navy-900">
+              <svg viewBox="0 0 220 220" class="h-full" aria-hidden="true">
+                <path d={shape.d} fill="#173766" stroke="#5b98ff" stroke-width="1.2" />
+                {shape.pin && <><circle cx={shape.pin[0]} cy={shape.pin[1]} r="12" fill="#2f7bff" opacity=".3" /><circle cx={shape.pin[0]} cy={shape.pin[1]} r="5" fill="#fff" stroke="#2f7bff" stroke-width="2.5" /></>}
+              </svg>
+            </div>
+            <div class="p-4">
+              <p class="font-bold text-navy-900">{country.flag} {country.name}</p>
+              {(country.capital || country.languages || country.timeZone) && (
+                <dl class="mt-2 space-y-1 text-sm text-slate-600">
+                  {country.capital && <div><dt class="inline text-slate-500">Capital: </dt><dd class="inline">{country.capital}</dd></div>}
+                  {country.languages && <div><dt class="inline text-slate-500">Languages: </dt><dd class="inline">{country.languages}</dd></div>}
+                  {country.timeZone && <div><dt class="inline text-slate-500">Time: </dt><dd class="inline">{country.timeZone}</dd></div>}
+                </dl>
+              )}
+              <p class="mt-3 text-sm font-semibold text-brand-600">All cameras in {country.name} →</p>
+            </div>
+          </a>
+        )}
+        <!-- Desktop only, below the country card and well away from the player. -->
+        <AdSlot position="cameraSidebar" eligible={adEligible} format="rectangle" only="desktop" class="my-0" />
+      </aside>
+    </div>
+
+    <!-- After the camera information, never beside or over the player. -->
+    <AdSlot position="cameraBelowPlayer" eligible={adEligible} class="mt-0 mb-10" />
+
+    {related.length > 0 && (
+      <section class="pb-12" aria-labelledby="rel-h">
+        <h2 id="rel-h" class="section-title mb-6">Related cameras</h2>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{related.map((c) => <CameraCard camera={c} />)}</div>
+      </section>
+    )}
+    {country && sameCountry.length > 0 && (
+      <section class="pb-12" aria-labelledby="same-h">
+        <h2 id="same-h" class="section-title mb-6">{near.length ? 'Nearby cameras' : `More cameras in ${country.name}`}</h2>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{sameCountry.map((c) => <CameraCard camera={c} />)}</div>
+      </section>
+    )}
+    {related.length === 0 && sameCountry.length === 0 && (
+      <section class="pb-12">
+        <div class="card flex flex-col items-start gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-slate-700">More cameras are being verified. In the meantime, keep exploring the world.</p>
+          <div class="flex gap-2"><a href="/cameras/" class="btn-primary py-2.5">Explore cameras</a><a href="/world-map/" class="btn-light py-2.5">World map</a></div>
+        </div>
+      </section>
+    )}
+
+    <section class="pb-16" aria-labelledby="cfaq-h">
+      <h2 id="cfaq-h" class="section-title mb-6">Frequently asked questions</h2>
+      <FAQ items={faq} schema={indexable} />
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  // Today's sunrise and sunset at the camera, from the standard sunrise equation (accurate to a minute or two).
+  // Calculated here in the browser: no request, no third-party data.
+  document.querySelectorAll<HTMLElement>('[data-sun]').forEach((row) => {
+    try {
+      const [lat, lon] = row.dataset.sun!.split(',').map(Number);
+      const tz = row.dataset.tz!;
+      const rad = Math.PI / 180;
+      // The camera's local date, and roughly its local noon in UTC.
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+      const noon = Date.UTC(+p.year, +p.month - 1, +p.day, 12) - (lon / 15) * 3600e3;
+      const n = Math.round(noon / 864e5 + 2440587.5 - 2451545);
+      const J = n - lon / 360;
+      const M = (357.5291 + 0.98560028 * J) % 360;
+      const C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+      const L = (M + C + 282.9372) % 360;
+      const transit = 2451545 + J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+      const dec = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
+      const cosW = (Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec));
+      const out = row.querySelector<HTMLElement>('[data-sun-value]')!;
+      if (cosW > 1) out.textContent = 'Polar night (no sunrise today)';
+      else if (cosW < -1) out.textContent = 'Midnight sun (no sunset today)';
+      else {
+        const w = Math.acos(cosW) / rad / 360;
+        const t = (jd: number) => new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(new Date((jd - 2440587.5) * 864e5));
+        out.textContent = `Sunrise ${t(transit - w)} · Sunset ${t(transit + w)}`;
+      }
+      out.title = 'Today, local time at the camera (calculated)';
+      row.hidden = false;
+    } catch { /* leave the row hidden */ }
+  });
+
+  // Live clock in the camera's time zone: weekday and 12-hour time with AM/PM, e.g. "Wed 5:27 AM".
+  document.querySelectorAll<HTMLElement>('[data-clock]').forEach((el) => {
+    try {
+      const fmt = new Intl.DateTimeFormat('en-US', { timeZone: el.dataset.clock, weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
+      let last = '';
+      const tick = () => {
+        const p = Object.fromEntries(fmt.formatToParts(new Date()).map((x) => [x.type, x.value]));
+        const key = `${p.weekday} ${p.hour}:${p.minute} ${p.dayPeriod}`;
+        if (key === last) return; // only touch the page when the minute changes
+        last = key;
+        // The colon blinks once a second (CSS), so the clock visibly runs without showing seconds.
+        el.innerHTML = `${p.weekday} ${p.hour}<span class="clock-colon">:</span>${p.minute} ${p.dayPeriod}`;
+        el.setAttribute('aria-label', key);
+      };
+      tick(); setInterval(tick, 1000);
+    } catch { /* keep the time zone name shown in the HTML */ }
+  });
+  document.querySelectorAll<HTMLElement>('[data-localtime]').forEach((el) => {
+    try {
+      const fmt = new Intl.DateTimeFormat(undefined, { timeZone: el.dataset.localtime, hour: '2-digit', minute: '2-digit', weekday: 'short' });
+      const tick = () => (el.textContent = fmt.format(new Date()));
+      tick(); setInterval(tick, 30000);
+    } catch { /* keep the time zone name shown in the HTML */ }
+  });
+</script>

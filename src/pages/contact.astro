@@ -1,0 +1,31 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+const subjects = [
+  { s: 'Camera suggestion', b: 'Stream link (YouTube URL):\nLocation (city, country):\nWho runs it (if known):\n' },
+  { s: 'List my own camera', b: 'YouTube channel or live stream link:\nCamera location (address or coordinates):\nWhat the camera shows:\nYour role:\nIs embedding switched on for the stream (yes/no):\n' },
+  { s: 'Broken or wrong camera listing', b: 'Camera page link:\nWhat is wrong:\n' },
+  { s: 'Removal request from a stream owner', b: 'Camera page link:\nYour name and role:\nProof you own or represent the stream (for example the channel URL):\n' },
+  { s: 'General question', b: '' },
+];
+const mail = (s: string, b: string) => `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(`[GlobeLiveCams] ${s}`)}&body=${encodeURIComponent(b)}`;
+---
+<PageLayout title="Contact GlobeLiveCams" heading="Contact us" lede="Suggest a camera, report a problem or ask a question. We read every message." description="Contact GlobeLiveCams to suggest a live webcam, report a broken stream, or request removal of a listing.">
+  {SITE.contactEmail ? (
+    <>
+      <p>Email us at <a href={`mailto:${SITE.contactEmail}`}><strong>{SITE.contactEmail}</strong></a>. To help us reply quickly, start from one of these ready-made messages:</p>
+      <div class="not-prose my-6 grid gap-3 sm:grid-cols-2">
+        {subjects.map((x) => <a href={mail(x.s, x.b)} class="card card-hover block p-4 font-semibold text-navy-900 no-underline">{x.s} →</a>)}
+      </div>
+    </>
+  ) : (
+    <p>Our contact address is being set up. Please check back soon.</p>
+  )}
+  <h2>Suggesting a camera</h2>
+  <p>Please include the YouTube link, where you believe the camera is, and who runs it if you know. We check every suggestion before listing it and only list streams whose owners make them publicly available.</p>
+  <h2 id="operators">For camera operators</h2>
+  <p>Do you run a public webcam for a town, hotel, resort, port, attraction or nature reserve? Suggest it for the directory. We need a public YouTube live stream with embedding switched on, the exact location, and confirmation that you run it or may share it.</p>
+  <p>Your camera gets its own page that names you as the operator and links to your channel, and it appears on its country, city and type pages. The video keeps playing from your channel in YouTube's player, and you can ask us to change or remove the listing at any time.</p>
+  <h2>Stream owners</h2>
+  <p>If you own a stream we list and want it changed or removed, see our <a href="/copyright-removal/">Copyright and Removal Policy</a>. We act on genuine requests promptly.</p>
+</PageLayout>

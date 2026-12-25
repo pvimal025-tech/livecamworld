@@ -1,0 +1,129 @@
+---
+/**
+ * State, prefecture, province or region page: /{country}/{kind}/{slug}/, e.g. /usa-live-cams/state/florida/.
+ * Built only for hubs that pass the stateHubs() rule (enough verified cameras in enough cities), so there are no thin
+ * state pages. Every sentence below is built from that state's own cameras, cities and data, plus one hand-written
+ * introduction (src/data/state-intros.json).
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CameraCard from '../../../components/CameraCard.astro';
+import CityCard from '../../../components/CityCard.astro';
+import FAQ from '../../../components/FAQ.astro';
+import type { StateHub } from '../../../lib/data';
+import {
+  stateHubs, stateUrl, countryUrl, cityUrl, cameraUrl, camerasInCity, categoryBySlug, categoryUrl, continentBySlug,
+  continentHasPage, continentUrl, mixedByCountry, cities as allCities, isVerified, verifiedCount, lastUpdated, formatDate, shownStatus,
+} from '../../../lib/data';
+import { collectionLd, cameraItems, countryLd, abs } from '../../../lib/seo';
+import intros from '../../../data/state-intros.json';
+
+export function getStaticPaths() {
+  return stateHubs().map((hub) => ({ params: { country: hub.country.slug, kind: hub.kind, region: hub.slug }, props: { hub } }));
+}
+const { hub } = Astro.props as { hub: StateHub };
+const { country, name, kind, cities: hubCities, cameras: list } = hub;
+const path = stateUrl(hub);
+const verified = verifiedCount(list);
+const intro = (intros as Record<string, string>)[`${country.code}|${hub.slug}`];
+const plural = (n: number, w: string, p = `${w}s`) => `${n} ${n === 1 ? w : p}`;
+const join = (a: string[]) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+const Kind = kind[0].toUpperCase() + kind.slice(1);
+// When a city has the same name (Hiroshima, Nagano, New York), say which one this page is about.
+const label = allCities.some((c) => c.countryCode === country.code && c.name === name) ? `${name} ${Kind}` : name;
+
+// Cameras shown: up to 48, mixed across the state's cities so one city does not fill the grid.
+const shown = list.length > 48 ? mixedByCountry(list.filter(isVerified), (c) => c.citySlug ?? '').slice(0, 48) : list;
+const byCity = hubCities.map((c) => ({ c, cams: camerasInCity(country.code, c.slug) }));
+const topCity = byCity[0];
+const cats = [...new Set(list.map((c) => c.category))]
+  .map((s) => ({ cat: categoryBySlug(s)!, n: list.filter((c) => c.category === s).length }))
+  .filter((x) => x.cat).sort((a, b) => b.n - a.n);
+const operators = [...new Set(list.map((c) => c.sourceName))];
+const zones = [...new Set(hubCities.map((c) => c.timeZone))];
+const liveNow = list.filter((c) => shownStatus(c) === 'live').length;
+const updated = lastUpdated(list);
+const newest = list[0];
+const continent = continentBySlug(country.continent);
+
+const title = [`${label} Live Webcams: Free Webcams in ${country.name}`, `${label} Live Webcams, ${country.name}`, `${label} Live Webcams`]
+  .find((t) => `${t} | GlobeLiveCams`.length <= 60) ?? `${label} Live Webcams, ${country.name}`;
+const description = [
+  `Watch ${plural(list.length, 'free live webcam')} in ${label}, ${country.name}, from ${join(hubCities.slice(0, 3).map((c) => c.name))}. Every stream is credited to its owner.`,
+  `Watch ${plural(list.length, 'free live webcam')} in ${label}, ${country.name}, from ${plural(hubCities.length, 'city', 'cities')} and towns. Streams credited to their owners.`,
+].find((d) => d.length <= 155)!;
+const crumbs = [
+  { name: 'Countries', href: '/countries/' },
+  ...(continent && continentHasPage(continent.slug) ? [{ name: continent.name, href: continentUrl(continent.slug) }] : []),
+  { name: country.name, href: countryUrl(country) },
+  { name, href: path },
+];
+const area = { '@type': 'AdministrativeArea', '@id': `${abs(path)}#place`, name, url: abs(path), containedInPlace: countryLd(country) };
+const ld = collectionLd({ path, name: `${name} live cameras`, description, about: area, items: cameraItems(shown) });
+const faq = [
+  { q: `How many live webcams are there in ${name}?`, a: `GlobeLiveCams lists ${plural(list.length, 'live camera')} in ${name}, ${verified} of them verified, in ${join(hubCities.map((c) => c.name))}.` },
+  { q: `Which ${name} webcam should I watch first?`, a: `${topCity.c.name} has the most cameras in ${name} (${topCity.cams.length}). The newest addition is ${newest.name}${newest.citySlug ? `, in ${hubCities.find((c) => c.slug === newest.citySlug)?.name ?? topCity.c.name}` : ''}.` },
+  { q: `What time is it in ${name}?`, a: zones.length === 1 ? `The cameras in ${name} are in the ${zones[0].replaceAll('_', ' ')} time zone. Each camera page shows the current local time, so you know whether to expect daylight.` : `The cameras in ${name} span ${zones.length} time zones (${zones.map((z) => z.replaceAll('_', ' ')).join(', ')}). Each camera page shows its own local time.` },
+  { q: `Who runs the ${name} cameras?`, a: `They are public streams from ${plural(operators.length, 'operator')}${operators.length <= 6 ? `: ${join(operators)}` : `, including ${join(operators.slice(0, 5))}`}. GlobeLiveCams does not own or record them; each page links to the owner's source.` },
+];
+---
+<BaseLayout title={title} description={description} jsonLd={ld}>
+  <section class="bg-navy-900 text-white">
+    <div class="container-x py-12 sm:py-16">
+      <Breadcrumbs dark items={crumbs} />
+      <h1 class="mt-6 text-3xl font-extrabold text-white sm:text-5xl">{label} Live Webcams</h1>
+      <p class="mt-3 max-w-3xl text-lg text-white/75">{intro ?? `${Kind} of ${country.name}.`}</p>
+      <p class="mt-5 flex flex-wrap gap-2 text-sm">
+        <span class="chip bg-white/10 px-3 py-1.5 text-white ring-1 ring-white/20">{list.length} listed</span>
+        <span class="chip bg-white/10 px-3 py-1.5 text-white ring-1 ring-white/20">{verified} verified</span>
+        <span class="chip bg-white/10 px-3 py-1.5 text-white ring-1 ring-white/20">{plural(hubCities.length, 'city', 'cities')} and towns</span>
+      </p>
+    </div>
+  </section>
+
+  <div class="container-x py-10">
+    <p class="mb-8 max-w-3xl text-lg font-medium text-navy-900">
+      GlobeLiveCams lists {plural(list.length, 'live webcam')} in {name}, {country.name}, spread over {plural(hubCities.length, 'city', 'cities')} and towns: {byCity.map((x, i) => <>{i > 0 && (i === byCity.length - 1 ? ' and ' : ', ')}<a href={cityUrl(x.c)}>{x.c.name}</a> ({x.cams.length})</>)}.
+      {liveNow > 0 && <> At the latest checks, {liveNow === list.length ? 'all of them were' : `${liveNow} of them were`} live.</>}
+    </p>
+
+    <h2 class="section-title mb-6">Cameras in {name}</h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{shown.map((c, i) => <CameraCard camera={c} eager={i < 4} />)}</div>
+    {shown.length < list.length && <p class="mt-6 text-slate-600">These are {shown.length} of the {list.length} cameras in {name}. The rest are on the city pages below.</p>}
+
+    <section class="mt-14" aria-labelledby="sc-h">
+      <h2 id="sc-h" class="section-title mb-6">Cities and towns in {name}</h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{hubCities.slice(0, 9).map((c) => <CityCard city={c} />)}</div>
+      <div class="prose-lcw mt-8 max-w-none">
+        <ul>
+          {byCity.map((x) => (
+            <li><a href={cityUrl(x.c)}>{x.c.name}</a>: {plural(x.cams.length, 'camera')}, including {join(x.cams.slice(0, 3).map((c) => c.name))}.</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="mt-12 grid gap-10 lg:grid-cols-[2fr_1fr]" aria-labelledby="sw-h">
+      <div class="prose-lcw max-w-none">
+        <h2 id="sw-h" class="!mt-0">What you can watch in {name}</h2>
+        <p>The {name} cameras on GlobeLiveCams fall into these types: {join(cats.map((x) => `${x.cat.name.toLowerCase()} (${x.n})`))}. Each type has its own worldwide page: {cats.map((x, i) => <>{i > 0 && ', '}<a href={categoryUrl(x.cat)}>{x.cat.title.toLowerCase()}</a></>)}.</p>
+        <p>The streams come from {plural(operators.length, 'different operator')}, from local businesses and resorts to broadcasters and tourism offices. We only list public live streams whose owners allow them to be embedded, and each camera page names its source and links to it.</p>
+        <h3>Local time</h3>
+        <p>{zones.length === 1 ? `Every camera listed in ${name} uses the ${zones[0].replaceAll('_', ' ')} time zone.` : `The cameras listed in ${name} use ${zones.length} time zones: ${zones.map((z) => z.replaceAll('_', ' ')).join(', ')}.`} Outdoor cameras show darkness at night, so check the local time on each camera page before you watch.</p>
+        <p>See all of <a href={countryUrl(country)}>{country.name}'s live webcams</a>, or pick another {kind} on the country page.</p>
+      </div>
+      <dl class="card h-fit space-y-3 p-5 text-sm">
+        <div><dt class="text-slate-500">{Kind}</dt><dd class="font-medium text-navy-900">{name}</dd></div>
+        <div><dt class="text-slate-500">Country</dt><dd class="font-medium text-navy-900"><a href={countryUrl(country)}>{country.flag} {country.name}</a></dd></div>
+        <div><dt class="text-slate-500">Cameras</dt><dd class="font-medium text-navy-900">{list.length} ({verified} verified)</dd></div>
+        <div><dt class="text-slate-500">Newest camera</dt><dd class="font-medium text-navy-900"><a href={cameraUrl(newest)}>{newest.name}</a></dd></div>
+        {updated && <div><dt class="text-slate-500">Last checked</dt><dd class="font-medium text-navy-900">{formatDate(updated)}</dd></div>}
+      </dl>
+    </section>
+
+    <section class="mt-14 pb-6" aria-labelledby="sf-h">
+      <h2 id="sf-h" class="section-title mb-6">{name} webcam FAQ</h2>
+      <FAQ items={faq} />
+    </section>
+  </div>
+</BaseLayout>

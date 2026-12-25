@@ -1,0 +1,3534 @@
+[
+  {
+    "slug": "new-york",
+    "name": "New York",
+    "countryCode": "US",
+    "latitude": 40.7128,
+    "longitude": -74.006,
+    "timeZone": "America/New_York",
+    "description": "New York City is the most populous city in the United States, made up of five boroughs around one of the world's largest natural harbours. Times Square, the Brooklyn Bridge and the Manhattan skyline are among its best-known sights.",
+    "region": "New York"
+  },
+  {
+    "slug": "london",
+    "name": "London",
+    "countryCode": "GB",
+    "latitude": 51.5072,
+    "longitude": -0.1276,
+    "timeZone": "Europe/London",
+    "description": "London is the capital of the United Kingdom and sits on the River Thames. Its riverside landmarks, including the Houses of Parliament and Tower Bridge, make it one of Europe's busiest cities for visitors."
+  },
+  {
+    "slug": "paris",
+    "name": "Paris",
+    "countryCode": "FR",
+    "latitude": 48.8566,
+    "longitude": 2.3522,
+    "timeZone": "Europe/Paris",
+    "description": "Paris is the capital of France, built along both banks of the Seine. The Eiffel Tower, completed in 1889, and the city's wide boulevards make it one of the most recognisable skylines in the world."
+  },
+  {
+    "slug": "tokyo",
+    "name": "Tokyo",
+    "countryCode": "JP",
+    "latitude": 35.6762,
+    "longitude": 139.6503,
+    "timeZone": "Asia/Tokyo",
+    "description": "Tokyo is the capital of Japan and the centre of the world's largest metropolitan area. It is known for busy pedestrian crossings, neon districts and, on clear days, views towards Mount Fuji.",
+    "region": "Tokyo"
+  },
+  {
+    "slug": "dubai",
+    "name": "Dubai",
+    "countryCode": "AE",
+    "latitude": 25.2048,
+    "longitude": 55.2708,
+    "timeZone": "Asia/Dubai",
+    "description": "Dubai is the most populous city in the United Arab Emirates, on the southern coast of the Persian Gulf. It is home to the Burj Khalifa, the world's tallest building at 828 metres."
+  },
+  {
+    "slug": "kyiv",
+    "name": "Kyiv",
+    "countryCode": "UA",
+    "latitude": 50.4501,
+    "longitude": 30.5234,
+    "timeZone": "Europe/Kyiv",
+    "description": "Kyiv is the capital and largest city of Ukraine, built on hills along the Dnipro River. Its landmarks include the golden domes of St Sophia's Cathedral and the Kyiv Pechersk Lavra, both on the UNESCO World Heritage List."
+  },
+  {
+    "slug": "mumbai",
+    "name": "Mumbai",
+    "countryCode": "IN",
+    "latitude": 19.076,
+    "longitude": 72.8777,
+    "timeZone": "Asia/Kolkata",
+    "description": "Mumbai is India's financial capital, on the country's west coast facing the Arabian Sea. The curved seafront of Marine Drive and the Gateway of India are among its best-known views."
+  },
+  {
+    "slug": "sydney",
+    "name": "Sydney",
+    "countryCode": "AU",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "timeZone": "Australia/Sydney",
+    "description": "Sydney is Australia's largest city, built around Port Jackson. The Sydney Opera House, a UNESCO World Heritage Site, and the Harbour Bridge frame one of the world's most famous harbours."
+  },
+  {
+    "slug": "berlin",
+    "name": "Berlin",
+    "countryCode": "DE",
+    "latitude": 52.52,
+    "longitude": 13.405,
+    "timeZone": "Europe/Berlin",
+    "description": "Berlin is the capital and largest city of Germany, on the River Spree. The Brandenburg Gate, the Reichstag dome and the remaining sections of the Berlin Wall reflect the city's history."
+  },
+  {
+    "slug": "toronto",
+    "name": "Toronto",
+    "countryCode": "CA",
+    "latitude": 43.6532,
+    "longitude": -79.3832,
+    "timeZone": "America/Toronto",
+    "description": "Toronto is Canada's largest city, on the north-western shore of Lake Ontario. The CN Tower, 553 metres tall, dominates a waterfront skyline that looks out over the lake and the Toronto Islands.",
+    "region": "Ontario"
+  },
+  {
+    "slug": "dublin",
+    "name": "Dublin",
+    "countryCode": "IE",
+    "latitude": 53.3498,
+    "longitude": -6.2603,
+    "timeZone": "Europe/Dublin",
+    "description": "Dublin is the capital and largest city of Ireland, on the River Liffey where it flows into Dublin Bay. Its Temple Bar quarter, with cobbled lanes, pubs and live music, is one of the busiest visitor areas in the city."
+  },
+  {
+    "slug": "new-orleans",
+    "name": "New Orleans",
+    "countryCode": "US",
+    "latitude": 29.9511,
+    "longitude": -90.0715,
+    "timeZone": "America/Chicago",
+    "description": "New Orleans is a port city in Louisiana on a bend of the Mississippi River. It is famous for jazz, Creole cooking and Mardi Gras, and its French Quarter, centred on Bourbon Street and Jackson Square, is one of the oldest neighbourhoods in the United States.",
+    "region": "Louisiana"
+  },
+  {
+    "slug": "los-angeles",
+    "name": "Los Angeles",
+    "countryCode": "US",
+    "latitude": 34.0522,
+    "longitude": -118.2437,
+    "timeZone": "America/Los_Angeles",
+    "description": "Los Angeles is the largest city in California and the second-largest in the United States, spread across a wide basin between the San Gabriel Mountains and the Pacific Ocean. Its downtown, Hollywood and long beaches are known around the world.",
+    "region": "California"
+  },
+  {
+    "slug": "las-vegas",
+    "name": "Las Vegas",
+    "countryCode": "US",
+    "latitude": 36.1699,
+    "longitude": -115.1398,
+    "timeZone": "America/Los_Angeles",
+    "description": "Las Vegas is the largest city in Nevada, in the Mojave Desert. Beyond the casino resorts of the Strip, its downtown is centred on Fremont Street, where a giant LED canopy, live music stages and historic casinos draw crowds every night.",
+    "region": "Nevada"
+  },
+  {
+    "slug": "niagara-falls",
+    "name": "Niagara Falls",
+    "countryCode": "CA",
+    "latitude": 43.0896,
+    "longitude": -79.0849,
+    "timeZone": "America/Toronto",
+    "description": "Niagara Falls, Ontario, faces the falls of the same name across the Niagara River from the United States. The Horseshoe Falls, the largest of the three, drop about 57 metres and carry most of the river's water, making them one of North America's most visited natural sights.",
+    "region": "Ontario"
+  },
+  {
+    "slug": "venice",
+    "name": "Venice",
+    "countryCode": "IT",
+    "latitude": 45.4408,
+    "longitude": 12.3155,
+    "timeZone": "Europe/Rome",
+    "description": "Venice is built on more than a hundred small islands in a lagoon at the top of the Adriatic Sea, linked by canals and bridges instead of roads. The Grand Canal, the Rialto Bridge and St Mark's Square make it one of the most visited cities in Europe.",
+    "region": "Veneto"
+  },
+  {
+    "slug": "madrid",
+    "name": "Madrid",
+    "countryCode": "ES",
+    "latitude": 40.4168,
+    "longitude": -3.7038,
+    "timeZone": "Europe/Madrid",
+    "description": "Madrid is the capital and largest city of Spain, on a high plateau in the centre of the country. Its skyline runs from the Royal Palace and grand boulevards of the old centre to the Cuatro Torres business district in the north.",
+    "region": "Community of Madrid"
+  },
+  {
+    "slug": "amsterdam",
+    "name": "Amsterdam",
+    "countryCode": "NL",
+    "latitude": 52.3676,
+    "longitude": 4.9041,
+    "timeZone": "Europe/Amsterdam",
+    "description": "Amsterdam is the capital of the Netherlands, known for its seventeenth-century canal ring, a UNESCO World Heritage Site. Dam Square, with the Royal Palace and the National Monument, sits at the historic heart of the city."
+  },
+  {
+    "slug": "lucerne",
+    "name": "Lucerne",
+    "countryCode": "CH",
+    "latitude": 47.0502,
+    "longitude": 8.3093,
+    "timeZone": "Europe/Zurich",
+    "description": "Lucerne sits where the River Reuss leaves Lake Lucerne, with Mount Pilatus and the Rigi rising beyond the water. Its covered wooden Chapel Bridge and well-preserved old town make it one of Switzerland's best-known destinations."
+  },
+  {
+    "slug": "warsaw",
+    "name": "Warsaw",
+    "countryCode": "PL",
+    "latitude": 52.2297,
+    "longitude": 21.0122,
+    "timeZone": "Europe/Warsaw",
+    "description": "Warsaw is the capital and largest city of Poland, on the River Vistula. Its rebuilt Old Town is a UNESCO World Heritage Site, while a fast-growing cluster of towers and the National Stadium shape the modern skyline."
+  },
+  {
+    "slug": "bangkok",
+    "name": "Bangkok",
+    "countryCode": "TH",
+    "latitude": 13.7563,
+    "longitude": 100.5018,
+    "timeZone": "Asia/Bangkok",
+    "description": "Bangkok is the capital of Thailand, spread along the Chao Phraya River. Ferries, long-tail boats and barges crowd the river past temples such as Wat Arun, while busy streets like Sukhumvit Road run through the modern city."
+  },
+  {
+    "slug": "singapore",
+    "name": "Singapore",
+    "countryCode": "SG",
+    "latitude": 1.2903,
+    "longitude": 103.852,
+    "timeZone": "Asia/Singapore",
+    "description": "Singapore is a city-state on an island at the southern tip of the Malay Peninsula. Its compact Central Business District of glass towers rises beside older shophouse streets such as Telok Ayer, close to Marina Bay."
+  },
+  {
+    "slug": "shanghai",
+    "name": "Shanghai",
+    "countryCode": "CN",
+    "latitude": 31.2304,
+    "longitude": 121.4737,
+    "timeZone": "Asia/Shanghai",
+    "description": "Shanghai is China's largest city, near the mouth of the Yangtze River. The Bund's historic waterfront on the west bank of the Huangpu River faces the towers of Lujiazui in Pudong, including the Oriental Pearl Tower and Shanghai Tower, while Suzhou Creek joins the Huangpu at the steel Waibaidu Bridge."
+  },
+  {
+    "slug": "hong-kong",
+    "name": "Hong Kong",
+    "countryCode": "CN",
+    "latitude": 22.3193,
+    "longitude": 114.1694,
+    "timeZone": "Asia/Hong_Kong",
+    "description": "Hong Kong is a special administrative region of China on the south coast, facing the South China Sea. Victoria Harbour separates the skyscrapers of Hong Kong Island from the Kowloon peninsula, with Victoria Peak rising behind Central and ferries crossing the water day and night."
+  },
+  {
+    "slug": "seoul",
+    "name": "Seoul",
+    "countryCode": "KR",
+    "latitude": 37.5665,
+    "longitude": 126.978,
+    "timeZone": "Asia/Seoul",
+    "description": "Seoul is the capital of South Korea, divided by the wide Han River. More than twenty bridges cross the river, among them Banpo Bridge, whose Moonlight Rainbow Fountain is one of the longest bridge fountains in the world."
+  },
+  {
+    "slug": "kintamani",
+    "name": "Kintamani",
+    "countryCode": "ID",
+    "latitude": -8.2464,
+    "longitude": 115.3299,
+    "timeZone": "Asia/Makassar",
+    "description": "Kintamani is a highland district in north-east Bali, around 1,300 metres above sea level on the rim of the Batur caldera. It looks out over Mount Batur, an active volcano, and Lake Batur, with Mount Agung on the horizon."
+  },
+  {
+    "slug": "mexico-city",
+    "name": "Mexico City",
+    "countryCode": "MX",
+    "latitude": 19.4326,
+    "longitude": -99.1332,
+    "timeZone": "America/Mexico_City",
+    "description": "Mexico City is the capital of Mexico, built on the site of the Aztec capital Tenochtitlan. Its main square, the Zócalo, is one of the largest city squares in the world, lined by the Metropolitan Cathedral and the National Palace."
+  },
+  {
+    "slug": "auckland",
+    "name": "Auckland",
+    "countryCode": "NZ",
+    "latitude": -36.8485,
+    "longitude": 174.7633,
+    "timeZone": "Pacific/Auckland",
+    "description": "Auckland is New Zealand's largest city, set between two harbours on a narrow isthmus. The Waitematā Harbour, the Auckland Harbour Bridge and the waterfront Viaduct Harbour are at the centre of city life."
+  },
+  {
+    "slug": "rio-de-janeiro",
+    "name": "Rio de Janeiro",
+    "countryCode": "BR",
+    "latitude": -22.9068,
+    "longitude": -43.1729,
+    "timeZone": "America/Sao_Paulo",
+    "description": "Rio de Janeiro is Brazil's second-largest city, between green mountains and the Atlantic Ocean. Copacabana beach curves for about four kilometres below Sugarloaf Mountain, and Christ the Redeemer looks down from Corcovado."
+  },
+  {
+    "slug": "melbourne",
+    "name": "Melbourne",
+    "countryCode": "AU",
+    "latitude": -37.8136,
+    "longitude": 144.9631,
+    "timeZone": "Australia/Melbourne",
+    "description": "Melbourne is the capital of Victoria and Australia's second-largest city, on Port Phillip Bay at the mouth of the Yarra River. Its grid of central streets, laneway cafés and the world's largest urban tram network give the city centre its busy, walkable character."
+  },
+  {
+    "slug": "sittard",
+    "name": "Sittard",
+    "countryCode": "NL",
+    "latitude": 50.9983,
+    "longitude": 5.8692,
+    "timeZone": "Europe/Amsterdam",
+    "description": "Sittard is a historic town in the south of the Dutch province of Limburg, close to the German border. Its old centre around the Markt, lined with half-timbered houses and the Sint-Petruskerk, is one of the oldest in the region."
+  },
+  {
+    "slug": "st-petersburg",
+    "name": "St. Petersburg",
+    "countryCode": "RU",
+    "latitude": 59.9343,
+    "longitude": 30.3351,
+    "timeZone": "Europe/Moscow",
+    "description": "St. Petersburg is Russia's second-largest city, founded by Peter the Great in 1703 on the delta of the Neva River at the Gulf of Finland. Its historic centre of canals, palaces and the grand Nevsky Prospekt is a UNESCO World Heritage Site."
+  },
+  {
+    "slug": "pretoria",
+    "name": "Pretoria",
+    "countryCode": "ZA",
+    "latitude": -25.7479,
+    "longitude": 28.2293,
+    "timeZone": "Africa/Johannesburg",
+    "description": "Pretoria is South Africa's administrative capital, in Gauteng province north of Johannesburg. Known as the Jacaranda City for the trees that turn its streets purple each spring, it sits on the Highveld at about 1,340 metres above sea level."
+  },
+  {
+    "slug": "koh-samui",
+    "name": "Koh Samui",
+    "countryCode": "TH",
+    "latitude": 9.5072,
+    "longitude": 99.9958,
+    "timeZone": "Asia/Bangkok",
+    "description": "Koh Samui is Thailand's second-largest island, in the Gulf of Thailand off Surat Thani province. Chaweng, on its east coast, is the island's longest and busiest beach and its main nightlife area."
+  },
+  {
+    "slug": "sabinillas",
+    "name": "Sabinillas",
+    "countryCode": "ES",
+    "latitude": 36.3673,
+    "longitude": -5.2278,
+    "timeZone": "Europe/Madrid",
+    "description": "San Luis de Sabinillas is a seaside town in the municipality of Manilva, on the western Costa del Sol in Málaga province. Its sandy beach and seafront promenade lie about 15 minutes by car from Estepona.",
+    "region": "Andalusia"
+  },
+  {
+    "slug": "palma",
+    "name": "Palma",
+    "countryCode": "ES",
+    "latitude": 39.5696,
+    "longitude": 2.6501,
+    "timeZone": "Europe/Madrid",
+    "description": "Palma is the capital of Mallorca and of the Balearic Islands. Its Gothic cathedral, La Seu, overlooks the Bay of Palma, and the hills behind the city are dotted with golf courses and old country estates.",
+    "region": "Balearic Islands"
+  },
+  {
+    "slug": "tamariu",
+    "name": "Tamariu",
+    "countryCode": "ES",
+    "latitude": 41.9204,
+    "longitude": 3.2069,
+    "timeZone": "Europe/Madrid",
+    "description": "Tamariu is a small seaside village in the municipality of Palafrugell, on the Costa Brava in Catalonia. It curves around a sheltered cove with a sandy beach, clear water and pine-covered headlands.",
+    "region": "Catalonia"
+  },
+  {
+    "slug": "philadelphia",
+    "name": "Philadelphia",
+    "countryCode": "US",
+    "latitude": 39.9527,
+    "longitude": -75.1635,
+    "timeZone": "America/New_York",
+    "description": "Philadelphia is the largest city in Pennsylvania. The Declaration of Independence and the US Constitution were adopted at Independence Hall, and the Benjamin Franklin Parkway runs from City Hall to the Philadelphia Museum of Art and its \"Rocky Steps\".",
+    "region": "Pennsylvania"
+  },
+  {
+    "slug": "fort-myers",
+    "name": "Fort Myers",
+    "countryCode": "US",
+    "latitude": 26.6406,
+    "longitude": -81.8723,
+    "timeZone": "America/New_York",
+    "description": "Fort Myers is a city in Lee County, south-west Florida, on the wide Caloosahatchee River near the Gulf of Mexico. Known as the City of Palms, it has a riverside downtown, the River District, with parks, an amphitheater and a marina.",
+    "region": "Florida"
+  },
+  {
+    "slug": "jerusalem",
+    "name": "Jerusalem",
+    "countryCode": "IL",
+    "latitude": 31.7788,
+    "longitude": 35.2258,
+    "timeZone": "Asia/Jerusalem",
+    "description": "Jerusalem is one of the oldest cities in the world and a holy city for Judaism, Christianity and Islam. Its walled Old City contains the Western Wall, the Church of the Holy Sepulchre and the Al-Aqsa Mosque compound."
+  },
+  {
+    "slug": "seaside-heights",
+    "name": "Seaside Heights",
+    "countryCode": "US",
+    "latitude": 39.9428,
+    "longitude": -74.0736,
+    "timeZone": "America/New_York",
+    "description": "Seaside Heights is a small beach town on the Barnegat Peninsula, a barrier island on the Jersey Shore in Ocean County, New Jersey. Its boardwalk is lined with amusement piers, arcades and food stands.",
+    "region": "New Jersey"
+  },
+  {
+    "slug": "gaylord",
+    "name": "Gaylord",
+    "countryCode": "US",
+    "latitude": 45.0275,
+    "longitude": -84.6748,
+    "timeZone": "America/Detroit",
+    "description": "Gaylord is a small city in Otsego County in northern Michigan. Snowy winters, ski and golf resorts and the elk herds of the nearby Pigeon River Country make it a year-round outdoor destination.",
+    "region": "Michigan"
+  },
+  {
+    "slug": "chicago",
+    "name": "Chicago",
+    "countryCode": "US",
+    "latitude": 41.8756,
+    "longitude": -87.6244,
+    "timeZone": "America/Chicago",
+    "description": "Chicago is the third-largest city in the United States, on the south-western shore of Lake Michigan in Illinois. It is famous for its architecture and skyline, and is served by two major airports, O'Hare and Midway.",
+    "region": "Illinois"
+  },
+  {
+    "slug": "madison",
+    "name": "Madison",
+    "countryCode": "US",
+    "latitude": 38.7359,
+    "longitude": -85.38,
+    "timeZone": "America/Indiana/Indianapolis",
+    "description": "Madison is a river town on the Ohio River in Jefferson County, southern Indiana. Its downtown is one of the largest historic districts on the US National Register, with 19th-century buildings along Main Street.",
+    "region": "Indiana"
+  },
+  {
+    "slug": "roswell",
+    "name": "Roswell",
+    "countryCode": "US",
+    "latitude": 33.3943,
+    "longitude": -104.523,
+    "timeZone": "America/Denver",
+    "description": "Roswell is a city in Chaves County, south-east New Mexico. It is best known for the 1947 Roswell incident, and UFO-themed museums and shops line its downtown Main Street.",
+    "region": "New Mexico"
+  },
+  {
+    "slug": "scottsville",
+    "name": "Scottsville",
+    "countryCode": "US",
+    "latitude": 36.7534,
+    "longitude": -86.1905,
+    "timeZone": "America/Chicago",
+    "description": "Scottsville is a small city and the seat of Allen County in south-central Kentucky, close to the Tennessee border. Its historic downtown is built around a town square.",
+    "region": "Kentucky"
+  },
+  {
+    "slug": "kansas-city",
+    "name": "Kansas City",
+    "countryCode": "US",
+    "latitude": 39.1001,
+    "longitude": -94.5781,
+    "timeZone": "America/Chicago",
+    "description": "Kansas City is the largest city in Missouri, on the Missouri River at the Kansas state line. It is known for barbecue, jazz and fountains, and for the National WWI Museum and Memorial on the hill above Union Station.",
+    "region": "Missouri"
+  },
+  {
+    "slug": "wildwood",
+    "name": "Wildwood",
+    "countryCode": "US",
+    "latitude": 38.9842,
+    "longitude": -74.8143,
+    "timeZone": "America/New_York",
+    "description": "Wildwood is a resort city on Five Mile Island, a barrier island near the southern tip of the Jersey Shore in Cape May County, New Jersey. Its wide, free beaches and long boardwalk with amusement piers draw summer crowds.",
+    "region": "New Jersey"
+  },
+  {
+    "slug": "saint-quay-portrieux",
+    "name": "Saint-Quay-Portrieux",
+    "countryCode": "FR",
+    "latitude": 48.6521,
+    "longitude": -2.8306,
+    "timeZone": "Europe/Paris",
+    "description": "Saint-Quay-Portrieux is a seaside resort on the Goëlo coast of Brittany, in Côtes-d'Armor. Its deep-water marina, Port d'Armor, is one of the main fishing and sailing ports of northern Brittany and can be entered at any tide."
+  },
+  {
+    "slug": "gourette",
+    "name": "Gourette",
+    "countryCode": "FR",
+    "latitude": 42.9438,
+    "longitude": -0.3291,
+    "timeZone": "Europe/Paris",
+    "description": "Gourette is a ski resort high in the Pyrenees, in the commune of Eaux-Bonnes in Pyrénées-Atlantiques. Its slopes rise below the Col d'Aubisque, a mountain pass famous from the Tour de France."
+  },
+  {
+    "slug": "brest",
+    "name": "Brest",
+    "countryCode": "FR",
+    "latitude": 48.3912,
+    "longitude": -4.4851,
+    "timeZone": "Europe/Paris",
+    "description": "Brest is a port city at the western tip of Brittany, in Finistère, on the natural harbour of the Rade de Brest. A major French naval base, it was rebuilt after the Second World War around Place de la Liberté, where the town hall stands."
+  },
+  {
+    "slug": "sapporo",
+    "name": "Sapporo",
+    "countryCode": "JP",
+    "latitude": 43.0619,
+    "longitude": 141.3543,
+    "timeZone": "Asia/Tokyo",
+    "description": "Sapporo is the capital and largest city of Hokkaido, Japan's northernmost main island. It hosted the 1972 Winter Olympics and is known for its snow festival in Odori Park, its beer and the Susukino nightlife district.",
+    "region": "Hokkaido"
+  },
+  {
+    "slug": "chitose",
+    "name": "Chitose",
+    "countryCode": "JP",
+    "latitude": 42.8209,
+    "longitude": 141.651,
+    "timeZone": "Asia/Tokyo",
+    "description": "Chitose is a city in Hokkaido, south-east of Sapporo. It is home to New Chitose Airport, the main air gateway to Hokkaido, and to Lake Shikotsu, a deep caldera lake in Shikotsu-Toya National Park.",
+    "region": "Hokkaido"
+  },
+  {
+    "slug": "hakodate",
+    "name": "Hakodate",
+    "countryCode": "JP",
+    "latitude": 41.7688,
+    "longitude": 140.729,
+    "timeZone": "Asia/Tokyo",
+    "description": "Hakodate is a port city at the southern tip of Hokkaido. It is famous for the night view from Mount Hakodate, its morning seafood market, its trams and the star-shaped Goryokaku fort.",
+    "region": "Hokkaido"
+  },
+  {
+    "slug": "otofuke",
+    "name": "Otofuke",
+    "countryCode": "JP",
+    "latitude": 42.9943,
+    "longitude": 143.1981,
+    "timeZone": "Asia/Tokyo",
+    "description": "Otofuke is a farming town in the Tokachi region of eastern Hokkaido, across the Tokachi River from the city of Obihiro. The Tokachigawa Onsen hot springs are within the town.",
+    "region": "Hokkaido"
+  },
+  {
+    "slug": "obihiro",
+    "name": "Obihiro",
+    "countryCode": "JP",
+    "latitude": 42.9238,
+    "longitude": 143.1966,
+    "timeZone": "Asia/Tokyo",
+    "description": "Obihiro is the main city of the Tokachi plain in eastern Hokkaido, one of Japan's great farming regions. It is known for butadon pork rice bowls, sweets made with local dairy and cold, clear winters.",
+    "region": "Hokkaido"
+  },
+  {
+    "slug": "shihoro",
+    "name": "Shihoro",
+    "countryCode": "JP",
+    "latitude": 43.1682,
+    "longitude": 143.2418,
+    "timeZone": "Asia/Tokyo",
+    "description": "Shihoro is a small farming town in the Tokachi region of Hokkaido, north of Obihiro. Potatoes, wheat and cattle are its mainstays, and snow covers its wide, flat fields through the winter.",
+    "region": "Hokkaido"
+  },
+  {
+    "slug": "sendai",
+    "name": "Sendai",
+    "countryCode": "JP",
+    "latitude": 38.2678,
+    "longitude": 140.8691,
+    "timeZone": "Asia/Tokyo",
+    "description": "Sendai is the capital of Miyagi Prefecture and the largest city in the Tohoku region. Founded by the lord Date Masamune around 1600, it is called the City of Trees for its zelkova-lined avenues.",
+    "region": "Miyagi"
+  },
+  {
+    "slug": "nikko",
+    "name": "Nikko",
+    "countryCode": "JP",
+    "latitude": 36.7198,
+    "longitude": 139.6981,
+    "timeZone": "Asia/Tokyo",
+    "description": "Nikko is a city in the mountains of Tochigi Prefecture, north of Tokyo. Its shrines and temples, including the Toshogu shrine, are a UNESCO World Heritage Site, and Lake Chuzenji and Kegon Falls lie above the town.",
+    "region": "Tochigi"
+  },
+  {
+    "slug": "katashina",
+    "name": "Katashina",
+    "countryCode": "JP",
+    "latitude": 36.7723,
+    "longitude": 139.2253,
+    "timeZone": "Asia/Tokyo",
+    "description": "Katashina is a mountain village in northern Gunma Prefecture. It is a gateway to the Oze marshlands and has several ski areas, with Mount Nikko-Shirane rising on its eastern edge.",
+    "region": "Gunma"
+  },
+  {
+    "slug": "minakami",
+    "name": "Minakami",
+    "countryCode": "JP",
+    "latitude": 36.6786,
+    "longitude": 138.9992,
+    "timeZone": "Asia/Tokyo",
+    "description": "Minakami is a mountain town in northern Gunma Prefecture, near the source of the Tone River. It is known for hot springs, rafting, heavy snowfall and Mount Tanigawa.",
+    "region": "Gunma"
+  },
+  {
+    "slug": "kusatsu",
+    "name": "Kusatsu",
+    "countryCode": "JP",
+    "latitude": 36.6207,
+    "longitude": 138.5961,
+    "timeZone": "Asia/Tokyo",
+    "description": "Kusatsu is a hot spring town in the highlands of Gunma Prefecture. Its steaming, strongly acidic water rises in the centre of town at the Yubatake, or hot water field, and has drawn bathers for centuries.",
+    "region": "Gunma"
+  },
+  {
+    "slug": "kamakura",
+    "name": "Kamakura",
+    "countryCode": "JP",
+    "latitude": 35.3193,
+    "longitude": 139.547,
+    "timeZone": "Asia/Tokyo",
+    "description": "Kamakura is a coastal city south of Tokyo in Kanagawa Prefecture. The seat of Japan's first shogunate from the late 12th century, it has many temples and shrines, the Great Buddha at Kotoku-in and beaches on Sagami Bay.",
+    "region": "Kanagawa"
+  },
+  {
+    "slug": "yokosuka",
+    "name": "Yokosuka",
+    "countryCode": "JP",
+    "latitude": 35.2815,
+    "longitude": 139.672,
+    "timeZone": "Asia/Tokyo",
+    "description": "Yokosuka is a port city on the Miura Peninsula in Kanagawa Prefecture, at the mouth of Tokyo Bay. It has a long naval history and is linked to Tokyo by the Keikyu and JR Yokosuka lines.",
+    "region": "Kanagawa"
+  },
+  {
+    "slug": "hakone",
+    "name": "Hakone",
+    "countryCode": "JP",
+    "latitude": 35.2324,
+    "longitude": 139.1069,
+    "timeZone": "Asia/Tokyo",
+    "description": "Hakone is a mountain resort town in Kanagawa Prefecture, within Fuji-Hakone-Izu National Park. Visitors come for its hot springs, the crater lake Ashinoko and, in clear weather, views of Mount Fuji.",
+    "region": "Kanagawa"
+  },
+  {
+    "slug": "fujikawaguchiko",
+    "name": "Fujikawaguchiko",
+    "countryCode": "JP",
+    "latitude": 35.5011,
+    "longitude": 138.7653,
+    "timeZone": "Asia/Tokyo",
+    "description": "Fujikawaguchiko is a resort town in Yamanashi Prefecture at the northern foot of Mount Fuji. Lake Kawaguchiko, one of the Fuji Five Lakes, is its centrepiece and a classic place to see the mountain reflected in water.",
+    "region": "Yamanashi"
+  },
+  {
+    "slug": "fujiyoshida",
+    "name": "Fujiyoshida",
+    "countryCode": "JP",
+    "latitude": 35.4875,
+    "longitude": 138.8078,
+    "timeZone": "Asia/Tokyo",
+    "description": "Fujiyoshida is a city in Yamanashi Prefecture on the northern slopes of Mount Fuji and the start of the Yoshida climbing trail. The Chureito Pagoda stands on the hillside above the town.",
+    "region": "Yamanashi"
+  },
+  {
+    "slug": "yamanakako",
+    "name": "Yamanakako",
+    "countryCode": "JP",
+    "latitude": 35.4187,
+    "longitude": 138.8768,
+    "timeZone": "Asia/Tokyo",
+    "description": "Yamanakako is a village in Yamanashi Prefecture beside Lake Yamanaka, the largest of the Fuji Five Lakes. Its highland setting close to Mount Fuji makes it popular for boating, cycling and winter views.",
+    "region": "Yamanashi"
+  },
+  {
+    "slug": "shimoda",
+    "name": "Shimoda",
+    "countryCode": "JP",
+    "latitude": 34.6795,
+    "longitude": 138.9453,
+    "timeZone": "Asia/Tokyo",
+    "description": "Shimoda is a port city near the southern tip of the Izu Peninsula in Shizuoka Prefecture. Commodore Perry's fleet called here in 1854, and today the city is known for its white-sand beaches and surfing.",
+    "region": "Shizuoka"
+  },
+  {
+    "slug": "nagano",
+    "name": "Nagano",
+    "countryCode": "JP",
+    "latitude": 36.6513,
+    "longitude": 138.181,
+    "timeZone": "Asia/Tokyo",
+    "description": "Nagano is the capital of Nagano Prefecture, in the mountains of central Japan. It grew up around the Zenko-ji temple and hosted the 1998 Winter Olympics.",
+    "region": "Nagano"
+  },
+  {
+    "slug": "matsumoto",
+    "name": "Matsumoto",
+    "countryCode": "JP",
+    "latitude": 36.238,
+    "longitude": 137.972,
+    "timeZone": "Asia/Tokyo",
+    "description": "Matsumoto is a city in Nagano Prefecture on the edge of the Northern Alps. It is known for its black-and-white castle, a National Treasure, and the city's territory stretches west to the alpine valley of Kamikochi.",
+    "region": "Nagano"
+  },
+  {
+    "slug": "kanazawa",
+    "name": "Kanazawa",
+    "countryCode": "JP",
+    "latitude": 36.5616,
+    "longitude": 136.6569,
+    "timeZone": "Asia/Tokyo",
+    "description": "Kanazawa is the capital of Ishikawa Prefecture on the Sea of Japan side of Honshu. The former castle town keeps samurai and geisha districts, gold-leaf crafts and the celebrated Kenroku-en garden.",
+    "region": "Ishikawa"
+  },
+  {
+    "slug": "nagoya",
+    "name": "Nagoya",
+    "countryCode": "JP",
+    "latitude": 35.1851,
+    "longitude": 136.8998,
+    "timeZone": "Asia/Tokyo",
+    "description": "Nagoya is the capital of Aichi Prefecture and the largest city in central Japan. It is a major industrial and railway centre on the Tokaido Shinkansen, with a castle topped by golden shachihoko ornaments.",
+    "region": "Aichi"
+  },
+  {
+    "slug": "kyoto",
+    "name": "Kyoto",
+    "countryCode": "JP",
+    "latitude": 35.0116,
+    "longitude": 135.7681,
+    "timeZone": "Asia/Tokyo",
+    "description": "Kyoto was the imperial capital of Japan for more than a thousand years, until 1868. Its temples, shrines, gardens and wooden townhouses include 17 sites in and around the city listed together by UNESCO.",
+    "region": "Kyoto"
+  },
+  {
+    "slug": "osaka",
+    "name": "Osaka",
+    "countryCode": "JP",
+    "latitude": 34.6938,
+    "longitude": 135.5015,
+    "timeZone": "Asia/Tokyo",
+    "description": "Osaka is the largest city in western Japan and a historic merchant centre on Osaka Bay. It is famous for street food, the neon signs of Dotonbori, Osaka Castle and a lively shopping scene.",
+    "region": "Osaka"
+  },
+  {
+    "slug": "kobe",
+    "name": "Kobe",
+    "countryCode": "JP",
+    "latitude": 34.6932,
+    "longitude": 135.1944,
+    "timeZone": "Asia/Tokyo",
+    "description": "Kobe is a port city in Hyogo Prefecture, set between the Rokko mountains and Osaka Bay. It is known for its harbour, its historic foreign residences, Kobe beef and the nearby Akashi Kaikyo Bridge.",
+    "region": "Hyogo"
+  },
+  {
+    "slug": "shirahama",
+    "name": "Shirahama",
+    "countryCode": "JP",
+    "latitude": 33.6782,
+    "longitude": 135.3481,
+    "timeZone": "Asia/Tokyo",
+    "description": "Shirahama is a seaside hot spring resort in Wakayama Prefecture, on the Pacific coast of the Kii Peninsula. It is known for the white sand of Shirarahama Beach and for its ancient onsen baths.",
+    "region": "Wakayama"
+  },
+  {
+    "slug": "yasugi",
+    "name": "Yasugi",
+    "countryCode": "JP",
+    "latitude": 35.4314,
+    "longitude": 133.2508,
+    "timeZone": "Asia/Tokyo",
+    "description": "Yasugi is a city in eastern Shimane Prefecture, on the shore of Lake Nakaumi. It has long been associated with steelmaking, and the Adachi Museum of Art with its Japanese gardens is its best-known attraction.",
+    "region": "Shimane"
+  },
+  {
+    "slug": "hiroshima",
+    "name": "Hiroshima",
+    "countryCode": "JP",
+    "latitude": 34.3917,
+    "longitude": 132.4518,
+    "timeZone": "Asia/Tokyo",
+    "description": "Hiroshima is the largest city in the Chugoku region of western Japan. Rebuilt after the atomic bombing of 6 August 1945, it is home to the Peace Memorial Park and one of Japan's busiest tram networks.",
+    "region": "Hiroshima"
+  },
+  {
+    "slug": "miyajima",
+    "name": "Miyajima",
+    "countryCode": "JP",
+    "latitude": 34.2959,
+    "longitude": 132.3198,
+    "timeZone": "Asia/Tokyo",
+    "description": "Miyajima, officially Itsukushima, is an island in the city of Hatsukaichi, in Hiroshima Bay. Its shrine and the great torii gate that appears to float at high tide are a UNESCO World Heritage Site.",
+    "region": "Hiroshima"
+  },
+  {
+    "slug": "fukuoka",
+    "name": "Fukuoka",
+    "countryCode": "JP",
+    "latitude": 33.5902,
+    "longitude": 130.4017,
+    "timeZone": "Asia/Tokyo",
+    "description": "Fukuoka is the largest city on the island of Kyushu, facing the Korea Strait. The old merchant quarter of Hakata and the shopping district of Tenjin are its two centres, and it is famous for tonkotsu ramen and open-air food stalls.",
+    "region": "Fukuoka"
+  },
+  {
+    "slug": "nagasaki",
+    "name": "Nagasaki",
+    "countryCode": "JP",
+    "latitude": 32.7503,
+    "longitude": 129.8777,
+    "timeZone": "Asia/Tokyo",
+    "description": "Nagasaki is a hilly port city on the west coast of Kyushu. It was Japan's main window to Europe during centuries of isolation, and the Peace Park remembers the atomic bombing of 9 August 1945.",
+    "region": "Nagasaki"
+  },
+  {
+    "slug": "kagoshima",
+    "name": "Kagoshima",
+    "countryCode": "JP",
+    "latitude": 31.5969,
+    "longitude": 130.5571,
+    "timeZone": "Asia/Tokyo",
+    "description": "Kagoshima is the capital of Kagoshima Prefecture, at the southern end of Kyushu. The city looks across Kinko Bay to the active volcano Sakurajima, which often dusts its streets with ash.",
+    "region": "Kagoshima"
+  },
+  {
+    "slug": "tarumizu",
+    "name": "Tarumizu",
+    "countryCode": "JP",
+    "latitude": 31.4927,
+    "longitude": 130.7012,
+    "timeZone": "Asia/Tokyo",
+    "description": "Tarumizu is a small city on the Osumi Peninsula in Kagoshima Prefecture, on the eastern shore of Kinko Bay. It lies beside the lava-built land link to Sakurajima and is linked to Kagoshima by ferry.",
+    "region": "Kagoshima"
+  },
+  {
+    "slug": "naha",
+    "name": "Naha",
+    "countryCode": "JP",
+    "latitude": 26.2122,
+    "longitude": 127.6791,
+    "timeZone": "Asia/Tokyo",
+    "description": "Naha is the capital of Okinawa Prefecture, Japan's subtropical southern islands. Its sights include the hilltop site of Shuri Castle, seat of the Ryukyu Kingdom, and the busy Kokusai-dori shopping street.",
+    "region": "Okinawa"
+  },
+  {
+    "slug": "nago",
+    "name": "Nago",
+    "countryCode": "JP",
+    "latitude": 26.592,
+    "longitude": 127.9775,
+    "timeZone": "Asia/Tokyo",
+    "description": "Nago is the main city of northern Okinawa Island. It is known for early cherry blossom in January and February, beach resorts on the East China Sea coast and its closeness to the Okinawa Churaumi Aquarium.",
+    "region": "Okinawa"
+  },
+  {
+    "slug": "ishigaki",
+    "name": "Ishigaki",
+    "countryCode": "JP",
+    "latitude": 24.3444,
+    "longitude": 124.1852,
+    "timeZone": "Asia/Tokyo",
+    "description": "Ishigaki is the main city of the Yaeyama Islands in the far south-west of Okinawa Prefecture, covering the whole of Ishigaki Island. Coral reefs, Kabira Bay and ferries to the neighbouring islands draw visitors.",
+    "region": "Okinawa"
+  },
+  {
+    "slug": "weymouth",
+    "name": "Weymouth",
+    "countryCode": "GB",
+    "latitude": 50.6096,
+    "longitude": -2.4543,
+    "timeZone": "Europe/London",
+    "description": "Weymouth is a seaside town in Dorset with a wide, sandy beach and a working harbour at the mouth of the River Wey. King George III spent summers here from 1789, which helped make it one of England's first resorts."
+  },
+  {
+    "slug": "weston-super-mare",
+    "name": "Weston-super-Mare",
+    "countryCode": "GB",
+    "latitude": 51.3472,
+    "longitude": -2.9779,
+    "timeZone": "Europe/London",
+    "description": "Weston-super-Mare is a resort town on the Bristol Channel in Somerset. It is known for its long sandy beach, the Grand Pier and one of the largest tidal ranges in the world, which exposes wide mudflats at low water."
+  },
+  {
+    "slug": "bournemouth",
+    "name": "Bournemouth",
+    "countryCode": "GB",
+    "latitude": 50.7447,
+    "longitude": -1.858,
+    "timeZone": "Europe/London",
+    "description": "Bournemouth is a resort on the south coast of England, with miles of sandy beach below wooded valleys called chines. It became popular in the Victorian era and is now one of the busiest seaside towns in Britain."
+  },
+  {
+    "slug": "christchurch",
+    "name": "Christchurch",
+    "countryCode": "GB",
+    "latitude": 50.7651,
+    "longitude": -1.8145,
+    "timeZone": "Europe/London",
+    "description": "Christchurch is a historic town in Dorset where the rivers Avon and Stour meet before reaching the sea at Mudeford. It has a Norman priory church, a sheltered harbour and views to the Isle of Wight."
+  },
+  {
+    "slug": "lulworth",
+    "name": "West Lulworth",
+    "countryCode": "GB",
+    "latitude": 50.6342,
+    "longitude": -2.2487,
+    "timeZone": "Europe/London",
+    "description": "West Lulworth is a village beside Lulworth Cove on the Jurassic Coast of Dorset. The near-circular cove and the natural arch of Durdle Door, a short walk away, draw walkers and geology students from around the world."
+  },
+  {
+    "slug": "swanage",
+    "name": "Swanage",
+    "countryCode": "GB",
+    "latitude": 50.6087,
+    "longitude": -1.9572,
+    "timeZone": "Europe/London",
+    "description": "Swanage is a coastal town at the eastern end of the Isle of Purbeck in Dorset. It has a sandy bay sheltered by chalk cliffs, a Victorian pier and a steam railway running inland to Corfe Castle and Norden."
+  },
+  {
+    "slug": "cheddar",
+    "name": "Cheddar",
+    "countryCode": "GB",
+    "latitude": 51.2753,
+    "longitude": -2.7767,
+    "timeZone": "Europe/London",
+    "description": "Cheddar is a village in Somerset on the edge of the Mendip Hills. It gave its name to the cheese and is famous for Cheddar Gorge and its caves, with a round reservoir just to the west."
+  },
+  {
+    "slug": "portland",
+    "name": "Portland",
+    "countryCode": "GB",
+    "latitude": 50.5605,
+    "longitude": -2.444,
+    "timeZone": "Europe/London",
+    "description": "The Isle of Portland is joined to the Dorset mainland by Chesil Beach. Its pale limestone was used for St Paul's Cathedral, and its large harbour hosted the sailing events of the 2012 Olympic Games."
+  },
+  {
+    "slug": "seaton",
+    "name": "Seaton",
+    "countryCode": "GB",
+    "latitude": 50.7046,
+    "longitude": -3.0705,
+    "timeZone": "Europe/London",
+    "description": "Seaton is a small seaside town on the Jurassic Coast in East Devon, between red and white cliffs at the mouth of the River Axe. A narrow-gauge tramway runs from the town to Colyton."
+  },
+  {
+    "slug": "poole",
+    "name": "Poole",
+    "countryCode": "GB",
+    "latitude": 50.7402,
+    "longitude": -1.9537,
+    "timeZone": "Europe/London",
+    "description": "Poole is a port town in Dorset on one of the largest natural harbours in the world. Ferries and yachts pass Brownsea Island, where the first experimental Scout camp was held in 1907."
+  },
+  {
+    "slug": "lyme-regis",
+    "name": "Lyme Regis",
+    "countryCode": "GB",
+    "latitude": 50.7253,
+    "longitude": -2.9346,
+    "timeZone": "Europe/London",
+    "description": "Lyme Regis is a town on the Dorset coast known for its fossils and for the Cobb, a curving harbour wall. The fossil hunter Mary Anning was born here in 1799."
+  },
+  {
+    "slug": "west-bay",
+    "name": "West Bay",
+    "countryCode": "GB",
+    "latitude": 50.7113,
+    "longitude": -2.7613,
+    "timeZone": "Europe/London",
+    "description": "West Bay is the small harbour of Bridport in Dorset, at the western end of Chesil Beach. Its sheer golden East Cliff became widely known from the television drama Broadchurch."
+  },
+  {
+    "slug": "fort-william",
+    "name": "Fort William",
+    "countryCode": "GB",
+    "latitude": 56.8178,
+    "longitude": -5.111,
+    "timeZone": "Europe/London",
+    "description": "Fort William is a town in the Scottish Highlands at the head of Loch Linnhe. It lies at the foot of Ben Nevis, the highest mountain in the British Isles, and is the end point of the West Highland Way."
+  },
+  {
+    "slug": "dawlish",
+    "name": "Dawlish",
+    "countryCode": "GB",
+    "latitude": 50.5797,
+    "longitude": -3.4689,
+    "timeZone": "Europe/London",
+    "description": "Dawlish is a seaside town in Devon where Brunel's coastal railway runs right along the sea wall. The stream through its central gardens is home to the town's well-known black swans."
+  },
+  {
+    "slug": "teignmouth",
+    "name": "Teignmouth",
+    "countryCode": "GB",
+    "latitude": 50.5463,
+    "longitude": -3.4958,
+    "timeZone": "Europe/London",
+    "description": "Teignmouth is a port and resort in Devon on the north bank of the River Teign. It has a Victorian pier, a sandy seafront and a quieter river beach looking across to Shaldon."
+  },
+  {
+    "slug": "dartmouth",
+    "name": "Dartmouth",
+    "countryCode": "GB",
+    "latitude": 50.3515,
+    "longitude": -3.5838,
+    "timeZone": "Europe/London",
+    "description": "Dartmouth is a town on the steep western bank of the River Dart in Devon. It has been an important harbour since medieval times and is home to the Britannia Royal Naval College."
+  },
+  {
+    "slug": "berneray",
+    "name": "Berneray",
+    "countryCode": "GB",
+    "latitude": 57.7197,
+    "longitude": -7.1899,
+    "timeZone": "Europe/London",
+    "description": "Berneray is a small island in the Sound of Harris in the Outer Hebrides of Scotland, joined to North Uist by a causeway since 1999. It is known for its long, empty white-sand beaches."
+  },
+  {
+    "slug": "stornoway",
+    "name": "Stornoway",
+    "countryCode": "GB",
+    "latitude": 58.22,
+    "longitude": -6.407,
+    "timeZone": "Europe/London",
+    "description": "Stornoway is the main town of the Isle of Lewis and the largest settlement in the Outer Hebrides. Its natural harbour is used by the ferry from Ullapool, fishing boats and visiting cruise ships."
+  },
+  {
+    "slug": "linlithgow",
+    "name": "Linlithgow",
+    "countryCode": "GB",
+    "latitude": 55.9772,
+    "longitude": -3.6006,
+    "timeZone": "Europe/London",
+    "description": "Linlithgow is a historic town in West Lothian, Scotland, between Edinburgh and Falkirk. Mary, Queen of Scots was born in its palace in 1542, and the Union Canal runs along the hillside above the town."
+  },
+  {
+    "slug": "millport",
+    "name": "Millport",
+    "countryCode": "GB",
+    "latitude": 55.7536,
+    "longitude": -4.9289,
+    "timeZone": "Europe/London",
+    "description": "Millport is the only town on Great Cumbrae, an island in the Firth of Clyde in Scotland. Visitors arrive by a short ferry crossing from Largs, and many cycle the flat road that circles the island."
+  },
+  {
+    "slug": "burry-port",
+    "name": "Burry Port",
+    "countryCode": "GB",
+    "latitude": 51.6858,
+    "longitude": -4.2502,
+    "timeZone": "Europe/London",
+    "description": "Burry Port is a small harbour town in Carmarthenshire, Wales. In June 1928 Amelia Earhart landed here as the first woman to fly across the Atlantic."
+  },
+  {
+    "slug": "porthcawl",
+    "name": "Porthcawl",
+    "countryCode": "GB",
+    "latitude": 51.4796,
+    "longitude": -3.7041,
+    "timeZone": "Europe/London",
+    "description": "Porthcawl is a seaside resort in South Wales, on the Bristol Channel coast between Cardiff and Swansea. It is known for surfing beaches, a harbour lighthouse and its annual Elvis festival."
+  },
+  {
+    "slug": "tenby",
+    "name": "Tenby",
+    "countryCode": "GB",
+    "latitude": 51.6726,
+    "longitude": -4.705,
+    "timeZone": "Europe/London",
+    "description": "Tenby is a walled harbour town in Pembrokeshire, Wales, with pastel-coloured houses above its beaches. Boats run from here to the monastic island of Caldey."
+  },
+  {
+    "slug": "saundersfoot",
+    "name": "Saundersfoot",
+    "countryCode": "GB",
+    "latitude": 51.7109,
+    "longitude": -4.6998,
+    "timeZone": "Europe/London",
+    "description": "Saundersfoot is a beach village in Pembrokeshire, Wales, a few miles north of Tenby. Its harbour was built in the 19th century to ship coal and is now filled with leisure boats."
+  },
+  {
+    "slug": "edinburgh",
+    "name": "Edinburgh",
+    "countryCode": "GB",
+    "latitude": 55.9533,
+    "longitude": -3.1884,
+    "timeZone": "Europe/London",
+    "description": "Edinburgh is the capital of Scotland, built around a castle on a volcanic rock. Its medieval Old Town and Georgian New Town are a UNESCO World Heritage Site, and each August it hosts the world's largest arts festival."
+  },
+  {
+    "slug": "rome",
+    "name": "Rome",
+    "countryCode": "IT",
+    "latitude": 41.8933,
+    "longitude": 12.4829,
+    "timeZone": "Europe/Rome",
+    "description": "Rome is the capital of Italy and one of the oldest continuously inhabited cities in Europe. The Colosseum, the Forum, Baroque squares and the Vatican stand within a few kilometres of each other along the Tiber.",
+    "region": "Lazio"
+  },
+  {
+    "slug": "jesolo",
+    "name": "Jesolo",
+    "countryCode": "IT",
+    "latitude": 45.5033,
+    "longitude": 12.6324,
+    "timeZone": "Europe/Rome",
+    "description": "Jesolo is a beach resort on the Adriatic coast north-east of Venice. Lido di Jesolo has around 15 kilometres of sand lined with hotels, and a long pedestrian shopping street behind it.",
+    "region": "Veneto"
+  },
+  {
+    "slug": "chioggia",
+    "name": "Chioggia",
+    "countryCode": "IT",
+    "latitude": 45.2179,
+    "longitude": 12.2271,
+    "timeZone": "Europe/Rome",
+    "description": "Chioggia is a fishing town at the southern end of the Venetian Lagoon, with canals of its own that earned it the name Little Venice. Sottomarina, across a bridge, is its wide sandy beach.",
+    "region": "Veneto"
+  },
+  {
+    "slug": "lampedusa",
+    "name": "Lampedusa",
+    "countryCode": "IT",
+    "latitude": 35.5111,
+    "longitude": 12.5963,
+    "timeZone": "Europe/Rome",
+    "description": "Lampedusa is the largest of the Pelagie Islands and the southernmost inhabited place in Italy, closer to Tunisia than to Sicily. Its clear water and the Rabbit Beach make it a summer destination.",
+    "region": "Sicily"
+  },
+  {
+    "slug": "gallipoli",
+    "name": "Gallipoli",
+    "countryCode": "IT",
+    "latitude": 40.0547,
+    "longitude": 17.9758,
+    "timeZone": "Europe/Rome",
+    "description": "Gallipoli is a town in Salento, in the south of Puglia. Its old centre stands on a small limestone island in the Ionian Sea, linked to the newer town by a bridge.",
+    "region": "Apulia"
+  },
+  {
+    "slug": "pavullo-nel-frignano",
+    "name": "Pavullo nel Frignano",
+    "countryCode": "IT",
+    "latitude": 44.3397,
+    "longitude": 10.8341,
+    "timeZone": "Europe/Rome",
+    "description": "Pavullo nel Frignano is a hill town in the Modena Apennines of northern Italy. It is the main centre of the Frignano area, with a small airfield and woodland walks around it.",
+    "region": "Emilia-Romagna"
+  },
+  {
+    "slug": "lizzano-in-belvedere",
+    "name": "Lizzano in Belvedere",
+    "countryCode": "IT",
+    "latitude": 44.1618,
+    "longitude": 10.894,
+    "timeZone": "Europe/Rome",
+    "description": "Lizzano in Belvedere is a mountain municipality in the Bologna Apennines. It lies within the Corno alle Scale regional park, whose slopes are used for skiing in winter and hiking in summer.",
+    "region": "Emilia-Romagna"
+  },
+  {
+    "slug": "varazze",
+    "name": "Varazze",
+    "countryCode": "IT",
+    "latitude": 44.3593,
+    "longitude": 8.5753,
+    "timeZone": "Europe/Rome",
+    "description": "Varazze is a seaside town on the Ligurian Riviera between Genoa and Savona. It has a sandy beach, a marina and a seafront path that follows a former railway line towards Cogoleto.",
+    "region": "Liguria"
+  },
+  {
+    "slug": "brisighella",
+    "name": "Brisighella",
+    "countryCode": "IT",
+    "latitude": 44.2222,
+    "longitude": 11.7733,
+    "timeZone": "Europe/Rome",
+    "description": "Brisighella is a medieval village in the hills of Romagna, south of Faenza. Three rocky pinnacles carry its fortress, clock tower and sanctuary, and the area is known for olive oil.",
+    "region": "Emilia-Romagna"
+  },
+  {
+    "slug": "lido-adriano",
+    "name": "Lido Adriano",
+    "countryCode": "IT",
+    "latitude": 44.4123,
+    "longitude": 12.3086,
+    "timeZone": "Europe/Rome",
+    "description": "Lido Adriano is a beach resort on the Adriatic coast, a few kilometres east of the city of Ravenna and its Byzantine mosaics. Pine woods separate parts of the town from the sea.",
+    "region": "Emilia-Romagna"
+  },
+  {
+    "slug": "imperia",
+    "name": "Imperia",
+    "countryCode": "IT",
+    "latitude": 43.8891,
+    "longitude": 8.0404,
+    "timeZone": "Europe/Rome",
+    "description": "Imperia is a city on the western Ligurian coast, formed in 1923 by joining the ports of Oneglia and Porto Maurizio. The surrounding hills are planted with Taggiasca olive trees.",
+    "region": "Liguria"
+  },
+  {
+    "slug": "albissola-marina",
+    "name": "Albissola Marina",
+    "countryCode": "IT",
+    "latitude": 44.3273,
+    "longitude": 8.5032,
+    "timeZone": "Europe/Rome",
+    "description": "Albissola Marina is a small town on the Ligurian coast next to Savona. It is known for its ceramics tradition and for a seafront promenade paved with mosaics by 20th-century artists.",
+    "region": "Liguria"
+  },
+  {
+    "slug": "catania",
+    "name": "Catania",
+    "countryCode": "IT",
+    "latitude": 37.5024,
+    "longitude": 15.0874,
+    "timeZone": "Europe/Rome",
+    "description": "Catania is a port city on the east coast of Sicily, at the foot of Mount Etna. Much of its centre was rebuilt in dark lava stone after the earthquake of 1693 and is a UNESCO World Heritage Site.",
+    "region": "Sicily"
+  },
+  {
+    "slug": "grimentz",
+    "name": "Grimentz",
+    "countryCode": "CH",
+    "latitude": 46.1803,
+    "longitude": 7.5738,
+    "timeZone": "Europe/Zurich",
+    "description": "Grimentz is a village of dark wooden chalets and geranium-filled balconies in the Val d'Anniviers, in the Swiss canton of Valais. A cable car links its ski area with that of Zinal."
+  },
+  {
+    "slug": "geneva",
+    "name": "Geneva",
+    "countryCode": "CH",
+    "latitude": 46.2018,
+    "longitude": 6.1466,
+    "timeZone": "Europe/Zurich",
+    "description": "Geneva is a city in western Switzerland where the Rhône leaves Lake Geneva. It is the European seat of the United Nations and the home of the Red Cross, with the Jet d'Eau fountain as its landmark."
+  },
+  {
+    "slug": "basel",
+    "name": "Basel",
+    "countryCode": "CH",
+    "latitude": 47.5581,
+    "longitude": 7.5878,
+    "timeZone": "Europe/Zurich",
+    "description": "Basel is a Swiss city on a bend of the Rhine, where Switzerland, France and Germany meet. It has the oldest university in the country, dozens of museums and a red sandstone cathedral."
+  },
+  {
+    "slug": "durnten",
+    "name": "Dürnten",
+    "countryCode": "CH",
+    "latitude": 47.2779,
+    "longitude": 8.8422,
+    "timeZone": "Europe/Zurich",
+    "description": "Dürnten is a municipality in the Zurich Oberland, the hilly countryside south-east of the city of Zurich. Its slopes look out over Lake Zurich towards the Glarus and Schwyz Alps."
+  },
+  {
+    "slug": "silvaplana",
+    "name": "Silvaplana",
+    "countryCode": "CH",
+    "latitude": 46.4578,
+    "longitude": 9.8118,
+    "timeZone": "Europe/Zurich",
+    "description": "Silvaplana is a village in the Upper Engadine, between two lakes near St. Moritz. Steady afternoon wind makes its lake a favourite for kitesurfing, and the Corvatsch cable car starts at nearby Surlej."
+  },
+  {
+    "slug": "st-moritz",
+    "name": "St. Moritz",
+    "countryCode": "CH",
+    "latitude": 46.4979,
+    "longitude": 9.8392,
+    "timeZone": "Europe/Zurich",
+    "description": "St. Moritz is a resort in the Engadine valley of south-eastern Switzerland. Winter tourism in the Alps is often said to have started here in 1864, and the town hosted the Winter Olympics in 1928 and 1948."
+  },
+  {
+    "slug": "verbier",
+    "name": "Verbier",
+    "countryCode": "CH",
+    "latitude": 46.0961,
+    "longitude": 7.2287,
+    "timeZone": "Europe/Zurich",
+    "description": "Verbier is a ski resort on a sunny terrace in the canton of Valais. It is the main gateway to the 4 Vallées ski area and is known for its off-piste runs and summer classical music festival."
+  },
+  {
+    "slug": "lausanne",
+    "name": "Lausanne",
+    "countryCode": "CH",
+    "latitude": 46.5218,
+    "longitude": 6.6327,
+    "timeZone": "Europe/Zurich",
+    "description": "Lausanne is a hilly city on the northern shore of Lake Geneva. It is the home of the International Olympic Committee, with a Gothic cathedral, a metro that climbs the slope and the Lavaux vineyards nearby."
+  },
+  {
+    "slug": "le-bouveret",
+    "name": "Le Bouveret",
+    "countryCode": "CH",
+    "latitude": 46.3829,
+    "longitude": 6.854,
+    "timeZone": "Europe/Zurich",
+    "description": "Le Bouveret is a lakeside village in the municipality of Port-Valais, where the Rhône flows into the upper end of Lake Geneva. It has a marina, a beach and a steam park with miniature trains."
+  },
+  {
+    "slug": "villars-sur-glane",
+    "name": "Villars-sur-Glâne",
+    "countryCode": "CH",
+    "latitude": 46.7913,
+    "longitude": 7.1162,
+    "timeZone": "Europe/Zurich",
+    "description": "Villars-sur-Glâne is a town next to the city of Fribourg in western Switzerland, above the wooded gorges where the Glâne joins the Sarine. The Fribourg Prealps rise to the south."
+  },
+  {
+    "slug": "ahmedabad",
+    "name": "Ahmedabad",
+    "countryCode": "IN",
+    "latitude": 23.0215,
+    "longitude": 72.5801,
+    "timeZone": "Asia/Kolkata",
+    "description": "Ahmedabad is the largest city in Gujarat, on the Sabarmati River. Its walled old city, with carved wooden houses, mosques and temples, became India's first UNESCO World Heritage City in 2017."
+  },
+  {
+    "slug": "vrindavan",
+    "name": "Vrindavan",
+    "countryCode": "IN",
+    "latitude": 27.5754,
+    "longitude": 77.6938,
+    "timeZone": "Asia/Kolkata",
+    "description": "Vrindavan is a holy town on the Yamuna River in Uttar Pradesh, about 150 kilometres south of Delhi. Hindus associate it with the childhood of Krishna, and it has a very large number of temples."
+  },
+  {
+    "slug": "bengaluru",
+    "name": "Bengaluru",
+    "countryCode": "IN",
+    "latitude": 12.9768,
+    "longitude": 77.5901,
+    "timeZone": "Asia/Kolkata",
+    "description": "Bengaluru, also called Bangalore, is the capital of Karnataka and the centre of India's technology industry. It stands about 900 metres above sea level, which gives it a milder climate than most large Indian cities."
+  },
+  {
+    "slug": "saint-veran",
+    "name": "Saint-Véran",
+    "countryCode": "FR",
+    "latitude": 44.7004,
+    "longitude": 6.8682,
+    "timeZone": "Europe/Paris",
+    "description": "Saint-Véran is a mountain village in the Queyras, in the French Alps. At 2,042 metres it is the highest commune in France, and its old larch-wood houses are decorated with painted sundials."
+  },
+  {
+    "slug": "les-anses-d-arlet",
+    "name": "Les Anses-d'Arlet",
+    "countryCode": "FR",
+    "latitude": 14.4914,
+    "longitude": -61.0788,
+    "timeZone": "America/Martinique",
+    "description": "Les Anses-d'Arlet is a village on the south-west coast of Martinique, a French island in the Caribbean. Its church stands directly opposite a wooden jetty, and green turtles feed in the bays nearby."
+  },
+  {
+    "slug": "le-havre",
+    "name": "Le Havre",
+    "countryCode": "FR",
+    "latitude": 49.4939,
+    "longitude": 0.108,
+    "timeZone": "Europe/Paris",
+    "description": "Le Havre is a major port in Normandy at the mouth of the Seine. Its centre, rebuilt by Auguste Perret after the Second World War, is a UNESCO World Heritage Site."
+  },
+  {
+    "slug": "le-conquet",
+    "name": "Le Conquet",
+    "countryCode": "FR",
+    "latitude": 48.3605,
+    "longitude": -4.7709,
+    "timeZone": "Europe/Paris",
+    "description": "Le Conquet is a fishing port at the western tip of Brittany. Ferries leave from here for the islands of Molène and Ouessant, and the Kermorvan lighthouse marks the harbour approach."
+  },
+  {
+    "slug": "plogoff",
+    "name": "Plogoff",
+    "countryCode": "FR",
+    "latitude": 48.0377,
+    "longitude": -4.6663,
+    "timeZone": "Europe/Paris",
+    "description": "Plogoff is a commune at the end of Cap Sizun in Brittany. It includes the Pointe du Raz, one of the westernmost headlands of mainland France."
+  },
+  {
+    "slug": "albi",
+    "name": "Albi",
+    "countryCode": "FR",
+    "latitude": 43.9278,
+    "longitude": 2.1479,
+    "timeZone": "Europe/Paris",
+    "description": "Albi is a red-brick city on the River Tarn in southern France. Its fortress-like cathedral and the bishop's palace, home to the Toulouse-Lautrec museum, are a UNESCO World Heritage Site."
+  },
+  {
+    "slug": "saint-cast-le-guildo",
+    "name": "Saint-Cast-le-Guildo",
+    "countryCode": "FR",
+    "latitude": 48.6241,
+    "longitude": -2.2618,
+    "timeZone": "Europe/Paris",
+    "description": "Saint-Cast-le-Guildo is a resort on the Emerald Coast of Brittany, west of Saint-Malo. It has seven beaches and a marina that can be reached at any state of the tide."
+  },
+  {
+    "slug": "trouville-sur-mer",
+    "name": "Trouville-sur-Mer",
+    "countryCode": "FR",
+    "latitude": 49.368,
+    "longitude": 0.0809,
+    "timeZone": "Europe/Paris",
+    "description": "Trouville-sur-Mer is a fishing port and beach resort in Normandy, across the River Touques from Deauville. Painters such as Eugène Boudin and Claude Monet worked on its sands."
+  },
+  {
+    "slug": "arc-sous-cicon",
+    "name": "Arc-sous-Cicon",
+    "countryCode": "FR",
+    "latitude": 47.0516,
+    "longitude": 6.3794,
+    "timeZone": "Europe/Paris",
+    "description": "Arc-sous-Cicon is a village of about 700 people in the Doubs, in the Jura mountains of eastern France. Volunteers run its cross-country ski trails in winter."
+  },
+  {
+    "slug": "arvieux",
+    "name": "Arvieux",
+    "countryCode": "FR",
+    "latitude": 44.7681,
+    "longitude": 6.7393,
+    "timeZone": "Europe/Paris",
+    "description": "Arvieux is a village in the Queyras regional park in the Hautes-Alpes, on the road up to the Col d'Izoard. It has cross-country and family ski areas and a tradition of wooden toy making."
+  },
+  {
+    "slug": "eu",
+    "name": "Eu",
+    "countryCode": "FR",
+    "latitude": 50.0492,
+    "longitude": 1.4176,
+    "timeZone": "Europe/Paris",
+    "description": "Eu is a small town in Normandy near the Channel coast, whose short name is a favourite of quiz writers. Its château was a summer residence of King Louis-Philippe, who received Queen Victoria here."
+  },
+  {
+    "slug": "langrune-sur-mer",
+    "name": "Langrune-sur-Mer",
+    "countryCode": "FR",
+    "latitude": 49.3206,
+    "longitude": -0.3728,
+    "timeZone": "Europe/Paris",
+    "description": "Langrune-sur-Mer is a seaside village on the Côte de Nacre in Normandy, between Luc-sur-Mer and Saint-Aubin-sur-Mer. It lies on the coast between the Sword and Juno landing beaches of 1944."
+  },
+  {
+    "slug": "toulouse",
+    "name": "Toulouse",
+    "countryCode": "FR",
+    "latitude": 43.6045,
+    "longitude": 1.4442,
+    "timeZone": "Europe/Paris",
+    "description": "Toulouse is a city in south-west France on the Garonne, called the Pink City for its terracotta brick. It is the centre of the European aerospace industry."
+  },
+  {
+    "slug": "fecamp",
+    "name": "Fécamp",
+    "countryCode": "FR",
+    "latitude": 49.7572,
+    "longitude": 0.3764,
+    "timeZone": "Europe/Paris",
+    "description": "Fécamp is a port on the Alabaster Coast of Normandy, between high chalk cliffs. It was once a base for cod fishing off Newfoundland and is the home of Bénédictine liqueur."
+  },
+  {
+    "slug": "binic",
+    "name": "Binic",
+    "countryCode": "FR",
+    "latitude": 48.6008,
+    "longitude": -2.8249,
+    "timeZone": "Europe/Paris",
+    "description": "Binic is a harbour town on the Bay of Saint-Brieuc in Brittany. In the 19th century it was one of the main French ports for cod fishing off Iceland and Newfoundland."
+  },
+  {
+    "slug": "mornac-sur-seudre",
+    "name": "Mornac-sur-Seudre",
+    "countryCode": "FR",
+    "latitude": 45.7091,
+    "longitude": -1.0288,
+    "timeZone": "Europe/Paris",
+    "description": "Mornac-sur-Seudre is a small village of white houses beside the salt marshes of the Seudre estuary in south-west France. It is listed among the Most Beautiful Villages of France."
+  },
+  {
+    "slug": "luc-sur-mer",
+    "name": "Luc-sur-Mer",
+    "countryCode": "FR",
+    "latitude": 49.317,
+    "longitude": -0.356,
+    "timeZone": "Europe/Paris",
+    "description": "Luc-sur-Mer is a family resort on the Côte de Nacre in Normandy, with a casino, a long promenade and the skeleton of a whale stranded here in 1885."
+  },
+  {
+    "slug": "les-fourgs",
+    "name": "Les Fourgs",
+    "countryCode": "FR",
+    "latitude": 46.8332,
+    "longitude": 6.409,
+    "timeZone": "Europe/Paris",
+    "description": "Les Fourgs is a high village in the Doubs, on the Swiss border in the Jura mountains. It sits at around 1,100 metres and is a centre for cross-country skiing and snowshoeing."
+  },
+  {
+    "slug": "sainte-fauste",
+    "name": "Sainte-Fauste",
+    "countryCode": "FR",
+    "latitude": 46.8571,
+    "longitude": 1.8645,
+    "timeZone": "Europe/Paris",
+    "description": "Sainte-Fauste is a rural commune in the Indre department, in the Berry countryside of central France, east of Châteauroux."
+  },
+  {
+    "slug": "ajaccio",
+    "name": "Ajaccio",
+    "countryCode": "FR",
+    "latitude": 41.9264,
+    "longitude": 8.7376,
+    "timeZone": "Europe/Paris",
+    "description": "Ajaccio is the capital of Corsica, on a wide gulf on the west coast of the island. Napoleon Bonaparte was born here in 1769."
+  },
+  {
+    "slug": "saint-valery-en-caux",
+    "name": "Saint-Valery-en-Caux",
+    "countryCode": "FR",
+    "latitude": 49.8597,
+    "longitude": 0.7107,
+    "timeZone": "Europe/Paris",
+    "description": "Saint-Valery-en-Caux is a port on the Alabaster Coast of Normandy, where a narrow harbour runs inland between chalk cliffs. It has a pebble beach and a marina in the town centre."
+  },
+  {
+    "slug": "cancale",
+    "name": "Cancale",
+    "countryCode": "FR",
+    "latitude": 48.6772,
+    "longitude": -1.8507,
+    "timeZone": "Europe/Paris",
+    "description": "Cancale is a port on the Bay of Mont-Saint-Michel in Brittany. It is famous for its oysters, farmed on the flats that the tide uncovers below the harbour."
+  },
+  {
+    "slug": "roscoff",
+    "name": "Roscoff",
+    "countryCode": "FR",
+    "latitude": 48.7256,
+    "longitude": -3.9829,
+    "timeZone": "Europe/Paris",
+    "description": "Roscoff is a granite-built port in northern Brittany with ferry links to Plymouth and Cork. Its onion sellers, the Johnnies, used to cross to Britain to sell pink onions door to door."
+  },
+  {
+    "slug": "cannes",
+    "name": "Cannes",
+    "countryCode": "FR",
+    "latitude": 43.5515,
+    "longitude": 7.0134,
+    "timeZone": "Europe/Paris",
+    "description": "Cannes is a resort on the French Riviera. It hosts the international film festival each May and has long sandy beaches either side of its old port."
+  },
+  {
+    "slug": "warnemunde",
+    "name": "Warnemünde",
+    "countryCode": "DE",
+    "latitude": 54.1779,
+    "longitude": 12.0813,
+    "timeZone": "Europe/Berlin",
+    "description": "Warnemünde is the seaside district of Rostock, where the River Warnow meets the Baltic. It has a wide white beach, a lighthouse from 1897 and one of Germany's busiest cruise terminals."
+  },
+  {
+    "slug": "hamburg",
+    "name": "Hamburg",
+    "countryCode": "DE",
+    "latitude": 53.5502,
+    "longitude": 10.0013,
+    "timeZone": "Europe/Berlin",
+    "description": "Hamburg is a port city on the Elbe, around 100 kilometres from the North Sea, and the second largest city in Germany. Its red-brick warehouse district, the Speicherstadt, is a UNESCO World Heritage Site."
+  },
+  {
+    "slug": "brunsbuttel",
+    "name": "Brunsbüttel",
+    "countryCode": "DE",
+    "latitude": 53.8973,
+    "longitude": 9.1395,
+    "timeZone": "Europe/Berlin",
+    "description": "Brunsbüttel is a town at the mouth of the Elbe, where the Kiel Canal begins. Its large locks lift ships between the tidal river and the canal."
+  },
+  {
+    "slug": "kiel",
+    "name": "Kiel",
+    "countryCode": "DE",
+    "latitude": 54.3227,
+    "longitude": 10.1356,
+    "timeZone": "Europe/Berlin",
+    "description": "Kiel is the capital of Schleswig-Holstein, on a long inlet of the Baltic. It is the eastern end of the Kiel Canal and hosts Kiel Week, a huge sailing event, each June."
+  },
+  {
+    "slug": "munich",
+    "name": "Munich",
+    "countryCode": "DE",
+    "latitude": 48.1371,
+    "longitude": 11.5754,
+    "timeZone": "Europe/Berlin",
+    "description": "Munich is the capital of Bavaria and the third largest city in Germany. It is known for its Old Town, beer gardens, the Oktoberfest and the Alps within sight on clear days."
+  },
+  {
+    "slug": "schluttsiel",
+    "name": "Schlüttsiel",
+    "countryCode": "DE",
+    "latitude": 54.6818,
+    "longitude": 8.7552,
+    "timeZone": "Europe/Berlin",
+    "description": "Schlüttsiel is a small ferry harbour on the North Sea coast of North Frisia. Boats run through the Wadden Sea to the Halligen, low islands that flood in storm tides."
+  },
+  {
+    "slug": "kirchzarten",
+    "name": "Kirchzarten",
+    "countryCode": "DE",
+    "latitude": 47.9626,
+    "longitude": 7.9542,
+    "timeZone": "Europe/Berlin",
+    "description": "Kirchzarten is a small town in the Dreisam valley, just east of Freiburg at the edge of the Black Forest."
+  },
+  {
+    "slug": "freiburg",
+    "name": "Freiburg im Breisgau",
+    "countryCode": "DE",
+    "latitude": 47.9961,
+    "longitude": 7.8494,
+    "timeZone": "Europe/Berlin",
+    "description": "Freiburg is a university city on the edge of the Black Forest, one of the sunniest in Germany. Small water channels called Bächle run through its Old Town streets."
+  },
+  {
+    "slug": "leutershausen",
+    "name": "Leutershausen",
+    "countryCode": "DE",
+    "latitude": 49.2999,
+    "longitude": 10.4086,
+    "timeZone": "Europe/Berlin",
+    "description": "Leutershausen is a small walled town on the Altmühl in Middle Franconia, Bavaria. Gustav Weisskopf, the aviation pioneer, was born here in 1874."
+  },
+  {
+    "slug": "werl",
+    "name": "Werl",
+    "countryCode": "DE",
+    "latitude": 51.5533,
+    "longitude": 7.9156,
+    "timeZone": "Europe/Berlin",
+    "description": "Werl is a pilgrimage town in North Rhine-Westphalia, between the Sauerland and the Münsterland. Hilbeck is one of its villages."
+  },
+  {
+    "slug": "tromso",
+    "name": "Tromsø",
+    "countryCode": "NO",
+    "latitude": 69.6516,
+    "longitude": 18.9559,
+    "timeZone": "Europe/Oslo",
+    "description": "Tromsø is the largest city in northern Norway, on an island about 350 kilometres north of the Arctic Circle. It lies under the auroral oval, which makes it one of the best-known places to see the northern lights."
+  },
+  {
+    "slug": "selje",
+    "name": "Selje",
+    "countryCode": "NO",
+    "latitude": 62.0443,
+    "longitude": 5.3475,
+    "timeZone": "Europe/Oslo",
+    "description": "Selje is a coastal village in western Norway, near the Stad headland. The ruins of a medieval monastery stand on the island of Selja just offshore."
+  },
+  {
+    "slug": "nordfjordeid",
+    "name": "Nordfjordeid",
+    "countryCode": "NO",
+    "latitude": 61.9077,
+    "longitude": 5.9891,
+    "timeZone": "Europe/Oslo",
+    "description": "Nordfjordeid is a village at the head of the Eidsfjord, an arm of the Nordfjord. It is known for the Norwegian fjord horse and for the Sagastad centre with its full-size Viking ship."
+  },
+  {
+    "slug": "maloy",
+    "name": "Måløy",
+    "countryCode": "NO",
+    "latitude": 61.9337,
+    "longitude": 5.1129,
+    "timeZone": "Europe/Oslo",
+    "description": "Måløy is one of the most important fishing ports in western Norway, on the island of Vågsøy. A long curved bridge links it to the mainland."
+  },
+  {
+    "slug": "hjorundfjorden",
+    "name": "Sæbø",
+    "countryCode": "NO",
+    "latitude": 62.2096,
+    "longitude": 6.4757,
+    "timeZone": "Europe/Oslo",
+    "description": "Sæbø is a village on the Hjørundfjord in the Sunnmøre region of western Norway. The fjord is walled in by the sharp peaks of the Sunnmøre Alps."
+  },
+  {
+    "slug": "stavanger",
+    "name": "Stavanger",
+    "countryCode": "NO",
+    "latitude": 58.97,
+    "longitude": 5.7318,
+    "timeZone": "Europe/Oslo",
+    "description": "Stavanger is a city in south-west Norway and the centre of the country's oil industry. Its old town has rows of white wooden houses, and boats leave here for the Lysefjord and Pulpit Rock."
+  },
+  {
+    "slug": "smola",
+    "name": "Smøla",
+    "countryCode": "NO",
+    "latitude": 63.4896,
+    "longitude": 7.6998,
+    "timeZone": "Europe/Oslo",
+    "description": "Smøla is a low, rocky island off the coast of central Norway, surrounded by thousands of islets. It is known for sea fishing and for one of the densest populations of white-tailed eagles in the world."
+  },
+  {
+    "slug": "bud",
+    "name": "Bud",
+    "countryCode": "NO",
+    "latitude": 62.9073,
+    "longitude": 6.9141,
+    "timeZone": "Europe/Oslo",
+    "description": "Bud is a fishing village on the coast of Hustadvika, a notorious stretch of open sea. The famous Atlantic Road begins a little further north-east."
+  },
+  {
+    "slug": "kongsberg",
+    "name": "Kongsberg",
+    "countryCode": "NO",
+    "latitude": 59.5946,
+    "longitude": 9.6709,
+    "timeZone": "Europe/Oslo",
+    "description": "Kongsberg is a former silver-mining town south-west of Oslo. Its ski centre rises straight above the town."
+  },
+  {
+    "slug": "uvdal",
+    "name": "Uvdal",
+    "countryCode": "NO",
+    "latitude": 60.2699,
+    "longitude": 8.751,
+    "timeZone": "Europe/Oslo",
+    "description": "Uvdal is a village high in the Numedal valley, at the edge of the Hardangervidda plateau. It has a small ski centre and a richly painted stave church."
+  },
+  {
+    "slug": "oslo",
+    "name": "Oslo",
+    "countryCode": "NO",
+    "latitude": 59.9133,
+    "longitude": 10.739,
+    "timeZone": "Europe/Oslo",
+    "description": "Oslo is the capital of Norway, at the head of the Oslofjord and surrounded by forest. Residents can take the metro from the centre to ski trails in under half an hour."
+  },
+  {
+    "slug": "beitostolen",
+    "name": "Beitostølen",
+    "countryCode": "NO",
+    "latitude": 61.2487,
+    "longitude": 8.9063,
+    "timeZone": "Europe/Oslo",
+    "description": "Beitostølen is a mountain village at about 900 metres in Valdres, near the Jotunheimen mountains. It regularly hosts the opening races of the Norwegian cross-country season."
+  },
+  {
+    "slug": "myrkdalen",
+    "name": "Myrkdalen",
+    "countryCode": "NO",
+    "latitude": 60.842,
+    "longitude": 6.4666,
+    "timeZone": "Europe/Oslo",
+    "description": "Myrkdalen is a ski resort in Voss in western Norway, about two hours from Bergen. Moist Atlantic air gives it some of the deepest snow in the country."
+  },
+  {
+    "slug": "skeikampen",
+    "name": "Skeikampen",
+    "countryCode": "NO",
+    "latitude": 61.3508,
+    "longitude": 10.0885,
+    "timeZone": "Europe/Oslo",
+    "description": "Skeikampen is a mountain resort in Gausdal, north-west of Lillehammer, with downhill slopes, cross-country trails and summer hiking."
+  },
+  {
+    "slug": "drammen",
+    "name": "Drammen",
+    "countryCode": "NO",
+    "latitude": 59.6965,
+    "longitude": 10.1756,
+    "timeZone": "Europe/Oslo",
+    "description": "Drammen is a river port about 40 kilometres south-west of Oslo. Ski slopes and a spiral road tunnel lead up the hills above the city."
+  },
+  {
+    "slug": "arrecife",
+    "name": "Arrecife",
+    "countryCode": "ES",
+    "latitude": 28.9672,
+    "longitude": -13.5547,
+    "timeZone": "Atlantic/Canary",
+    "description": "Arrecife is the capital of Lanzarote in the Canary Islands. It has two small sea forts, a saltwater lagoon in the town and the island's main cruise and cargo port.",
+    "region": "Canary Islands"
+  },
+  {
+    "slug": "puerto-del-carmen",
+    "name": "Puerto del Carmen",
+    "countryCode": "ES",
+    "latitude": 28.9254,
+    "longitude": -13.64,
+    "timeZone": "Atlantic/Canary",
+    "description": "Puerto del Carmen is the largest resort on Lanzarote, with about six kilometres of beaches. It grew from a fishing harbour that is still in use at its western end.",
+    "region": "Canary Islands"
+  },
+  {
+    "slug": "puerto-del-rosario",
+    "name": "Puerto del Rosario",
+    "countryCode": "ES",
+    "latitude": 28.5066,
+    "longitude": -13.8452,
+    "timeZone": "Atlantic/Canary",
+    "description": "Puerto del Rosario is the capital and main port of Fuerteventura, the second largest of the Canary Islands. The island's airport is just south of the town.",
+    "region": "Canary Islands"
+  },
+  {
+    "slug": "san-cristobal-de-la-laguna",
+    "name": "San Cristóbal de La Laguna",
+    "countryCode": "ES",
+    "latitude": 28.4858,
+    "longitude": -16.3159,
+    "timeZone": "Atlantic/Canary",
+    "description": "San Cristóbal de La Laguna is a university city in the north of Tenerife and the island's former capital. Its grid of colonial streets is a UNESCO World Heritage Site.",
+    "region": "Canary Islands"
+  },
+  {
+    "slug": "rincon-de-la-victoria",
+    "name": "Rincón de la Victoria",
+    "countryCode": "ES",
+    "latitude": 36.7162,
+    "longitude": -4.2794,
+    "timeZone": "Europe/Madrid",
+    "description": "Rincón de la Victoria is a coastal town just east of Málaga on the Costa del Sol. A seafront path through old railway tunnels links its beaches.",
+    "region": "Andalusia"
+  },
+  {
+    "slug": "levi",
+    "name": "Levi",
+    "countryCode": "FI",
+    "latitude": 67.8076,
+    "longitude": 24.8056,
+    "timeZone": "Europe/Helsinki",
+    "description": "Levi is a fell resort beside the village of Sirkka in Finnish Lapland, about 170 kilometres north of the Arctic Circle. It is the largest ski resort in Finland and hosts Alpine Ski World Cup slalom races each November."
+  },
+  {
+    "slug": "prague",
+    "name": "Prague",
+    "countryCode": "CZ",
+    "latitude": 50.0875,
+    "longitude": 14.4213,
+    "timeZone": "Europe/Prague",
+    "description": "Prague is the capital of the Czech Republic, on both banks of the Vltava. Its castle, Charles Bridge and Old Town are a UNESCO World Heritage Site."
+  },
+  {
+    "slug": "usti-nad-orlici",
+    "name": "Ústí nad Orlicí",
+    "countryCode": "CZ",
+    "latitude": 49.9738,
+    "longitude": 16.3942,
+    "timeZone": "Europe/Prague",
+    "description": "Ústí nad Orlicí is a town in the foothills of eastern Bohemia. It lies on the busy main railway line between Prague and Česká Třebová."
+  },
+  {
+    "slug": "luzna",
+    "name": "Lužná",
+    "countryCode": "CZ",
+    "latitude": 50.1238,
+    "longitude": 13.77,
+    "timeZone": "Europe/Prague",
+    "description": "Lužná is a village in the Rakovník district of central Bohemia. Its railway junction is home to a large museum of steam locomotives."
+  },
+  {
+    "slug": "cercany",
+    "name": "Čerčany",
+    "countryCode": "CZ",
+    "latitude": 49.8529,
+    "longitude": 14.703,
+    "timeZone": "Europe/Prague",
+    "description": "Čerčany is a small town on the Sázava River south-east of Prague. Several railway lines meet here, including the scenic Posázavský Pacifik route."
+  },
+  {
+    "slug": "grindavik",
+    "name": "Grindavík",
+    "countryCode": "IS",
+    "latitude": 63.8442,
+    "longitude": -22.4317,
+    "timeZone": "Atlantic/Reykjavik",
+    "description": "Grindavík is a fishing town on the south coast of the Reykjanes Peninsula. Its residents were evacuated in November 2023 when magma moved beneath the town, and eruptions have followed nearby."
+  },
+  {
+    "slug": "philipsburg",
+    "name": "Philipsburg",
+    "countryCode": "SX",
+    "latitude": 18.0251,
+    "longitude": -63.0483,
+    "timeZone": "America/Lower_Princes",
+    "description": "Philipsburg is the capital of Sint Maarten, on a narrow strip of land between Great Bay and the Great Salt Pond. Its boardwalk and duty-free shops fill up when cruise ships are in port."
+  },
+  {
+    "slug": "simpson-bay",
+    "name": "Simpson Bay",
+    "countryCode": "SX",
+    "latitude": 18.0397,
+    "longitude": -63.0972,
+    "timeZone": "America/Lower_Princes",
+    "description": "Simpson Bay is a resort and yachting area in Sint Maarten, between the sea and one of the largest lagoons in the Caribbean. Princess Juliana International Airport lies at its western end."
+  },
+  {
+    "slug": "willemstad",
+    "name": "Willemstad",
+    "countryCode": "CW",
+    "latitude": 12.1067,
+    "longitude": -68.9351,
+    "timeZone": "America/Curacao",
+    "description": "Willemstad is the capital of Curaçao, divided by St. Anna Bay into Punda and Otrobanda. Its brightly painted Dutch colonial buildings are a UNESCO World Heritage Site."
+  },
+  {
+    "slug": "lagun",
+    "name": "Lagun",
+    "countryCode": "CW",
+    "latitude": 12.3355,
+    "longitude": -69.1411,
+    "timeZone": "America/Curacao",
+    "description": "Lagun is a small village near the western end of Curaçao. Its narrow cove between limestone cliffs is a favourite for snorkelling with sea turtles."
+  },
+  {
+    "slug": "oranjestad",
+    "name": "Oranjestad",
+    "countryCode": "AW",
+    "latitude": 12.5201,
+    "longitude": -70.0371,
+    "timeZone": "America/Aruba",
+    "description": "Oranjestad is the capital of Aruba, on the island's south-west coast. It has a cruise port, colourful Dutch-style facades and the main hotel beaches just to the north."
+  },
+  {
+    "slug": "kralendijk",
+    "name": "Kralendijk",
+    "countryCode": "BQ",
+    "latitude": 12.1473,
+    "longitude": -68.274,
+    "timeZone": "America/Kralendijk",
+    "description": "Kralendijk is the main town of Bonaire, on the calm western side of the island facing Klein Bonaire. Its name comes from the Dutch for coral dyke."
+  },
+  {
+    "slug": "canmore",
+    "name": "Canmore",
+    "countryCode": "CA",
+    "latitude": 51.0898,
+    "longitude": -115.3606,
+    "timeZone": "America/Edmonton",
+    "description": "Canmore is a town in the Rocky Mountains of Alberta, just outside Banff National Park. A former coal-mining town, it hosted the Nordic skiing events of the 1988 Winter Olympics.",
+    "region": "Alberta"
+  },
+  {
+    "slug": "tofino",
+    "name": "Tofino",
+    "countryCode": "CA",
+    "latitude": 49.1528,
+    "longitude": -125.9048,
+    "timeZone": "America/Vancouver",
+    "description": "Tofino is a small town on the west coast of Vancouver Island, at the end of Highway 4. It is known for surfing, old-growth rainforest and winter storm watching.",
+    "region": "British Columbia"
+  },
+  {
+    "slug": "calgary",
+    "name": "Calgary",
+    "countryCode": "CA",
+    "latitude": 51.0456,
+    "longitude": -114.0575,
+    "timeZone": "America/Edmonton",
+    "description": "Calgary is the largest city in Alberta, where the prairies meet the foothills of the Rockies. It hosted the 1988 Winter Olympics and holds the Calgary Stampede rodeo each July.",
+    "region": "Alberta"
+  },
+  {
+    "slug": "whistler",
+    "name": "Whistler",
+    "countryCode": "CA",
+    "latitude": 50.1172,
+    "longitude": -122.9543,
+    "timeZone": "America/Vancouver",
+    "description": "Whistler is a resort town in the Coast Mountains of British Columbia, north of Vancouver. It has one of the largest ski areas in North America and was a main venue of the 2010 Winter Olympics.",
+    "region": "British Columbia"
+  },
+  {
+    "slug": "fort-erie",
+    "name": "Fort Erie",
+    "countryCode": "CA",
+    "latitude": 42.9131,
+    "longitude": -78.9186,
+    "timeZone": "America/Toronto",
+    "description": "Fort Erie is a town in Ontario on the Niagara River, opposite Buffalo, New York. The Peace Bridge between them is one of the busiest crossings on the Canada-US border.",
+    "region": "Ontario"
+  },
+  {
+    "slug": "cranbrook",
+    "name": "Cranbrook",
+    "countryCode": "CA",
+    "latitude": 49.5107,
+    "longitude": -115.7673,
+    "timeZone": "America/Edmonton",
+    "description": "Cranbrook is the largest city in the Kootenay region of south-eastern British Columbia, in a wide valley between the Purcell Mountains and the Rockies.",
+    "region": "British Columbia"
+  },
+  {
+    "slug": "vancouver",
+    "name": "Vancouver",
+    "countryCode": "CA",
+    "latitude": 49.2609,
+    "longitude": -123.114,
+    "timeZone": "America/Vancouver",
+    "description": "Vancouver is a port city on the Pacific coast of British Columbia, with mountains directly across its harbour. It is the main departure point for cruises to Alaska.",
+    "region": "British Columbia"
+  },
+  {
+    "slug": "alert-bay",
+    "name": "Alert Bay",
+    "countryCode": "CA",
+    "latitude": 50.5839,
+    "longitude": -126.9278,
+    "timeZone": "America/Vancouver",
+    "description": "Alert Bay is a village on Cormorant Island off northern Vancouver Island, in the territory of the 'Namgis First Nation. The waters of nearby Johnstone Strait are famous for orcas.",
+    "region": "British Columbia"
+  },
+  {
+    "slug": "fredericton",
+    "name": "Fredericton",
+    "countryCode": "CA",
+    "latitude": 45.9636,
+    "longitude": -66.6431,
+    "timeZone": "America/Moncton",
+    "region": "New Brunswick",
+    "description": "Fredericton is the capital of New Brunswick, on the Saint John River. Its downtown keeps buildings of the old British military garrison, including Officers' Square, the former parade ground."
+  },
+  {
+    "slug": "channel-port-aux-basques",
+    "name": "Channel-Port aux Basques",
+    "countryCode": "CA",
+    "latitude": 47.5703,
+    "longitude": -59.1367,
+    "timeZone": "America/St_Johns",
+    "region": "Newfoundland and Labrador",
+    "description": "Channel-Port aux Basques is a town on the south-west tip of Newfoundland. Marine Atlantic ferries link its harbour with North Sydney, Nova Scotia, making it the main sea gateway to the island."
+  },
+  {
+    "slug": "white-rock",
+    "name": "White Rock",
+    "countryCode": "CA",
+    "latitude": 49.0253,
+    "longitude": -122.8026,
+    "timeZone": "America/Vancouver",
+    "region": "British Columbia",
+    "description": "White Rock is a seaside city on Semiahmoo Bay, south of Vancouver near the United States border. It is known for its sandy beach, its waterfront promenade along Marine Drive and its long wooden pier."
+  },
+  {
+    "slug": "nanaimo",
+    "name": "Nanaimo",
+    "countryCode": "CA",
+    "latitude": 49.1659,
+    "longitude": -123.9401,
+    "timeZone": "America/Vancouver",
+    "region": "British Columbia",
+    "description": "Nanaimo is a harbour city on the east coast of Vancouver Island. Ferries cross the Strait of Georgia from here to the mainland, and its downtown waterfront looks out over the harbour and its marinas."
+  },
+  {
+    "slug": "port-alberni",
+    "name": "Port Alberni",
+    "countryCode": "CA",
+    "latitude": 49.2339,
+    "longitude": -124.8055,
+    "timeZone": "America/Vancouver",
+    "region": "British Columbia",
+    "description": "Port Alberni is a city in central Vancouver Island at the head of the Alberni Inlet, a long fjord that runs out to the Pacific. Harbour Quay is its waterfront of shops, docks and a public plaza."
+  },
+  {
+    "slug": "buffalo",
+    "name": "Buffalo",
+    "countryCode": "US",
+    "latitude": 42.8864,
+    "longitude": -78.8781,
+    "timeZone": "America/New_York",
+    "description": "Buffalo is the second largest city in the state of New York, at the eastern end of Lake Erie. It is known for heavy lake-effect snow, grand architecture and the chicken wings named after it.",
+    "region": "New York"
+  },
+  {
+    "slug": "hollywood-florida",
+    "name": "Hollywood, Florida",
+    "countryCode": "US",
+    "latitude": 26.0112,
+    "longitude": -80.1495,
+    "timeZone": "America/New_York",
+    "description": "Hollywood is a beach city between Miami and Fort Lauderdale in Florida, founded in the 1920s. Its Broadwalk runs for about 2.5 miles along the sand.",
+    "region": "Florida"
+  },
+  {
+    "slug": "miami",
+    "name": "Miami",
+    "countryCode": "US",
+    "latitude": 25.7742,
+    "longitude": -80.1936,
+    "timeZone": "America/New_York",
+    "description": "Miami is a city in southern Florida between the Everglades and the Atlantic. It has a strong Latin American culture, Art Deco beach districts and the busiest cruise port in the world.",
+    "region": "Florida"
+  },
+  {
+    "slug": "san-francisco",
+    "name": "San Francisco",
+    "countryCode": "US",
+    "latitude": 37.7879,
+    "longitude": -122.4075,
+    "timeZone": "America/Los_Angeles",
+    "description": "San Francisco is a hilly city at the mouth of a large bay in northern California. The Golden Gate Bridge, cable cars and summer fog are its trademarks.",
+    "region": "California"
+  },
+  {
+    "slug": "pacifica",
+    "name": "Pacifica",
+    "countryCode": "US",
+    "latitude": 37.598,
+    "longitude": -122.4995,
+    "timeZone": "America/Los_Angeles",
+    "description": "Pacifica is a coastal city in California about 15 minutes south of San Francisco. It has surf beaches, a long fishing pier and headlands with ocean trails.",
+    "region": "California"
+  },
+  {
+    "slug": "homosassa",
+    "name": "Homosassa Springs",
+    "countryCode": "US",
+    "latitude": 28.8036,
+    "longitude": -82.5759,
+    "timeZone": "America/New_York",
+    "description": "Homosassa Springs is a community on Florida's Gulf coast. Its warm, clear springs attract manatees, especially in winter when the open sea turns cold.",
+    "region": "Florida"
+  },
+  {
+    "slug": "decorah",
+    "name": "Decorah",
+    "countryCode": "US",
+    "latitude": 43.3042,
+    "longitude": -91.7859,
+    "timeZone": "America/Chicago",
+    "description": "Decorah is a town in the hilly north-east corner of Iowa, with strong Norwegian-American roots. Its bald eagle nests have been watched online by millions of people.",
+    "region": "Iowa"
+  },
+  {
+    "slug": "ely",
+    "name": "Ely",
+    "countryCode": "US",
+    "latitude": 47.9016,
+    "longitude": -91.8572,
+    "timeZone": "America/Chicago",
+    "description": "Ely is a small town in northern Minnesota and a gateway to the Boundary Waters Canoe Area Wilderness. It is home to the International Wolf Center.",
+    "region": "Minnesota"
+  },
+  {
+    "slug": "long-beach",
+    "name": "Long Beach",
+    "countryCode": "US",
+    "latitude": 33.769,
+    "longitude": -118.1916,
+    "timeZone": "America/Los_Angeles",
+    "description": "Long Beach is a port city south of Los Angeles in California. Visitors come for the Aquarium of the Pacific and the retired ocean liner Queen Mary.",
+    "region": "California"
+  },
+  {
+    "slug": "volcano-hawaii",
+    "name": "Volcano, Hawaii",
+    "countryCode": "US",
+    "latitude": 19.4298,
+    "longitude": -155.234,
+    "timeZone": "Pacific/Honolulu",
+    "description": "Volcano is a village in the rainforest on the Island of Hawaiʻi, close to the entrance of Hawaiʻi Volcanoes National Park and the summit of Kīlauea.",
+    "region": "Hawaii"
+  },
+  {
+    "slug": "dunedin",
+    "name": "Dunedin",
+    "countryCode": "NZ",
+    "latitude": -45.8741,
+    "longitude": 170.5036,
+    "timeZone": "Pacific/Auckland",
+    "description": "Dunedin is a city on the south-east coast of New Zealand's South Island, founded by Scottish settlers in 1848. The Otago Peninsula beside it is known for albatrosses, penguins and sea lions."
+  },
+  {
+    "slug": "wellington",
+    "name": "Wellington",
+    "countryCode": "NZ",
+    "latitude": -41.2888,
+    "longitude": 174.7772,
+    "timeZone": "Pacific/Auckland",
+    "description": "Wellington is the capital of New Zealand, at the southern tip of the North Island. Its hills, harbour and strong winds give it the nickname Windy Wellington."
+  },
+  {
+    "slug": "te-anau",
+    "name": "Te Anau",
+    "countryCode": "NZ",
+    "latitude": -45.4145,
+    "longitude": 167.7175,
+    "timeZone": "Pacific/Auckland",
+    "description": "Te Anau is a town on the largest lake of the South Island of New Zealand. It is the usual base for visits to Milford Sound and the walking tracks of Fiordland National Park."
+  },
+  {
+    "slug": "taimali",
+    "name": "Taimali",
+    "countryCode": "TW",
+    "latitude": 22.6154,
+    "longitude": 121.0073,
+    "timeZone": "Asia/Taipei",
+    "description": "Taimali is a township on the Pacific coast of Taitung County in south-east Taiwan. It is known for sunrises, day lilies and a railway line high above the sea."
+  },
+  {
+    "slug": "taoyuan",
+    "name": "Taoyuan",
+    "countryCode": "TW",
+    "latitude": 24.9939,
+    "longitude": 121.3017,
+    "timeZone": "Asia/Taipei",
+    "description": "Taoyuan is a city in north-west Taiwan, next to Taipei. It is home to the country's main international airport."
+  },
+  {
+    "slug": "sanxia",
+    "name": "Sanxia",
+    "countryCode": "TW",
+    "latitude": 24.9343,
+    "longitude": 121.3689,
+    "timeZone": "Asia/Taipei",
+    "description": "Sanxia is a district of New Taipei City on the edge of the mountains south-west of Taipei. Its red-brick old street and the carved Zushi Temple are its main sights."
+  },
+  {
+    "slug": "hengchun",
+    "name": "Hengchun",
+    "countryCode": "TW",
+    "latitude": 22.0027,
+    "longitude": 120.7447,
+    "timeZone": "Asia/Taipei",
+    "description": "Hengchun is a town near the southern tip of Taiwan and the gateway to the beaches and reefs of Kenting National Park. Parts of its 19th-century walls still stand."
+  },
+  {
+    "slug": "green-island",
+    "name": "Green Island",
+    "countryCode": "TW",
+    "latitude": 22.6617,
+    "longitude": 121.4926,
+    "timeZone": "Asia/Taipei",
+    "description": "Green Island is a small volcanic island off Taitung in south-east Taiwan. It has coral reefs, one of the world's few saltwater hot springs and a former prison for political prisoners that is now a memorial."
+  },
+  {
+    "slug": "fengbin",
+    "name": "Fengbin",
+    "countryCode": "TW",
+    "latitude": 23.5986,
+    "longitude": 121.5221,
+    "timeZone": "Asia/Taipei",
+    "description": "Fengbin is a coastal township in Hualien County, on the highway between the Coastal Mountain Range and the Pacific. The Tropic of Cancer crosses its southern part."
+  },
+  {
+    "slug": "zhuqi",
+    "name": "Zhuqi",
+    "countryCode": "TW",
+    "latitude": 23.5228,
+    "longitude": 120.5507,
+    "timeZone": "Asia/Taipei",
+    "description": "Zhuqi is a township in Chiayi County where the Alishan Forest Railway begins its climb. The mountain village of Fenqihu lies within it at about 1,400 metres."
+  },
+  {
+    "slug": "wangan",
+    "name": "Wang'an",
+    "countryCode": "TW",
+    "latitude": 23.3572,
+    "longitude": 119.501,
+    "timeZone": "Asia/Taipei",
+    "description": "Wang'an is a township of southern islands in the Penghu archipelago, between Taiwan and China. Four of its southern islands form South Penghu Marine National Park."
+  },
+  {
+    "slug": "hualien",
+    "name": "Hualien",
+    "countryCode": "TW",
+    "latitude": 23.9821,
+    "longitude": 121.6068,
+    "timeZone": "Asia/Taipei",
+    "description": "Hualien is the largest city on the east coast of Taiwan, between the Pacific and the Central Mountain Range. It is the usual starting point for Taroko Gorge."
+  },
+  {
+    "slug": "tainan",
+    "name": "Tainan",
+    "countryCode": "TW",
+    "latitude": 22.9921,
+    "longitude": 120.1852,
+    "timeZone": "Asia/Taipei",
+    "description": "Tainan is the oldest city in Taiwan and was its capital for more than 200 years. It is known for temples, Dutch-era forts and street food."
+  },
+  {
+    "slug": "xindian",
+    "name": "Xindian",
+    "countryCode": "TW",
+    "latitude": 24.9674,
+    "longitude": 121.5419,
+    "timeZone": "Asia/Taipei",
+    "description": "Xindian is a district in the south of New Taipei City, where the metro line from Taipei meets the mountains. Bitan lake and its suspension bridge are popular with weekend visitors."
+  },
+  {
+    "slug": "kaohsiung",
+    "name": "Kaohsiung",
+    "countryCode": "TW",
+    "latitude": 22.6203,
+    "longitude": 120.312,
+    "timeZone": "Asia/Taipei",
+    "description": "Kaohsiung is the main port of Taiwan, in the south-west of the island. The Hakka town of Meinong, known for paper umbrellas, lies in its northern hills."
+  },
+  {
+    "slug": "busan",
+    "name": "Busan",
+    "countryCode": "KR",
+    "latitude": 35.18,
+    "longitude": 129.0752,
+    "timeZone": "Asia/Seoul",
+    "description": "Busan is the second largest city in South Korea and its main port, on the south-east coast. It is known for city beaches such as Haeundae, hillside villages and a major film festival."
+  },
+  {
+    "slug": "koh-phangan",
+    "name": "Koh Phangan",
+    "countryCode": "TH",
+    "latitude": 9.735,
+    "longitude": 100.0306,
+    "timeZone": "Asia/Bangkok",
+    "description": "Koh Phangan is an island in the Gulf of Thailand, north of Koh Samui. It is famous for the Full Moon Party at Haad Rin, and for quiet bays and yoga retreats elsewhere on the island."
+  },
+  {
+    "slug": "jimbaran",
+    "name": "Jimbaran",
+    "countryCode": "ID",
+    "latitude": -8.7897,
+    "longitude": 115.1625,
+    "timeZone": "Asia/Makassar",
+    "description": "Jimbaran is a fishing village and resort on the southern peninsula of Bali, the Bukit. It is known for seafood grilled on the beach and lies just south of the international airport."
+  },
+  {
+    "slug": "natal",
+    "name": "Natal",
+    "countryCode": "BR",
+    "latitude": -5.8054,
+    "longitude": -35.2081,
+    "timeZone": "America/Fortaleza",
+    "description": "Natal is the capital of Rio Grande do Norte in north-east Brazil. It is known for dunes, warm sea and the tall Morro do Careca dune at Ponta Negra."
+  },
+  {
+    "slug": "cabo-frio",
+    "name": "Cabo Frio",
+    "countryCode": "BR",
+    "latitude": -22.8866,
+    "longitude": -42.0182,
+    "timeZone": "America/Sao_Paulo",
+    "description": "Cabo Frio is a resort on the coast of Rio de Janeiro state, with white sand and cool, clear water. It was founded by the Portuguese in 1615."
+  },
+  {
+    "slug": "arillas",
+    "name": "Arillas",
+    "countryCode": "GR",
+    "latitude": 39.7442,
+    "longitude": 19.6498,
+    "timeZone": "Europe/Athens",
+    "description": "Arillas is a seaside village on the north-west coast of Corfu in Greece. It faces the small Diapontia islands and is known for sunsets and for its local brewery."
+  },
+  {
+    "slug": "tinos",
+    "name": "Tinos",
+    "countryCode": "GR",
+    "latitude": 37.6017,
+    "longitude": 25.154,
+    "timeZone": "Europe/Athens",
+    "description": "Tinos is an island in the Cyclades of Greece and an important place of Orthodox pilgrimage. Marble villages, dovecotes and strong summer winds are typical of it."
+  },
+  {
+    "slug": "drnis",
+    "name": "Drniš",
+    "countryCode": "HR",
+    "latitude": 43.8603,
+    "longitude": 16.1558,
+    "timeZone": "Europe/Zagreb",
+    "description": "Drniš is a small town in inland Dalmatia, Croatia, between Šibenik and Knin. It is known for its air-dried ham and stands close to the Čikola canyon."
+  },
+  {
+    "slug": "brodarica",
+    "name": "Brodarica",
+    "countryCode": "HR",
+    "latitude": 43.6806,
+    "longitude": 15.9175,
+    "timeZone": "Europe/Zagreb",
+    "description": "Brodarica is a seaside village just south of Šibenik in Croatia. It faces the island of Krapanj, the lowest and smallest inhabited island in the Adriatic."
+  },
+  {
+    "slug": "knin",
+    "name": "Knin",
+    "countryCode": "HR",
+    "latitude": 44.0408,
+    "longitude": 16.1994,
+    "timeZone": "Europe/Zagreb",
+    "description": "Knin is a town in the Dalmatian hinterland of Croatia, below one of the largest fortresses in the region. The River Krka rises nearby, under the Dinara mountains."
+  },
+  {
+    "slug": "pirovac",
+    "name": "Pirovac",
+    "countryCode": "HR",
+    "latitude": 43.8169,
+    "longitude": 15.6679,
+    "timeZone": "Europe/Zagreb",
+    "description": "Pirovac is a coastal town in northern Dalmatia, Croatia, on a sheltered bay between Zadar and Šibenik. Part of its defensive wall from the 16th century survives."
+  },
+  {
+    "slug": "primosten",
+    "name": "Primošten",
+    "countryCode": "HR",
+    "latitude": 43.5863,
+    "longitude": 15.9228,
+    "timeZone": "Europe/Zagreb",
+    "description": "Primošten is a town on a small, church-topped peninsula south of Šibenik in Croatia. It was once an island, and the vineyards behind it produce Babić wine."
+  },
+  {
+    "slug": "rogoznica",
+    "name": "Rogoznica",
+    "countryCode": "HR",
+    "latitude": 43.5264,
+    "longitude": 15.9693,
+    "timeZone": "Europe/Zagreb",
+    "description": "Rogoznica is a town and port on the Dalmatian coast of Croatia, between Split and Šibenik. Its old part stands on a small island joined to the mainland."
+  },
+  {
+    "slug": "prvic-sepurine",
+    "name": "Prvić Šepurine",
+    "countryCode": "HR",
+    "latitude": 43.7351,
+    "longitude": 15.786,
+    "timeZone": "Europe/Zagreb",
+    "description": "Prvić Šepurine is a car-free stone village on the island of Prvić, in the Šibenik archipelago of Croatia."
+  },
+  {
+    "slug": "nazare",
+    "name": "Nazaré",
+    "countryCode": "PT",
+    "latitude": 39.6029,
+    "longitude": -9.0702,
+    "timeZone": "Europe/Lisbon",
+    "description": "Nazaré is a fishing town on the Atlantic coast of Portugal. An underwater canyon offshore funnels swell towards Praia do Norte, where some of the largest waves ever surfed have been recorded."
+  },
+  {
+    "slug": "weehawken",
+    "name": "Weehawken",
+    "countryCode": "US",
+    "latitude": 40.7695,
+    "longitude": -74.0204,
+    "timeZone": "America/New_York",
+    "description": "Weehawken is a township on the Palisades in Hudson County, New Jersey, directly across the Hudson River from Midtown Manhattan. Its waterfront at Lincoln Harbor has ferry piers, a riverside walkway and one of the widest views of the New York skyline.",
+    "region": "New Jersey"
+  },
+  {
+    "slug": "greenville-south-carolina",
+    "name": "Greenville",
+    "countryCode": "US",
+    "latitude": 34.8514,
+    "longitude": -82.3985,
+    "timeZone": "America/New_York",
+    "description": "Greenville is a city in the foothills of the Blue Ridge Mountains in north-western South Carolina. Falls Park on the Reedy River sits in the middle of its walkable downtown, and the Greenville Zoo lies in Cleveland Park nearby.",
+    "region": "South Carolina"
+  },
+  {
+    "slug": "jamestown-north-dakota",
+    "name": "Jamestown",
+    "countryCode": "US",
+    "latitude": 46.9105,
+    "longitude": -98.7084,
+    "timeZone": "America/Chicago",
+    "description": "Jamestown is a prairie city on the James River in south-eastern North Dakota, by Interstate 94. It is known for Frontier Village and its giant concrete buffalo, and for the herd of live bison that grazes next to it.",
+    "region": "North Dakota"
+  },
+  {
+    "slug": "washington-dc",
+    "name": "Washington, D.C.",
+    "countryCode": "US",
+    "latitude": 38.8951,
+    "longitude": -77.0364,
+    "timeZone": "America/New_York",
+    "description": "Washington, D.C. is the capital of the United States, on the Potomac River. The National Mall runs from the Capitol to the Lincoln Memorial, with the Washington Monument at its centre and museums of the Smithsonian Institution along both sides.",
+    "region": "District of Columbia"
+  },
+  {
+    "slug": "spirit-lake",
+    "name": "Spirit Lake",
+    "countryCode": "US",
+    "latitude": 43.4225,
+    "longitude": -95.1025,
+    "timeZone": "America/Chicago",
+    "description": "Spirit Lake is a town in Dickinson County in north-west Iowa, part of the Iowa Great Lakes area with Okoboji. Summer brings boating, beaches and lake cottages; in winter the lakes freeze over for ice fishing.",
+    "region": "Iowa"
+  },
+  {
+    "slug": "shanksville",
+    "name": "Shanksville",
+    "countryCode": "US",
+    "latitude": 40.0175,
+    "longitude": -78.9072,
+    "timeZone": "America/New_York",
+    "description": "Shanksville is a small borough in Somerset County in the Allegheny Mountains of western Pennsylvania. Nearby is the Flight 93 National Memorial, where United Airlines Flight 93 came down on 11 September 2001.",
+    "region": "Pennsylvania"
+  },
+  {
+    "slug": "hartford-tennessee",
+    "name": "Hartford",
+    "countryCode": "US",
+    "latitude": 35.8168,
+    "longitude": -83.1432,
+    "timeZone": "America/New_York",
+    "description": "Hartford is a small community in Cocke County, eastern Tennessee, on the Pigeon River near the edge of Great Smoky Mountains National Park. It is a base for whitewater rafting on the river's dam-released rapids.",
+    "region": "Tennessee"
+  },
+  {
+    "slug": "jackson-wyoming",
+    "name": "Jackson",
+    "countryCode": "US",
+    "latitude": 43.48,
+    "longitude": -110.7618,
+    "timeZone": "America/Denver",
+    "description": "Jackson is the main town of the Jackson Hole valley in western Wyoming, at the foot of Snow King Mountain. Its Town Square, framed by four elk-antler arches, is the gateway to Grand Teton and Yellowstone National Parks.",
+    "region": "Wyoming"
+  },
+  {
+    "slug": "teton-village",
+    "name": "Teton Village",
+    "countryCode": "US",
+    "latitude": 43.588,
+    "longitude": -110.828,
+    "timeZone": "America/Denver",
+    "description": "Teton Village is the base area of Jackson Hole Mountain Resort, about 20 km north-west of the town of Jackson. Its aerial tram climbs Rendezvous Mountain, and the village sits next to the southern edge of Grand Teton National Park.",
+    "region": "Wyoming"
+  },
+  {
+    "slug": "moose-wyoming",
+    "name": "Moose",
+    "countryCode": "US",
+    "latitude": 43.6559,
+    "longitude": -110.7164,
+    "timeZone": "America/Denver",
+    "description": "Moose is a tiny settlement on the Snake River inside Grand Teton National Park, home to the park headquarters and the Craig Thomas Discovery and Visitor Center. The Teton Range rises just to the west.",
+    "region": "Wyoming"
+  },
+  {
+    "slug": "alpine-wyoming",
+    "name": "Alpine",
+    "countryCode": "US",
+    "latitude": 43.1636,
+    "longitude": -111.0179,
+    "timeZone": "America/Denver",
+    "description": "Alpine is a small town in Lincoln County, Wyoming, where the Snake, Greys and Salt rivers meet at Palisades Reservoir. It lies on the road between Jackson Hole and Star Valley.",
+    "region": "Wyoming"
+  },
+  {
+    "slug": "alta-wyoming",
+    "name": "Alta",
+    "countryCode": "US",
+    "latitude": 43.7486,
+    "longitude": -110.9496,
+    "timeZone": "America/Denver",
+    "description": "Alta is a small community on the western side of the Teton Range in Wyoming, reached through Driggs, Idaho. It is home to Grand Targhee Resort, known for deep snowfall and wide views of the Tetons.",
+    "region": "Wyoming"
+  },
+  {
+    "slug": "swan-valley-idaho",
+    "name": "Swan Valley",
+    "countryCode": "US",
+    "latitude": 43.4514,
+    "longitude": -111.3399,
+    "timeZone": "America/Denver",
+    "description": "Swan Valley is a rural community in Bonneville County, eastern Idaho, along the South Fork of the Snake River. The river is famous for fly fishing for cutthroat and brown trout.",
+    "region": "Idaho"
+  },
+  {
+    "slug": "deerfield-beach",
+    "name": "Deerfield Beach",
+    "countryCode": "US",
+    "latitude": 26.3183,
+    "longitude": -80.0996,
+    "timeZone": "America/New_York",
+    "description": "Deerfield Beach is a city on the Atlantic coast of Broward County, Florida. Its International Fishing Pier, beachfront promenade and the Constitution Park arboretum are run by the city, which streams several of its public spaces live.",
+    "region": "Florida"
+  },
+  {
+    "slug": "huntington-beach",
+    "name": "Huntington Beach",
+    "countryCode": "US",
+    "latitude": 33.6783,
+    "longitude": -118,
+    "timeZone": "America/Los_Angeles",
+    "description": "Huntington Beach is a coastal city in Orange County, California, nicknamed Surf City USA. Its long municipal pier and the beaches either side host surfing contests through the year.",
+    "region": "California"
+  },
+  {
+    "slug": "seattle",
+    "name": "Seattle",
+    "countryCode": "US",
+    "latitude": 47.6038,
+    "longitude": -122.3301,
+    "timeZone": "America/Los_Angeles",
+    "description": "Seattle is the largest city in Washington State, between Puget Sound and Lake Washington. The University of Washington campus lies north of downtown on the shore of Union Bay, with views of Mount Rainier on clear days.",
+    "region": "Washington"
+  },
+  {
+    "slug": "houston",
+    "name": "Houston",
+    "countryCode": "US",
+    "latitude": 29.7589,
+    "longitude": -95.3677,
+    "timeZone": "America/Chicago",
+    "description": "Houston is the largest city in Texas and the fourth-largest in the United States. Its downtown skyline rises beside Buffalo Bayou, and the city is home to NASA's Johnson Space Center and a large medical district.",
+    "region": "Texas"
+  },
+  {
+    "slug": "conroe",
+    "name": "Conroe",
+    "countryCode": "US",
+    "latitude": 30.3119,
+    "longitude": -95.4561,
+    "timeZone": "America/Chicago",
+    "description": "Conroe is a city north of Houston in Montgomery County, Texas. Lake Conroe, a reservoir on the West Fork of the San Jacinto River, is a popular weekend spot for boating, fishing and waterfront homes.",
+    "region": "Texas"
+  },
+  {
+    "slug": "galveston",
+    "name": "Galveston",
+    "countryCode": "US",
+    "latitude": 29.3057,
+    "longitude": -94.7933,
+    "timeZone": "America/Chicago",
+    "description": "Galveston is a city on a barrier island on the Gulf coast of Texas. Its 10-mile seawall was built after the hurricane of 1900 and now carries a long beachfront boulevard.",
+    "region": "Texas"
+  },
+  {
+    "slug": "berkeley",
+    "name": "Berkeley",
+    "countryCode": "US",
+    "latitude": 37.8708,
+    "longitude": -122.2729,
+    "timeZone": "America/Los_Angeles",
+    "description": "Berkeley is a city on the east shore of San Francisco Bay, home to the University of California, Berkeley. Tilden Regional Park and Vollmer Peak in the hills above the city look out over the whole bay.",
+    "region": "California"
+  },
+  {
+    "slug": "key-largo",
+    "name": "Key Largo",
+    "countryCode": "US",
+    "latitude": 25.087,
+    "longitude": -80.4472,
+    "timeZone": "America/New_York",
+    "description": "Key Largo is the first and largest island of the Florida Keys, reached from the mainland over Jewfish Creek. It is known for diving at John Pennekamp Coral Reef State Park and for its marinas.",
+    "region": "Florida"
+  },
+  {
+    "slug": "key-west",
+    "name": "Key West",
+    "countryCode": "US",
+    "latitude": 24.5548,
+    "longitude": -81.8021,
+    "timeZone": "America/New_York",
+    "description": "Key West is the southernmost city in the continental United States, at the end of the Overseas Highway. Its historic seaport, Duval Street and Mallory Square sunsets draw visitors year-round.",
+    "region": "Florida"
+  },
+  {
+    "slug": "big-pine-key",
+    "name": "Big Pine Key",
+    "countryCode": "US",
+    "latitude": 24.6699,
+    "longitude": -81.354,
+    "timeZone": "America/New_York",
+    "description": "Big Pine Key is one of the larger Lower Florida Keys, home to the National Key Deer Refuge. Bahia Honda State Park, with its old railway bridge and beaches, lies just to the east.",
+    "region": "Florida"
+  },
+  {
+    "slug": "islamorada",
+    "name": "Islamorada",
+    "countryCode": "US",
+    "latitude": 24.9237,
+    "longitude": -80.6291,
+    "timeZone": "America/New_York",
+    "description": "Islamorada is a village in the Upper Florida Keys that calls itself the Sportfishing Capital of the World. Charter boats leave its marinas for the Atlantic reef, the Gulf and Florida Bay.",
+    "region": "Florida"
+  },
+  {
+    "slug": "marathon-florida",
+    "name": "Marathon",
+    "countryCode": "US",
+    "latitude": 24.7138,
+    "longitude": -81.0904,
+    "timeZone": "America/New_York",
+    "description": "Marathon is a city in the Middle Florida Keys, at the eastern end of the Seven Mile Bridge. Sombrero Beach is its main public beach.",
+    "region": "Florida"
+  },
+  {
+    "slug": "breckenridge",
+    "name": "Breckenridge",
+    "countryCode": "US",
+    "latitude": 39.4829,
+    "longitude": -106.0465,
+    "timeZone": "America/Denver",
+    "description": "Breckenridge is a former mining town in Summit County, Colorado, at about 2,900 metres. Its Victorian Main Street sits at the foot of Breckenridge Ski Resort on the Tenmile Range.",
+    "region": "Colorado"
+  },
+  {
+    "slug": "telluride",
+    "name": "Telluride",
+    "countryCode": "US",
+    "latitude": 37.9375,
+    "longitude": -107.8123,
+    "timeZone": "America/Denver",
+    "description": "Telluride is a former mining town in a box canyon of the San Juan Mountains in south-west Colorado. Its historic downtown, ski resort and summer festivals make it a year-round destination.",
+    "region": "Colorado"
+  },
+  {
+    "slug": "bretton-woods",
+    "name": "Bretton Woods",
+    "countryCode": "US",
+    "latitude": 44.26,
+    "longitude": -71.443,
+    "timeZone": "America/New_York",
+    "description": "Bretton Woods is an area in the White Mountains of New Hampshire, at the western foot of Mount Washington. The Mount Washington Cog Railway, the world's first mountain-climbing cog railway, starts from its Base Station nearby.",
+    "region": "New Hampshire"
+  },
+  {
+    "slug": "valdez",
+    "name": "Valdez",
+    "countryCode": "US",
+    "latitude": 61.1299,
+    "longitude": -146.3494,
+    "timeZone": "America/Anchorage",
+    "description": "Valdez is a port city at the head of a fjord on Prince William Sound in southern Alaska. It is the end of the Trans-Alaska Pipeline and is surrounded by glaciers and steep coastal mountains.",
+    "region": "Alaska"
+  },
+  {
+    "slug": "laramie",
+    "name": "Laramie",
+    "countryCode": "US",
+    "latitude": 41.3116,
+    "longitude": -105.5918,
+    "timeZone": "America/Denver",
+    "description": "Laramie is a city on the high plains of south-east Wyoming, home to the University of Wyoming. The Union Pacific main line runs right past its historic downtown.",
+    "region": "Wyoming"
+  },
+  {
+    "slug": "nederland",
+    "name": "Nederland",
+    "countryCode": "US",
+    "latitude": 39.9614,
+    "longitude": -105.5108,
+    "timeZone": "America/Denver",
+    "description": "Nederland is a mountain town at about 2,500 metres in Boulder County, Colorado, by Barker Reservoir. It is a gateway to the Indian Peaks Wilderness and Eldora ski area.",
+    "region": "Colorado"
+  },
+  {
+    "slug": "boulder",
+    "name": "Boulder",
+    "countryCode": "US",
+    "latitude": 40.015,
+    "longitude": -105.2705,
+    "timeZone": "America/Denver",
+    "description": "Boulder is a university city at the foot of the Rocky Mountains in Colorado, known for the Flatirons rock formations and the pedestrian Pearl Street Mall.",
+    "region": "Colorado"
+  },
+  {
+    "slug": "burlington-vermont",
+    "name": "Burlington",
+    "countryCode": "US",
+    "latitude": 44.4762,
+    "longitude": -73.2129,
+    "timeZone": "America/New_York",
+    "description": "Burlington is the largest city in Vermont, on the eastern shore of Lake Champlain. The brick-paved Church Street Marketplace is the centre of its downtown.",
+    "region": "Vermont"
+  },
+  {
+    "slug": "ellsworth-maine",
+    "name": "Ellsworth",
+    "countryCode": "US",
+    "latitude": 44.5415,
+    "longitude": -68.4244,
+    "timeZone": "America/New_York",
+    "description": "Ellsworth is a small city on the Union River in Hancock County, Maine, on the main road to Mount Desert Island and Acadia National Park.",
+    "region": "Maine"
+  },
+  {
+    "slug": "kitty-hawk",
+    "name": "Kitty Hawk",
+    "countryCode": "US",
+    "latitude": 36.0664,
+    "longitude": -75.6935,
+    "timeZone": "America/New_York",
+    "description": "Kitty Hawk is a town on the Outer Banks of North Carolina, a chain of barrier islands between the Atlantic and the sounds. The Wright brothers made the first powered flights nearby in 1903.",
+    "region": "North Carolina"
+  },
+  {
+    "slug": "myrtle-beach",
+    "name": "Myrtle Beach",
+    "countryCode": "US",
+    "latitude": 33.6956,
+    "longitude": -78.89,
+    "timeZone": "America/New_York",
+    "description": "Myrtle Beach is a resort city on the Grand Strand, a 60-mile run of beaches in South Carolina. Oceanfront hotels, a boardwalk and amusement parks line the shore.",
+    "region": "South Carolina"
+  },
+  {
+    "slug": "park-city",
+    "name": "Park City",
+    "countryCode": "US",
+    "latitude": 40.6461,
+    "longitude": -111.498,
+    "timeZone": "America/Denver",
+    "description": "Park City is a former silver-mining town in the Wasatch Mountains of Utah, about 50 km from Salt Lake City. It is home to the Park City Mountain and Deer Valley ski resorts.",
+    "region": "Utah"
+  },
+  {
+    "slug": "mccall",
+    "name": "McCall",
+    "countryCode": "US",
+    "latitude": 44.911,
+    "longitude": -116.0983,
+    "timeZone": "America/Boise",
+    "description": "McCall is a mountain town on Payette Lake in west-central Idaho. Brundage Mountain Resort lies just north of the town.",
+    "region": "Idaho"
+  },
+  {
+    "slug": "rehoboth-beach",
+    "name": "Rehoboth Beach",
+    "countryCode": "US",
+    "latitude": 38.7165,
+    "longitude": -75.0835,
+    "timeZone": "America/New_York",
+    "description": "Rehoboth Beach is a seaside city on the Delaware coast with a mile-long wooden boardwalk lined with shops, arcades and hotels.",
+    "region": "Delaware"
+  },
+  {
+    "slug": "bettendorf",
+    "name": "Bettendorf",
+    "countryCode": "US",
+    "latitude": 41.5254,
+    "longitude": -90.5099,
+    "timeZone": "America/Chicago",
+    "description": "Bettendorf is a city on the Mississippi River in eastern Iowa, one of the Quad Cities. The I-74 bridge links it with Moline, Illinois.",
+    "region": "Iowa"
+  },
+  {
+    "slug": "auburn-alabama",
+    "name": "Auburn",
+    "countryCode": "US",
+    "latitude": 32.6099,
+    "longitude": -85.4808,
+    "timeZone": "America/Chicago",
+    "description": "Auburn is a college town in east Alabama, home to Auburn University. Toomer's Corner, where downtown meets the campus, is where fans gather to celebrate victories.",
+    "region": "Alabama"
+  },
+  {
+    "slug": "carrabassett-valley",
+    "name": "Carrabassett Valley",
+    "countryCode": "US",
+    "latitude": 45.0782,
+    "longitude": -70.2115,
+    "timeZone": "America/New_York",
+    "description": "Carrabassett Valley is a town in the western mountains of Maine and home to Sugarloaf, one of the largest ski areas in the eastern United States.",
+    "region": "Maine"
+  },
+  {
+    "slug": "friday-harbor",
+    "name": "Friday Harbor",
+    "countryCode": "US",
+    "latitude": 48.5343,
+    "longitude": -123.0171,
+    "timeZone": "America/Los_Angeles",
+    "description": "Friday Harbor is the only incorporated town in the San Juan Islands of Washington State, on San Juan Island. Washington State Ferries arrive here, and its marina is busy with sailboats and seaplanes.",
+    "region": "Washington"
+  },
+  {
+    "slug": "solitude-utah",
+    "name": "Solitude",
+    "countryCode": "US",
+    "latitude": 40.6231,
+    "longitude": -111.5976,
+    "timeZone": "America/Denver",
+    "description": "Solitude is a ski area high in Big Cottonwood Canyon in the Wasatch Range, south-east of Salt Lake City, Utah. It is known for deep powder in Honeycomb Canyon.",
+    "region": "Utah"
+  },
+  {
+    "slug": "bemidji",
+    "name": "Bemidji",
+    "countryCode": "US",
+    "latitude": 47.4723,
+    "longitude": -94.8833,
+    "timeZone": "America/Chicago",
+    "description": "Bemidji is a city in northern Minnesota on the shore of Lake Bemidji, near the headwaters of the Mississippi River. Its lakeside statues of Paul Bunyan and Babe the Blue Ox are famous.",
+    "region": "Minnesota"
+  },
+  {
+    "slug": "colchester-vermont",
+    "name": "Colchester",
+    "countryCode": "US",
+    "latitude": 44.5341,
+    "longitude": -73.1846,
+    "timeZone": "America/New_York",
+    "description": "Colchester is a town on Lake Champlain just north of Burlington, Vermont, with marinas on Malletts Bay and the lake.",
+    "region": "Vermont"
+  },
+  {
+    "slug": "milwaukee",
+    "name": "Milwaukee",
+    "countryCode": "US",
+    "latitude": 43.0386,
+    "longitude": -87.9091,
+    "timeZone": "America/Chicago",
+    "description": "Milwaukee is the largest city in Wisconsin, on the western shore of Lake Michigan where three rivers meet. Its downtown includes Fiserv Forum and the Deer District.",
+    "region": "Wisconsin"
+  },
+  {
+    "slug": "monterey",
+    "name": "Monterey",
+    "countryCode": "US",
+    "latitude": 36.6003,
+    "longitude": -121.8946,
+    "timeZone": "America/Los_Angeles",
+    "description": "Monterey is a coastal city on Monterey Bay in central California. Cannery Row, once lined with sardine canneries, is now home to the Monterey Bay Aquarium.",
+    "region": "California"
+  },
+  {
+    "slug": "ventura",
+    "name": "Ventura",
+    "countryCode": "US",
+    "latitude": 34.2783,
+    "longitude": -119.2932,
+    "timeZone": "America/Los_Angeles",
+    "description": "Ventura is a coastal city in southern California and the mainland gateway to Channel Islands National Park; boats to Anacapa Island leave from its harbour.",
+    "region": "California"
+  },
+  {
+    "slug": "haleiwa",
+    "name": "Haleʻiwa",
+    "countryCode": "US",
+    "latitude": 21.5876,
+    "longitude": -158.1036,
+    "timeZone": "Pacific/Honolulu",
+    "description": "Haleʻiwa is a historic surf town on the North Shore of Oʻahu, Hawaii. The North Shore's famous winter breaks, including the Banzai Pipeline, lie a short drive to the east.",
+    "region": "Hawaii"
+  },
+  {
+    "slug": "avalon",
+    "name": "Avalon",
+    "countryCode": "US",
+    "latitude": 33.3422,
+    "longitude": -118.3273,
+    "timeZone": "America/Los_Angeles",
+    "description": "Avalon is the main town on Santa Catalina Island, off the coast of southern California. Much of the rugged island interior and its west end are protected land.",
+    "region": "California"
+  },
+  {
+    "slug": "santa-monica",
+    "name": "Santa Monica",
+    "countryCode": "US",
+    "latitude": 34.0195,
+    "longitude": -118.4912,
+    "timeZone": "America/Los_Angeles",
+    "description": "Santa Monica is a beach city on Santa Monica Bay in Los Angeles County. Its pier, with Pacific Park's Ferris wheel, marks the end of the historic Route 66.",
+    "region": "California"
+  },
+  {
+    "slug": "missoula",
+    "name": "Missoula",
+    "countryCode": "US",
+    "latitude": 46.8701,
+    "longitude": -113.9953,
+    "timeZone": "America/Denver",
+    "description": "Missoula is a university city in western Montana where five valleys meet, on the Clark Fork River at the mouth of Hellgate Canyon.",
+    "region": "Montana"
+  },
+  {
+    "slug": "ithaca",
+    "name": "Ithaca",
+    "countryCode": "US",
+    "latitude": 42.4396,
+    "longitude": -76.4968,
+    "timeZone": "America/New_York",
+    "description": "Ithaca is a city at the southern end of Cayuga Lake in the Finger Lakes region of New York, home to Cornell University and its Lab of Ornithology at Sapsucker Woods.",
+    "region": "New York"
+  },
+  {
+    "slug": "matinicus-isle",
+    "name": "Matinicus Isle",
+    "countryCode": "US",
+    "latitude": 43.8651,
+    "longitude": -68.887,
+    "timeZone": "America/New_York",
+    "description": "Matinicus Isle is a remote island community in outer Penobscot Bay, Maine. Nearby Seal Island, a national wildlife refuge, is a breeding site for gray seals and seabirds.",
+    "region": "Maine"
+  },
+  {
+    "slug": "mammoth-lakes",
+    "name": "Mammoth Lakes",
+    "countryCode": "US",
+    "latitude": 37.6433,
+    "longitude": -118.9669,
+    "timeZone": "America/Los_Angeles",
+    "description": "Mammoth Lakes is a mountain town on the eastern side of the Sierra Nevada in California. Mammoth Mountain, a dormant volcano, rises above it with one of the longest ski seasons in North America.",
+    "region": "California"
+  },
+  {
+    "slug": "steamboat-springs",
+    "name": "Steamboat Springs",
+    "countryCode": "US",
+    "latitude": 40.4848,
+    "longitude": -106.8317,
+    "timeZone": "America/Denver",
+    "description": "Steamboat Springs is a ranching and ski town in the Yampa Valley of north-west Colorado, known for its hot springs and its \"Champagne Powder\" snow.",
+    "region": "Colorado"
+  },
+  {
+    "slug": "aspen",
+    "name": "Aspen",
+    "countryCode": "US",
+    "latitude": 39.1911,
+    "longitude": -106.8236,
+    "timeZone": "America/Denver",
+    "description": "Aspen is a former silver-mining town in the Roaring Fork Valley of Colorado. Four ski mountains surround it: Aspen Mountain, Aspen Highlands, Buttermilk and Snowmass.",
+    "region": "Colorado"
+  },
+  {
+    "slug": "oarai",
+    "name": "Oarai",
+    "countryCode": "JP",
+    "latitude": 36.3133,
+    "longitude": 140.5747,
+    "timeZone": "Asia/Tokyo",
+    "description": "Oarai is a port town on the Pacific coast of Ibaraki Prefecture, north-east of Tokyo. It is known for its seaside shrine torii on the rocks, its beaches, the ferry to Hokkaido and the large Aqua World aquarium.",
+    "region": "Ibaraki"
+  },
+  {
+    "slug": "fujisawa",
+    "name": "Fujisawa",
+    "countryCode": "JP",
+    "latitude": 35.3389,
+    "longitude": 139.4909,
+    "timeZone": "Asia/Tokyo",
+    "description": "Fujisawa is a coastal city in Kanagawa Prefecture on Sagami Bay. Its Katase beaches face Enoshima, a small island linked to the shore by a bridge and crowned with shrines, gardens and a lighthouse tower.",
+    "region": "Kanagawa"
+  },
+  {
+    "slug": "zushi",
+    "name": "Zushi",
+    "countryCode": "JP",
+    "latitude": 35.2956,
+    "longitude": 139.5804,
+    "timeZone": "Asia/Tokyo",
+    "description": "Zushi is a seaside city between Kamakura and Hayama in Kanagawa Prefecture. Its calm, curved beach is popular for windsurfing and summer swimming, with Mount Fuji visible across Sagami Bay on clear days.",
+    "region": "Kanagawa"
+  },
+  {
+    "slug": "hayama",
+    "name": "Hayama",
+    "countryCode": "JP",
+    "latitude": 35.2719,
+    "longitude": 139.5861,
+    "timeZone": "Asia/Tokyo",
+    "description": "Hayama is a quiet coastal town on the Miura Peninsula in Kanagawa Prefecture, home to an imperial villa. On clear days Mount Fuji rises across Sagami Bay behind the small Yujiro lighthouse.",
+    "region": "Kanagawa"
+  },
+  {
+    "slug": "fuji-shizuoka",
+    "name": "Fuji",
+    "countryCode": "JP",
+    "latitude": 35.1619,
+    "longitude": 138.6764,
+    "timeZone": "Asia/Tokyo",
+    "description": "Fuji is an industrial city in eastern Shizuoka Prefecture on Suruga Bay, directly south of Mount Fuji. The mountain fills the northern skyline above the city.",
+    "region": "Shizuoka"
+  },
+  {
+    "slug": "fujinomiya",
+    "name": "Fujinomiya",
+    "countryCode": "JP",
+    "latitude": 35.2221,
+    "longitude": 138.6215,
+    "timeZone": "Asia/Tokyo",
+    "description": "Fujinomiya is a city on the south-west foot of Mount Fuji in Shizuoka Prefecture. It is home to Fujisan Hongu Sengen Taisha, the head shrine of the mountain, and to tea fields with Fuji views.",
+    "region": "Shizuoka"
+  },
+  {
+    "slug": "oshino",
+    "name": "Oshino",
+    "countryCode": "JP",
+    "latitude": 35.4603,
+    "longitude": 138.848,
+    "timeZone": "Asia/Tokyo",
+    "description": "Oshino is a village in Yamanashi Prefecture between Lake Kawaguchi and Lake Yamanaka. Its spring-fed ponds, Oshino Hakkai, and its views of Mount Fuji draw many visitors.",
+    "region": "Yamanashi"
+  },
+  {
+    "slug": "uenohara",
+    "name": "Uenohara",
+    "countryCode": "JP",
+    "latitude": 35.6301,
+    "longitude": 139.1086,
+    "timeZone": "Asia/Tokyo",
+    "description": "Uenohara is a city in the eastern hills of Yamanashi Prefecture, on the Chuo Expressway between Tokyo and Kofu.",
+    "region": "Yamanashi"
+  },
+  {
+    "slug": "kofu",
+    "name": "Kofu",
+    "countryCode": "JP",
+    "latitude": 35.6652,
+    "longitude": 138.571,
+    "timeZone": "Asia/Tokyo",
+    "description": "Kofu is the capital of Yamanashi Prefecture, in a basin ringed by mountains, with Mount Fuji visible to the south. It is a centre of grape and wine growing.",
+    "region": "Yamanashi"
+  },
+  {
+    "slug": "susono",
+    "name": "Susono",
+    "countryCode": "JP",
+    "latitude": 35.1739,
+    "longitude": 138.9068,
+    "timeZone": "Asia/Tokyo",
+    "description": "Susono is a city on the south-eastern slopes of Mount Fuji in Shizuoka Prefecture. The Grinpa theme park and Fujiyama ski resorts sit at the mountain's second station above it.",
+    "region": "Shizuoka"
+  },
+  {
+    "slug": "atami",
+    "name": "Atami",
+    "countryCode": "JP",
+    "latitude": 35.0965,
+    "longitude": 139.0718,
+    "timeZone": "Asia/Tokyo",
+    "description": "Atami is a hot spring resort city on the Izu Peninsula in Shizuoka Prefecture. The Jukkoku Pass in the hills above it gives a 360-degree panorama over Mount Fuji, Suruga Bay and Sagami Bay.",
+    "region": "Shizuoka"
+  },
+  {
+    "slug": "miyazaki",
+    "name": "Miyazaki",
+    "countryCode": "JP",
+    "latitude": 31.9076,
+    "longitude": 131.4204,
+    "timeZone": "Asia/Tokyo",
+    "description": "Miyazaki is the capital of Miyazaki Prefecture on the south-east coast of Kyushu. The Oyodo River flows through the city centre to the Pacific.",
+    "region": "Miyazaki"
+  },
+  {
+    "slug": "narita",
+    "name": "Narita",
+    "countryCode": "JP",
+    "latitude": 35.7768,
+    "longitude": 140.3183,
+    "timeZone": "Asia/Tokyo",
+    "description": "Narita is a city in Chiba Prefecture, home to Narita International Airport, Tokyo's main international gateway, and the large temple of Naritasan Shinshoji.",
+    "region": "Chiba"
+  },
+  {
+    "slug": "suzu",
+    "name": "Suzu",
+    "countryCode": "JP",
+    "latitude": 37.4364,
+    "longitude": 137.2606,
+    "timeZone": "Asia/Tokyo",
+    "description": "Suzu is a city at the tip of the Noto Peninsula in Ishikawa Prefecture, facing the Sea of Japan. It was badly damaged in the January 2024 Noto earthquake and is rebuilding.",
+    "region": "Ishikawa"
+  },
+  {
+    "slug": "wajima",
+    "name": "Wajima",
+    "countryCode": "JP",
+    "latitude": 37.3909,
+    "longitude": 136.8996,
+    "timeZone": "Asia/Tokyo",
+    "description": "Wajima is a city on the northern coast of the Noto Peninsula in Ishikawa Prefecture, famous for its lacquerware and morning market. It was hit hard by the January 2024 Noto earthquake.",
+    "region": "Ishikawa"
+  },
+  {
+    "slug": "hakui",
+    "name": "Hakui",
+    "countryCode": "JP",
+    "latitude": 36.8948,
+    "longitude": 136.7783,
+    "timeZone": "Asia/Tokyo",
+    "description": "Hakui is a city on the Noto Peninsula in Ishikawa Prefecture. The Chirihama Nagisa Driveway next to it is a hard-packed beach where cars and motorbikes can drive along the shore.",
+    "region": "Ishikawa"
+  },
+  {
+    "slug": "tokoname",
+    "name": "Tokoname",
+    "countryCode": "JP",
+    "latitude": 34.8959,
+    "longitude": 136.8383,
+    "timeZone": "Asia/Tokyo",
+    "description": "Tokoname is a pottery town on the Chita Peninsula in Aichi Prefecture. Chubu Centrair International Airport, which serves Nagoya, stands on an artificial island off its coast.",
+    "region": "Aichi"
+  },
+  {
+    "slug": "hashima",
+    "name": "Hashima",
+    "countryCode": "JP",
+    "latitude": 35.3195,
+    "longitude": 136.7027,
+    "timeZone": "Asia/Tokyo",
+    "description": "Hashima is a city in southern Gifu Prefecture on the Nobi Plain, with a Tokaido Shinkansen station and the Gifu-Hashima interchange of the Meishin Expressway.",
+    "region": "Gifu"
+  },
+  {
+    "slug": "shobara",
+    "name": "Shobara",
+    "countryCode": "JP",
+    "latitude": 34.8578,
+    "longitude": 133.0167,
+    "timeZone": "Asia/Tokyo",
+    "description": "Shobara is a mountain city in northern Hiroshima Prefecture. Winters are snowy, and the roadside station Takano is a stop on the expressway towards the Sea of Japan.",
+    "region": "Hiroshima"
+  },
+  {
+    "slug": "mihara",
+    "name": "Mihara",
+    "countryCode": "JP",
+    "latitude": 34.3974,
+    "longitude": 133.0785,
+    "timeZone": "Asia/Tokyo",
+    "description": "Mihara is a city in Hiroshima Prefecture on the Seto Inland Sea. Hiroshima Airport lies on a plateau in its hills.",
+    "region": "Hiroshima"
+  },
+  {
+    "slug": "asahi-chiba",
+    "name": "Asahi",
+    "countryCode": "JP",
+    "latitude": 35.7197,
+    "longitude": 140.6466,
+    "timeZone": "Asia/Tokyo",
+    "description": "Asahi is a city in north-east Chiba Prefecture at the northern end of the Kujukuri coast, a long sandy beach on the Pacific. Gyobu Point above Iioka port is known for its sunsets.",
+    "region": "Chiba"
+  },
+  {
+    "slug": "palermo",
+    "name": "Palermo",
+    "countryCode": "IT",
+    "latitude": 38.1112,
+    "longitude": 13.3524,
+    "timeZone": "Europe/Rome",
+    "description": "Palermo is the capital of Sicily, on a bay on the island's north coast. Its old centre mixes Norman, Arab and Baroque buildings, and the Teatro Massimo is one of the largest opera houses in Europe.",
+    "region": "Sicily"
+  },
+  {
+    "slug": "floresta",
+    "name": "Floresta",
+    "countryCode": "IT",
+    "latitude": 37.9876,
+    "longitude": 14.9097,
+    "timeZone": "Europe/Rome",
+    "description": "Floresta is a small mountain village in the Nebrodi range of north-east Sicily. At about 1,275 m it is the highest town on the island, with open views south to Mount Etna.",
+    "region": "Sicily"
+  },
+  {
+    "slug": "nicolosi",
+    "name": "Nicolosi",
+    "countryCode": "IT",
+    "latitude": 37.6147,
+    "longitude": 15.0263,
+    "timeZone": "Europe/Rome",
+    "description": "Nicolosi is a town on the southern slopes of Mount Etna, often called the gateway to the volcano. The road above it climbs to Rifugio Sapienza, the base for the Etna cable car and the summit craters.",
+    "region": "Sicily"
+  },
+  {
+    "slug": "linguaglossa",
+    "name": "Linguaglossa",
+    "countryCode": "IT",
+    "latitude": 37.8409,
+    "longitude": 15.1437,
+    "timeZone": "Europe/Rome",
+    "description": "Linguaglossa is a town on the north-east side of Mount Etna, surrounded by pine forest and vineyards. The road above it leads to Piano Provenzana, the ski and excursion area on Etna's northern flank.",
+    "region": "Sicily"
+  },
+  {
+    "slug": "mascali",
+    "name": "Mascali",
+    "countryCode": "IT",
+    "latitude": 37.7603,
+    "longitude": 15.1974,
+    "timeZone": "Europe/Rome",
+    "description": "Mascali is a town between Mount Etna and the Ionian coast of Sicily. Its hamlet of Nunziata faces the volcano's eastern flank and the Valle del Bove.",
+    "region": "Sicily"
+  },
+  {
+    "slug": "petralia-sottana",
+    "name": "Petralia Sottana",
+    "countryCode": "IT",
+    "latitude": 37.8082,
+    "longitude": 14.0925,
+    "timeZone": "Europe/Rome",
+    "description": "Petralia Sottana is a hill town in the Madonie mountains of northern Sicily. Its territory includes Piano Battaglia, a high plateau with Sicily's best-known ski slopes outside Etna.",
+    "region": "Sicily"
+  },
+  {
+    "slug": "cefalu",
+    "name": "Cefalù",
+    "countryCode": "IT",
+    "latitude": 38.035,
+    "longitude": 14.0245,
+    "timeZone": "Europe/Rome",
+    "description": "Cefalù is a seaside town on Sicily's Tyrrhenian coast, east of Palermo. Its Norman cathedral, a UNESCO World Heritage Site, stands beneath a huge rock headland above the old town and beach.",
+    "region": "Sicily"
+  },
+  {
+    "slug": "todi",
+    "name": "Todi",
+    "countryCode": "IT",
+    "latitude": 42.7824,
+    "longitude": 12.4063,
+    "timeZone": "Europe/Rome",
+    "description": "Todi is a medieval hill town in central Umbria above the Tiber valley. Piazza del Popolo, framed by the cathedral and three town halls, is one of the finest medieval squares in Italy.",
+    "region": "Umbria"
+  },
+  {
+    "slug": "gualdo-tadino",
+    "name": "Gualdo Tadino",
+    "countryCode": "IT",
+    "latitude": 43.2317,
+    "longitude": 12.781,
+    "timeZone": "Europe/Rome",
+    "description": "Gualdo Tadino is a town in north-east Umbria at the foot of the Apennines, known for its ceramics and its Rocca Flea fortress.",
+    "region": "Umbria"
+  },
+  {
+    "slug": "montefalco",
+    "name": "Montefalco",
+    "countryCode": "IT",
+    "latitude": 42.8919,
+    "longitude": 12.6501,
+    "timeZone": "Europe/Rome",
+    "description": "Montefalco is a small walled hill town in Umbria, known as the balcony of Umbria for its views over the valley and for its Sagrantino red wine.",
+    "region": "Umbria"
+  },
+  {
+    "slug": "assisi",
+    "name": "Assisi",
+    "countryCode": "IT",
+    "latitude": 43.0712,
+    "longitude": 12.6147,
+    "timeZone": "Europe/Rome",
+    "description": "Assisi is a hill town in Umbria, the birthplace of Saint Francis. The Basilica of San Francesco and the town's other Franciscan sites are a UNESCO World Heritage Site and a major pilgrimage destination.",
+    "region": "Umbria"
+  },
+  {
+    "slug": "perugia",
+    "name": "Perugia",
+    "countryCode": "IT",
+    "latitude": 43.112,
+    "longitude": 12.3888,
+    "timeZone": "Europe/Rome",
+    "description": "Perugia is the capital of Umbria, a university city on a hilltop above the Tiber valley. Piazza IV Novembre, with the Fontana Maggiore and the Palazzo dei Priori, is the heart of its old centre.",
+    "region": "Umbria"
+  },
+  {
+    "slug": "piediluco",
+    "name": "Piediluco",
+    "countryCode": "IT",
+    "latitude": 42.5359,
+    "longitude": 12.7547,
+    "timeZone": "Europe/Rome",
+    "description": "Piediluco is a lakeside village near Terni in southern Umbria, on the largest natural lake in the region after Trasimeno. The lake is a national centre for rowing.",
+    "region": "Umbria"
+  },
+  {
+    "slug": "gubbio",
+    "name": "Gubbio",
+    "countryCode": "IT",
+    "latitude": 43.3518,
+    "longitude": 12.5773,
+    "timeZone": "Europe/Rome",
+    "description": "Gubbio is a medieval town of grey stone on the slopes of Monte Ingino in north-east Umbria. Piazza Grande, a terrace over the town, is overlooked by the Palazzo dei Consoli.",
+    "region": "Umbria"
+  },
+  {
+    "slug": "bevagna",
+    "name": "Bevagna",
+    "countryCode": "IT",
+    "latitude": 42.9341,
+    "longitude": 12.6091,
+    "timeZone": "Europe/Rome",
+    "description": "Bevagna is a small walled town in the Umbrian valley near Foligno. Its medieval Piazza Silvestri is surrounded by Romanesque churches and an old town hall.",
+    "region": "Umbria"
+  },
+  {
+    "slug": "orvieto",
+    "name": "Orvieto",
+    "countryCode": "IT",
+    "latitude": 42.7186,
+    "longitude": 12.1088,
+    "timeZone": "Europe/Rome",
+    "description": "Orvieto is a hill town in south-west Umbria, built on a cliff of volcanic tuff. Its Gothic cathedral, with a richly decorated facade, faces Piazza del Duomo.",
+    "region": "Umbria"
+  },
+  {
+    "slug": "viareggio",
+    "name": "Viareggio",
+    "countryCode": "IT",
+    "latitude": 43.8672,
+    "longitude": 10.2506,
+    "timeZone": "Europe/Rome",
+    "description": "Viareggio is a seaside resort and boatbuilding port on the Versilia coast of Tuscany, known for its Liberty-style seafront and its winter carnival.",
+    "region": "Tuscany"
+  },
+  {
+    "slug": "lido-di-camaiore",
+    "name": "Lido di Camaiore",
+    "countryCode": "IT",
+    "latitude": 43.8933,
+    "longitude": 10.2287,
+    "timeZone": "Europe/Rome",
+    "description": "Lido di Camaiore is a beach resort on the Versilia coast of Tuscany, between Viareggio and Forte dei Marmi. Behind it rise the marble peaks of the Apuan Alps.",
+    "region": "Tuscany"
+  },
+  {
+    "slug": "montalcino",
+    "name": "Montalcino",
+    "countryCode": "IT",
+    "latitude": 43.0576,
+    "longitude": 11.4903,
+    "timeZone": "Europe/Rome",
+    "description": "Montalcino is a hill town in the province of Siena, famous for Brunello di Montalcino wine. Its countryside of vineyards and olive groves borders the Val d'Orcia.",
+    "region": "Tuscany"
+  },
+  {
+    "slug": "pisa",
+    "name": "Pisa",
+    "countryCode": "IT",
+    "latitude": 43.7195,
+    "longitude": 10.4001,
+    "timeZone": "Europe/Rome",
+    "description": "Pisa is a city in Tuscany on the River Arno, famous for its Leaning Tower. Its coastal district of Marina di Pisa sits at the mouth of the Arno, with a modern marina.",
+    "region": "Tuscany"
+  },
+  {
+    "slug": "santa-cesarea-terme",
+    "name": "Santa Cesarea Terme",
+    "countryCode": "IT",
+    "latitude": 40.0363,
+    "longitude": 18.4568,
+    "timeZone": "Europe/Rome",
+    "description": "Santa Cesarea Terme is a spa town on the Adriatic coast of the Salento peninsula in Apulia, south of Otranto. Its sulphur springs and cliffs face the Strait of Otranto.",
+    "region": "Apulia"
+  },
+  {
+    "slug": "rimini",
+    "name": "Rimini",
+    "countryCode": "IT",
+    "latitude": 44.0607,
+    "longitude": 12.566,
+    "timeZone": "Europe/Rome",
+    "description": "Rimini is the largest resort on the Adriatic Riviera of Emilia-Romagna, with miles of organised beaches. Torre Pedrera lies on its northern coast.",
+    "region": "Emilia-Romagna"
+  },
+  {
+    "slug": "limone-piemonte",
+    "name": "Limone Piemonte",
+    "countryCode": "IT",
+    "latitude": 44.1934,
+    "longitude": 7.5827,
+    "timeZone": "Europe/Rome",
+    "description": "Limone Piemonte is a mountain resort in the Maritime Alps of Piedmont, near the French border and the Col de Tende. It is one of the oldest ski resorts in Italy.",
+    "region": "Piedmont"
+  },
+  {
+    "slug": "mondovi",
+    "name": "Mondovì",
+    "countryCode": "IT",
+    "latitude": 44.4087,
+    "longitude": 7.8079,
+    "timeZone": "Europe/Rome",
+    "description": "Mondovì is a town in the province of Cuneo in southern Piedmont, with an upper town on a hill and views south to the Ligurian and Maritime Alps.",
+    "region": "Piedmont"
+  },
+  {
+    "slug": "sauze-di-cesana",
+    "name": "Sauze di Cesana",
+    "countryCode": "IT",
+    "latitude": 44.9405,
+    "longitude": 6.859,
+    "timeZone": "Europe/Rome",
+    "description": "Sauze di Cesana is a mountain village in the upper Susa Valley in Piedmont, next to Sestriere and the Via Lattea ski area. Its hamlet of Grangesises lies at about 1,880 m.",
+    "region": "Piedmont"
+  },
+  {
+    "slug": "brescia",
+    "name": "Brescia",
+    "countryCode": "IT",
+    "latitude": 45.5398,
+    "longitude": 10.2201,
+    "timeZone": "Europe/Rome",
+    "description": "Brescia is a city in eastern Lombardy at the foot of the Alps. Its castle stands on the Cidneo hill above an old centre with Roman remains that are a UNESCO World Heritage Site.",
+    "region": "Lombardy"
+  },
+  {
+    "slug": "genoa",
+    "name": "Genoa",
+    "countryCode": "IT",
+    "latitude": 44.4073,
+    "longitude": 8.9339,
+    "timeZone": "Europe/Rome",
+    "description": "Genoa is the capital of Liguria and Italy's main seaport, built on hills around a wide gulf. Nervi, on its eastern edge, is a former fishing village with a seaside promenade and parks.",
+    "region": "Liguria"
+  },
+  {
+    "slug": "savona",
+    "name": "Savona",
+    "countryCode": "IT",
+    "latitude": 44.3045,
+    "longitude": 8.4838,
+    "timeZone": "Europe/Rome",
+    "description": "Savona is a port city on the Ligurian Riviera di Ponente, west of Genoa. It is a junction of the coastal Genoa–Ventimiglia railway and the lines over the Apennines to Piedmont.",
+    "region": "Liguria"
+  },
+  {
+    "slug": "rapallo",
+    "name": "Rapallo",
+    "countryCode": "IT",
+    "latitude": 44.3492,
+    "longitude": 9.2316,
+    "timeZone": "Europe/Rome",
+    "description": "Rapallo is a seaside town in the Gulf of Tigullio on the Ligurian Riviera di Levante, near Portofino and Santa Margherita Ligure.",
+    "region": "Liguria"
+  },
+  {
+    "slug": "alassio",
+    "name": "Alassio",
+    "countryCode": "IT",
+    "latitude": 44.008,
+    "longitude": 8.173,
+    "timeZone": "Europe/Rome",
+    "description": "Alassio is a resort town on the Riviera di Ponente in Liguria, with a long sandy beach and the small island of Gallinara offshore.",
+    "region": "Liguria"
+  },
+  {
+    "slug": "chiavari",
+    "name": "Chiavari",
+    "countryCode": "IT",
+    "latitude": 44.3176,
+    "longitude": 9.3245,
+    "timeZone": "Europe/Rome",
+    "description": "Chiavari is a town on the Gulf of Tigullio on the Ligurian Riviera di Levante, with arcaded streets and a large tourist harbour.",
+    "region": "Liguria"
+  },
+  {
+    "slug": "newcastle",
+    "name": "Newcastle",
+    "countryCode": "AU",
+    "latitude": -32.9193,
+    "longitude": 151.7795,
+    "timeZone": "Australia/Sydney",
+    "description": "Newcastle is a harbour city on the coast of New South Wales, about 160 km north of Sydney, at the mouth of the Hunter River. Its port is one of the largest coal-export harbours in the world, and ships pass Nobbys Head lighthouse on the way in.",
+    "region": "New South Wales"
+  },
+  {
+    "slug": "playa-del-ingles",
+    "name": "Playa del Inglés",
+    "countryCode": "ES",
+    "latitude": 27.763,
+    "longitude": -15.576,
+    "timeZone": "Atlantic/Canary",
+    "description": "Playa del Inglés is a resort town on the south coast of Gran Canaria in the Canary Islands, next to the Maspalomas dunes. Its shopping and entertainment centres, such as the Yumbo Centre, are busy all year in the mild Atlantic climate.",
+    "region": "Canary Islands"
+  }
+]

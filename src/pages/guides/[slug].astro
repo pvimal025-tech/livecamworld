@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import guides from '../../data/editorial-guides.json';
+import { SITE } from '../../config';
+export function getStaticPaths() {
+  return guides.map(guide => ({params:{slug:guide.slug},props:{guide}}));
+}
+const {guide} = Astro.props;
+const path = '/guides/'+guide.slug+'/';
+const url = SITE.url + path;
+const jsonLd = {'@context':'https://schema.org','@type':'Article','@id':url+'#article',headline:guide.title,description:guide.description,datePublished:guide.updated,dateModified:guide.updated,inLanguage:'en',author:{'@type':'Organization',name:SITE.name,url:SITE.url+'/about/'},publisher:{'@type':'Organization','@id':SITE.url+'/#organization',name:SITE.name,url:SITE.url+'/'},mainEntityOfPage:{'@type':'WebPage','@id':url+'#webpage',url}};
+---
+<BaseLayout title={guide.title} description={guide.description} ogType="article" ads={false} jsonLd={jsonLd}>
+  <div class="container-x py-10">
+    <Breadcrumbs items={[{name:'Viewing guides',href:'/guides/'},{name:guide.title,href:path}]} />
+    <article class="prose-lcw max-w-3xl mt-6">
+      <h1 class="text-3xl font-extrabold sm:text-4xl">{guide.title}</h1>
+      <p class="text-sm text-slate-500">GlobeLiveCams editorial guide · Updated <time datetime={guide.updated}>{guide.updated}</time></p>
+      <p class="font-medium text-navy-900">{guide.intro}</p>
+      {guide.sections.map(s=><section><h2>{s.heading}</h2>{s.paragraphs.map(p=><p>{p}</p>)}</section>)}
+      <h2>Explore the directory</h2>
+      <ul>{guide.links.map(l=><li><a href={l.url}>{l.label}</a></li>)}</ul>
+      <p><a href="/guides/">All viewing guides</a> · <a href="/contact/">Suggest a correction</a></p>
+    </article>
+  </div>
+</BaseLayout>

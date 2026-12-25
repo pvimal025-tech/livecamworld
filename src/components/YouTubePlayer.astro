@@ -1,0 +1,69 @@
+---
+/**
+ * Click-to-load YouTube player. Nothing from YouTube except the preview image
+ * loads until the visitor presses play, which keeps pages fast and private.
+ * With SITE.loadPlayerOnClick off, the player itself is in the page instead.
+ * With SITE.autoStartPlayer on, the player starts by itself (muted, as browsers require) as soon as the page opens,
+ * except for visitors in Europe who have not accepted the consent bar: they keep the play button.
+ */
+import type { Camera } from '../lib/data';
+import { thumbnailFor, canEmbed, cameraHeading } from '../lib/data';
+import { SITE } from '../config';
+import { ExternalLink } from '@lucide/astro';
+interface Props { camera: Camera }
+const { camera } = Astro.props;
+const embed = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(camera.youtubeVideoId)}?rel=0&modestbranding=1&playsinline=1`;
+const embedSrc = `${embed}&autoplay=1`;
+const allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+---
+{canEmbed(camera) && !SITE.loadPlayerOnClick ? (
+  <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-950 shadow-xl ring-1 ring-navy-900/10">
+    <iframe src={embed} title={camera.name} allow={allow} referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="absolute inset-0 h-full w-full"></iframe>
+  </div>
+) : canEmbed(camera) ? (
+  <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-950 shadow-xl ring-1 ring-navy-900/10" data-yt-player data-src={embedSrc} data-auto-src={SITE.autoStartPlayer ? `${embedSrc}&mute=1` : undefined} data-title={camera.name}>
+    <img src={thumbnailFor(camera).replace('hqdefault', 'maxresdefault')} onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}else{this.style.display='none'}"
+      alt={`${cameraHeading(camera)}: preview image from the stream`} class="absolute inset-0 h-full w-full object-cover opacity-90" width="1280" height="720" fetchpriority="high" decoding="async" />
+    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/60 to-navy-950/10"></div>
+    <button type="button" class="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-white" aria-label={`Play ${camera.name}. Loads the player from YouTube`}>
+      <span class="flex h-20 w-20 items-center justify-center rounded-full bg-brand-600 shadow-2xl ring-8 ring-white/15 transition-transform group-hover:scale-110 group-focus-visible:scale-110">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+      </span>
+      <span class="rounded-full bg-navy-950/60 px-3 py-1 text-xs font-medium">Loads the player from YouTube</span>
+    </button>
+    <noscript><iframe src={embed} title={camera.name} allow={allow} referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="absolute inset-0 h-full w-full"></iframe></noscript>
+  </div>
+) : (
+  <div class="relative isolate flex aspect-video w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl bg-navy-950 p-6 text-center text-white shadow-xl" data-no-embed>
+    {/* The owner has turned off playback on other sites: no player, no workaround, a clear link to watch on YouTube. */}
+    <img src={thumbnailFor(camera)} alt={`${cameraHeading(camera)}: preview image from the stream`} width="480" height="360" decoding="async" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-35" />
+    <p class="rounded-full bg-navy-950/70 px-3 py-1 text-xs font-semibold uppercase tracking-wide">Viewing on YouTube required</p>
+    <p class="max-w-md text-base sm:text-lg">The camera's owner allows this stream to play only on YouTube, so it cannot be shown here.</p>
+    <a href={camera.sourceUrl} rel="noopener" target="_blank" data-source-link class="btn-primary px-6 py-3.5 text-base">Watch on YouTube <ExternalLink size={16} aria-hidden="true" /></a>
+  </div>
+)}
+<script>
+  import { mayAutoplay } from '../scripts/consent';
+  const load = (box: HTMLElement, src: string, focus: boolean) => {
+    if (box.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.src = src;
+    f.title = box.dataset.title || 'YouTube video player';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    f.className = 'absolute inset-0 h-full w-full';
+    // The preview image stays underneath until the player paints, so there is no black flash or layout shift.
+    box.querySelector('button')?.remove();
+    box.querySelector('.bg-gradient-to-t')?.remove();
+    box.append(f);
+    if (focus) f.focus();
+  };
+  const boxes = [...document.querySelectorAll<HTMLElement>('[data-yt-player]')];
+  const autoStart = () => boxes.forEach((b) => b.dataset.autoSrc && load(b, b.dataset.autoSrc, false));
+  boxes.forEach((box) => box.querySelector('button')?.addEventListener('click', () => load(box, box.dataset.src!, true)));
+  // The YouTube player is about 1 MB of scripts: start it once the page itself has loaded, so text and links come first.
+  const whenLoaded = (fn: () => void) => (document.readyState === 'complete' ? fn() : window.addEventListener('load', fn, { once: true }));
+  if (mayAutoplay()) whenLoaded(autoStart);
+  window.addEventListener('glc-consent', (e) => { if ((e as CustomEvent).detail === 'granted') autoStart(); });
+</script>

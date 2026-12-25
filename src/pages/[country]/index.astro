@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CameraCard from '../../components/CameraCard.astro';
+import CityCard from '../../components/CityCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import FAQ from '../../components/FAQ.astro';
+import type { Country } from '../../lib/data';
+import { countriesWithCameras, camerasInCountry, cities, isVerified, mixedByCountry, camerasInCity, continentBySlug, countryIndexable, verifiedCount, listingStatusSummary, categoryBySlug, countries, countryUrl, categoryUrl, cityUrl, lastUpdated, formatDate, continentHasPage, continentUrl, regionKind, stateHubs, stateHubFor, stateUrl, fujiViewCameras, fujiHubUrl } from '../../lib/data';
+import { collectionLd, cameraItems, countryLd, fitTitle } from '../../lib/seo';
+import { countrySilhouette } from '../../lib/geo';
+import guides from '../../data/guides.json';
+import { ShieldAlert } from '@lucide/astro';
+
+export function getStaticPaths() {
+  return countriesWithCameras().map((country) => ({ params: { country: country.slug }, props: { country } }));
+}
+const { country } = Astro.props as { country: Country };
+const list = camerasInCountry(country.code);
+const verified = verifiedCount(list);
+const indexable = countryIndexable(country.code);
+const continent = continentBySlug(country.continent);
+const countryCities = cities.filter((c) => c.countryCode === country.code && camerasInCity(country.code, c.slug).length);
+// Large countries: show a mix from every city, and group the city list by state or region.
+const SHOWN = 48;
+const shown = list.length > SHOWN + 12 ? mixedByCountry(list.filter(isVerified), (c) => c.citySlug).slice(0, SHOWN) : list;
+const regions = countryCities.some((c) => c.region)
+  ? [...new Set(countryCities.map((c) => c.region ?? 'Other'))].sort((a, b) => a.localeCompare(b)).map((r) => ({
+      name: r,
+      cities: countryCities.filter((c) => (c.region ?? 'Other') === r).sort((a, b) => a.name.localeCompare(b.name)),
+    })).map((r) => ({ ...r, n: r.cities.reduce((s, c) => s + camerasInCity(country.code, c.slug).length, 0) }))
+  : [];
+const regionWord = regionKind(country.code);
+// States, prefectures or regions big enough for their own page (see stateHubs in lib/data.ts).
+const hubs = stateHubs().filter((h) => h.country.code === country.code);
+const topCities = countryCities.length > 24
+  ? [...countryCities].sort((a, b) => camerasInCity(country.code, b.slug).length - camerasInCity(country.code, a.slug).length || a.name.localeCompare(b.name)).slice(0, 24)
+  : countryCities;
+const catObjs = [...new Set(list.map((c) => c.category))].map((s) => categoryBySlug(s)!).filter(Boolean);
+// Hand-written viewing guide for the larger countries (src/data/guides.json), plus facts from this country's cameras.
+const guide = (guides.countries as Record<string, string[]>)[country.code] ?? [];
+const catCounts = catObjs.map((cat) => ({ cat, n: list.filter((c) => c.category === cat.slug).length })).sort((a, b) => b.n - a.n);
+const operators = new Set(list.map((c) => c.sourceName)).size;
+const updated = lastUpdated(list);
+const names = list.slice(0, 5).map((c) => c.name);
+const join = (a: string[]) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const shape = countrySilhouette(country.isoNumeric, 280);
+const neighbours = countries.filter((c) => c.continent === country.continent && c.code !== country.code && camerasInCountry(c.code).length);
+const path = countryUrl(country);
+const ld = collectionLd({ path, name: `${country.name} live cameras`, about: countryLd(country), items: cameraItems(shown) });
+const crumbs = [
+  { name: 'Countries', href: '/countries/' },
+  ...(continent && continentHasPage(continent.slug) ? [{ name: continent.name, href: continentUrl(continent.slug) }] : []),
+  { name: country.name, href: path },
+];
+const faq = [
+  { q: `Which live webcams can I watch in ${country.name}?`, a: `GlobeLiveCams lists ${list.length} live webcam${list.length === 1 ? '' : 's'} in ${country.name}${countryCities.length ? `, in ${join(countryCities.map((c) => c.name))}` : ''}: ${join(names)}${list.length > names.length ? ' and more' : ''}. Each one is a free public YouTube stream credited to its owner.` },
+  { q: `How many live cameras in ${country.name} are on GlobeLiveCams?`, a: `We currently list ${list.length} camera${list.length === 1 ? '' : 's'} in ${country.name}, of which ${verified} ${verified === 1 ? 'has' : 'have'} been verified. We add more as we confirm genuine public streams.` },
+  ...(country.timeZone ? [{ q: `What time is it in ${country.name}?`, a: `${country.name} uses ${country.timeZone}. Remember the time difference when you watch, because many cameras show darkness at night.` }] : []),
+  { q: `Can I suggest a ${country.name} webcam?`, a: 'Yes. Send us the link to a public YouTube live stream through the contact page. We check the owner, the location and the embedding permission before listing it.' },
+];
+---
+<BaseLayout title={fitTitle([`${country.name} Live Webcams: Watch Free`, `${country.name} Live Webcams`])}
+  description={verified === 0 ? `Explore ${country.name} webcam listings with source credits, last checked availability and local information. Exact camera locations are unconfirmed.` : [
+    `Watch ${country.name} live webcams for free${countryCities.length ? `, including ${countryCities.map((c) => c.name).join(', ')}` : ''}. ${list.length} live webcam${list.length === 1 ? '' : 's'} with local time. No sign-up.`,
+    `Watch ${country.name} live webcams for free: ${list.length} live webcam${list.length === 1 ? '' : 's'} with local time. No sign-up.`,
+  ].find((d) => d.length <= 155) ?? `Watch ${country.name} live webcams for free.`}
+  noindex={!indexable} ads={verified > 0 && indexable} jsonLd={ld}>
+  <section class="relative overflow-hidden bg-navy-900 text-white">
+    {shape && (
+      <svg viewBox="0 0 280 280" class="pointer-events-none absolute top-1/2 right-0 hidden h-[130%] -translate-y-1/2 opacity-40 md:block" aria-hidden="true">
+        <defs><pattern id="cdots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#5b98ff" /></pattern></defs>
+        <path d={shape.d} fill="url(#cdots)" stroke="#5b98ff" stroke-width=".8" />
+      </svg>
+    )}
+    <div class="container-x relative py-12 sm:py-16">
+      <Breadcrumbs dark items={crumbs} />
+      <p class="mt-6 text-5xl leading-none" role="img" aria-label={`Flag of ${country.name}`}>{country.flag}</p>
+      <h1 class="mt-4 text-3xl font-extrabold text-white sm:text-5xl">{country.name} Live Webcams</h1>
+      <p class="mt-3 max-w-2xl text-lg text-white/75">{country.intro}</p>
+      <p class="mt-5 flex flex-wrap gap-2 text-sm">
+        <span class="chip bg-white/10 px-3 py-1.5 text-white ring-1 ring-white/20">{list.length} listed</span>
+        <span class="chip bg-white/10 px-3 py-1.5 text-white ring-1 ring-white/20">{verified} verified</span>
+        <span class="chip bg-white/10 px-3 py-1.5 text-white ring-1 ring-white/20">{continent?.name}</span>
+      </p>
+    </div>
+  </section>
+
+  <div class="container-x py-10">
+    {verified === 0 && (
+      <p class="mb-6 flex items-start gap-2 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200"><ShieldAlert size={18} aria-hidden="true" class="mt-0.5 shrink-0" /> Exact camera positions for these listings are unconfirmed. Check the source and the dated availability result on each camera page.</p>
+    )}
+    <p class="mb-5 text-sm text-slate-600"><strong>Stream availability:</strong> {listingStatusSummary(list)}</p>
+    {countryCities.length > 24
+      ? <p class="mb-8 max-w-3xl text-lg font-medium text-navy-900">GlobeLiveCams lists {list.length} free live webcams in {country.name}, in {countryCities.length} cities and towns{regions.length > 0 && <> across {regions.length} {regions.length === 1 ? regionWord : `${regionWord}s`}</>}. <a href="#cc-h">Browse them by {regions.length ? regionWord : 'city'}</a>.</p>
+      : <p class="mb-8 max-w-3xl text-lg font-medium text-navy-900">GlobeLiveCams lists {list.length} free live webcam{list.length === 1 ? '' : 's'} in {country.name}{countryCities.length > 0 && <>, in {countryCities.map((c, i) => <>{i > 0 && (i === countryCities.length - 1 ? ' and ' : ', ')}<a href={cityUrl(c)}>{c.name}</a></>)}</>}.</p>}
+    {hubs.length > 0 && (
+      <nav aria-labelledby="hubs-h" class="mb-10">
+        <h2 id="hubs-h" class="mb-3 text-lg font-bold">Browse {country.name} by {regionWord}</h2>
+        <ul class="flex flex-wrap gap-2">{hubs.map((h) => <li><a href={stateUrl(h)} class="btn-light py-2">{h.name} <span class="text-xs opacity-80">{h.cameras.length}</span></a></li>)}</ul>
+      </nav>
+    )}
+    {country.code === 'JP' && fujiViewCameras().length > 0 && (
+      <p class="mb-10 text-base">Looking for the mountain itself? See all <a href={fujiHubUrl()} class="font-semibold">{fujiViewCameras().length} Mount Fuji live webcams</a>, grouped by prefecture and town.</p>
+    )}
+    <h2 class="section-title mb-6">Cameras in {country.name}</h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{shown.map((c, i) => <CameraCard camera={c} eager={i < 4} />)}</div>
+    {shown.length < list.length && <p class="mt-6 text-slate-600">These are {shown.length} of the {list.length} cameras in {country.name}, mixed from different places. Every camera is on its city page, listed {regions.length ? `by ${regionWord}` : 'by city'} below.</p>}
+
+    <AdSlot position="country" eligible={verified > 0 && indexable} />
+
+    {countryCities.length > 0 && (
+      <section class="mt-12" aria-labelledby="cc-h">
+        <h2 id="cc-h" class="section-title mb-6">{topCities.length < countryCities.length ? `Top cities in ${country.name}` : `Cities in ${country.name}`}</h2>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{topCities.map((c) => <CityCard city={c} />)}</div>
+        {regions.length > 0 ? (
+          <div class="mt-10">
+            <h2 id="st-h" class="mb-5 text-xl font-bold">All cities by {regionWord}</h2>
+            <div class="columns-1 gap-8 sm:columns-2 lg:columns-3">
+              {regions.map((r) => (
+                <section class="mb-5 break-inside-avoid" aria-label={r.name}>
+                  <h3 class="text-base font-bold text-navy-900">{stateHubFor(country.code, r.name) ? <a href={stateUrl(stateHubFor(country.code, r.name)!)} class="inline-flex min-h-6 min-w-6 items-center">{r.name}</a> : r.name} <span class="font-normal text-slate-500">({r.n})</span></h3>
+                  <ul class="mt-1 text-sm">{r.cities.map((c) => <li><a href={cityUrl(c)} class="inline-flex min-h-6 min-w-6 items-center">{c.name}</a> <span class="text-slate-500">{camerasInCity(country.code, c.slug).length}</span></li>)}</ul>
+                </section>
+              ))}
+            </div>
+          </div>
+        ) : topCities.length < countryCities.length && (
+          <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">{countryCities.filter((c) => !topCities.includes(c)).map((c) => <li><a href={cityUrl(c)} class="inline-flex min-h-6 min-w-6 items-center">{c.name}</a></li>)}</ul>
+        )}
+      </section>
+    )}
+
+    <section class="mt-14 grid gap-10 lg:grid-cols-[2fr_1fr]" aria-labelledby="about-h">
+      <div class="prose-lcw max-w-none">
+        <h2 id="about-h" class="!mt-0">About {country.name}</h2>
+        <p>{country.intro}</p>
+        {guide.map((p) => <p>{p}</p>)}
+        {catCounts.length > 1 && (
+          <>
+            <h3>What you can watch in {country.name}</h3>
+            <p>The {list.length} cameras listed in {country.name} fall into these types: {catCounts.map((x, i) => <>{i > 0 && (i === catCounts.length - 1 ? ' and ' : ', ')}<a href={categoryUrl(x.cat)}>{x.cat.name.toLowerCase()}</a> ({x.n})</>)}. They come from {operators} different {operators === 1 ? 'operator' : 'operators'}, and each camera page names its source and links to it.{hubs.length > 0 && <> The largest groups have their own pages: {hubs.slice(0, 8).map((h, i) => <>{i > 0 && ', '}<a href={stateUrl(h)}>{h.name}</a></>)}.</>}</p>
+          </>
+        )}
+        <h3>Places to know in {country.name}</h3>
+        <ul>{country.highlights.map((h) => <li>{h}</li>)}</ul>
+        <p class="text-sm text-slate-500">These are well-known places in {country.name}. They are not necessarily covered by a camera on GlobeLiveCams yet.</p>
+        {catObjs.length === 1 && <p>Camera types listed here: {catObjs.map((c, i) => <>{i > 0 && ', '}<a href={categoryUrl(c)}>{c.title.toLowerCase()}</a></>)}.</p>}
+      </div>
+      <dl class="card h-fit space-y-3 p-5 text-sm">
+        <div><dt class="text-slate-500">Capital</dt><dd class="font-medium text-navy-900">{country.capital}</dd></div>
+        <div><dt class="text-slate-500">Languages</dt><dd class="font-medium text-navy-900">{country.languages}</dd></div>
+        <div><dt class="text-slate-500">Time zone</dt><dd class="font-medium text-navy-900">{country.timeZone}</dd></div>
+        <div><dt class="text-slate-500">Currency</dt><dd class="font-medium text-navy-900">{country.currency}</dd></div>
+        <div><dt class="text-slate-500">Continent</dt><dd class="font-medium text-navy-900"><a href={continentUrl(country.continent)}>{continent?.name}</a></dd></div>
+      </dl>
+    </section>
+
+    {neighbours.length > 0 && (
+      <section class="mt-12">
+        <h2 class="mb-4 text-xl font-bold">More countries in {continent?.name}</h2>
+        <ul class="flex flex-wrap gap-2">{neighbours.map((n) => <li><a href={countryUrl(n)} class="btn-light py-2">{n.flag} {n.name}</a></li>)}</ul>
+      </section>
+    )}
+
+    <section class="mt-14 pb-6" aria-labelledby="cf-h">
+      <h2 id="cf-h" class="section-title mb-6">{country.name} webcam FAQ</h2>
+      <FAQ items={faq} schema={indexable} />
+    </section>
+  </div>
+</BaseLayout>

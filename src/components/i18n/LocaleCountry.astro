@@ -1,0 +1,73 @@
+---
+/** Translated country page: same cameras and counts as the English page, text and place names in the page language. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FAQ from '../FAQ.astro';
+import LocaleCameraCard from './LocaleCameraCard.astro';
+import type { Country } from '../../lib/data';
+import { camerasInCountry, camerasInCity, cities, cityUrl, isVerified, mixedByCountry, verifiedCount } from '../../lib/data';
+import { LOCALES, countryName, cityName, regionName, joinList } from '../../i18n/locales';
+import type { LocaleCode } from '../../i18n/locales';
+import { localeCountryUrl } from '../../i18n/routes';
+import { collectionLd, cameraItems, countryLd } from '../../lib/seo';
+interface Props { loc: LocaleCode; country: Country }
+const { loc, country } = Astro.props;
+const L = LOCALES[loc];
+const T = L.country;
+const name = countryName(loc, country);
+const list = camerasInCountry(country.code);
+const verified = verifiedCount(list);
+const countryCities = cities.filter((c) => c.countryCode === country.code && camerasInCity(country.code, c.slug).length);
+const byCount = [...countryCities].sort((a, b) => camerasInCity(country.code, b.slug).length - camerasInCity(country.code, a.slug).length);
+const SHOWN = 48;
+const shown = list.length > SHOWN + 12 ? mixedByCountry(list.filter(isVerified), (c) => c.citySlug ?? '').slice(0, SHOWN) : list;
+const regions = countryCities.some((c) => c.region)
+  ? [...new Set(countryCities.map((c) => c.region ?? 'Other'))].map((r) => ({
+      name: regionName(loc, country.code, r),
+      cities: countryCities.filter((c) => (c.region ?? 'Other') === r).sort((a, b) => cityName(loc, a).localeCompare(cityName(loc, b), L.hreflang)),
+    })).map((r) => ({ ...r, n: r.cities.reduce((s, c) => s + camerasInCity(country.code, c.slug).length, 0) }))
+      .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, L.hreflang))
+  : [];
+const topNames = byCount.slice(0, 4).map((c) => cityName(loc, c));
+const path = localeCountryUrl(loc, country);
+const description = [T.description(name, list.length, joinList(loc, topNames)), T.description(name, list.length, joinList(loc, topNames.slice(0, 2)))].find((d) => d.length <= 160) ?? T.description(name, list.length, topNames[0] ?? name);
+const ld = collectionLd({ path, name: T.h1(name), description, inLanguage: L.hreflang, about: countryLd(country), items: cameraItems(shown) });
+---
+<BaseLayout lang={loc} title={T.title(name)} description={description} canonicalPath={path} jsonLd={ld}>
+  <section class="bg-navy-900 text-white">
+    <div class="container-x py-12 sm:py-16">
+      <p class="text-5xl leading-none" role="img" aria-label={name}>{country.flag}</p>
+      <h1 class="mt-4 text-3xl font-extrabold text-white sm:text-5xl">{T.h1(name)}</h1>
+      <p class="mt-4 max-w-3xl text-lg text-white/80">{T.intro(name, list.length, countryCities.length)}</p>
+      <p class="mt-3 max-w-3xl text-sm text-white/60">{L.englishNote}</p>
+    </div>
+  </section>
+
+  <div class="container-x py-10">
+    <h2 class="section-title mb-6">{T.camerasIn(name)}</h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{shown.map((c, i) => <LocaleCameraCard camera={c} loc={loc} eager={i < 4} />)}</div>
+    {shown.length < list.length && <p class="mt-6 text-slate-600">{T.shownNote(shown.length, list.length)}</p>}
+
+    {countryCities.length > 0 && (
+      <section class="mt-12" aria-labelledby="ct-h">
+        <h2 id="ct-h" class="section-title mb-6">{regions.length ? T.citiesByRegion : T.citiesIn(name)}</h2>
+        {regions.length > 0 ? (
+          <div class="columns-1 gap-8 sm:columns-2 lg:columns-3">
+            {regions.map((r) => (
+              <section class="mb-5 break-inside-avoid" aria-label={r.name}>
+                <h3 class="text-base font-bold text-navy-900">{r.name} <span class="font-normal text-slate-500">({L.cams(r.n)})</span></h3>
+                <ul class="mt-1 text-sm">{r.cities.map((c) => <li><a href={cityUrl(c)} hreflang="en" class="inline-flex min-h-6 min-w-6 items-center">{cityName(loc, c)}</a> <span class="text-slate-500">{camerasInCity(country.code, c.slug).length}</span></li>)}</ul>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm">{byCount.map((c) => <li><a href={cityUrl(c)} hreflang="en" class="inline-flex min-h-6 min-w-6 items-center">{cityName(loc, c)}</a> <span class="text-slate-500">{camerasInCity(country.code, c.slug).length}</span></li>)}</ul>
+        )}
+      </section>
+    )}
+
+    <section class="mt-14 pb-6" aria-labelledby="cf-h">
+      <h2 id="cf-h" class="section-title mb-6">{T.faqTitle(name)}</h2>
+      <FAQ items={T.faq(name, list.length, verified, joinList(loc, topNames), country.timeZone)} />
+    </section>
+  </div>
+</BaseLayout>

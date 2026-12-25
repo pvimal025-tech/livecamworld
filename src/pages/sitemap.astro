@@ -1,0 +1,27 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { cameras, countriesWithCameras, citiesWithCameras, countryUrl, cityUrl, cameraUrl, countryByCode, continentsWithPages, continentUrl, categoriesWithCameras, categoryUrl } from '../lib/data';
+---
+<PageLayout title="Sitemap" heading="Sitemap" description="Every page on GlobeLiveCams in one place: cameras, countries, cities and information pages.">
+  <h2>Explore</h2>
+  <ul>
+    <li><a href="/">Home</a></li><li><a href="/cameras/">Explore cameras</a></li><li><a href="/countries/">Countries</a></li>
+    <li><a href="/cities/">Cities</a></li><li><a href="/world-map/">World map</a></li><li><a href="/daylight-now/">Where it is daytime now</a></li><li><a href="/statistics/">Directory statistics</a></li><li><a href="/search/">Search</a></li>
+  </ul>
+  <h2>Types of live webcam</h2>
+  <ul><li><a href="/live-cams/">All types</a></li>{categoriesWithCameras().map((c) => <li><a href={categoryUrl(c)}>{c.title}</a></li>)}</ul>
+  <h2>Continents</h2>
+  <ul>{continentsWithPages().map((c) => <li><a href={continentUrl(c.slug)}>{c.name} live webcams</a></li>)}</ul>
+  <h2>Countries</h2>
+  <ul>{countriesWithCameras().map((c) => <li><a href={countryUrl(c)}>{c.name} live webcams</a></li>)}</ul>
+  <h2>Cities</h2>
+  <ul>{citiesWithCameras().map((c) => <li><a href={cityUrl(c)}>{c.name}, {countryByCode(c.countryCode)?.name}</a></li>)}</ul>
+  <h2>Cameras</h2>
+  <ul>{cameras.map((c) => <li><a href={cameraUrl(c)}>{c.name}</a></li>)}</ul>
+  <h2>Information</h2>
+  <ul>
+    <li><a href="/guides/">Viewing guides</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li><li><a href="/faq/">FAQ</a></li>
+    <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms and Conditions</a></li>
+    <li><a href="/copyright-removal/">Copyright and Removal Policy</a></li><li><a href="/sitemap.xml">XML sitemap</a></li>
+  </ul>
+</PageLayout>

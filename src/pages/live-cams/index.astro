@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CategoryIcon from '../../components/CategoryIcon.astro';
+import { categoriesWithCameras, camerasInCategory, categoryUrl } from '../../lib/data';
+import { collectionLd } from '../../lib/seo';
+import { ArrowRight } from '@lucide/astro';
+
+const list = categoriesWithCameras()
+  .map((c) => ({ c, n: camerasInCategory(c.slug).length }))
+  .sort((a, b) => b.n - a.n);
+const ld = collectionLd({ path: '/live-cams/', name: 'live webcams by type', items: list.map(({ c }) => ({ name: c.title, path: categoryUrl(c) })) });
+---
+<BaseLayout title="Live Webcams by Type: City, Wildlife, Beach and More" description="Browse free live webcams by type of view: city streets and skylines, famous landmarks, wildlife, beaches, mountains, harbors and traffic." jsonLd={ld}>
+  <section class="border-b border-slate-200 bg-navy-50/60"><div class="container-x py-10">
+    <Breadcrumbs items={[{ name: 'live webcams by type', href: '/live-cams/' }]} />
+    <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl">live webcams by type</h1>
+    <p class="mt-2 max-w-2xl text-slate-600">Pick the kind of view you want to watch. Each one shows how many cameras it has.</p>
+  </div></section>
+  <div class="container-x py-10">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {list.map(({ c, n }) => (
+        <a href={categoryUrl(c)} class="card card-hover group flex flex-col gap-3 p-6 no-underline">
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50"><CategoryIcon slug={c.slug} size={24} class="text-brand-600" /></span>
+          <h2 class="text-xl font-bold text-navy-900">{c.title}</h2>
+          <p class="text-sm leading-relaxed text-slate-600">{c.intro}</p>
+          <p class="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-semibold text-brand-600">{n} camera{n === 1 ? '' : 's'} <ArrowRight size={15} aria-hidden="true" class="transition-transform group-hover:translate-x-0.5" /></p>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,172 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, ADS } from '../config';
+import { adsLive, needsAdScript } from '../lib/ads';
+import type { Geo } from '../lib/seo';
+import { LOCALES } from '../i18n/locales';
+import type { LocaleCode } from '../i18n/locales';
+import { alternatesFor } from '../i18n/routes';
+
+interface Props {
+  /** Place this page is about: emits geo.* and ICBM meta tags. */
+  geo?: Geo;
+  title: string;
+  description: string;
+  /** Path such as /about/. Defaults to the current path. */
+  canonicalPath?: string;
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  /** May this page carry ads (src/lib/ads.ts)? Defaults to indexable pages only. */
+  ads?: boolean;
+  ogType?: 'website' | 'article' | 'video.other';
+  jsonLd?: object | object[];
+  /** Pass true only on the homepage to emit Organization + WebSite data. */
+  siteSchema?: boolean;
+  /** Page language. English pages leave it out. */
+  lang?: 'en' | LocaleCode;
+}
+const {
+  title, description, canonicalPath = Astro.url.pathname, image = '/og-image.png',
+  imageAlt = 'GlobeLiveCams: explore the world through live cameras', noindex = false,
+  ogType = 'website', jsonLd, siteSchema = false, geo, lang = 'en', ads = !noindex,
+} = Astro.props;
+const adScript = needsAdScript(ads);
+
+// The brand is appended only while the whole title stays within about 60 characters, so the place name is not cut off in results.
+const fullTitle = title.includes(SITE.name) || title.length + SITE.name.length + 3 > 60 ? title : `${title} | ${SITE.name}`;
+const canonical = new URL(canonicalPath, SITE.url).href;
+const imageUrl = new URL(image, SITE.url).href;
+const L = lang === 'en' ? null : LOCALES[lang];
+const htmlLang = L?.hreflang ?? 'en';
+const ogLocale = (k: string) => (k === 'en' ? 'en_US' : LOCALES[k as LocaleCode].og);
+// Translations of this page: reciprocal hreflang for the whole cluster, itself included, plus x-default (English). Never on noindex pages.
+const alternates = noindex ? [] : alternatesFor(canonicalPath);
+const otherLangs = alternates.filter((a) => a.key !== lang);
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#organization`,
+  name: SITE.name, url: `${SITE.url}/`, description: SITE.description,
+  logo: { '@type': 'ImageObject', url: `${SITE.url}/logo-512.png`, width: 512, height: 512 },
+  foundingDate: SITE.founded,
+  ...(SITE.contactEmail ? { email: SITE.contactEmail, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: SITE.contactEmail, availableLanguage: 'English' } } : {}),
+  ...(SITE.social.length ? { sameAs: SITE.social.map((s) => s.url) } : {}),
+};
+const website = {
+  '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`,
+  description: SITE.description, inLanguage: 'en', publisher: { '@id': `${SITE.url}/#organization` },
+  potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${SITE.url}/search/?q={search_term_string}` }, 'query-input': 'required name=search_term_string' },
+};
+// Regions where analytics cookies wait for consent (EEA, UK, Switzerland).
+const CONSENT_REGIONS = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'];
+const ga4 = SITE.analytics.ga4;
+const gtm = SITE.analytics.gtm;
+// Consent defaults are queued before the container loads, then the standard GTM loader (gtm.start / gtm.js event).
+// The tag sits right after <meta charset> (which must come first) at the very top of <head>, and is kept compact.
+const gtmLoader = gtm ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}` +
+  // Advertising storage: always denied in the EEA, UK and Switzerland until Google's consent message (AdSense Privacy &
+  // messaging) updates it; elsewhere granted only once live ads are switched on.
+  `var d={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'},g=${adsLive ? "{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'}" : 'd'};` +
+  `gtag('consent','default',Object.assign({analytics_storage:'denied',region:${JSON.stringify(CONSENT_REGIONS)}},d));` +
+  `gtag('consent','default',Object.assign({analytics_storage:'granted'},g));` +
+  `try{if(localStorage.getItem('glc-consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}` +
+  `dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});` +
+  // The container script itself (about 180 KB) is fetched once the page has loaded and the browser is idle,
+  // so it never competes with the page's own content or with the visitor's first taps.
+  `addEventListener('load',function(){(self.requestIdleCallback||setTimeout)(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${gtm}';document.head.appendChild(s)},{timeout:2e3})});` : '';
+// Consent bar text (shown by src/scripts/consent.ts to visitors in Europe until they choose).
+const C = L?.consent ?? { text: 'We use cookies for visitor statistics, and camera players load from YouTube, which may also set cookies. If you accept, cameras start automatically.', accept: 'Accept', reject: 'Reject', settings: 'Cookie settings', policy: 'Privacy Policy' };
+// A stable WebPage entity on otherwise untyped public pages, without duplicating richer page-specific schema.
+const defaultPage = {
+  '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${canonical}#webpage`,
+  url: canonical, name: title, description, inLanguage: htmlLang,
+  isPartOf: { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/` },
+};
+const blocks = [...(siteSchema ? [org, website] : []), ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : noindex ? [] : [defaultPage])];
+---
+<!doctype html>
+<html lang={htmlLang} dir={L?.dir ?? 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    {gtm && <script is:inline set:html={gtmLoader} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {geo && (
+      <>
+        <meta name="geo.region" content={geo.region} />
+        <meta name="geo.placename" content={geo.placename} />
+        <meta name="geo.position" content={`${geo.lat};${geo.lon}`} />
+        <meta name="ICBM" content={`${geo.lat}, ${geo.lon}`} />
+      </>
+    )}
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={new URL(a.href, SITE.url).href} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(alternates.find((a) => a.key === 'en')!.href, SITE.url).href} />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
+    <meta name="theme-color" content="#0a1c3a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="preconnect" href="https://i.ytimg.com" />
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content={ogLocale(lang)} />
+    {otherLangs.map((a) => <meta property="og:locale:alternate" content={ogLocale(a.key)} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {SITE.twitterHandle && <meta name="twitter:site" content={`@${SITE.twitterHandle}`} />}
+    {SITE.verification.google && <meta name="google-site-verification" content={SITE.verification.google} />}
+    {SITE.verification.bing && <meta name="msvalidate.01" content={SITE.verification.bing} />}
+    {/^ca-pub-\d{10,20}$/.test(ADS.client) && <meta name="google-adsense-account" content={ADS.client} />}
+    {adScript && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS.client}`} crossorigin="anonymous"></script>}
+    {ga4 && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>}
+    {ga4 && <script is:inline define:vars={{ ga4, regions: CONSENT_REGIONS }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('consent', 'default', { analytics_storage: 'denied', region: regions });
+      gtag('consent', 'default', { analytics_storage: 'granted' });
+      gtag('js', new Date());
+      gtag('config', ga4);
+    </script>}
+    {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b).replace(/</g, "\\u003c")} />)}
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    {gtm && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
+    <Header lang={lang} />
+    {otherLangs.length > 0 && (
+      <nav aria-label={L ? L.languages : 'Languages'} class="border-b border-slate-200 bg-slate-50 text-sm">
+        <p class="container-x flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-slate-600">{L ? L.pageIn : 'This page in other languages:'} {otherLangs.map((a) => <a href={a.href} hreflang={a.hreflang} lang={a.hreflang} class="font-medium">{a.name}</a>)}</p>
+      </nav>
+    )}
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <section id="consent-bar" hidden aria-label={C.settings} class="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white shadow-2xl">
+      <div class="container-x flex flex-col gap-3 py-4 text-sm text-slate-700 sm:flex-row sm:items-center">
+        <p class="flex-1">{C.text} <a href="/privacy-policy/" hreflang={L ? 'en' : undefined}>{C.policy}</a></p>
+        <div class="flex shrink-0 gap-2">
+          <button type="button" data-consent="denied" class="btn-light py-2">{C.reject}</button>
+          <button type="button" data-consent="granted" class="rounded-full bg-brand-600 px-5 py-2 font-semibold text-white hover:bg-brand-700">{C.accept}</button>
+        </div>
+      </div>
+    </section>
+    <script>import '../scripts/consent';</script>
+    <script>import '../scripts/freshness';</script>
+    {gtm && <script>import '../scripts/track';</script>}
+  </body>
+</html>

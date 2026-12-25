@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WorldMap from '../components/WorldMap.astro';
+---
+<BaseLayout title="Interactive World Map of Live Webcams" description="Explore live webcams on an interactive world map. Filter by continent, open a country and discover the cameras listed there.">
+  <section class="border-b border-slate-200 bg-navy-50/60"><div class="container-x py-10">
+    <Breadcrumbs items={[{ name: 'World Map', href: '/world-map/' }]} />
+    <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl">World map of live cameras</h1>
+    <p class="mt-2 max-w-2xl text-slate-600">Choose a continent to zoom in. Highlighted countries have cameras listed; click one to open its page. The lists below the map work the same way for keyboard and screen-reader users.</p>
+  </div></section>
+  <div class="container-x py-10" data-map-page><h2 class="sr-only">Interactive map and country lists</h2><WorldMap /></div>
+</BaseLayout>

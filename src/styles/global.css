@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+/* Country flags look the same on every device: Windows has no flag emoji and would show letters such as "IE".
+   unicode-range limits the font to the regional-indicator letters that make up flags, so it is downloaded only
+   on pages that show a flag and never changes any other text. Font: country-flag-emoji-polyfill 0.1.10 (MIT),
+   flag artwork Twemoji (CC-BY 4.0), credited in the footer. */
+@font-face {
+  font-family: 'Twemoji Country Flags';
+  unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+  src: url('/fonts/TwemojiCountryFlags.woff2') format('woff2');
+  font-display: swap;
+}
+
+@theme {
+  --color-navy-950: #061226;
+  --color-navy-900: #0a1c3a;
+  --color-navy-800: #10284f;
+  --color-navy-700: #173766;
+  --color-navy-100: #e6ecf6;
+  --color-navy-50: #f3f6fb;
+  --color-brand-700: #1452c9;
+  --color-brand-600: #1a63ea;
+  --color-brand-500: #2f7bff;
+  --color-brand-400: #5b98ff;
+  --color-brand-100: #e3edff;
+  --color-brand-50: #f1f6ff;
+  --color-live: #d92f33;
+  --color-ok: #138a52;
+  --color-warn: #a35f00;
+  --font-sans: 'Twemoji Country Flags', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --shadow-card: 0 1px 2px rgb(10 28 58 / 0.06), 0 4px 16px rgb(10 28 58 / 0.06);
+  --shadow-card-hover: 0 2px 4px rgb(10 28 58 / 0.08), 0 14px 32px rgb(10 28 58 / 0.12);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-slate-800 antialiased; font-feature-settings: 'cv11', 'ss01'; }
+  h1, h2, h3, h4 { @apply text-navy-900 tracking-tight; text-wrap: balance; }
+  a { @apply text-brand-600; }
+  /* Links inside running text must not rely on colour alone. */
+  p a:not([class]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--color-brand-500); outline-offset: 2px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility card { @apply rounded-2xl bg-white ring-1 ring-slate-200/80; box-shadow: var(--shadow-card); transition: box-shadow .25s ease, transform .25s ease; }
+@utility card-hover { &:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-3px); } }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold no-underline transition-colors; }
+@utility btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+@utility btn-light { @apply btn bg-white text-navy-900 ring-1 ring-slate-200 hover:bg-navy-50; }
+@utility btn-ghost-dark { @apply btn bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/20; }
+@utility chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold; }
+@utility eyebrow { @apply text-xs font-bold tracking-[0.16em] text-brand-600 uppercase; }
+@utility section { @apply py-14 sm:py-20; }
+@utility section-title { @apply text-2xl font-bold sm:text-3xl; }
+@utility input { @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none; }
+
+@layer components {
+  /* Camera card. Shared classes keep long listing pages light: one card is repeated for every camera. */
+  .cam-card { @apply relative flex flex-col overflow-hidden; }
+  .cam-media { @apply relative aspect-video overflow-hidden bg-navy-800; }
+  .cam-media img { @apply h-full w-full object-cover transition-transform duration-500; }
+  .cam-media::after { content: ''; @apply pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent; }
+  .cam-badge { @apply absolute right-3 bottom-3 z-1 inline-flex items-center gap-1.5 rounded-full bg-slate-800/85 px-2.5 py-1 text-xs font-semibold text-white/90; }
+  .cam-live { @apply bg-live text-white shadow-md; }
+  .cam-live i { @apply relative flex h-2 w-2 rounded-full bg-white; }
+  .cam-live i::before { content: ''; @apply absolute inset-0 animate-ping rounded-full bg-white opacity-75; }
+  .cam-body { @apply flex flex-1 flex-col gap-2 p-4; }
+  .cam-title { @apply text-base leading-snug font-semibold text-navy-900; }
+  .cam-title a { @apply text-navy-900 no-underline after:absolute after:inset-0 after:z-2 after:content-['']; }
+  .cam-place { @apply flex items-center gap-1.5 text-sm text-slate-600; }
+  .cam-more { @apply mt-auto inline-flex items-center gap-1 pt-1 text-sm font-semibold text-brand-600; }
+  .cam-place::before, .cam-more::after { content: ''; flex-shrink: 0; background-color: var(--color-brand-600); mask: var(--icon) center / contain no-repeat; }
+  .cam-place::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E"); width: 14px; height: 14px; }
+  .cam-more::after { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E"); width: 15px; height: 15px; @apply transition-transform; }
+  @media (hover: hover) {
+    .cam-card:hover .cam-media img { scale: 1.04; }
+    .cam-card:hover .cam-more::after { translate: 2px 0; }
+  }
+
+  .prose-lcw { max-width: 48rem; font-size: 1.02rem; line-height: 1.7; color: var(--color-slate-700); }
+  .prose-lcw h2 { margin: 2.5rem 0 .75rem; font-size: 1.5rem; font-weight: 700; }
+  .prose-lcw h3 { margin: 1.5rem 0 .5rem; font-size: 1.125rem; font-weight: 600; }
+  .prose-lcw p { margin: 1rem 0; }
+  .prose-lcw ul { margin: 1rem 0; list-style: disc; padding-left: 1.5rem; }
+  .prose-lcw ol { margin: 1rem 0; list-style: decimal; padding-left: 1.5rem; }
+  .prose-lcw li + li { margin-top: .375rem; }
+  .prose-lcw table { width: 100%; margin: 1rem 0; border-collapse: collapse; font-size: .95rem; }
+.prose-lcw th, .prose-lcw td { padding: .5rem .75rem; border-bottom: 1px solid var(--color-slate-200); text-align: left; vertical-align: top; }
+.prose-lcw thead th, .prose-lcw tbody th { font-weight: 600; color: var(--color-navy-900); }
+.prose-lcw td + td, .prose-lcw thead th + th { text-align: right; font-variant-numeric: tabular-nums; }
+.prose-lcw a { text-decoration: underline; text-decoration-color: var(--color-brand-400); text-underline-offset: 2px; }
+}
+
+.sr-only-focusable:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Below-the-fold sections: the browser skips their rendering work until they come near the viewport. */
+@utility cv-auto { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* Live clock on camera pages: the colon blinks every second. */
+@keyframes clock-blink { 50% { opacity: 0.35; } }
+.clock-colon { animation: clock-blink 1s steps(1, end) infinite; }

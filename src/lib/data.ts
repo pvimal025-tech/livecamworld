@@ -1,0 +1,338 @@
+import camerasRaw from '../data/cameras.json';
+import countriesRaw from '../data/countries.json';
+import citiesRaw from '../data/cities.json';
+import categoriesRaw from '../data/categories.json';
+import continentsRaw from '../data/continents.json';
+import { cameraSearchEligible } from './indexing';
+import { LIVE_FRESH_DAYS, checkedWithinAt, shownStatusAt } from './freshness.mjs';
+
+export type Verification = 'verified' | 'unverified' | 'failed';
+export type Availability = 'live' | 'offline' | 'unknown';
+export type Embedding = 'allowed' | 'not-allowed' | 'unverified';
+
+export interface Camera {
+  id: string;
+  name: string;
+  countryCode: string;
+  citySlug: string | null;
+  category: string;
+  youtubeVideoId: string;
+  thumbnail: string | null;
+  description: string;
+  whatYouCanSee: string[];
+  sourceName: string;
+  sourceUrl: string;
+  /** YouTube channel of the owner, saved by the stream check so that a restarted stream can be found again. */
+  channelId?: string;
+  embeddingPermission: Embedding;
+  verificationStatus: Verification;
+  locationVerified: boolean;
+  availabilityStatus: Availability;
+  lastChecked: string | null;
+  uploadDate: string | null;
+  /** ISO date-time the current live broadcast started. Required for BroadcastEvent markup. */
+  liveStartDate?: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  addedDate: string;
+  /** Last edit to the camera's text, location or video (YYYY-MM-DD). Optional. */
+  contentUpdatedAt?: string | null;
+  /** Editorial review of an existing source-attributed listing; NOT location verification. */
+  editorialReviewedAt?: string | null;
+  /** Last time the stream check changed availability or embedding (YYYY-MM-DD). Set by verify-youtube. Optional. */
+  statusChangedAt?: string | null;
+  /** The owner's stream title at the last live check (set by verify-youtube); evidence for matching a restarted stream. */
+  streamTitle?: string;
+  featured: boolean;
+  listed: boolean;
+  notes?: string;
+}
+
+export interface Country {
+  code: string;
+  isoNumeric: string;
+  slug: string;
+  name: string;
+  continent: string;
+  flag: string;
+  capital: string;
+  languages: string;
+  timeZone: string;
+  currency: string;
+  intro: string;
+  highlights: string[];
+  image?: string | null;
+}
+
+export interface City {
+  slug: string;
+  name: string;
+  countryCode: string;
+  latitude: number;
+  longitude: number;
+  timeZone: string;
+  description: string;
+  image?: string | null;
+  /** State, province or region, used only to group cities on large country pages. */
+  region?: string | null;
+}
+
+export interface Category { slug: string; name: string; title: string; icon: string; description: string; intro: string }
+export interface Continent { slug: string; name: string; description: string; intro: string; bounds: [[number, number], [number, number]] }
+
+export const countries = countriesRaw as Country[];
+export const cities = citiesRaw as City[];
+export const categories = categoriesRaw as Category[];
+export const continents = continentsRaw as Continent[];
+
+/** Every camera that is listed on the site, newest first. */
+export const cameras: Camera[] = (camerasRaw as Camera[])
+  .filter((c) => c.listed)
+  .sort((a, b) => b.addedDate.localeCompare(a.addedDate));
+
+/** Cycles through the countries so that a long list does not open with dozens of cameras from one place. */
+export function mixedByCountry(list: Camera[], key: (c: Camera) => string = (c) => c.countryCode) {
+  const seen = new Map<string, number>();
+  return list
+    .map((camera) => { const k = key(camera); const n = seen.get(k) ?? 0; seen.set(k, n + 1); return { camera, n }; })
+    .sort((a, b) => a.n - b.n)
+    .map((x) => x.camera);
+}
+
+export const isVerified = (c: Camera) => c.verificationStatus === 'verified';
+/** A camera can show a map marker only if its own coordinates have been verified. */
+export const hasVerifiedLocation = (c: Camera) =>
+  c.locationVerified && typeof c.latitude === 'number' && typeof c.longitude === 'number';
+/** Videos are embedded only when the stream check confirmed the owner allows embedding. */
+export const canEmbed = (c: Camera) => c.embeddingPermission === 'allowed';
+/** Live at the last stream check (see shownStatus for the date-aware status shown on pages). */
+export const isAvailable = (c: Camera) => c.availabilityStatus === 'live';
+/** Index useful, reviewed listings without inventing a precise camera location. */
+export const isPageIndexable = cameraSearchEligible;
+/** A camera can be submitted as a video only when its page is indexable, it embeds, is live and has an upload date. */
+export const isVideoIndexable = (c: Camera) => isPageIndexable(c) && isVerified(c) && canEmbed(c) && isAvailable(c) && !!c.uploadDate;
+/**
+ * Date of the last meaningful change to a camera page: added, content edited, stream replaced or status changed.
+ * A routine check that changes nothing does not move it, so sitemap lastmod stays honest.
+ */
+export const contentDate = (c: Camera) =>
+  [c.addedDate, c.contentUpdatedAt, c.statusChangedAt].filter((d): d is string => !!d).map((d) => d.slice(0, 10)).sort().at(-1)!;
+/** Latest content change among a page's indexable cameras. */
+export const lastChanged = (list: Camera[]) => list.filter(isPageIndexable).map(contentDate).sort().at(-1) ?? null;
+
+export const countryByCode = (code: string) => countries.find((c) => c.code === code);
+export const cityBySlug = (countryCode: string, slug: string | null) =>
+  slug ? cities.find((c) => c.slug === slug && c.countryCode === countryCode) : undefined;
+export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
+export const continentBySlug = (slug: string) => continents.find((c) => c.slug === slug);
+
+export const camerasInCountry = (code: string) => cameras.filter((c) => c.countryCode === code);
+export const camerasInCity = (code: string, slug: string) =>
+  cameras.filter((c) => c.countryCode === code && c.citySlug === slug);
+
+/** Countries and cities get their own page only when at least one camera is listed there. */
+export const countriesWithCameras = () => countries.filter((c) => camerasInCountry(c.code).length > 0);
+/**
+ * Mount Fuji hub (/japan-live-cams/mount-fuji/): Japanese cameras whose own data says Mount Fuji is in view, in the
+ * name, the "What you can see" list or the description. "Fuji" alone is not enough (Fuji TV, Fuji City streets).
+ * A camera counts as a distant view when Fuji is only visible on clear days or is mentioned only in the description.
+ */
+const FUJI_RE = /\bMount Fuji\b|\bMt\.? Fuji\b/;
+export const FUJI_HUB_SLUG = 'mount-fuji';
+export const fujiViewCameras = () => cameras.filter((c) => c.countryCode === 'JP' && isPageIndexable(c) &&
+  (FUJI_RE.test(c.name) || c.whatYouCanSee.some((s) => FUJI_RE.test(s)) || FUJI_RE.test(c.description)));
+export const isFujiDistantView = (c: Camera) => !FUJI_RE.test(c.name) &&
+  (!c.whatYouCanSee.some((s) => FUJI_RE.test(s)) || c.whatYouCanSee.some((s) => FUJI_RE.test(s) && /clear (days|mornings)/i.test(s)));
+export const fujiHubUrl = () => `${countryUrl(countryByCode('JP')!)}${FUJI_HUB_SLUG}/`;
+export const isFujiView = (c: Camera) => fujiViewCameras().includes(c);
+
+export const citiesWithCameras = () =>
+  cities.filter((c) => countryByCode(c.countryCode) && camerasInCity(c.countryCode, c.slug).length > 0);
+
+/** A place page may be indexed when it contains a useful, indexable listing. */
+export const countryIndexable = (code: string) => camerasInCountry(code).some(isPageIndexable);
+export const cityIndexable = (code: string, slug: string) => camerasInCity(code, slug).some(isPageIndexable);
+
+export const verifiedCount = (list: Camera[]) => list.filter(isVerified).length;
+
+/** Counts the recorded check results; not a real-time count or a claim of location verification. */
+export const listingStatusSummary = (list: Camera[]) => {
+  const latest = list.map(c => c.lastChecked).filter((d): d is string => !!d).sort().at(-1);
+  const live = list.filter(c => c.availabilityStatus === 'live' && c.lastChecked).length;
+  const offline = list.filter(c => c.availabilityStatus === 'offline' && c.lastChecked).length;
+  const unknown = list.length - live - offline;
+  return `${live} live at their last check, ${offline} offline, ${unknown} unknown. ${latest ? `Most recent check: ${formatDate(latest)}. ` : ''}Availability can change at any time.`;
+};
+
+/**
+ * A continent gets a page only when it adds something its country pages do not: at least three verified cameras in
+ * at least two countries. Otherwise links go to that continent on the world map.
+ */
+export const camerasInContinent = (slug: string) => cameras.filter((c) => countryByCode(c.countryCode)?.continent === slug);
+export const continentHasPage = (slug: string) => {
+  const verified = camerasInContinent(slug).filter(isVerified);
+  return verified.length >= 3 && new Set(verified.map((c) => c.countryCode)).size >= 2;
+};
+export const continentsWithPages = () => continents.filter((c) => continentHasPage(c.slug));
+export const continentUrl = (slug: string) => (continentHasPage(slug) ? `/countries/${slug}/` : `/world-map/#${slug}`);
+
+/** Category pages exist when listed, and require multiple useful indexable listings. */
+export const CATEGORY_MIN_INDEXABLE = 3;
+export const camerasInCategory = (slug: string) => cameras.filter((c) => c.category === slug);
+export const categoriesWithCameras = () => categories.filter((c) => camerasInCategory(c.slug).length > 0);
+export const categoryIndexable = (slug: string) => camerasInCategory(slug).filter(isPageIndexable).length >= CATEGORY_MIN_INDEXABLE;
+export const categoryUrl = (c: Category) => `/live-cams/${c.slug}/`;
+
+/** Most recent stream check among indexable listings, distinct from content lastmod. */
+export const lastUpdated = (list: Camera[]) =>
+  list.filter(isPageIndexable).map((c) => c.lastChecked ?? c.addedDate).sort().at(-1) ?? null;
+
+/** Camera name as a heading: adds "Live Webcam" unless the name already says cam, camera or webcam. */
+export const cameraHeading = (c: Camera) => {
+  const name = c.name.replace(/\bLive (?:Cam|Camera|Webcam)s?\b/gi, 'Live Webcam').replace(/\bCam\b/g, 'Camera');
+  return /\bLive Webcam\b/i.test(name) ? name : name + ' Live Webcam';
+};
+
+export const cameraUrl = (c: Camera) => `/camera/${c.id}/`;
+export const countryUrl = (c: Country) => `/${c.slug}/`;
+export const cityUrl = (city: City) => {
+  const country = countryByCode(city.countryCode)!;
+  return `/${country.slug}/${city.slug}/`;
+};
+
+/**
+ * State, prefecture, province or region pages. A hub exists only when its cities hold at least STATE_MIN_CAMERAS
+ * verified cameras in at least STATE_MIN_CITIES different cities, so no thin state pages are published. City URLs are
+ * unchanged: a hub is an extra page at /{country}/{kind}/{slug}/ that links to them.
+ */
+export const STATE_MIN_CAMERAS = 3;
+export const STATE_MIN_CITIES = 2;
+export const regionKind = (code: string) => ({ US: 'state', JP: 'prefecture', CA: 'province' } as Record<string, string>)[code] ?? 'region';
+export const regionSlug = (name: string) =>
+  name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export interface StateHub { country: Country; name: string; slug: string; kind: string; cities: City[]; cameras: Camera[] }
+let hubCache: StateHub[] | null = null;
+export const stateHubs = (): StateHub[] => (hubCache ??= (() => {
+  const groups = new Map<string, City[]>();
+  for (const city of cities) {
+    if (!city.region || !countryByCode(city.countryCode)) continue;
+    const k = `${city.countryCode}|${city.region}`;
+    groups.set(k, [...(groups.get(k) ?? []), city]);
+  }
+  const out: StateHub[] = [];
+  for (const [k, list] of groups) {
+    const [code, name] = k.split('|');
+    const withVerified = list.filter((c) => camerasInCity(code, c.slug).some(isVerified));
+    const cams = list.flatMap((c) => camerasInCity(code, c.slug));
+    if (withVerified.length < STATE_MIN_CITIES || verifiedCount(cams) < STATE_MIN_CAMERAS) continue;
+    const country = countryByCode(code)!;
+    out.push({
+      country, name, slug: regionSlug(name), kind: regionKind(code),
+      cities: list.filter((c) => camerasInCity(code, c.slug).length > 0).sort((a, b) => camerasInCity(code, b.slug).length - camerasInCity(code, a.slug).length || a.name.localeCompare(b.name)),
+      cameras: cams.sort((a, b) => b.addedDate.localeCompare(a.addedDate)),
+    });
+  }
+  return out.sort((a, b) => a.country.name.localeCompare(b.country.name) || b.cameras.length - a.cameras.length);
+})());
+export const stateUrl = (h: StateHub) => `/${h.country.slug}/${h.kind}/${h.slug}/`;
+export const stateHubFor = (code: string, region: string | null | undefined) =>
+  region ? stateHubs().find((h) => h.country.code === code && h.name === region) : undefined;
+
+/** "the United States", "the Netherlands", otherwise the plain name, for use inside sentences. */
+export const countryInSentence = (c: Country) => (/^(United |Netherlands|Philippines|Czech)/.test(c.name) ? `the ${c.name}` : c.name);
+
+/** Countries with a single time zone, used when a camera has no city (e.g. a safari waterhole). */
+const COUNTRY_TIME_ZONE: Record<string, string> = {
+  ZA: 'Africa/Johannesburg', NA: 'Africa/Windhoek', VG: 'America/Tortola', KE: 'Africa/Nairobi', TZ: 'Africa/Dar_es_Salaam',
+  BW: 'Africa/Gaborone', ZW: 'Africa/Harare', PH: 'Asia/Manila',
+};
+/** IANA time zone of the camera: its city's zone, otherwise its country's single zone. */
+export const cameraTimeZone = (c: Camera) => cityBySlug(c.countryCode, c.citySlug)?.timeZone ?? COUNTRY_TIME_ZONE[c.countryCode] ?? null;
+
+export const thumbnailFor = (c: Camera) =>
+  c.thumbnail ?? `https://i.ytimg.com/vi/${encodeURIComponent(c.youtubeVideoId)}/hqdefault.jpg`;
+/**
+ * Card image: YouTube's 16:9 320x180 preview (about half the bytes of the 480x360 one, and no black bars), with the
+ * 480 px version offered to high-density screens. Custom thumbnails are used as they are.
+ */
+export const cardImage = (c: Camera) => {
+  if (c.thumbnail) return { src: c.thumbnail, srcset: undefined };
+  const base = `https://i.ytimg.com/vi/${encodeURIComponent(c.youtubeVideoId)}`;
+  return { src: `${base}/mqdefault.jpg`, srcset: `${base}/mqdefault.jpg 320w, ${base}/hqdefault.jpg 480w` };
+};
+export const CARD_SIZES = '(min-width: 1280px) 300px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw';
+
+/** Great-circle distance in km. */
+export function distanceKm(a: { latitude: number; longitude: number }, b: { latitude: number; longitude: number }) {
+  const r = Math.PI / 180, dLat = (b.latitude - a.latitude) * r, dLon = (b.longitude - a.longitude) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.latitude * r) * Math.cos(b.latitude * r) * Math.sin(dLon / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+/** Where a camera is: its confirmed position, otherwise the centre of the city it is listed under. */
+const positionOf = (c: Camera) =>
+  hasVerifiedLocation(c) ? { latitude: c.latitude!, longitude: c.longitude! } : cityBySlug(c.countryCode, c.citySlug) ?? null;
+/** Other cameras within `maxKm`, nearest first. */
+export function nearbyCameras(cam: Camera, maxKm = 600) {
+  const from = positionOf(cam);
+  if (!from) return [];
+  return cameras
+    .filter((o) => o.id !== cam.id)
+    .map((o) => ({ camera: o, to: positionOf(o) }))
+    .filter((x) => x.to)
+    .map((x) => ({ camera: x.camera, km: distanceKm(from, x.to!) }))
+    .filter((x) => x.km <= maxKm)
+    .sort((a, b) => a.km - b.km);
+}
+
+// Words that appear in lowercase somewhere in our camera descriptions are ordinary words, not names.
+let commonWords: Set<string> | undefined;
+/**
+ * A "What you can see" item ("Streets of the Temple Bar quarter") placed mid-sentence: the first letter is
+ * lowercased only when the first word is an ordinary word, so names such as "Capital Tower" or "Tokyo" keep it.
+ */
+export function inSentence(item: string) {
+  commonWords ??= new Set(cameras.flatMap((c) => c.description.match(/\b[a-z][a-z'-]+\b/g) ?? []));
+  const first = item.split(/\s+/)[0];
+  const next = item.split(/\s+/)[1] ?? '';
+  const ordinary = /^(The|A|An)$/.test(first) || (commonWords.has(first.toLowerCase()) && !/^[A-Z]/.test(next));
+  return ordinary ? first[0].toLowerCase() + item.slice(1) : item;
+}
+
+export function relatedCameras(cam: Camera, limit = 6) {
+  const score = (o: Camera) =>
+    (o.citySlug && o.citySlug === cam.citySlug && o.countryCode === cam.countryCode ? 3 : 0) +
+    (o.countryCode === cam.countryCode ? 2 : 0) +
+    (o.category === cam.category ? 2 : 0) +
+    (countryByCode(o.countryCode)?.continent === countryByCode(cam.countryCode)?.continent ? 1 : 0) +
+    (isVerified(o) ? 1 : 0) -
+    (o.availabilityStatus === 'offline' ? 3 : 0);
+  const from = positionOf(cam);
+  return cameras
+    .filter((o) => o.id !== cam.id)
+    .map((o) => ({ o, s: score(o), to: positionOf(o) }))
+    .filter((x) => x.s > 0)
+    // Equal scores: the closer camera first, so a Dublin page suggests Irish and British views before Spanish ones.
+    .sort((a, b) => b.s - a.s || (from && a.to && b.to ? distanceKm(from, a.to) - distanceKm(from, b.to) : a.to ? -1 : b.to ? 1 : 0))
+    .slice(0, limit)
+    .map((x) => x.o);
+}
+
+export const verificationLabel = (c: Camera) =>
+  c.verificationStatus === 'verified' ? 'Verified' : c.verificationStatus === 'failed' ? 'Failed check' : 'Unverified';
+/**
+ * The status a page may show without a date. A "live" result older than LIVE_FRESH_DAYS at build time is shown as unknown,
+ * so a site rebuilt without new checks never keeps calling a stopped stream live. Dated sentences keep the real result.
+ */
+export { LIVE_FRESH_DAYS };
+const BUILT_AT = Date.now();
+export const checkedWithin = (c: Camera, days: number) => checkedWithinAt(c.lastChecked, days, BUILT_AT);
+export const shownStatus = (c: Camera): Camera['availabilityStatus'] => shownStatusAt(c, BUILT_AT) as Camera['availabilityStatus'];
+export const availabilityLabel = (c: Camera) =>
+  c.availabilityStatus === 'live' ? 'Live' : c.availabilityStatus === 'offline' ? 'Offline' : 'Availability unknown';
+
+export function formatDate(iso: string | null) {
+  if (!iso) return 'Not yet checked';
+  return new Date(iso + (iso.length === 10 ? 'T00:00:00Z' : '')).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  });
+}

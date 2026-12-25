@@ -1,0 +1,20 @@
+---
+import { ChevronRight } from '@lucide/astro';
+export interface QA { q: string; a: string }
+interface Props { items: QA[]; schema?: boolean; headingLevel?: 'h2' | 'h3' }
+const { items, schema = true, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) };
+---
+<div class="divide-y divide-slate-200 overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
+  {items.map((i) => (
+    <details class="group px-5 py-4 open:bg-navy-50/50">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+        <H class="text-base font-semibold">{i.q}</H>
+        <ChevronRight size={18} aria-hidden="true" class="shrink-0 text-brand-600 transition-transform group-open:rotate-90" />
+      </summary>
+      <p class="mt-3 leading-relaxed text-slate-700">{i.a}</p>
+    </details>
+  ))}
+</div>
+{schema && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}

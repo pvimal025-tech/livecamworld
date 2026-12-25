@@ -1,0 +1,32 @@
+---
+import type { City } from '../lib/data';
+import { camerasInCity, countryByCode, cityUrl } from '../lib/data';
+import { countrySilhouette } from '../lib/geo';
+import { ArrowRight } from '@lucide/astro';
+interface Props { city: City }
+const { city } = Astro.props;
+const country = countryByCode(city.countryCode);
+const list = country ? camerasInCity(city.countryCode, city.slug) : [];
+const hasPage = list.length > 0;
+// The outline comes from a cached file; only the city pin is drawn inline, in the same 200-unit frame.
+const shape = country ? countrySilhouette(country.isoNumeric, 200, { lon: city.longitude, lat: city.latitude }) : null;
+const Tag = hasPage ? 'a' : 'div';
+---
+<Tag href={hasPage ? cityUrl(city) : undefined} class:list={['card group relative flex items-center gap-4 overflow-hidden p-3 no-underline', hasPage && 'card-hover']}>
+  <div class="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-navy-900">
+    {country && <img src={`/shapes/${country.isoNumeric}.svg`} alt={`Outline map of ${country.name}`} width="80" height="80" loading="lazy" decoding="async" class="h-full w-full" />}
+    {shape?.pin && (
+      <svg viewBox="0 0 200 200" class="absolute inset-0 h-full w-full" aria-hidden="true">
+        <circle cx={shape.pin[0]} cy={shape.pin[1]} r="15" fill="#2f7bff" opacity=".3" /><circle cx={shape.pin[0]} cy={shape.pin[1]} r="7" fill="#fff" stroke="#2f7bff" stroke-width="3.3" />
+      </svg>
+    )}
+  </div>
+  <div class="min-w-0">
+    <h3 class="truncate text-base font-bold text-navy-900">{city.name}</h3>
+    <p class="text-sm text-slate-600">{country?.flag} {country?.name}</p>
+    <p class="mt-0.5 text-xs font-medium text-slate-500">
+      {hasPage ? `${list.length} camera${list.length === 1 ? '' : 's'}` : 'Cameras coming soon'}
+    </p>
+  </div>
+  {hasPage && <ArrowRight size={18} aria-hidden="true" class="ml-auto shrink-0 text-brand-600 transition-transform group-hover:translate-x-0.5" />}
+</Tag>

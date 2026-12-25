@@ -1,0 +1,50 @@
+# Daily camera check that proposes changes as a pull request. It never pushes to the default branch, so nothing reaches
+# production until a person merges the PR (Vercel deploys only what is merged).
+# Inactive until the project is in a GitHub repository. Needs:
+#   - repository secret YOUTUBE_API_KEY (a YouTube Data API v3 server key; shared runners are usually refused by the
+#     public YouTube pages, so the keyless mode is not reliable there)
+#   - Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests"
+name: Check cameras
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write        # push the camera-check/* branch only
+  pull-requests: write   # open or update the PR
+concurrency:
+  group: check-cameras
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Check, guard (restores the data on failure, mass change or forbidden edit), rebuild and run every test.
+      - name: Check streams, validate and build
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          if [ -z "$YOUTUBE_API_KEY" ]; then echo "::error::Add the YOUTUBE_API_KEY secret first."; exit 1; fi
+          node scripts/maintain-cameras.mjs
+      - name: Open or update a pull request
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add src/data/cameras.json docs/cameras/review-queue.json
+          if git diff --cached --quiet; then echo "No data change."; exit 0; fi
+          BRANCH="camera-check/$(date -u +%F)"
+          git config user.name "camera-check"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git commit -m "Camera check $(date -u +%F)"
+          git push --force origin "$BRANCH"
+          gh pr view "$BRANCH" >/dev/null 2>&1 || gh pr create --head "$BRANCH" --title "Camera check $(date -u +%F)" \
+            --body "Automated stream check. Data passed the maintenance guards and the full build/test suite. Review the diff and docs/cameras/review-queue.json before merging."
