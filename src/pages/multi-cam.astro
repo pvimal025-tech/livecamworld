@@ -1,0 +1,152 @@
+---
+/**
+ * Multi-Cam Wall: four live cameras side by side. A tool page, not a landing page: noindex and out of the sitemaps.
+ * Each tile loads YouTube's standard player only when asked (one tile, or all four muted). The line-up is kept in the
+ * address (?c=id1,id2,id3,id4), so a wall can be bookmarked or shared. Only verified cameras whose owners allow playback
+ * on other sites can be chosen.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { showcase } from '../lib/showcase';
+import { cameraUrl, cityBySlug, countryByCode, cardImage, shownStatus } from '../lib/data';
+import { Play, Shuffle, Square, Link2 } from '@lucide/astro';
+
+const slots = showcase().map((c) => {
+  const country = countryByCode(c.countryCode);
+  return {
+    id: c.id, name: c.name, y: c.youtubeVideoId, url: cameraUrl(c), thumb: cardImage(c).src.replace('mqdefault', 'hqdefault'),
+    place: `${country?.flag ?? ''} ${[cityBySlug(c.countryCode, c.citySlug)?.name, country?.name].filter(Boolean).join(', ')}`.trim(),
+    live: shownStatus(c) === 'live', checked: c.lastChecked,
+  };
+});
+---
+<BaseLayout
+  title="Multi-Cam Wall: Watch Four Live Webcams at Once"
+  description="Watch up to four public live webcams side by side on GlobeLiveCams. Pick any verified camera for each screen and share your wall with a link."
+  noindex>
+  <div class="min-h-full bg-ink-950 pb-16 text-white">
+    <div class="container-wide pt-8 sm:pt-10">
+      <nav aria-label="Breadcrumb" class="text-sm text-slate-400"><ol class="flex gap-2"><li><a href="/" class="text-slate-300 no-underline hover:underline">Home</a></li><li aria-hidden="true">/</li><li aria-current="page">Multi-Cam Wall</li></ol></nav>
+      <div class="mt-4 flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Multi-Cam Wall</h1>
+          <p class="mt-3 text-slate-300">Watch four live cameras at once. Choose a camera for each screen, then press play on one or start all four with the sound off. Every stream plays in its owner's YouTube player.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Wall controls">
+          <button type="button" data-all="play" class="btn-glow px-4 py-2.5"><Play size={16} aria-hidden="true" /> Play all, muted</button>
+          <button type="button" data-all="stop" class="btn-ink px-4 py-2.5"><Square size={15} aria-hidden="true" /> Stop all</button>
+          <button type="button" data-all="shuffle" class="btn-ink px-4 py-2.5"><Shuffle size={16} aria-hidden="true" /> Shuffle</button>
+          <button type="button" data-all="copy" class="btn-ink px-4 py-2.5"><Link2 size={16} aria-hidden="true" /> <span data-copy-label>Copy link</span></button>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" data-announce></p>
+
+      <ol class="mt-8 grid gap-5 md:grid-cols-2" data-wall>
+        {slots.map((s, i) => (
+          <li class="overflow-hidden rounded-2xl bg-ink-800 ring-1 ring-white/10" data-slot={i} data-id={s.id} data-y={s.y}>
+            <div class="flex items-center gap-2 border-b border-white/[0.06] p-2.5">
+              <label for={`slot-${i}`} class="shrink-0 rounded-md bg-white/[0.06] px-2 py-1 text-xs font-bold text-slate-300">Screen {i + 1}</label>
+              <select id={`slot-${i}`} data-pick class="min-h-10 min-w-0 flex-1 rounded-lg border border-white/10 bg-ink-950 px-2 text-sm text-white focus:border-glow-cyan focus:outline-none">
+                <option value={s.id} selected>{s.name}</option>
+              </select>
+            </div>
+            <div class="relative aspect-video bg-ink-950" data-screen>
+              <img src={s.thumb} alt="" width="480" height="360" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" class="absolute inset-0 h-full w-full object-cover opacity-80" data-thumb />
+              <button type="button" data-play class="absolute inset-0 flex items-center justify-center text-white" aria-label={`Play ${s.name}`}>
+                <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/40 backdrop-blur-md"><Play size={24} aria-hidden="true" fill="currentColor" /></span>
+              </button>
+            </div>
+            <p class="flex items-center gap-2 px-3 py-2.5 text-sm text-slate-300">
+              <span class="min-w-0 flex-1 truncate" data-place>{s.place}</span>
+              <span class="text-slate-400 tabular-nums" data-clock></span>
+              <a href={s.url} data-link class="inline-flex min-h-10 shrink-0 items-center font-semibold text-glow-cyan no-underline hover:underline">Camera page</a>
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-6 text-sm text-slate-400">Only verified cameras whose owners allow playback on other sites are listed. Live status comes from our latest check and is shown on each camera page. Your wall is saved in the address bar, so you can bookmark it.</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { loadCams, playable, embedUrl, makeIframe, cameraUrl, localTime, type CamRow } from '../scripts/cams';
+  const wall = document.querySelector<HTMLElement>('[data-wall]')!;
+  const tiles = [...wall.querySelectorAll<HTMLElement>('[data-slot]')];
+  const announce = document.querySelector<HTMLElement>('[data-announce]')!;
+  let byId = new Map<string, CamRow>();
+
+  const setUrl = () => {
+    const u = new URL(location.href);
+    u.searchParams.set('c', tiles.map((t) => t.dataset.id).join(','));
+    history.replaceState(null, '', u);
+  };
+  const stop = (t: HTMLElement) => {
+    const screen = t.querySelector<HTMLElement>('[data-screen]')!;
+    screen.querySelector('iframe')?.remove();
+    screen.querySelector<HTMLElement>('[data-thumb]')!.hidden = false;
+    screen.querySelector<HTMLElement>('[data-play]')!.hidden = false;
+  };
+  const play = (t: HTMLElement, mute: boolean) => {
+    const screen = t.querySelector<HTMLElement>('[data-screen]')!;
+    screen.querySelector('iframe')?.remove();
+    const cam = byId.get(t.dataset.id!);
+    screen.append(makeIframe(embedUrl(t.dataset.y!, { mute }), cam?.n ?? 'Live camera'));
+    screen.querySelector<HTMLElement>('[data-play]')!.hidden = true;
+  };
+  const show = (t: HTMLElement, c: CamRow) => {
+    const wasPlaying = !!t.querySelector('iframe');
+    t.dataset.id = c.id; t.dataset.y = c.y;
+    const img = t.querySelector<HTMLImageElement>('[data-thumb]')!;
+    img.src = c.t.replace('mqdefault', 'hqdefault');
+    t.querySelector<HTMLElement>('[data-place]')!.textContent = `${c.f} ${c.p}`.trim();
+    t.querySelector<HTMLAnchorElement>('[data-link]')!.href = cameraUrl(c.id);
+    t.querySelector<HTMLElement>('[data-play]')!.setAttribute('aria-label', `Play ${c.n}`);
+    t.querySelector<HTMLSelectElement>('[data-pick]')!.value = c.id;
+    t.dataset.tz = c.z ?? '';
+    stop(t);
+    if (wasPlaying) play(t, true);
+    clocks();
+  };
+  const clocks = () => tiles.forEach((t) => { t.querySelector<HTMLElement>('[data-clock]')!.textContent = localTime(t.dataset.tz); });
+
+  tiles.forEach((t) => t.querySelector('[data-play]')!.addEventListener('click', () => play(t, false)));
+  document.querySelector('[data-all="play"]')!.addEventListener('click', () => { tiles.forEach((t) => play(t, true)); announce.textContent = 'All four cameras are loading, with the sound off.'; });
+  document.querySelector('[data-all="stop"]')!.addEventListener('click', () => { tiles.forEach(stop); announce.textContent = 'All cameras stopped.'; });
+  document.querySelector('[data-all="copy"]')!.addEventListener('click', async () => {
+    const label = document.querySelector<HTMLElement>('[data-copy-label]')!;
+    try { await navigator.clipboard.writeText(location.href); label.textContent = 'Link copied'; } catch { label.textContent = 'Copy from the address bar'; }
+    setTimeout(() => { label.textContent = 'Copy link'; }, 2500);
+  });
+
+  (async () => {
+    let cams: CamRow[] = [];
+    try { cams = (await loadCams()).filter((c) => c.v === 1 && c.e === 1); } catch { return; }
+    byId = new Map(cams.map((c) => [c.id, c]));
+    // Options grouped by country, live ones first inside each.
+    const groups = new Map<string, CamRow[]>();
+    for (const c of [...cams].sort((a, b) => a.co.localeCompare(b.co) || Number(playable(b)) - Number(playable(a)) || a.n.localeCompare(b.n))) {
+      if (!groups.has(c.co)) groups.set(c.co, []);
+      groups.get(c.co)!.push(c);
+    }
+    const html = [...groups].map(([co, list]) => `<optgroup label="${co.replace(/"/g, '&quot;')}">${list.map((c) =>
+      `<option value="${c.id}">${c.n.replace(/</g, '&lt;')}${playable(c) ? '' : ' (not live at last check)'}</option>`).join('')}</optgroup>`).join('');
+    // A shared or bookmarked wall: ?c=id1,id2,id3,id4 (unknown ids are ignored).
+    const wanted = (new URLSearchParams(location.search).get('c') ?? '').split(',').map((s) => s.trim());
+    tiles.forEach((t, i) => {
+      const sel = t.querySelector<HTMLSelectElement>('[data-pick]')!;
+      sel.innerHTML = html;
+      const c = byId.get(wanted[i]) ?? byId.get(t.dataset.id!);
+      if (c) show(t, c);
+      sel.addEventListener('change', () => { const n = byId.get(sel.value); if (n) { show(t, n); setUrl(); announce.textContent = `Screen ${i + 1}: ${n.n}`; } });
+    });
+    document.querySelector('[data-all="shuffle"]')!.addEventListener('click', () => {
+      const pool = cams.filter(playable).sort(() => Math.random() - 0.5);
+      tiles.forEach((t, i) => pool[i] && show(t, pool[i]));
+      setUrl();
+      announce.textContent = `New line-up: ${tiles.map((t) => byId.get(t.dataset.id!)?.n).join(', ')}`;
+    });
+    if (wanted.some(Boolean)) setUrl();
+    clocks();
+    setInterval(clocks, 20_000);
+  })();
+</script>

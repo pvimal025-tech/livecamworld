@@ -1,18 +1,23 @@
 ---
 import { Search } from '@lucide/astro';
-interface Props { id: string; size?: 'lg' | 'md'; value?: string; autofocus?: boolean; placeholder?: string }
-const { id, size = 'md', value = '', autofocus = false, placeholder = 'Search a country, state, city, street or landmark...' } = Astro.props;
+interface Props { id: string; size?: 'lg' | 'md'; value?: string; autofocus?: boolean; placeholder?: string; tone?: 'light' | 'dark' }
+const { id, size = 'md', value = '', autofocus = false, placeholder = 'Search a country, state, city, street or landmark...', tone = 'light' } = Astro.props;
 const lg = size === 'lg';
+const dark = tone === 'dark';
 ---
 <form action="/search/" method="get" role="search" data-search-box class="relative w-full">
   <label for={id} class="sr-only">Search GlobeLiveCams</label>
-  <div class:list={['flex items-center rounded-full bg-white ring-1 ring-slate-200 focus-within:ring-2 focus-within:ring-brand-500', lg ? 'p-1.5 pl-5 shadow-2xl shadow-navy-950/30' : 'p-1 pl-4 shadow-sm']}>
+  <div class:list={['flex items-center rounded-full',
+    dark ? 'bg-ink-900/80 ring-1 ring-white/15 focus-within:ring-2 focus-within:ring-glow-cyan' : 'bg-white ring-1 ring-slate-200 focus-within:ring-2 focus-within:ring-brand-500',
+    lg ? 'p-1.5 pl-5 shadow-2xl shadow-navy-950/30' : 'p-1 pl-4 shadow-sm']}>
     <Search size={lg ? 22 : 18} aria-hidden="true" class="shrink-0 text-slate-400" />
     <input id={id} name="q" type="search" value={value} autocomplete="off" autofocus={autofocus}
       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls={`${id}-list`}
       placeholder={placeholder}
-      class:list={['min-w-0 flex-1 bg-transparent px-3 text-slate-800 placeholder:text-slate-400 focus:outline-none [&::-webkit-search-cancel-button]:hidden', lg ? 'py-3 text-base sm:text-lg' : 'py-2 text-sm']} />
-    <button type="submit" class:list={['btn-primary shrink-0', lg ? 'px-6 py-3' : 'px-4 py-2']}>Search</button>
+      class:list={['min-w-0 flex-1 bg-transparent px-3 focus:outline-none [&::-webkit-search-cancel-button]:hidden',
+        dark ? 'text-white placeholder:text-slate-400' : 'text-slate-800 placeholder:text-slate-400',
+        lg ? 'py-3 text-base sm:text-lg' : 'py-2 text-sm']} />
+    <button type="submit" class:list={['shrink-0', dark ? 'btn bg-glow-cyan text-ink-950 hover:bg-cyan-300' : 'btn-primary', lg ? 'px-6 py-3' : 'px-4 py-2']}>Search</button>
   </div>
   <ul id={`${id}-list`} role="listbox" aria-label="Search suggestions" hidden class="absolute inset-x-0 top-full z-50 mt-2 max-h-[min(70vh,34rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white pt-1 text-left text-slate-800 shadow-2xl shadow-navy-950/25 ring-1 ring-slate-200"></ul>
 </form>

@@ -9,7 +9,7 @@ export const GET: APIRoute = () => {
     return {
       id: c.id, n: c.name, h: cameraHeading(c), p: place, pf: `${country?.flag ?? ''} ${place}`.trim(), cc: c.countryCode, ci: c.citySlug ?? '',
       co: country?.continent ?? '', ca: c.category, v: c.verificationStatus, a: shownStatus(c),
-      s: `${c.name} ${place} ${categoryBySlug(c.category)?.name ?? ''}`.toLowerCase(), d: c.addedDate, t: cardImage(c).src,
+      s: `${c.name} ${place} ${categoryBySlug(c.category)?.name ?? ''}`.toLowerCase(), d: c.addedDate, t: cardImage(c).src, lc: c.lastChecked ?? null,
     };
   });
   return new Response(JSON.stringify(rows), { headers: { 'Content-Type': 'application/json' } });

@@ -1,49 +1,77 @@
 ---
 import Logo from './Logo.astro';
 import SearchBox from './SearchBox.astro';
-import { Search, Menu, X } from '@lucide/astro';
+import { Search, Menu, X, Heart } from '@lucide/astro';
 import { LOCALES } from '../i18n/locales';
 import type { LocaleCode } from '../i18n/locales';
+import { cameras, lastUpdated, formatDate } from '../lib/data';
 interface Props { lang?: 'en' | LocaleCode }
 const { lang = 'en' } = Astro.props;
 const L = lang === 'en' ? null : LOCALES[lang];
 const path = Astro.url.pathname;
 const home = L ? `/${lang}/` : '/';
+type Item = { href: string; label: string; badge?: string; fav?: boolean };
+// English pages: the tools first. Countries, cities and About stay one tap away in the mobile menu and the footer.
 // On translated pages the labels are translated; the sections they open are English pages (marked with hreflang="en").
-const nav = [
-  { href: home, label: L?.nav.home ?? 'Home' },
-  { href: '/cameras/', label: L?.nav.cameras ?? 'Explore Cameras' },
-  { href: '/countries/', label: L?.nav.countries ?? 'Countries' },
-  { href: '/cities/', label: L?.nav.cities ?? 'Cities' },
-  { href: '/world-map/', label: L?.nav.map ?? 'World Map' },
-  { href: '/about/', label: L?.nav.about ?? 'About Us' },
+const nav: Item[] = L ? [
+  { href: home, label: L.nav.home },
+  { href: '/cameras/', label: L.nav.cameras },
+  { href: '/countries/', label: L.nav.countries },
+  { href: '/cities/', label: L.nav.cities },
+  { href: '/world-map/', label: L.nav.map },
+  { href: '/about/', label: L.nav.about },
+] : [
+  { href: '/cameras/', label: 'Live Hub' },
+  { href: '/world-map/', label: 'Interactive Map' },
+  { href: '/multi-cam/', label: 'Multi-Cam Wall', badge: 'New' },
+  { href: '/live-cams/', label: 'Categories' },
+  { href: '/daylight-now/', label: 'Sunrise/Sunset Chaser' },
+  { href: '/favorites/', label: 'My Favorites', fav: true },
 ];
+const more: Item[] = L ? [] : [{ href: '/countries/', label: 'Countries' }, { href: '/cities/', label: 'Cities' }, { href: '/about/', label: 'About Us' }];
 const hl = (href: string) => (L && href !== home ? 'en' : undefined);
 const isActive = (href: string) => (href === home ? path === home : path.startsWith(href));
+// A dated fact from the latest availability check, never a visitor or viewer count.
+const checked = lastUpdated(cameras);
+const liveAtCheck = cameras.filter((c) => c.availabilityStatus === 'live' && c.lastChecked === checked).length;
 ---
-<a href="#main" class="sr-only-focusable fixed top-2 left-2 z-[100] rounded-lg bg-white px-4 py-2 font-semibold text-navy-900 shadow-lg">{L?.nav.skip ?? 'Skip to content'}</a>
-<header class="sticky top-0 z-40 bg-navy-900/[0.97] text-white shadow-lg shadow-navy-950/10">
-  <div class="container-x flex h-16 items-center gap-4">
-    <a href={home} class="no-underline" aria-label={L ? `GlobeLiveCams: ${L.nav.home}` : 'GlobeLiveCams home'}><Logo dark /></a>
-    <nav aria-label={L?.nav.menu ?? 'Main'} class="ml-auto hidden lg:block">
-      <ul class="flex items-center gap-1">
+<header class="sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/[0.97] text-white shadow-lg shadow-ink-950/20 backdrop-blur">
+  <div class="container-wide flex h-16 items-center gap-3">
+    <a href={home} class="shrink-0 no-underline" aria-label={L ? `GlobeLiveCams: ${L.nav.home}` : 'GlobeLiveCams home'}><Logo dark /></a>
+    <nav aria-label={L?.nav.menu ?? 'Main'} class="ml-auto hidden xl:block">
+      <ul class="flex items-center gap-0.5">
         {nav.map((n) => (
           <li><a href={n.href} hreflang={hl(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}
-            class="rounded-full px-3.5 py-2 text-sm font-medium text-white/80 no-underline transition-colors hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/10 aria-[current=page]:text-white">{n.label}</a></li>
+            class="relative inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap text-slate-300 no-underline transition-colors hover:bg-white/[0.07] hover:text-white aria-[current=page]:text-white aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3 aria-[current=page]:after:-bottom-[13px] aria-[current=page]:after:h-0.5 aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-glow-cyan aria-[current=page]:after:content-['']">
+            {n.fav && <Heart size={15} aria-hidden="true" class="text-pink-400" />}
+            {n.label}
+            {n.badge && <span class="rounded-full bg-glow-violet px-1.5 py-px text-[10px] leading-4 font-bold tracking-wide text-white uppercase">{n.badge}</span>}
+            {n.fav && <span data-fav-count hidden class="min-w-5 rounded-full bg-white/10 px-1.5 text-center text-xs leading-5 text-white tabular-nums"></span>}
+          </a></li>
         ))}
       </ul>
     </nav>
-    <button type="button" data-open-search class="ml-auto flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/10 lg:ml-2" aria-label={L?.nav.search ?? 'Search'} aria-haspopup="dialog">
+    {!L && checked && liveAtCheck > 0 && (
+      <a href="/statistics/" title={`${liveAtCheck} of ${cameras.length} listed streams were live at our check on ${formatDate(checked)}`}
+        class="ml-2 hidden items-center gap-2 rounded-full bg-online/10 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-green-300 no-underline ring-1 ring-online/30 hover:bg-online/15 2xl:inline-flex">
+        <span class="h-2 w-2 rounded-full bg-online" aria-hidden="true"></span>{liveAtCheck} live at last check
+      </a>
+    )}
+    <button type="button" data-open-search class="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/10 xl:ml-1" aria-label={L?.nav.search ?? 'Search'} aria-haspopup="dialog">
       <Search size={20} aria-hidden="true" />
     </button>
-    <button type="button" data-menu-toggle class="flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/10 lg:hidden" aria-label={L?.nav.menu ?? 'Open menu'} data-label-close={L?.nav.menu ?? 'Close menu'} aria-expanded="false" aria-controls="mobile-menu">
+    <button type="button" data-menu-toggle class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/10 xl:hidden" aria-label={L?.nav.menu ?? 'Open menu'} data-label-close={L?.nav.menu ?? 'Close menu'} aria-expanded="false" aria-controls="mobile-menu">
       <Menu size={22} aria-hidden="true" data-icon-open /><X size={22} aria-hidden="true" class="hidden" data-icon-close />
     </button>
   </div>
-  <nav id="mobile-menu" aria-label="Mobile" hidden class="border-t border-white/10 bg-navy-900 lg:hidden">
-    <ul class="container-x flex flex-col py-3">
-      {nav.map((n) => (
-        <li><a href={n.href} hreflang={hl(n.href)} aria-current={isActive(n.href) ? 'page' : undefined} class="block rounded-xl px-3 py-3 text-base font-medium text-white/85 no-underline hover:bg-white/10 aria-[current=page]:text-white aria-[current=page]:bg-white/10">{n.label}</a></li>
+  <nav id="mobile-menu" aria-label="Mobile" hidden class="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-white/10 bg-ink-950 xl:hidden">
+    <ul class="container-wide flex flex-col py-3">
+      {[...nav, ...more].map((n) => (
+        <li><a href={n.href} hreflang={hl(n.href)} aria-current={isActive(n.href) ? 'page' : undefined} class="flex items-center gap-2 rounded-xl px-3 py-3 text-base font-medium text-slate-200 no-underline hover:bg-white/10 aria-[current=page]:bg-white/10 aria-[current=page]:text-white">
+          {n.label}
+          {n.badge && <span class="rounded-full bg-glow-violet px-1.5 py-px text-[10px] leading-4 font-bold tracking-wide text-white uppercase">{n.badge}</span>}
+          {n.fav && <span data-fav-count hidden class="min-w-5 rounded-full bg-white/10 px-1.5 text-center text-xs leading-5 text-white tabular-nums"></span>}
+        </a></li>
       ))}
     </ul>
   </nav>
@@ -72,6 +100,19 @@ const isActive = (href: string) => (href === home ? path === home : path.startsW
     toggle.querySelector('[data-icon-open]')!.classList.toggle('hidden', open);
     toggle.querySelector('[data-icon-close]')!.classList.toggle('hidden', !open);
   });
+  // Cameras liked on this device (the Like button on camera pages); shown only once there is at least one.
+  const favCount = () => {
+    let n = 0;
+    try { const v = JSON.parse(localStorage.getItem('glc-likes') ?? '[]'); n = Array.isArray(v) ? v.length : 0; } catch { /* private mode */ }
+    document.querySelectorAll<HTMLElement>('[data-fav-count]').forEach((el) => {
+      el.textContent = String(n);
+      el.hidden = n === 0;
+      el.setAttribute('aria-label', `${n} saved`);
+    });
+  };
+  favCount();
+  window.addEventListener('glc-likes', favCount);
+  window.addEventListener('storage', (e) => { if (e.key === 'glc-likes') favCount(); });
   const dlg = document.getElementById('search-dialog') as HTMLDialogElement;
   const openSearch = () => { dlg.showModal(); dlg.querySelector('input')?.focus(); };
   document.querySelectorAll('[data-open-search]').forEach((b) => b.addEventListener('click', openSearch));

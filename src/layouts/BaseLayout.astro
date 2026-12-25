@@ -146,10 +146,13 @@ const blocks = [...(siteSchema ? [org, website] : []), ...(jsonLd ? (Array.isArr
   </head>
   <body class="flex min-h-screen flex-col">
     {gtm && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
+    <a href="#main" class="sr-only-focusable fixed top-2 left-2 z-[100] rounded-lg bg-white px-4 py-2 font-semibold text-navy-900 shadow-lg">{L?.nav.skip ?? 'Skip to content'}</a>
+    {/* Optional strip above the header (the homepage's live ticker). */}
+    <slot name="top" />
     <Header lang={lang} />
     {otherLangs.length > 0 && (
-      <nav aria-label={L ? L.languages : 'Languages'} class="border-b border-slate-200 bg-slate-50 text-sm">
-        <p class="container-x flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-slate-600">{L ? L.pageIn : 'This page in other languages:'} {otherLangs.map((a) => <a href={a.href} hreflang={a.hreflang} lang={a.hreflang} class="font-medium">{a.name}</a>)}</p>
+      <nav aria-label={L ? L.languages : 'Languages'} class="border-b border-white/[0.06] bg-ink-900 text-sm">
+        <p class="container-wide flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-slate-400">{L ? L.pageIn : 'This page in other languages:'} {otherLangs.map((a) => <a href={a.href} hreflang={a.hreflang} lang={a.hreflang} class="font-medium text-sky-300 hover:text-white">{a.name}</a>)}</p>
       </nav>
     )}
     <main id="main" class="flex-1">

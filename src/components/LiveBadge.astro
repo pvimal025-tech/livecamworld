@@ -1,0 +1,13 @@
+---
+/**
+ * The site's one LIVE badge. Render it only when shownStatus(camera) === 'live' (verified freshness rules); the
+ * data-live-checked date lets src/scripts/freshness.ts remove it in the browser once that check is too old.
+ * The check date is read out to screen readers only; nothing about it is shown on screen.
+ * Same markup in the browser-built lists: liveBadgeHtml() in src/scripts/cams.ts.
+ */
+import { formatDate } from '../lib/data';
+interface Props { checked: string | null | undefined; label?: string; class?: string }
+const { checked, label, class: cls } = Astro.props;
+const sr = label ?? (checked ? `Live at our last check, ${formatDate(checked)}` : 'Live at our last check');
+---
+<span class:list={['live-badge', cls]} data-live-checked={checked ?? undefined}>Live<span class="sr-only">: {sr}</span></span>

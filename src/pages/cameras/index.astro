@@ -137,12 +137,14 @@ const itemList = collectionLd({ path: '/cameras/', name: 'Explore live cameras',
 </BaseLayout>
 
 <script>
+  import { liveBadgeHtml } from '../../scripts/cams';
+  import { LIVE_FRESH_DAYS, checkedWithinAt } from '../../lib/freshness.mjs';
   const root = document.querySelector<HTMLElement>('[data-explorer]')!;
   const form = root.querySelector<HTMLFormElement>('[data-filters]')!;
   const grid = root.querySelector<HTMLElement>('[data-grid]')!;
   // Each camera is kept as plain data; its card element is only built the first time it has to be shown.
   type Rec = { el?: HTMLElement; row?: Row; added: string; name: string; l: number; cc: string; ci: string; co: string; ca: string; a: string; s: string };
-  type Row = { id: string; n: string; h: string; p: string; pf: string; cc: string; ci: string; co: string; ca: string; v: string; a: string; s: string; d: string; t: string };
+  type Row = { id: string; n: string; h: string; p: string; pf: string; cc: string; ci: string; co: string; ca: string; v: string; a: string; s: string; d: string; t: string; lc: string | null };
   const template = grid.querySelector<HTMLElement>('[data-item]')!;
   const items: Rec[] = [...grid.querySelectorAll<HTMLElement>('[data-item]')].map((el) => {
     const c = el.querySelector<HTMLElement>('[data-camera]')!.dataset;
@@ -162,10 +164,10 @@ const itemList = collectionLd({ path: '/cameras/', name: 'Explore live cameras',
     img.addEventListener('error', () => { img.style.display = 'none'; });
     if (r.t.endsWith('/mqdefault.jpg')) { img.srcset = `${r.t} 320w, ${r.t.replace('/mqdefault.jpg', '/hqdefault.jpg')} 480w`; img.sizes = '(min-width: 1280px) 300px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw'; }
     img.src = r.t;
-    const badge = document.createElement('span');
-    badge.className = r.a === 'live' ? 'cam-badge cam-live' : 'cam-badge';
-    if (r.a === 'live') badge.append(Object.assign(document.createElement('i'), { ariaHidden: 'true' }), 'Last check: live'); else badge.textContent = 'Last check: offline';
-    card.querySelector('.cam-media')!.replaceChildren(img, ...(r.a === 'unknown' ? [] : [badge]));
+    // Live: the shared LIVE badge, removed again if its check date is past the freshness window. Offline: plain label.
+    const fresh = r.a === 'live' && checkedWithinAt(r.lc, LIVE_FRESH_DAYS, Date.now());
+    const badge = fresh ? document.createRange().createContextualFragment(liveBadgeHtml(r.lc)) : Object.assign(document.createElement('span'), { className: 'cam-badge', textContent: 'Last check: offline' });
+    card.querySelector('.cam-media')!.replaceChildren(img, ...(fresh || r.a === 'offline' ? [badge] : []));
     const a = card.querySelector<HTMLAnchorElement>('.cam-title a')!;
     a.href = `/camera/${r.id}/`;
     a.textContent = r.n;

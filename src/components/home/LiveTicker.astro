@@ -1,0 +1,73 @@
+---
+/**
+ * Slim strip above the homepage header. Every item is a fact from the camera data: streams that were live at our
+ * latest check (with the local time there, worked out in the browser), the newest listing and the dated check result.
+ * No events, weather or viewer numbers. It scrolls slowly, pauses on hover, focus or its pause button (WCAG 2.2.2),
+ * and stands still for visitors who ask for reduced motion. Its height is fixed, so it never shifts the page.
+ */
+import { cameras, isVerified, canEmbed, shownStatus, mixedByCountry, cameraUrl, cityBySlug, countryByCode, cameraTimeZone, lastUpdated, formatDate } from '../../lib/data';
+
+const updated = lastUpdated(cameras);
+const liveAtCheck = cameras.filter((c) => c.availabilityStatus === 'live' && c.lastChecked === updated).length;
+const good = cameras.filter((c) => isVerified(c) && canEmbed(c) && shownStatus(c) === 'live');
+const picks = [...good.filter((c) => c.featured), ...mixedByCountry(good.filter((c) => !c.featured))].slice(0, 9);
+const short = (c: typeof cameras[number]) => {
+  const city = cityBySlug(c.countryCode, c.citySlug)?.name;
+  const country = countryByCode(c.countryCode);
+  return { place: city && !c.name.includes(city) ? city : country?.name ?? '', flag: country?.flag ?? '' };
+};
+const newest = cameras[0];
+type Item = { href: string; text: string; flag?: string; tz?: string | null; checked?: string | null; kind: 'cam' | 'info' };
+const items: Item[] = [
+  ...(updated && liveAtCheck ? [{ kind: 'info' as const, href: '/statistics/', text: `${liveAtCheck} of ${cameras.length} streams were live at our check on ${formatDate(updated)}` }] : []),
+  ...picks.slice(0, 6).map((c) => ({ kind: 'cam' as const, href: cameraUrl(c), text: [c.name, short(c).place].filter(Boolean).join(' · '), flag: short(c).flag, tz: cameraTimeZone(c), checked: c.lastChecked })),
+  ...(newest ? [{ kind: 'info' as const, href: cameraUrl(newest), text: `Newly added: ${newest.name}` }] : []),
+  ...picks.slice(6).map((c) => ({ kind: 'cam' as const, href: cameraUrl(c), text: [c.name, short(c).place].filter(Boolean).join(' · '), flag: short(c).flag, tz: cameraTimeZone(c), checked: c.lastChecked })),
+  { kind: 'info', href: '/daylight-now/', text: 'Sunrise/Sunset Chaser: see where it is daytime right now' },
+];
+// About 4 seconds per item keeps the text slow enough to read.
+const duration = `${Math.max(40, items.length * 5)}s`;
+---
+{items.length > 0 && (
+  <section class="ticker relative z-50 h-9 overflow-hidden border-b border-white/[0.06] bg-ink-950 text-[13px] text-slate-300" aria-label="Live camera ticker" data-ticker>
+    <div class="container-wide flex h-full items-center gap-3">
+      <p class="flex shrink-0 items-center gap-2 font-bold tracking-wide text-white uppercase">
+        <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-live opacity-75 motion-reduce:animate-none"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-red-500"></span></span>
+        <span>Live <span class="hidden sm:inline">now ticker</span></span>
+      </p>
+      <div class="ticker-viewport relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_3%,#000_97%,transparent)]">
+        <div class="ticker-track flex w-max" style={`--ticker-duration:${duration}`}>
+          {[0, 1].map((copy) => (
+            <ul class:list={['flex shrink-0 items-center', copy === 1 && 'ticker-copy']} aria-hidden={copy === 1 ? 'true' : undefined} inert={copy === 1 ? true : undefined}>
+              {items.map((it) => (
+                <li class="tk-item" data-live-checked={it.kind === 'cam' ? it.checked : undefined}>
+                  <a href={it.href}>{it.kind === 'cam' && <span class="tk-dot"></span>}{it.flag}{' '}{it.text}{it.tz && <span class="tk-time" data-tz={it.tz} data-prefix="· " hidden></span>}</a>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+      <button type="button" data-ticker-toggle class="flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-slate-300 ring-1 ring-white/15 hover:bg-white/10 hover:text-white motion-reduce:hidden">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-icon-pause><rect x="5" y="4" width="5" height="16" rx="1" /><rect x="14" y="4" width="5" height="16" rx="1" /></svg>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-icon-play hidden><path d="M7 4.5v15l12-7.5z" /></svg>
+        <span data-label>Pause</span>
+      </button>
+    </div>
+  </section>
+)}
+<script>
+  import { runClocks } from '../../scripts/cams';
+  const t = document.querySelector<HTMLElement>('[data-ticker]');
+  if (t) {
+    runClocks(t);
+    const b = t.querySelector<HTMLButtonElement>('[data-ticker-toggle]')!;
+    b.addEventListener('click', () => {
+      const paused = !t.hasAttribute('data-paused');
+      t.toggleAttribute('data-paused', paused);
+      b.querySelector('[data-label]')!.textContent = paused ? 'Play' : 'Pause';
+      b.querySelector<SVGElement>('[data-icon-pause]')!.toggleAttribute('hidden', paused);
+      b.querySelector<SVGElement>('[data-icon-play]')!.toggleAttribute('hidden', !paused);
+    });
+  }
+</script>

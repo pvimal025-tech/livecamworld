@@ -1,5 +1,6 @@
 ---
 import type { Camera } from '../lib/data';
+import LiveBadge from './LiveBadge.astro';
 import { cameraUrl, countryByCode, cityBySlug, categoryBySlug, cardImage, CARD_SIZES, cameraHeading, shownStatus, formatDate } from '../lib/data';
 interface Props { camera: Camera; eager?: boolean; headingLevel?: 'h2' | 'h3' }
 const { camera, eager = false, headingLevel = 'h3' } = Astro.props;
@@ -25,7 +26,7 @@ const checked = camera.lastChecked ? ` at our last check, ${formatDate(camera.la
     <img src={img.src} srcset={img.srcset} sizes={img.srcset ? CARD_SIZES : undefined} alt={`${cameraHeading(camera)}${place ? `, ${place}` : ''}`}
       width="320" height="180" loading={eager ? 'eager' : 'lazy'} decoding="async"
       onerror="this.style.display='none'" />
-    {status === 'live' ? <span class="cam-badge cam-live" data-live-checked={camera.lastChecked} title={`Live${checked}`}><i aria-hidden="true"></i>Last check: live</span>
+    {status === 'live' ? <LiveBadge checked={camera.lastChecked} />
       : status === 'offline' ? <span class="cam-badge" title={`Offline${checked}`}>Last check: offline</span> : null}
   </div>
   <div class="cam-body">

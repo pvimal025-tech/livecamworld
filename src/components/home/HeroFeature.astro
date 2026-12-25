@@ -1,0 +1,119 @@
+---
+/**
+ * The homepage's featured stream. Only the preview image loads with the page; the YouTube player loads when the
+ * visitor presses play (no autoplay, so the homepage stays light and nothing plays before consent). Once loaded, the
+ * page's own buttons pause, mute and go full screen through YouTube's standard embed API. No timeline, recording,
+ * snapshot or time-lapse: the stream belongs to its owner and plays only in YouTube's player.
+ */
+import type { Camera } from '../../lib/data';
+import { cameraUrl, cameraTimeZone, cityBySlug, countryByCode, shownStatus, formatDate, cameraHeading } from '../../lib/data';
+import { ArrowRight } from '@lucide/astro';
+import LiveBadge from '../LiveBadge.astro';
+interface Props { camera: Camera; label?: string }
+const { camera, label } = Astro.props;
+const city = cityBySlug(camera.countryCode, camera.citySlug);
+const country = countryByCode(camera.countryCode);
+const place = [city?.name, country?.name].filter(Boolean).join(', ');
+const live = shownStatus(camera) === 'live';
+// Responsive preview: phones get a 320-640 px image instead of YouTube's 1280 px one (which can weigh over 400 KB).
+// The 4:3 sizes carry letterbox bars that object-cover crops away in the 16:9 frame.
+const base = `https://i.ytimg.com/vi/${encodeURIComponent(camera.youtubeVideoId)}`;
+const img = `${base}/hqdefault.jpg`;
+const srcset = `${base}/mqdefault.jpg 320w, ${base}/hqdefault.jpg 480w, ${base}/sddefault.jpg 640w, ${base}/maxresdefault.jpg 1280w`;
+const sizes = '(min-width: 1536px) 700px, (min-width: 1280px) 45vw, (min-width: 1024px) 55vw, 100vw';
+---
+<div class="relative rounded-[26px] bg-gradient-to-br from-glow-cyan via-glow-blue to-glow-violet p-[2px] shadow-[0_0_70px_-12px_rgba(34,211,238,0.55)]">
+  <div class="overflow-hidden rounded-3xl bg-ink-900">
+    <div class="group relative aspect-video bg-ink-950" data-hero-player data-yt={camera.youtubeVideoId} data-title={camera.name}>
+      <img src={img} srcset={srcset} sizes={sizes} onerror="if(!this.dataset.f){this.dataset.f=1;this.removeAttribute('srcset');this.src=this.src.replace(/\/[a-z]+default\.jpg$/,'/hqdefault.jpg')}else{this.style.display='none'}"
+        alt={`${cameraHeading(camera)}: preview image from the stream`} width="1280" height="720" fetchpriority="high" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
+      <div data-veil class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/10 to-ink-950/40"></div>
+      <p data-overlay class="pointer-events-none absolute top-3 left-3 rounded-full bg-ink-950/75 px-3 py-1 text-[11px] font-bold tracking-[0.14em] text-glow-cyan uppercase ring-1 ring-glow-cyan/40 sm:top-4 sm:left-4">{label ?? 'Featured live feed'}</p>
+      <button type="button" data-play-big class="absolute inset-0 flex items-center justify-center text-white" aria-label={`Play ${camera.name}. Loads the player from YouTube`}>
+        <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/40 backdrop-blur-md transition-transform group-hover:scale-110 sm:h-20 sm:w-20">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+        </span>
+      </button>
+      <div data-overlay class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-3 p-3 sm:p-4">
+        <p class="min-w-0 flex-1 text-white">
+          {live && <LiveBadge checked={camera.lastChecked} class="mr-2 align-middle" />}
+          <span class="align-middle text-base font-semibold sm:text-lg">{camera.name}</span>
+        </p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-sm text-slate-300">
+      <div class="flex items-center gap-1" role="group" aria-label="Player controls">
+        <button type="button" data-ctl="play" class="flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/10" aria-label="Play">
+          <svg data-i="play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+          <svg data-i="pause" hidden width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+        </button>
+        <button type="button" data-ctl="mute" hidden class="flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/10" aria-label="Mute">
+          <svg data-i="sound" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M19 5a10 10 0 0 1 0 14" /></svg>
+          <svg data-i="muted" hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" /><path d="m22 9-6 6" /><path d="m16 9 6 6" /></svg>
+        </button>
+        <button type="button" data-ctl="fs" hidden class="flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/10" aria-label="Full screen">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M21 8V5a2 2 0 0 0-2-2h-3" /><path d="M3 16v3a2 2 0 0 0 2 2h3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg>
+        </button>
+      </div>
+      <p class="min-w-0 flex-1 truncate">
+        {country?.flag} {place}
+        <span class="text-slate-400" data-tz={cameraTimeZone(camera)} data-prefix="· Local time " hidden></span>
+      </p>
+      <a href={cameraUrl(camera)} class="inline-flex min-h-11 items-center gap-1 font-semibold text-glow-cyan no-underline hover:underline">Camera page <ArrowRight size={15} aria-hidden="true" /></a>
+    </div>
+  </div>
+</div>
+<p class="mt-2 px-1 text-xs text-slate-400">Stream by {camera.sourceName}, played in YouTube's player.</p>
+
+<script>
+  import { embedUrl, makeIframe, ytCommand } from '../../scripts/cams';
+  for (const box of document.querySelectorAll<HTMLElement>('[data-hero-player]')) {
+    const card = box.parentElement!;
+    const ctl = (k: string) => card.querySelector<HTMLButtonElement>(`[data-ctl="${k}"]`)!;
+    const icon = (b: HTMLElement, name: string, on: boolean) => b.querySelector(`[data-i="${name}"]`)!.toggleAttribute('hidden', !on);
+    let frame: HTMLIFrameElement | null = null;
+    let playing = false, muted = false;
+    const paint = () => {
+      const p = ctl('play'), m = ctl('mute');
+      icon(p, 'play', !playing); icon(p, 'pause', playing);
+      p.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      icon(m, 'sound', !muted); icon(m, 'muted', muted);
+      m.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+    };
+    const load = () => {
+      if (frame) return;
+      frame = makeIframe(embedUrl(box.dataset.yt!), box.dataset.title || 'YouTube video player');
+      box.querySelector('[data-play-big]')?.remove();
+      box.querySelectorAll('[data-veil],[data-overlay]').forEach((el) => el.remove());
+      box.append(frame);
+      playing = true;
+      ctl('mute').hidden = false;
+      // Ask the player to report its state, so the buttons stay right when the visitor uses YouTube's own controls.
+      frame.addEventListener('load', () => frame?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'hero' }), '*'));
+      paint();
+    };
+    window.addEventListener('message', (e) => {
+      if (!frame || e.source !== frame.contentWindow || typeof e.data !== 'string') return;
+      try {
+        const d = JSON.parse(e.data);
+        const info = d.info ?? {};
+        if (typeof info.playerState === 'number') playing = info.playerState === 1 || info.playerState === 3;
+        if (typeof info.muted === 'boolean') muted = info.muted;
+        paint();
+      } catch { /* not a player message */ }
+    });
+    box.querySelector('[data-play-big]')?.addEventListener('click', () => { load(); frame?.focus(); });
+    ctl('play').addEventListener('click', () => {
+      if (!frame) { load(); return; }
+      ytCommand(frame, playing ? 'pauseVideo' : 'playVideo');
+      playing = !playing; paint();
+    });
+    ctl('mute').addEventListener('click', () => { ytCommand(frame, muted ? 'unMute' : 'mute'); muted = !muted; paint(); });
+    // Full screen only where the browser supports it for page elements (not on iPhone Safari, which uses the player's own).
+    if (document.fullscreenEnabled) {
+      const fs = ctl('fs');
+      fs.hidden = false;
+      fs.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen()).catch(() => {}));
+    }
+  }
+</script>

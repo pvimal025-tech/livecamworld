@@ -78,6 +78,7 @@ const item = 'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text
       const list = read(); const on = !list.includes(id);
       try { localStorage.setItem(KEY, JSON.stringify(on ? [...list, id].slice(-500) : list.filter((x) => x !== id))); } catch { /* private mode */ }
       paint(on);
+      window.dispatchEvent(new CustomEvent('glc-likes')); // updates the My Favorites count in the header
     });
   });
 

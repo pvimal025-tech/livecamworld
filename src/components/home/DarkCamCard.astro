@@ -1,0 +1,30 @@
+---
+/**
+ * Camera card for the dark homepage sections: the stream's own preview image, a LIVE badge only when the stream was
+ * live at a recent check (removed in the browser once that check is older than 7 days), the place and its local time.
+ * Styles: .dk-* in src/styles/global.css.
+ */
+import type { Camera } from '../../lib/data';
+import { cameraUrl, cameraTimeZone, cityBySlug, countryByCode, shownStatus, cardImage } from '../../lib/data';
+import LiveBadge from '../LiveBadge.astro';
+interface Props { camera: Camera; layout?: 'tile' | 'row' | 'over'; headingLevel?: 'h3' | 'p' }
+const { camera, layout = 'tile', headingLevel = 'h3' } = Astro.props;
+const city = cityBySlug(camera.countryCode, camera.citySlug);
+const country = countryByCode(camera.countryCode);
+const place = [city?.name, country?.name].filter(Boolean).join(', ');
+const live = shownStatus(camera) === 'live';
+const img = cardImage(camera);
+const H = headingLevel;
+const tz = cameraTimeZone(camera);
+---
+<article class:list={['dk-card', layout === 'row' && 'dk-row', layout === 'over' && 'dk-over']}>
+  <div class="dk-media">
+    <img src={img.src} alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+    {live && <LiveBadge checked={camera.lastChecked} />}
+  </div>
+  <div class="dk-body">
+    <H class="dk-title"><a href={cameraUrl(camera)}>{camera.name}</a></H>
+    <p class="dk-meta">{country?.flag} {place}</p>
+    {tz && <p class="dk-meta" data-tz={tz} data-prefix="Local time " hidden></p>}
+  </div>
+</article>

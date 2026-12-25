@@ -224,7 +224,6 @@ const plural = (n: number) => `${n} camera${n === 1 ? '' : 's'}`;
   .wm-tip .wm-tip-place { color: #5a6b7c; font-size: 12px; }
   .wm-tip .wm-tip-st { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: #42566b; }
   .wm-tip .wm-tip-st i { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
-  .wm-tip .wm-tip-st.live i { background: #e94c50; }
   .wm-tip a.wm-tip-go { display: inline-flex; margin-top: 8px; font-weight: 600; color: #1452c9; }
   .wm-tip ul { margin: 6px 0 0; padding: 0; list-style: none; }
   .wm-tip li a { display: block; padding: 3px 0; color: #1452c9; }
@@ -427,7 +426,11 @@ const plural = (n: number) => `${n} camera${n === 1 ? '' : 's'}`;
           img.addEventListener('error', () => img.remove());
           const st = statusOf(d[4], d[5]);
           kids.push(img, make('strong', { style: 'margin-top:8px' }, d[1]), make('span', { class: 'wm-tip-place' }, `${d[2]} ${d[3]}`.trim()));
-          const s = make('span', { class: `wm-tip-st${st.live ? ' live' : ''}` }); s.append(make('i'), st.text); kids.push(make('div'), s);
+          // Live: the site's LIVE badge (date for screen readers only). Otherwise the plain status line.
+          let s: HTMLElement;
+          if (st.live) { s = make('span', { class: 'live-badge', style: 'margin-top:6px;align-self:flex-start' }, 'Live'); s.append(make('span', { class: 'sr-only' }, `: ${st.text}`)); }
+          else { s = make('span', { class: 'wm-tip-st' }); s.append(make('i'), st.text); }
+          kids.push(make('div'), s);
         }
         kids.push(make('a', { href, class: 'wm-tip-go' }, 'View camera →'));
       } else {

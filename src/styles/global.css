@@ -24,6 +24,15 @@
   --color-brand-400: #5b98ff;
   --color-brand-100: #e3edff;
   --color-brand-50: #f1f6ff;
+  /* Premium dark theme (homepage hero, header, multi-cam wall). */
+  --color-ink-950: #0b1424;
+  --color-ink-900: #102139;
+  --color-ink-800: #18283d;
+  --color-ink-700: #22364f;
+  --color-glow-cyan: #22d3ee;
+  --color-glow-blue: #3b82f6;
+  --color-glow-violet: #8b5cf6;
+  --color-online: #22c55e;
   --color-live: #d92f33;
   --color-ok: #138a52;
   --color-warn: #a35f00;
@@ -47,6 +56,9 @@
 }
 
 @utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility container-wide { @apply mx-auto w-full max-w-[100rem] px-4 sm:px-6 lg:px-8; }
+@utility btn-glow { @apply btn bg-gradient-to-r from-glow-cyan via-glow-blue to-glow-violet text-white shadow-lg shadow-glow-blue/30 hover:brightness-110; }
+@utility btn-ink { @apply btn bg-white/[0.06] text-white ring-1 ring-white/15 hover:bg-white/[0.12] hover:ring-white/30; }
 @utility card { @apply rounded-2xl bg-white ring-1 ring-slate-200/80; box-shadow: var(--shadow-card); transition: box-shadow .25s ease, transform .25s ease; }
 @utility card-hover { &:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-3px); } }
 @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold no-underline transition-colors; }
@@ -66,9 +78,13 @@
   .cam-media img { @apply h-full w-full object-cover transition-transform duration-500; }
   .cam-media::after { content: ''; @apply pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent; }
   .cam-badge { @apply absolute right-3 bottom-3 z-1 inline-flex items-center gap-1.5 rounded-full bg-slate-800/85 px-2.5 py-1 text-xs font-semibold text-white/90; }
-  .cam-live { @apply bg-live text-white shadow-md; }
-  .cam-live i { @apply relative flex h-2 w-2 rounded-full bg-white; }
-  .cam-live i::before { content: ''; @apply absolute inset-0 animate-ping rounded-full bg-white opacity-75; }
+  /* LIVE badge, the same everywhere (src/components/LiveBadge.astro, liveBadgeHtml in src/scripts/cams.ts). Shown only
+     when the stream was live at a check within the freshness window; the date is in screen-reader text, not on screen. */
+  .live-badge { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 5px 10px; border-radius: 6px;
+    background: #dc2626; color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1; letter-spacing: 0.04em;
+    text-transform: uppercase; white-space: nowrap; }
+  .live-badge::before { content: ''; width: 7px; height: 7px; flex-shrink: 0; border-radius: 9999px; background: #fff; }
+  .cam-media .live-badge { @apply absolute right-3 bottom-3 z-1 shadow-md; }
   .cam-body { @apply flex flex-1 flex-col gap-2 p-4; }
   .cam-title { @apply text-base leading-snug font-semibold text-navy-900; }
   .cam-title a { @apply text-navy-900 no-underline after:absolute after:inset-0 after:z-2 after:content-['']; }
@@ -81,6 +97,34 @@
     .cam-card:hover .cam-media img { scale: 1.04; }
     .cam-card:hover .cam-more::after { translate: 2px 0; }
   }
+
+  /* Dark camera card (homepage hero and tabs). Shared classes, like .cam-card, keep the repeated markup small. */
+  .dk-card { @apply relative flex flex-col overflow-hidden rounded-2xl bg-ink-800 ring-1 ring-white/[0.08] transition hover:ring-glow-cyan/50 focus-within:ring-glow-cyan; }
+  .dk-card.dk-row { @apply flex-row items-stretch; }
+  .dk-media { @apply relative aspect-video w-full shrink-0 overflow-hidden bg-ink-950; }
+  .dk-row .dk-media { @apply w-[44%]; }
+  .dk-media img { @apply h-full w-full object-cover transition-transform duration-500; }
+  .dk-card:hover .dk-media img { scale: 1.05; }
+  .dk-media .live-badge { @apply absolute top-2 left-2 z-1 shadow; }
+  .dk-sun { @apply absolute top-2 left-2 z-1 rounded-md bg-amber-400 px-2.5 py-1 text-xs font-semibold text-ink-950 uppercase; }
+  .dk-body { @apply flex min-w-0 flex-1 flex-col justify-center gap-1 p-3.5; }
+  .dk-row .dk-body { @apply p-3; }
+  /* Overlay tile: the image fills the card and the text sits on a shade at the bottom (hero side column). */
+  .dk-card.dk-over { @apply h-full min-h-36 xl:min-h-0; }
+  .dk-over .dk-media { @apply absolute inset-0 aspect-auto h-full; }
+  .dk-over .dk-media::after { content: ''; @apply absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/60 to-ink-950/0; }
+  .dk-over .dk-body { @apply relative mt-auto flex-none justify-end p-3.5 pt-10; }
+  .dk-over .dk-meta { @apply text-slate-300; }
+  .dk-title { @apply line-clamp-2 text-sm leading-snug font-semibold text-white; }
+  .dk-title a { @apply text-white no-underline after:absolute after:inset-0 after:content-['']; }
+  .dk-meta { @apply truncate text-xs text-slate-400 tabular-nums; }
+
+  /* Live ticker items. */
+  .tk-item { @apply flex items-center whitespace-nowrap; }
+  .tk-item a { @apply inline-flex min-h-6 items-center gap-1.5 px-4 text-slate-300 no-underline hover:text-white hover:underline; }
+  .tk-item::after { content: '|'; @apply text-slate-600; }
+  .tk-dot { @apply h-1.5 w-1.5 rounded-full bg-red-500; }
+  .tk-time { @apply text-slate-500 tabular-nums; }
 
   .prose-lcw { max-width: 48rem; font-size: 1.02rem; line-height: 1.7; color: var(--color-slate-700); }
   .prose-lcw h2 { margin: 2.5rem 0 .75rem; font-size: 1.5rem; font-weight: 700; }
@@ -100,6 +144,17 @@
 
 /* Below-the-fold sections: the browser skips their rendering work until they come near the viewport. */
 @utility cv-auto { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* Live ticker: two copies of the same list scroll by half their width, so the loop is seamless. Paused on hover,
+   on keyboard focus and by its pause button; no movement at all for visitors who ask for reduced motion. */
+@keyframes ticker-scroll { to { transform: translateX(-50%); } }
+.ticker-track { animation: ticker-scroll var(--ticker-duration, 80s) linear infinite; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track, .ticker[data-paused] .ticker-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+  .ticker-viewport { overflow-x: auto; }
+  .ticker-copy { display: none; }
+}
 
 /* Live clock on camera pages: the colon blinks every second. */
 @keyframes clock-blink { 50% { opacity: 0.35; } }

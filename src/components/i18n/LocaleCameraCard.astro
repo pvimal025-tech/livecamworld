@@ -4,6 +4,7 @@ import type { Camera } from '../../lib/data';
 import { cameraUrl, countryByCode, cityBySlug, cardImage, CARD_SIZES, shownStatus } from '../../lib/data';
 import { LOCALES, cityName, countryName, statusText } from '../../i18n/locales';
 import type { LocaleCode } from '../../i18n/locales';
+import LiveBadge from '../LiveBadge.astro';
 interface Props { camera: Camera; loc: LocaleCode; eager?: boolean }
 const { camera, loc, eager = false } = Astro.props;
 const L = LOCALES[loc];
@@ -18,7 +19,7 @@ const img = cardImage(camera);
   <div class="cam-media">
     <img src={img.src} srcset={img.srcset} sizes={img.srcset ? CARD_SIZES : undefined} alt={`${camera.name}${place ? ` (${place})` : ''}`} width="320" height="180"
       loading={eager ? 'eager' : 'lazy'} decoding="async" onerror="this.style.display='none'" />
-    {status === 'live' ? <span class="cam-badge cam-live" data-live-checked={camera.lastChecked} title={statusText(loc, camera, status)}><i aria-hidden="true"></i>{L.status.live}</span>
+    {status === 'live' ? <LiveBadge checked={camera.lastChecked} label={statusText(loc, camera, status)} />
       : status === 'offline' ? <span class="cam-badge" title={statusText(loc, camera, status)}>{L.status.offline}</span> : null}
   </div>
   <div class="cam-body">

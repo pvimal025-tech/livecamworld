@@ -121,7 +121,9 @@ for (const [path, lang] of Object.entries(langs)) {
   const HOME_TITLE = 'Live Webcams Worldwide & Free Live Cams | GlobeLiveCams';
   const p = page('/');
   check(p && p.title.replace(/&amp;/g, '&') === HOME_TITLE, `home: title is "${p?.title}", expected "${HOME_TITLE}" (change deliberately)`);
-  check(p && /<h1[^>]*>Live Webcams Around the World<\/h1>/.test(p.h), 'home: H1 changed');
+  // H1 changed deliberately with the premium homepage redesign (2026-12-25); the title above did not.
+  const h1Text = ((p?.h ?? '').match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  check(h1Text === 'Watch the World Live, Right Now', `home: H1 changed ("${h1Text}")`);
   check(p && (p.h.match(/<meta property="og:url" content="([^"]*)"/) ?? [])[1] === `${SITE}/`, 'home: og:url is not the canonical');
   for (const href of ['/countries/', '/cities/', '/live-cams/', '/cameras/', '/world-map/', '/usa-live-cams/', '/live-cams/nature/'])
     check(p && p.h.includes(`href="${href}"`), `home: no link to ${href}`);
@@ -222,15 +224,19 @@ for (const [path, lang] of Object.entries(langs)) {
     if (!stale) continue;
     const p = page(`/camera/${c.id}/`);
     if (!p) continue;
-    check(!/Live at last check/.test(p.h), `stale ${c.id}: live badge although last checked ${c.lastChecked}`);
+    check(!/class="live-badge/.test(p.h), `stale ${c.id}: live badge although last checked ${c.lastChecked}`);
     check(!/"BroadcastEvent"/.test(p.h), `stale ${c.id}: BroadcastEvent although last checked ${c.lastChecked}`);
   }
   // On the deployed site the HTML does not change between deploys: every live badge must carry its check date so the
   // browser removes it after 7 days (src/scripts/freshness.ts).
-  for (const path of ['/', '/japan-live-cams/mount-fuji/', '/ja/', '/camera/dublin-temple-bar-earthcam/', '/cameras/']) {
+  // One badge everywhere (src/components/LiveBadge.astro): no other live label styles, no visible check date in it.
+  for (const path of ['/', '/japan-live-cams/mount-fuji/', '/ja/', '/camera/dublin-temple-bar-earthcam/', '/cameras/', '/live-cams/beaches/']) {
     const h = page(path)?.h ?? '';
-    const badges = [...h.matchAll(/<span class="(?:cam-badge cam-live|chip bg-red-50[^"]*)"[^>]*>/g)].map((m) => m[0]);
-    check(badges.every((b) => /data-live-checked="\d{4}-\d{2}-\d{2}"/.test(b)), `${path}: a live badge has no data-live-checked date`);
+    const badges = [...h.matchAll(/<span class="live-badge[^"]*"[^>]*>([\s\S]*?)<\/span><\/span>/g)];
+    check(badges.length > 0, `${path}: no LIVE badge`);
+    check(badges.every((m) => /data-live-checked="\d{4}-\d{2}-\d{2}"/.test(m[0])), `${path}: a live badge has no data-live-checked date`);
+    check(badges.every((m) => /^Live<span class="sr-only">: [^<]+$/.test(m[1])), `${path}: a live badge shows more than "LIVE" on screen`);
+    check(!/cam-live|Last check: live|Live at last check/.test(h), `${path}: old live label still present`);
   }
 }
 
@@ -274,11 +280,40 @@ for (const [path, lang] of Object.entries(langs)) {
   }
 }
 
-// 5. Intentionally excluded: noindex and never in a sitemap.
-for (const path of ['/search/']) {
+// 4e. Premium homepage (2026-12-25): honest live data, working tools, no invented numbers.
+{
+  const p = page('/');
+  const h = p?.h ?? '';
+  const text = h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+  check(p && p.canonical === `${SITE}/`, 'home: canonical is not https://globelivecams.com/');
+  check(p && p.h1 === 1, `home: ${p?.h1} H1 headings`);
+  check(/<link rel="alternate" hreflang="x-default"/.test(h), 'home: hreflang x-default missing');
+  check(types(p ?? { ld: [] }).includes('WebSite') && types(p ?? { ld: [] }).includes('Organization'), 'home: WebSite/Organization data missing');
+  check(!types(p ?? { ld: [] }).some((t) => /AggregateRating|Review|BroadcastEvent/.test(t)), 'home: rating, review or BroadcastEvent markup');
+  check(/data-ticker[\s\S]*?data-ticker-toggle/.test(h), 'home: live ticker or its pause button missing');
+  check(/id="hero-search"/.test(h) && /action="\/search\/"/.test(h), 'home: hero search missing');
+  check(/data-hero-player data-yt="[\w-]{11}"/.test(h), 'home: featured player missing');
+  for (const href of ['/multi-cam/', '/favorites/', '/daylight-now/', '/world-map/']) check(h.includes(`href="${href}"`), `home: no link to ${href}`);
+  check(/data-teleport/.test(h), 'home: Random Teleport missing');
+  check(/role="tablist"/.test(h) && (h.match(/role="tab"/g) ?? []).length >= 4, 'home: What\'s Happening tabs missing');
+  // Every LIVE badge in the new sections carries its check date, so the browser can drop it once the check is stale.
+  const badges = [...h.matchAll(/<span class="live-badge[^"]*"([^>]*)>/g)];
+  check(badges.length > 0 && badges.every((m) => /data-live-checked="\d{4}-\d\d-\d\d/.test(m[1])), 'home: LIVE badge without a check date');
+  // No viewer or visitor counts, no weather, no unsupported player features.
+  check(!/\b(viewers?|watching now|people watching|\d+(\.\d)?K watching|°C|°F|time-?lapse|snapshot)\b/i.test(text), 'home: viewer count, weather or unsupported player feature in the text');
+  check(!/world'?s largest/i.test(text), 'home: "world\'s largest" claim');
+  const allJson = `${DIST}cameras/all.json`;
+  const rows = existsSync(allJson) ? JSON.parse(readFileSync(allJson, 'utf8')) : [];
+  check(rows.length === cams.filter((c) => c.listed !== false).length, `cameras/all.json: ${rows.length} rows`);
+  check(rows.every((r) => r.id && r.n && /^[\w-]{11}$/.test(r.y)), 'cameras/all.json: row without id, name or video id');
+}
+
+// 5. Intentionally excluded: noindex and never in a sitemap (utility and personal tool pages).
+for (const path of ['/search/', '/multi-cam/', '/favorites/']) {
   const p = page(path);
   check(p && p.noindex, `${path}: should be noindex`);
   check(!inSitemap(path), `${path}: should not be in the sitemap`);
+  check(p && p.h1 === 1, `${path}: ${p?.h1} H1 headings`);
 }
 check(/<meta name="robots" content="noindex/.test(readFileSync(`${DIST}404.html`, 'utf8')), '404.html: should be noindex');
 

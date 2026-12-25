@@ -1,0 +1,125 @@
+---
+/**
+ * "What's happening right now": tabs of cameras that are verified, playable here and were live at our latest check.
+ * "Popular Picks" are the editors' featured cameras (there is no first-party popularity data yet, so nothing claims to be
+ * trending). "Sunrise & Sunset" is worked out in the browser from each camera's coordinates and the sun's calculated
+ * position at that moment; without JavaScript it links to the Sunrise/Sunset Chaser instead.
+ */
+import DarkCamCard from './DarkCamCard.astro';
+import { cameras, isVerified, canEmbed, shownStatus, mixedByCountry, categoryBySlug, categoryUrl, categoryIndexable } from '../../lib/data';
+import { ArrowRight } from '@lucide/astro';
+
+type Cam = typeof cameras[number];
+const ok = (c: Cam) => isVerified(c) && canEmbed(c) && shownStatus(c) === 'live';
+const good = cameras.filter(ok);
+const pick = (cats: string[]) => mixedByCountry(good.filter((c) => cats.includes(c.category))).slice(0, 4);
+const featured = cameras.filter((c) => c.featured && isVerified(c));
+const catLink = (slug: string) => { const c = categoryBySlug(slug); return c && categoryIndexable(slug) ? { href: categoryUrl(c), text: `All ${c.name.toLowerCase()} cameras` } : null; };
+const tabs = [
+  { id: 'popular', label: 'Popular Picks', icon: '🔥', cams: [...featured.filter(ok), ...featured.filter((c) => !ok(c))].slice(0, 8), more: { href: '/cameras/', text: 'Explore every camera' } },
+  { id: 'sun', label: 'Sunrise & Sunset', icon: '🌅', cams: [], more: { href: '/daylight-now/', text: 'Open the Sunrise/Sunset Chaser' } },
+  { id: 'beaches', label: 'Beaches', icon: '🏖️', cams: pick(['beaches']), more: catLink('beaches') },
+  { id: 'cities', label: 'City Skylines', icon: '🏙️', cams: pick(['city-views']), more: catLink('city-views') },
+  { id: 'nature', label: 'Animal & Nature Cams', icon: '🦁', cams: pick(['wildlife', 'nature']), more: catLink('wildlife') },
+  { id: 'travel', label: 'Airports & Rail', icon: '✈️', cams: pick(['airports', 'railways']), more: catLink('airports') },
+  { id: 'snow', label: 'Ski & Mountains', icon: '🏔️', cams: pick(['ski-resorts', 'mountains']), more: catLink('ski-resorts') },
+].filter((t) => t.id === 'sun' || t.cams.length >= 4);
+---
+<section class="relative pt-12 pb-16 sm:pt-16" aria-labelledby="now-h" data-happening>
+  <div class="container-wide">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 id="now-h" class="text-2xl font-bold text-white sm:text-3xl"><span aria-hidden="true">🌍</span> What's Happening Right Now</h2>
+        <p class="mt-2 max-w-2xl text-sm text-slate-400">Verified streams that were live at our latest check, grouped by what you can see. Local times update as you watch.</p>
+      </div>
+      <a href="/cameras/" class="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-glow-cyan no-underline hover:underline">Open the Live Hub <ArrowRight size={15} aria-hidden="true" /></a>
+    </div>
+    <div role="tablist" aria-label="Camera groups" class="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+      {tabs.map((t, i) => (
+        <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={t.id}
+          class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white/[0.05] px-4 text-sm font-semibold whitespace-nowrap text-slate-300 ring-1 ring-white/10 transition hover:bg-white/10 hover:text-white aria-selected:bg-gradient-to-r aria-selected:from-glow-cyan/20 aria-selected:to-glow-violet/20 aria-selected:text-white aria-selected:ring-glow-cyan/60">
+          <span aria-hidden="true">{t.icon}</span>{t.label}
+        </button>
+      ))}
+    </div>
+    {tabs.map((t, i) => (
+      <div role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} tabindex="0" hidden={i !== 0} class="mt-6 focus-visible:outline-offset-4" data-panel={t.id}>
+        {t.id === 'sun' ? (
+          <>
+            <p class="text-sm text-slate-400" data-sun-status>Places where the sun is close to the horizon are worked out in your browser from each camera's position. <a href="/daylight-now/" class="text-glow-cyan underline">See where it is daytime now</a>.</p>
+            <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-sun-list></ul>
+          </>
+        ) : (
+          <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {t.cams.map((c) => <li><DarkCamCard camera={c} /></li>)}
+          </ul>
+        )}
+        {t.more && <p class="mt-5"><a href={t.more.href} class="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-glow-cyan no-underline hover:underline">{t.more.text} <ArrowRight size={15} aria-hidden="true" /></a></p>}
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { loadCams, playable, horizonPhase, localTime, cameraUrl, esc, runClocks } from '../../scripts/cams';
+  const root = document.querySelector<HTMLElement>('[data-happening]');
+  if (root) {
+    runClocks(root);
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    let sunDone = false;
+    const select = (tab: HTMLButtonElement, focus: boolean) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        root.querySelector<HTMLElement>(`#${t.getAttribute('aria-controls')}`)!.hidden = !on;
+      }
+      if (focus) tab.focus();
+      if (tab.dataset.tab === 'sun' && !sunDone) { sunDone = true; fillSun(); }
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t, false));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        const n = k === 'ArrowRight' ? i + 1 : k === 'ArrowLeft' ? i - 1 : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : null;
+        if (n === null) return;
+        e.preventDefault();
+        select(tabs[(n + tabs.length) % tabs.length], true);
+      });
+    });
+
+    async function fillSun() {
+      const status = root!.querySelector<HTMLElement>('[data-sun-status]')!;
+      const list = root!.querySelector<HTMLElement>('[data-sun-list]')!;
+      status.textContent = 'Working out where the sun is near the horizon…';
+      try {
+        const now = new Date();
+        const seen = new Set<string>();
+        const hits = (await loadCams())
+          .filter((c) => playable(c) && c.la !== undefined && c.lo !== undefined)
+          .map((c) => ({ c, phase: horizonPhase(c.la!, c.lo!, now) }))
+          .filter((x) => x.phase && !seen.has(x.c.p) && seen.add(x.c.p))
+          .slice(0, 8);
+        if (!hits.length) {
+          status.innerHTML = 'No listed camera is at sunrise or sunset at this moment. <a href="/daylight-now/" class="text-glow-cyan underline">See where it is daytime now</a>.';
+          return;
+        }
+        status.textContent = `${hits.length} camera${hits.length === 1 ? '' : 's'} where the calculated sun is within 6° of the horizon right now.`;
+        list.innerHTML = hits.map(({ c, phase }) => `
+          <li><article class="dk-card">
+            <div class="dk-media">
+              <img src="${esc(c.t)}" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.style.display='none'">
+              <span class="dk-sun">${phase === 'sunrise' ? 'Sunrise' : 'Sunset'}</span>
+            </div>
+            <div class="dk-body">
+              <h3 class="dk-title"><a href="${cameraUrl(c.id)}">${esc(c.n)}</a></h3>
+              <p class="dk-meta">${esc(c.f)} ${esc(c.p)}</p>
+              ${localTime(c.z) ? `<p class="dk-meta" data-tz="${esc(c.z!)}" data-prefix="Local time ">Local time ${localTime(c.z)}</p>` : ''}
+            </div>
+          </article></li>`).join('');
+      } catch {
+        status.innerHTML = 'The camera list could not be loaded. <a href="/daylight-now/" class="text-glow-cyan underline">Open the Sunrise/Sunset Chaser</a>.';
+      }
+    }
+  }
+</script>

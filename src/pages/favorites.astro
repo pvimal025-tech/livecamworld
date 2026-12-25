@@ -1,0 +1,81 @@
+---
+/**
+ * My Favorites: the cameras a visitor liked with the Like button on camera pages. The list lives only in this browser
+ * (localStorage "glc-likes"); nothing is sent to GlobeLiveCams. A personal tool page: noindex and out of the sitemaps.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Heart, Zap, Compass } from '@lucide/astro';
+---
+<BaseLayout
+  title="My Favorite Live Webcams"
+  description="The live webcams you liked on GlobeLiveCams, saved in this browser only. Open them again, remove them or watch four at once on the Multi-Cam Wall."
+  noindex>
+  <div class="container-x py-10 sm:py-14">
+    <nav aria-label="Breadcrumb" class="text-sm text-slate-500"><ol class="flex gap-2"><li><a href="/" class="no-underline hover:underline">Home</a></li><li aria-hidden="true">/</li><li aria-current="page">My Favorites</li></ol></nav>
+    <div class="mt-4 flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-2xl">
+        <h1 class="flex items-center gap-3 text-3xl font-extrabold sm:text-4xl"><Heart size={30} aria-hidden="true" class="fill-red-500 text-red-500" /> My Favorites</h1>
+        <p class="mt-3 text-slate-600">Cameras you liked with the <strong>Like</strong> button on a camera page. They are saved in this browser only: no account, and nothing is sent to us. Clearing your browser data removes them.</p>
+      </div>
+      <a href="/multi-cam/" data-wall-link hidden class="btn-primary"><Zap size={16} aria-hidden="true" /> Watch on the Multi-Cam Wall</a>
+    </div>
+    <p class="mt-6 text-sm text-slate-600" aria-live="polite" data-fav-status>Loading your saved cameras…</p>
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-fav-list></ul>
+    <div data-fav-empty hidden class="mt-8 rounded-3xl bg-navy-50 p-8 text-center ring-1 ring-slate-200">
+      <p class="text-lg font-semibold text-navy-900">No favorites yet</p>
+      <p class="mx-auto mt-2 max-w-md text-slate-600">Open any camera and press <strong>Like</strong> under the player. It will appear here, and the count shows next to My Favorites in the menu.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <a href="/cameras/" class="btn-primary"><Compass size={16} aria-hidden="true" /> Browse live cameras</a>
+        <a href="/world-map/" class="btn-light">Open the world map</a>
+      </div>
+    </div>
+    <noscript><p class="mt-6 text-slate-700">Favorites are saved by your browser and need JavaScript to show.</p></noscript>
+  </div>
+</BaseLayout>
+
+<script>
+  import { loadCams, readLikes, writeLikes, liveNow, liveBadgeHtml, cameraUrl, esc, type CamRow } from '../scripts/cams';
+  const list = document.querySelector<HTMLElement>('[data-fav-list]')!;
+  const status = document.querySelector<HTMLElement>('[data-fav-status]')!;
+  const empty = document.querySelector<HTMLElement>('[data-fav-empty]')!;
+  const wall = document.querySelector<HTMLAnchorElement>('[data-wall-link]')!;
+  let byId = new Map<string, CamRow>();
+
+  const card = (c: CamRow) => `
+    <li><article class="card cam-card h-full">
+      <div class="cam-media">
+        <img src="${esc(c.t)}" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        ${liveNow(c) ? liveBadgeHtml(c.c) : c.a === 'offline' ? '<span class="cam-badge">Last check: offline</span>' : ''}
+      </div>
+      <div class="cam-body">
+        <h2 class="cam-title"><a href="${cameraUrl(c.id)}">${esc(c.n)}</a></h2>
+        <p class="cam-place">${esc(c.f)} ${esc(c.p)}</p>
+        <button type="button" data-remove="${esc(c.id)}" class="relative z-3 mt-auto inline-flex min-h-10 w-fit items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-red-700 ring-1 ring-red-200 hover:bg-red-50">Remove<span class="sr-only"> ${esc(c.n)} from favorites</span></button>
+      </div>
+    </article></li>`;
+
+  const render = () => {
+    const ids = readLikes().filter((id) => byId.has(id)).reverse(); // newest like first
+    list.innerHTML = ids.map((id) => card(byId.get(id)!)).join('');
+    empty.hidden = ids.length > 0;
+    status.textContent = ids.length ? `${ids.length} saved camera${ids.length === 1 ? '' : 's'} in this browser.` : '';
+    const wallIds = ids.filter((id) => byId.get(id)!.e === 1 && byId.get(id)!.v === 1).slice(0, 4);
+    wall.hidden = wallIds.length < 2;
+    wall.href = `/multi-cam/?c=${wallIds.join(',')}`;
+  };
+
+  list.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-remove]');
+    if (!b) return;
+    const id = b.dataset.remove!;
+    const name = byId.get(id)?.n ?? 'Camera';
+    writeLikes(readLikes().filter((x) => x !== id));
+    render();
+    status.textContent = `${name} removed. ${status.textContent}`;
+    (list.querySelector<HTMLElement>('[data-remove]') ?? document.querySelector<HTMLElement>('[data-fav-empty] a'))?.focus();
+  });
+  window.addEventListener('storage', (e) => { if (e.key === 'glc-likes' && byId.size) render(); });
+
+  loadCams().then((cams) => { byId = new Map(cams.map((c) => [c.id, c])); render(); })
+    .catch(() => { status.textContent = 'Your saved cameras could not be loaded. Please try again.'; });
+</script>
