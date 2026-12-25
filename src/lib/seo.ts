@@ -1,6 +1,6 @@
 // Search helpers: page titles, geo meta and structured data built from the camera database.
 import { SITE } from '../config';
-import { cameraUrl, cityUrl, countryByCode, countryUrl, cameraHeading } from './data';
+import { cameraUrl, cityUrl, countryByCode, countryUrl, cameraHeading, cameraDisplayName } from './data';
 import type { Camera, City, Country } from './data';
 
 export const hasCamWord = (name: string) => /\b(web)?cam(era)?s?\b/i.test(name);
@@ -17,6 +17,7 @@ export function cameraTitle(camera: Camera, city?: City, country?: Country) {
     'fujiyoshida-arakurayama-sengen-park-chureito': 'Chureito Pagoda & Mount Fuji Live Webcam',
     'tokyo-shinjuku-5-chome-crossing-teikei': 'Shinjuku 5-chome Crossing Live Webcam',
   };
+  if (camera.seoTitle) return camera.seoTitle;
   if (shortNames[camera.id]) return shortNames[camera.id];
   const base = cameraHeading(camera);
   const placeName = city?.name ?? country?.name;
@@ -53,4 +54,4 @@ export const collectionLd = (o: { path: string; name: string; description?: stri
     itemListElement: o.items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(x.path), name: x.name })),
   },
 });
-export const cameraItems = (list: Camera[]) => list.map((c) => ({ name: c.name, path: cameraUrl(c) }));
+export const cameraItems = (list: Camera[]) => list.map((c) => ({ name: cameraDisplayName(c), path: cameraUrl(c) }));

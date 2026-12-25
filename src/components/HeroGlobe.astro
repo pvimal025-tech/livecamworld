@@ -5,7 +5,7 @@
  * Plain canvas 2D, no 3D library. It pauses off-screen or in a hidden tab, and draws one still
  * frame for visitors who ask for reduced motion.
  */
-import { cameras, hasVerifiedLocation, cameraUrl, cameraTimeZone, cityBySlug, countryByCode, shownStatus } from '../lib/data';
+import { cameras, hasVerifiedLocation, cameraUrl, cameraTimeZone, cityBySlug, countryByCode, shownStatus, cameraDisplayName } from '../lib/data';
 
 // Only cameras that were live at a recent check, because the caption says "LIVE". One beacon per area of about 100 km: closer ones would draw on top of each other at this size.
 const spots = new Map(cameras.filter((c) => hasVerifiedLocation(c) && shownStatus(c) === 'live').map((c) => [`${c.latitude!.toFixed(0)},${c.longitude!.toFixed(0)}`, c]));
@@ -15,7 +15,7 @@ const markers = [...spots.values()].map((c) => {
   return {
     lat: c.latitude!,
     lon: c.longitude!,
-    name: c.name,
+    name: cameraDisplayName(c),
     place: [city && !c.name.includes(city.name) ? city.name : null, country?.name].filter(Boolean).join(', '),
     url: cameraUrl(c),
     tz: cameraTimeZone(c),

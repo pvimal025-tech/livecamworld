@@ -1,7 +1,7 @@
 ---
 /** Camera card for translated pages: place, type and status in the page language; links to the (English) camera page. */
 import type { Camera } from '../../lib/data';
-import { cameraUrl, countryByCode, cityBySlug, cardImage, CARD_SIZES, shownStatus } from '../../lib/data';
+import { cameraUrl, countryByCode, cityBySlug, cardImage, CARD_SIZES, shownStatus, cameraDisplayName } from '../../lib/data';
 import { LOCALES, cityName, countryName, statusText } from '../../i18n/locales';
 import type { LocaleCode } from '../../i18n/locales';
 import LiveBadge from '../LiveBadge.astro';
@@ -17,13 +17,13 @@ const img = cardImage(camera);
 ---
 <article class="card card-hover cam-card">
   <div class="cam-media">
-    <img src={img.src} srcset={img.srcset} sizes={img.srcset ? CARD_SIZES : undefined} alt={`${camera.name}${place ? ` (${place})` : ''}`} width="320" height="180"
+    <img src={img.src} srcset={img.srcset} sizes={img.srcset ? CARD_SIZES : undefined} alt={`${cameraDisplayName(camera)}${place ? ` (${place})` : ''}`} width="320" height="180"
       loading={eager ? 'eager' : 'lazy'} decoding="async" onerror="this.style.display='none'" />
     {status === 'live' ? <LiveBadge checked={camera.lastChecked} label={statusText(loc, camera, status)} />
       : status === 'offline' ? <span class="cam-badge" title={statusText(loc, camera, status)}>{L.status.offline}</span> : null}
   </div>
   <div class="cam-body">
-    <h3 class="cam-title"><a href={cameraUrl(camera)} hreflang="en">{camera.name}</a></h3>
+    <h3 class="cam-title"><a href={cameraUrl(camera)} hreflang="en">{cameraDisplayName(camera)}</a></h3>
     {place && <p class="cam-place">{country?.flag} {place}</p>}
     {type && <span class="cam-more">{type}</span>}
   </div>

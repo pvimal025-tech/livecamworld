@@ -3,7 +3,7 @@
  * /map-cameras.json (ids and tooltip details), so index i means the same camera in both. Verified locations only.
  * Priority order (featured, then live at the last check, then data order) decides which camera stands for a group.
  */
-import { cameras, hasVerifiedLocation, shownStatus, countryByCode, cityBySlug, cardImage, continents } from './data';
+import { cameras, hasVerifiedLocation, shownStatus, countryByCode, cityBySlug, cardImage, continents, cameraDisplayName } from './data';
 import { project } from './geo';
 
 export const mapCameras = () =>
@@ -23,5 +23,5 @@ export const mapDetails = () =>
   mapCameras().map(({ cam }) => {
     const country = countryByCode(cam.countryCode);
     const place = [cityBySlug(cam.countryCode, cam.citySlug)?.name, country?.name].filter(Boolean).join(', ');
-    return [cam.id, cam.name, country?.flag ?? '', place, cam.availabilityStatus, cam.lastChecked ?? '', cardImage(cam).src];
+    return [cam.id, cameraDisplayName(cam), country?.flag ?? '', place, cam.availabilityStatus, cam.lastChecked ?? '', cardImage(cam).src];
   });

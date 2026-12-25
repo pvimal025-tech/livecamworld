@@ -5,12 +5,13 @@
 // never stored and never put into the HTML or structured data.
 import { Heart, Share2, Link, Check, Eye } from '@lucide/astro';
 import type { Camera } from '../lib/data';
+import { cameraDisplayName } from '../lib/data';
 import { SITE } from '../config';
 interface Props { camera: Camera; url: string }
 const { camera, url } = Astro.props;
 const viewerKey = SITE.youtubeBrowserKey && camera.availabilityStatus !== 'offline' ? SITE.youtubeBrowserKey : '';
 const enc = encodeURIComponent;
-const title = camera.name;
+const title = cameraDisplayName(camera);
 const item = 'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-navy-900 no-underline hover:bg-slate-100';
 ---
 <div class="mt-3 flex items-center justify-end gap-2 rounded-2xl bg-white px-3 py-2 ring-1 ring-slate-200">

@@ -5,7 +5,7 @@
  * No events, weather or viewer numbers. It scrolls slowly, pauses on hover, focus or its pause button (WCAG 2.2.2),
  * and stands still for visitors who ask for reduced motion. Its height is fixed, so it never shifts the page.
  */
-import { cameras, isVerified, canEmbed, shownStatus, mixedByCountry, cameraUrl, cityBySlug, countryByCode, cameraTimeZone, lastUpdated, formatDate } from '../../lib/data';
+import { cameras, isVerified, canEmbed, shownStatus, mixedByCountry, cameraUrl, cityBySlug, countryByCode, cameraTimeZone, lastUpdated, formatDate, cameraDisplayName } from '../../lib/data';
 
 const updated = lastUpdated(cameras);
 const liveAtCheck = cameras.filter((c) => c.availabilityStatus === 'live' && c.lastChecked === updated).length;
@@ -20,9 +20,9 @@ const newest = cameras[0];
 type Item = { href: string; text: string; flag?: string; tz?: string | null; checked?: string | null; kind: 'cam' | 'info' };
 const items: Item[] = [
   ...(updated && liveAtCheck ? [{ kind: 'info' as const, href: '/statistics/', text: `${liveAtCheck} of ${cameras.length} streams were live at our check on ${formatDate(updated)}` }] : []),
-  ...picks.slice(0, 6).map((c) => ({ kind: 'cam' as const, href: cameraUrl(c), text: [c.name, short(c).place].filter(Boolean).join(' · '), flag: short(c).flag, tz: cameraTimeZone(c), checked: c.lastChecked })),
-  ...(newest ? [{ kind: 'info' as const, href: cameraUrl(newest), text: `Newly added: ${newest.name}` }] : []),
-  ...picks.slice(6).map((c) => ({ kind: 'cam' as const, href: cameraUrl(c), text: [c.name, short(c).place].filter(Boolean).join(' · '), flag: short(c).flag, tz: cameraTimeZone(c), checked: c.lastChecked })),
+  ...picks.slice(0, 6).map((c) => ({ kind: 'cam' as const, href: cameraUrl(c), text: [cameraDisplayName(c), short(c).place].filter(Boolean).join(' · '), flag: short(c).flag, tz: cameraTimeZone(c), checked: c.lastChecked })),
+  ...(newest ? [{ kind: 'info' as const, href: cameraUrl(newest), text: `Newly added: ${cameraDisplayName(newest)}` }] : []),
+  ...picks.slice(6).map((c) => ({ kind: 'cam' as const, href: cameraUrl(c), text: [cameraDisplayName(c), short(c).place].filter(Boolean).join(' · '), flag: short(c).flag, tz: cameraTimeZone(c), checked: c.lastChecked })),
   { kind: 'info', href: '/daylight-now/', text: 'Sunrise/Sunset Chaser: see where it is daytime right now' },
 ];
 // About 4 seconds per item keeps the text slow enough to read.

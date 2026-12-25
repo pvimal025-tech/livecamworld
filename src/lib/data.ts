@@ -43,6 +43,17 @@ export interface Camera {
   statusChangedAt?: string | null;
   /** The owner's stream title at the last live check (set by verify-youtube); evidence for matching a restarted stream. */
   streamTitle?: string;
+  // ---- Naming (all optional; see cameraDisplayName, cameraH1 and cameraTitle). `name` stays the listing name. ----
+  /** Short label for cards, lists, breadcrumbs and search: the landmark or subject only (location is shown beside it). */
+  displayName?: string;
+  /** Detail-page H1 when the rule "<displayName> Live Webcam" does not read naturally (e.g. "Fremont Street Live Cam 2"). */
+  h1?: string;
+  /** SEO <title> override. Set only where the generated title had a demonstrated problem. */
+  seoTitle?: string;
+  /** Official or local-language name of the place, shown on the camera page and searchable (e.g. Polish name). */
+  originalName?: string;
+  /** Other verified names and spellings visitors may search for. Search only; never shown as the name. */
+  aliases?: string[];
   featured: boolean;
   listed: boolean;
   notes?: string;
@@ -191,6 +202,18 @@ export const lastUpdated = (list: Camera[]) =>
 export const cameraHeading = (c: Camera) => {
   const name = c.name.replace(/\bLive (?:Cam|Camera|Webcam)s?\b/gi, 'Live Webcam').replace(/\bCam\b/g, 'Camera');
   return /\bLive Webcam\b/i.test(name) ? name : name + ' Live Webcam';
+};
+
+/** The short name shown on cards, lists, breadcrumbs, search, map and the Multi-Cam Wall. */
+export const cameraDisplayName = (c: Camera) => c.displayName ?? c.name;
+/**
+ * The detail-page H1: "<display name> Live Webcam", or the explicit h1. It never repeats the city and country:
+ * the line under the H1 shows them with the flag.
+ */
+export const cameraH1 = (c: Camera) => {
+  if (c.h1) return c.h1;
+  if (!c.displayName) return cameraHeading(c);
+  return /\bLive (?:Webcam|Cam|Camera)\b/i.test(c.displayName) ? c.displayName : `${c.displayName} Live Webcam`;
 };
 
 export const cameraUrl = (c: Camera) => `/camera/${c.id}/`;

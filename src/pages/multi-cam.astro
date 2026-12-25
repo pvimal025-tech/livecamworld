@@ -7,13 +7,13 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { showcase } from '../lib/showcase';
-import { cameraUrl, cityBySlug, countryByCode, cardImage, shownStatus } from '../lib/data';
+import { cameraUrl, cityBySlug, countryByCode, cardImage, shownStatus, cameraDisplayName } from '../lib/data';
 import { Play, Shuffle, Square, Link2 } from '@lucide/astro';
 
 const slots = showcase().map((c) => {
   const country = countryByCode(c.countryCode);
   return {
-    id: c.id, name: c.name, y: c.youtubeVideoId, url: cameraUrl(c), thumb: cardImage(c).src.replace('mqdefault', 'hqdefault'),
+    id: c.id, name: cameraDisplayName(c), y: c.youtubeVideoId, url: cameraUrl(c), thumb: cardImage(c).src.replace('mqdefault', 'hqdefault'),
     place: `${country?.flag ?? ''} ${[cityBySlug(c.countryCode, c.citySlug)?.name, country?.name].filter(Boolean).join(', ')}`.trim(),
     live: shownStatus(c) === 'live', checked: c.lastChecked,
   };

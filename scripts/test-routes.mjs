@@ -240,6 +240,54 @@ for (const [path, lang] of Object.entries(langs)) {
   }
 }
 
+// 4h2. Camera naming (displayName / h1 / seoTitle / originalName / aliases in cameras.json, helpers in src/lib/data.ts).
+// The H1 names the view, the location sits on its own line below it; H1s are unique; the source name is never lost.
+{
+  const listed = cams.filter((c) => c.listed);
+  const dec = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/<[^>]+>/g, '').trim();
+  const h1s = new Map();
+  for (const c of listed) {
+    const h = page(`/camera/${c.id}/`)?.h;
+    if (!h) continue;
+    const h1 = dec((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) ?? [])[1] ?? '');
+    check(h1.length >= 10 && h1.length <= 60, `naming ${c.id}: H1 "${h1}" is ${h1.length} characters (10-60)`);
+    check(!/ – [^–]+, [^,]+$/.test(h1) || c.h1, `naming ${c.id}: H1 "${h1}" still ends in a city and country`);
+    check(/Live (Webcam|Cam|Camera)/.test(h1), `naming ${c.id}: H1 "${h1}" does not say it is a live webcam`);
+    h1s.set(h1, [...(h1s.get(h1) ?? []), c.id]);
+    if (c.displayName) check(c.displayName !== c.name || c.h1 || c.seoTitle, `naming ${c.id}: displayName repeats name`);
+    if (c.originalName) check(h.includes(`Original name</dt><dd class="text-right font-medium">${c.originalName.replace(/&/g, '&amp;').replace(/'/g, '&#39;')}`), `naming ${c.id}: original name not shown on the page`);
+    if (c.seoTitle) check(dec(page(`/camera/${c.id}/`).title).startsWith(c.seoTitle), `naming ${c.id}: seoTitle not used as <title>`);
+  }
+  for (const [h1, ids] of h1s) check(ids.length === 1, `naming: H1 "${h1}" used by ${ids.join(', ')}`);
+  // Display names stay unique within a city, so cards and lists can tell cameras apart.
+  const seen = new Map();
+  for (const c of listed) {
+    const k = `${c.countryCode}|${c.citySlug}|${(c.displayName ?? c.name).toLowerCase()}`;
+    check(!seen.has(k), `naming: ${c.id} and ${seen.get(k)} share the display name "${c.displayName ?? c.name}"`);
+    seen.set(k, c.id);
+  }
+  // Priority example from the naming brief.
+  const jg = page('/camera/jasna-gora-klasztor-ojcow-paulinow/');
+  check(jg && /<h1[^>]*>Jasna Góra Monastery Live Webcam<\/h1>/.test(jg.h), 'naming: Jasna Góra H1');
+  check(jg && dec(jg.title).startsWith('Jasna Góra Live Webcam – Częstochowa, Poland'), 'naming: Jasna Góra title');
+  check(jg && jg.h.includes('Jasna Góra Klasztor Ojców Paulinów') && /Black Madonna/.test(jg.h) && /Chapel of the Miraculous Image/.test(jg.h), 'naming: Jasna Góra page lost its Polish name or description');
+  check(jg && /🇵🇱 Częstochowa, Poland/.test(jg.h), 'naming: Jasna Góra location line under the H1');
+  const video = jg?.ld.flatMap((x) => x['@graph'] ?? [x]).find((n) => n['@type'] === 'VideoObject');
+  check(!video || video.name === 'Jasna Góra Monastery Live Webcam', `naming: VideoObject name "${video?.name}" differs from the H1`);
+  // Search finds a camera by its display name, its source name and its local-language name or aliases.
+  const idx = JSON.parse(readFileSync(`${DIST}search-index.json`, 'utf8'));
+  const entry = idx.find((x) => x.u === '/camera/jasna-gora-klasztor-ojcow-paulinow/');
+  const text = entry ? `${entry.n} ${entry.a ?? ''} ${entry.k ?? ''}`.toLowerCase() : '';
+  for (const q of ['jasna gora', 'monastery', 'klasztor', 'paulinow', 'black madonna', 'czestochowa']) check(text.includes(q), `naming search: "${q}" does not find Jasna Góra`);
+  const lourdes = idx.find((x) => x.u === '/camera/sanctuary-of-our-lady-of-lourdes/');
+  check(lourdes && /sanctuary/.test(lourdes.a ?? '') && /notre/.test(lourdes.a ?? ''), 'naming search: Lourdes loses its source or French name');
+  // Localized cards use the display name too.
+  const ja = page('/ja/japan-live-cams/')?.h ?? '';
+  check(ja.includes('Naha Airport (NTV)') && !ja.includes('Naha Airport, NTV Camera'), 'naming: /ja/ cards do not use the display name');
+  // The video sitemap names the stream as the page does.
+  check(sitemap.includes('<video:title>Jasna Góra Monastery Live Webcam</video:title>') || !sitemap.includes('jasna-gora-klasztor-ojcow-paulinow/</loc><video:video>'), 'naming: video sitemap title differs from the H1');
+}
+
 // 4i. World map (homepage and /world-map/): built from the camera data. Country counts equal the listed cameras per
 // country, country links are the canonical country pages, every point is a listed camera with a verified location, and
 // the inline points and /map-cameras.json use the same order (a marker's first member is the camera it links to).

@@ -13,7 +13,7 @@ import LiveTicker from '../components/home/LiveTicker.astro';
 import HeroFeature from '../components/home/HeroFeature.astro';
 import DarkCamCard from '../components/home/DarkCamCard.astro';
 import HappeningNow from '../components/home/HappeningNow.astro';
-import { cameras, mixedByCountry, countries, cities, categories, continents, isVerified, camerasInCountry, camerasInCity, countryByCode, cityUrl, categoryUrl, cityBySlug, formatDate, lastUpdated, categoriesWithCameras, countryIndexable, cityIndexable, continentUrl, stateHubs, stateUrl, countryUrl, fujiViewCameras, fujiHubUrl, categoryBySlug } from '../lib/data';
+import { cameras, mixedByCountry, countries, cities, categories, continents, isVerified, camerasInCountry, camerasInCity, countryByCode, cityUrl, categoryUrl, cityBySlug, formatDate, lastUpdated, categoriesWithCameras, countryIndexable, cityIndexable, continentUrl, stateHubs, stateUrl, countryUrl, fujiViewCameras, fujiHubUrl, categoryBySlug, cameraDisplayName } from '../lib/data';
 import { countrySilhouette } from '../lib/geo';
 import { showcase } from '../lib/showcase';
 import faqBase from '../data/faq-home.json';
@@ -61,7 +61,7 @@ const liveAtCheck = cameras.filter((c) => c.availabilityStatus === 'live' && c.l
 const listJoin = (a: string[]) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
 const faq = [
   ...faqBase,
-  ...(landmarkCams.length ? [{ q: 'Which famous places can I watch live?', a: `Verified cameras on GlobeLiveCams include ${listJoin(landmarkCams.map((c) => `${c.name} (${where(c)})`))}. The full list is on the Explore page.` }] : []),
+  ...(landmarkCams.length ? [{ q: 'Which famous places can I watch live?', a: `Verified cameras on GlobeLiveCams include ${listJoin(landmarkCams.map((c) => `${cameraDisplayName(c)} (${where(c)})`))}. The full list is on the Explore page.` }] : []),
   ...(timesSquare.length ? [{ q: 'Can I watch Times Square live?', a: `Yes. GlobeLiveCams lists ${timesSquare.length} verified Times Square camera${timesSquare.length === 1 ? '' : 's'}: ${listJoin(timesSquare.map((c) => c.name))}. They are public YouTube streams by ${listJoin([...new Set(timesSquare.map((c) => c.sourceName))])}, free to watch with no account.` }] : []),
 ];
 const continentStats = continents.map((ct) => {

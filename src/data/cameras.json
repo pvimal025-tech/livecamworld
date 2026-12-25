@@ -31,6 +31,7 @@
   {
     "id": "dublin-temple-bar-earthcam",
     "name": "Dublin Temple Bar Live Webcam",
+    "displayName": "Temple Bar",
     "countryCode": "IE",
     "citySlug": "dublin",
     "category": "city-views",
@@ -63,6 +64,7 @@
   {
     "id": "new-orleans-bourbon-street-earthcam",
     "name": "Bourbon Street, New Orleans",
+    "displayName": "Bourbon Street",
     "countryCode": "US",
     "citySlug": "new-orleans",
     "category": "city-views",
@@ -95,6 +97,8 @@
   {
     "id": "los-angeles-skid-row-cam-1",
     "name": "Skid Row Cam 1, Los Angeles",
+    "displayName": "Skid Row Camera 1",
+    "h1": "Skid Row Live Cam 1",
     "countryCode": "US",
     "citySlug": "los-angeles",
     "category": "city-views",
@@ -156,6 +160,8 @@
   {
     "id": "las-vegas-fremont-street-camera-2",
     "name": "Fremont Street Camera 2, Downtown Las Vegas",
+    "displayName": "Fremont Street Camera 2",
+    "h1": "Fremont Street Live Cam 2",
     "countryCode": "US",
     "citySlug": "las-vegas",
     "category": "city-views",
@@ -189,6 +195,7 @@
   {
     "id": "los-angeles-venice-beach-north-boardwalk",
     "name": "Venice Beach North Boardwalk Cam",
+    "displayName": "Venice Beach North Boardwalk",
     "countryCode": "US",
     "citySlug": "los-angeles",
     "category": "beaches",
@@ -316,6 +323,8 @@
   {
     "id": "niagara-falls-horseshoe-falls-earthcam",
     "name": "Horseshoe Falls, Niagara Falls",
+    "displayName": "Niagara Falls – Horseshoe Falls",
+    "h1": "Niagara Falls – Horseshoe Falls Live Cam",
     "countryCode": "CA",
     "citySlug": "niagara-falls",
     "category": "tourist-attractions",
@@ -379,6 +388,7 @@
   {
     "id": "berlin-tiergarten-strasse-des-17-juni",
     "name": "Berlin Tiergarten and Straße des 17. Juni",
+    "displayName": "Tiergarten and Straße des 17. Juni",
     "countryCode": "DE",
     "citySlug": "berlin",
     "category": "city-views",
@@ -412,6 +422,7 @@
   {
     "id": "venice-rialto-bridge-palazzo-bembo",
     "name": "Rialto Bridge and Grand Canal, Venice",
+    "displayName": "Rialto Bridge and Grand Canal",
     "countryCode": "IT",
     "citySlug": "venice",
     "category": "tourist-attractions",
@@ -475,6 +486,7 @@
   {
     "id": "amsterdam-dam-square",
     "name": "Dam Square, Amsterdam",
+    "displayName": "Dam Square",
     "countryCode": "NL",
     "citySlug": "amsterdam",
     "category": "city-views",
@@ -570,6 +582,7 @@
   {
     "id": "tokyo-tower-official-live-camera",
     "name": "Tokyo Tower Live Camera",
+    "displayName": "Tokyo Tower",
     "countryCode": "JP",
     "citySlug": "tokyo",
     "category": "tourist-attractions",
@@ -634,6 +647,7 @@
   {
     "id": "bangkok-chao-phraya-river",
     "name": "Chao Phraya River, Bangkok",
+    "displayName": "Chao Phraya River",
     "countryCode": "TH",
     "citySlug": "bangkok",
     "category": "harbors",
@@ -763,6 +777,7 @@
   {
     "id": "shanghai-waibaidu-bridge-lujiazui",
     "name": "Waibaidu Bridge and Lujiazui Skyline, Shanghai",
+    "displayName": "Waibaidu Bridge and Lujiazui Skyline",
     "countryCode": "CN",
     "citySlug": "shanghai",
     "category": "city-views",
@@ -797,6 +812,7 @@
   {
     "id": "hong-kong-the-peak-victoria-harbour",
     "name": "The Peak and Victoria Harbour, Hong Kong",
+    "displayName": "The Peak and Victoria Harbour",
     "countryCode": "CN",
     "citySlug": "hong-kong",
     "thumbnail": null,
@@ -831,6 +847,7 @@
   {
     "id": "hong-kong-east-kowloon-victoria-harbour",
     "name": "East Kowloon and Victoria Harbour, Hong Kong",
+    "displayName": "East Kowloon and Victoria Harbour",
     "countryCode": "CN",
     "citySlug": "hong-kong",
     "thumbnail": null,
@@ -865,6 +882,7 @@
   {
     "id": "hong-kong-victoria-harbour-tsim-sha-tsui",
     "name": "Victoria Harbour West View, Hong Kong",
+    "displayName": "Victoria Harbour West View",
     "countryCode": "CN",
     "citySlug": "hong-kong",
     "thumbnail": null,
@@ -899,6 +917,7 @@
   {
     "id": "seoul-han-river-banpo-bridge",
     "name": "Han River and Banpo Bridge, Seoul",
+    "displayName": "Han River and Banpo Bridge",
     "countryCode": "KR",
     "citySlug": "seoul",
     "category": "city-views",
@@ -965,6 +984,7 @@
   {
     "id": "mexico-city-zocalo",
     "name": "Zócalo, Mexico City",
+    "displayName": "Zócalo",
     "countryCode": "MX",
     "citySlug": "mexico-city",
     "category": "tourist-attractions",
@@ -1028,6 +1048,7 @@
   {
     "id": "auckland-viaduct-harbour",
     "name": "Viaduct Harbour and Harbour Bridge, Auckland",
+    "displayName": "Viaduct Harbour and Harbour Bridge",
     "countryCode": "NZ",
     "citySlug": "auckland",
     "category": "harbors",
@@ -1126,6 +1147,7 @@
   {
     "id": "toronto-cn-tower-gardiner-spadina",
     "name": "CN Tower and Gardiner Expressway, Toronto",
+    "displayName": "CN Tower and Gardiner Expressway",
     "countryCode": "CA",
     "citySlug": "toronto",
     "category": "city-views",
@@ -1187,6 +1209,7 @@
   {
     "id": "sydney-harbour-visiontvaustralia",
     "name": "Sydney Harbour Live",
+    "displayName": "Sydney Harbour Ferries & Boats",
     "countryCode": "AU",
     "citySlug": "sydney",
     "category": "harbors",
@@ -1217,6 +1240,8 @@
   {
     "id": "sittard-limburg-camera-2",
     "name": "Sittard, Limburg (Camera 2)",
+    "displayName": "Sittard Camera 2",
+    "h1": "Sittard Live Cam 2",
     "countryCode": "NL",
     "citySlug": "sittard",
     "category": "city-views",
@@ -1440,6 +1465,7 @@
   {
     "id": "bangkok-sukhumvit-soi-19-el-gaucho",
     "name": "Sukhumvit Soi 19 Street Cam",
+    "displayName": "Sukhumvit Soi 19",
     "countryCode": "TH",
     "citySlug": "bangkok",
     "category": "city-views",
@@ -1472,6 +1498,7 @@
   {
     "id": "bangkok-sukhumvit-soi-11-el-gaucho",
     "name": "Sukhumvit Soi 11 Street Cam",
+    "displayName": "Sukhumvit Soi 11",
     "countryCode": "TH",
     "citySlug": "bangkok",
     "category": "city-views",
@@ -1662,6 +1689,7 @@
   {
     "id": "fort-myers-caloosahatchee-river-earthcam",
     "name": "Caloosahatchee River, Fort Myers",
+    "displayName": "Caloosahatchee River",
     "countryCode": "US",
     "citySlug": "fort-myers",
     "category": "harbors",
@@ -1890,6 +1918,7 @@
   {
     "id": "madison-indiana-downtown-earthcam",
     "name": "Downtown Madison, Indiana",
+    "displayName": "Downtown Madison",
     "countryCode": "US",
     "citySlug": "madison",
     "category": "city-views",
@@ -2344,6 +2373,7 @@
   {
     "id": "tokyo-shinjuku-5-chome-crossing-teikei",
     "name": "Shinjuku 5-chome Crossing from the Teikei Rooftop",
+    "displayName": "Shinjuku 5-chome Crossing",
     "countryCode": "JP",
     "citySlug": "tokyo",
     "category": "traffic",
@@ -2760,6 +2790,7 @@
   {
     "id": "sapporo-tanukikoji-8-chome",
     "name": "Tanukikoji 8-chome Street Cam",
+    "displayName": "Tanukikoji 8-chome",
     "countryCode": "JP",
     "citySlug": "sapporo",
     "category": "weather-views",
@@ -3372,6 +3403,7 @@
   {
     "id": "kamakura-gallery-miyabi",
     "name": "Gallery Miyabi Street Camera",
+    "displayName": "Gallery Miyabi Street",
     "countryCode": "JP",
     "citySlug": "kamakura",
     "category": "city-views",
@@ -3566,6 +3598,7 @@
   {
     "id": "fujiyoshida-arakurayama-sengen-park-chureito",
     "name": "Chureito Pagoda & Mount Fuji, Arakurayama Sengen Park",
+    "displayName": "Chureito Pagoda & Mount Fuji",
     "countryCode": "JP",
     "citySlug": "fujiyoshida",
     "category": "tourist-attractions",
@@ -4663,6 +4696,7 @@
   {
     "id": "kagoshima-sakurajima-volcano-mbc",
     "name": "Sakurajima Volcano, MBC Camera",
+    "displayName": "Sakurajima Volcano",
     "countryCode": "JP",
     "citySlug": "kagoshima",
     "category": "volcanoes",
@@ -4857,6 +4891,7 @@
   {
     "id": "london-bridge-golden-hinde-thames",
     "name": "London Bridge & the Thames from the Golden Hinde",
+    "displayName": "London Bridge from the Golden Hinde",
     "countryCode": "GB",
     "citySlug": "london",
     "category": "city-views",
@@ -4921,6 +4956,7 @@
   {
     "id": "london-notting-hill-gate-station",
     "name": "Notting Hill Gate Station Street Cam",
+    "displayName": "Notting Hill Gate Station",
     "countryCode": "GB",
     "citySlug": "london",
     "category": "city-views",
@@ -5050,6 +5086,7 @@
   {
     "id": "weymouth-greenhill-beach",
     "name": "Greenhill Beach, Weymouth",
+    "displayName": "Greenhill Beach",
     "countryCode": "GB",
     "citySlug": "weymouth",
     "category": "beaches",
@@ -5083,6 +5120,7 @@
   {
     "id": "weymouth-overcombe-beach",
     "name": "Overcombe Beach, Weymouth",
+    "displayName": "Overcombe Beach",
     "countryCode": "GB",
     "citySlug": "weymouth",
     "category": "beaches",
@@ -5148,6 +5186,7 @@
   {
     "id": "weymouth-bowleaze-cove",
     "name": "Bowleaze Cove, Weymouth",
+    "displayName": "Bowleaze Cove",
     "countryCode": "GB",
     "citySlug": "weymouth",
     "category": "beaches",
@@ -5375,6 +5414,7 @@
   {
     "id": "bournemouth-alum-chine-beach",
     "name": "Alum Chine Beach, Bournemouth",
+    "displayName": "Alum Chine Beach",
     "countryCode": "GB",
     "citySlug": "bournemouth",
     "category": "beaches",
@@ -5731,6 +5771,7 @@
   {
     "id": "fort-william-loch-linnhe",
     "name": "Loch Linnhe, Fort William",
+    "displayName": "Loch Linnhe",
     "countryCode": "GB",
     "citySlug": "fort-william",
     "category": "nature",
@@ -5795,6 +5836,7 @@
   {
     "id": "dawlish-sea-breeze-cam",
     "name": "Dawlish Beach, Sea Breeze Cam",
+    "displayName": "Dawlish Beach",
     "countryCode": "GB",
     "citySlug": "dawlish",
     "category": "beaches",
@@ -5892,6 +5934,7 @@
   {
     "id": "teignmouth-back-beach",
     "name": "Back Beach, Teignmouth",
+    "displayName": "Back Beach",
     "countryCode": "GB",
     "citySlug": "teignmouth",
     "category": "harbors",
@@ -5925,6 +5968,7 @@
   {
     "id": "dartmouth-river-dart-waterfront",
     "name": "River Dart, Dartmouth",
+    "displayName": "River Dart",
     "countryCode": "GB",
     "citySlug": "dartmouth",
     "category": "harbors",
@@ -6934,6 +6978,7 @@
   {
     "id": "rome-monte-mario",
     "name": "Monte Mario, Rome",
+    "displayName": "Monte Mario",
     "countryCode": "IT",
     "citySlug": "rome",
     "category": "city-views",
@@ -6966,6 +7011,7 @@
   {
     "id": "rome-piazza-venezia",
     "name": "Piazza Venezia, Rome",
+    "displayName": "Piazza Venezia",
     "countryCode": "IT",
     "citySlug": "rome",
     "category": "city-views",
@@ -7000,6 +7046,7 @@
   {
     "id": "lampedusa-porto-nuovo",
     "name": "Porto Nuovo, Lampedusa",
+    "displayName": "Porto Nuovo",
     "countryCode": "IT",
     "citySlug": "lampedusa",
     "category": "harbors",
@@ -7033,6 +7080,7 @@
   {
     "id": "gallipoli-spiaggia-della-purita",
     "name": "Purità Beach, Gallipoli",
+    "displayName": "Purità Beach",
     "countryCode": "IT",
     "citySlug": "gallipoli",
     "category": "beaches",
@@ -7065,6 +7113,7 @@
   {
     "id": "gallipoli-lungomare-galileo-galilei",
     "name": "Lungomare Galileo Galilei, Gallipoli",
+    "displayName": "Lungomare Galileo Galilei",
     "countryCode": "IT",
     "citySlug": "gallipoli",
     "category": "city-views",
@@ -7589,6 +7638,7 @@
   {
     "id": "lausanne-pont-bessieres",
     "name": "Pont Bessières, Lausanne",
+    "displayName": "Pont Bessières",
     "countryCode": "CH",
     "citySlug": "lausanne",
     "category": "tourist-attractions",
@@ -7948,6 +7998,7 @@
   {
     "id": "le-conquet-kermorvan-lighthouse",
     "name": "Kermorvan Lighthouse, Le Conquet",
+    "displayName": "Kermorvan Lighthouse",
     "countryCode": "FR",
     "citySlug": "le-conquet",
     "category": "tourist-attractions",
@@ -8242,6 +8293,7 @@
   {
     "id": "toulouse-garonne-river",
     "name": "River Garonne, Toulouse",
+    "displayName": "River Garonne",
     "countryCode": "FR",
     "citySlug": "toulouse",
     "category": "nature",
@@ -8572,6 +8624,7 @@
   {
     "id": "cancale-port-mer-beach",
     "name": "Port Mer Beach, Cancale",
+    "displayName": "Port Mer Beach",
     "countryCode": "FR",
     "citySlug": "cancale",
     "category": "beaches",
@@ -8637,6 +8690,7 @@
   {
     "id": "cannes-boulevard-du-midi",
     "name": "Boulevard du Midi, Cannes",
+    "displayName": "Boulevard du Midi",
     "countryCode": "FR",
     "citySlug": "cannes",
     "category": "beaches",
@@ -8832,6 +8886,7 @@
   {
     "id": "munich-marienplatz-ludwig-beck",
     "name": "Marienplatz, Munich",
+    "displayName": "Marienplatz",
     "countryCode": "DE",
     "citySlug": "munich",
     "category": "tourist-attractions",
@@ -9616,6 +9671,7 @@
   {
     "id": "lanzarote-cruise-dock-arrecife",
     "name": "Lanzarote Cruise Dock, Arrecife",
+    "displayName": "Lanzarote Cruise Dock",
     "countryCode": "ES",
     "citySlug": "arrecife",
     "category": "harbors",
@@ -9846,6 +9902,7 @@
   {
     "id": "levi-glacier-express-lift",
     "name": "Glacier Express Lift, Levi",
+    "displayName": "Glacier Express Lift",
     "countryCode": "FI",
     "citySlug": "levi",
     "category": "ski-resorts",
@@ -10142,6 +10199,7 @@
   {
     "id": "prague-dvorecky-bridge",
     "name": "Dvorecký Bridge, Prague",
+    "displayName": "Dvorecký Bridge",
     "countryCode": "CZ",
     "citySlug": "prague",
     "category": "tourist-attractions",
@@ -11353,6 +11411,7 @@
   {
     "id": "simpson-bay-kim-sha-beach",
     "name": "Kim Sha Beach, Simpson Bay",
+    "displayName": "Kim Sha Beach",
     "countryCode": "SX",
     "citySlug": "simpson-bay",
     "category": "beaches",
@@ -11419,6 +11478,7 @@
   {
     "id": "philipsburg-great-bay-seaview-hotel",
     "name": "Great Bay Beach & Cruise Port, Philipsburg",
+    "displayName": "Great Bay Beach & Cruise Port",
     "countryCode": "SX",
     "citySlug": "philipsburg",
     "category": "harbors",
@@ -11485,6 +11545,7 @@
   {
     "id": "willemstad-handelskade",
     "name": "Handelskade, Willemstad",
+    "displayName": "Handelskade",
     "countryCode": "CW",
     "citySlug": "willemstad",
     "category": "tourist-attractions",
@@ -11518,6 +11579,7 @@
   {
     "id": "curacao-mambo-beach",
     "name": "Mambo Beach, Curaçao",
+    "displayName": "Mambo Beach",
     "countryCode": "CW",
     "citySlug": "willemstad",
     "category": "beaches",
@@ -11551,6 +11613,7 @@
   {
     "id": "curacao-avila-beach-hotel",
     "name": "Avila Beach, Curaçao",
+    "displayName": "Avila Beach",
     "countryCode": "CW",
     "citySlug": "willemstad",
     "category": "beaches",
@@ -11584,6 +11647,7 @@
   {
     "id": "curacao-royal-sea-aquarium-resort",
     "name": "Royal Sea Aquarium Resort, Curaçao",
+    "displayName": "Royal Sea Aquarium Resort",
     "countryCode": "CW",
     "citySlug": "willemstad",
     "category": "beaches",
@@ -11617,6 +11681,7 @@
   {
     "id": "curacao-sea-aquarium-underwater",
     "name": "Curaçao Sea Aquarium Underwater Cam",
+    "displayName": "Curaçao Sea Aquarium Underwater",
     "countryCode": "CW",
     "citySlug": "willemstad",
     "category": "wildlife",
@@ -11650,6 +11715,7 @@
   {
     "id": "curacao-playa-lagun",
     "name": "Playa Lagun, Curaçao",
+    "displayName": "Playa Lagun",
     "countryCode": "CW",
     "citySlug": "lagun",
     "category": "beaches",
@@ -11716,6 +11782,7 @@
   {
     "id": "aruba-eagle-beach",
     "name": "Eagle Beach, Aruba",
+    "displayName": "Eagle Beach",
     "countryCode": "AW",
     "citySlug": "oranjestad",
     "category": "beaches",
@@ -11781,6 +11848,7 @@
   {
     "id": "canmore-three-sisters",
     "name": "Three Sisters Mountains, Canmore",
+    "displayName": "Three Sisters Mountains",
     "countryCode": "CA",
     "citySlug": "canmore",
     "category": "mountains",
@@ -11880,6 +11948,7 @@
   {
     "id": "canmore-railway-avenue",
     "name": "Railway Avenue, Canmore",
+    "displayName": "Railway Avenue",
     "countryCode": "CA",
     "citySlug": "canmore",
     "category": "traffic",
@@ -11913,6 +11982,7 @@
   {
     "id": "tofino-mackenzie-beach-crystal-cove",
     "name": "Mackenzie Beach, Tofino",
+    "displayName": "Mackenzie Beach",
     "countryCode": "CA",
     "citySlug": "tofino",
     "category": "beaches",
@@ -11979,6 +12049,7 @@
   {
     "id": "calgary-central-memorial-park",
     "name": "Central Memorial Park, Calgary",
+    "displayName": "Central Memorial Park",
     "countryCode": "CA",
     "citySlug": "calgary",
     "category": "city-views",
@@ -12111,6 +12182,7 @@
   {
     "id": "cranbrook-st-eugene-resort",
     "name": "St. Eugene Golf Resort, Cranbrook",
+    "displayName": "St. Eugene Golf Resort",
     "countryCode": "CA",
     "citySlug": "cranbrook",
     "category": "mountains",
@@ -12176,6 +12248,7 @@
   {
     "id": "vancouver-canada-place-city-views",
     "name": "Canada Place & City Views, Vancouver",
+    "displayName": "Canada Place & City Views",
     "countryCode": "CA",
     "citySlug": "vancouver",
     "category": "harbors",
@@ -12440,6 +12513,7 @@
   {
     "id": "hollywood-beach-broadwalk-florida",
     "name": "Hollywood Beach Broadwalk, Florida",
+    "displayName": "Hollywood Beach Broadwalk",
     "countryCode": "US",
     "citySlug": "hollywood-florida",
     "category": "beaches",
@@ -12473,6 +12547,7 @@
   {
     "id": "miami-coral-city-camera",
     "name": "Coral City Camera, Miami",
+    "displayName": "Coral City Camera",
     "countryCode": "US",
     "citySlug": "miami",
     "category": "wildlife",
@@ -12537,6 +12612,7 @@
   {
     "id": "pacifica-mori-point",
     "name": "Mori Point, Pacifica",
+    "displayName": "Mori Point",
     "countryCode": "US",
     "citySlug": "pacifica",
     "category": "nature",
@@ -12636,6 +12712,7 @@
   {
     "id": "homosassa-springs-underwater-manatees",
     "name": "Homosassa Springs Underwater Manatee Cam",
+    "displayName": "Homosassa Springs Underwater Manatees",
     "countryCode": "US",
     "citySlug": "homosassa",
     "category": "wildlife",
@@ -13097,6 +13174,7 @@
   {
     "id": "green-island-chaikou",
     "name": "Chaikou Snorkelling Area, Green Island",
+    "displayName": "Chaikou Snorkelling Area",
     "countryCode": "TW",
     "citySlug": "green-island",
     "category": "beaches",
@@ -13261,6 +13339,7 @@
   {
     "id": "hualien-nanbin-coast",
     "name": "Nanbin Coast, Hualien",
+    "displayName": "Nanbin Coast",
     "countryCode": "TW",
     "citySlug": "hualien",
     "category": "nature",
@@ -13327,6 +13406,7 @@
   {
     "id": "tainan-golden-coast",
     "name": "Golden Coast, Tainan",
+    "displayName": "Golden Coast",
     "countryCode": "TW",
     "citySlug": "tainan",
     "category": "beaches",
@@ -13425,6 +13505,7 @@
   {
     "id": "busan-haeundae-beach",
     "name": "Haeundae Beach, Busan",
+    "displayName": "Haeundae Beach",
     "countryCode": "KR",
     "citySlug": "busan",
     "category": "beaches",
@@ -13590,6 +13671,7 @@
   {
     "id": "koh-samui-bang-po-karma-two-palms",
     "name": "Bang Po Beach, Koh Samui",
+    "displayName": "Bang Po Beach",
     "countryCode": "TH",
     "citySlug": "koh-samui",
     "category": "beaches",
@@ -13689,6 +13771,7 @@
   {
     "id": "koh-samui-banyan-food-market",
     "name": "Banyan Food Market, Koh Samui",
+    "displayName": "Banyan Food Market",
     "countryCode": "TH",
     "citySlug": "koh-samui",
     "category": "city-views",
@@ -13787,6 +13870,7 @@
   {
     "id": "natal-ponta-negra-beach",
     "name": "Ponta Negra Beach, Natal",
+    "displayName": "Ponta Negra Beach",
     "countryCode": "BR",
     "citySlug": "natal",
     "category": "beaches",
@@ -13819,6 +13903,7 @@
   {
     "id": "cabo-frio-praia-do-forte",
     "name": "Praia do Forte, Cabo Frio",
+    "displayName": "Praia do Forte",
     "countryCode": "BR",
     "citySlug": "cabo-frio",
     "category": "beaches",
@@ -14182,6 +14267,7 @@
   {
     "id": "lincoln-harbor-weehawken-new-york-skyline",
     "name": "Manhattan Skyline from Lincoln Harbor, Weehawken",
+    "displayName": "Manhattan Skyline from Lincoln Harbor",
     "countryCode": "US",
     "citySlug": "weehawken",
     "category": "city-views",
@@ -14280,6 +14366,7 @@
   {
     "id": "jamestown-worlds-largest-buffalo",
     "name": "World's Largest Buffalo Monument, Jamestown",
+    "displayName": "World's Largest Buffalo Monument",
     "countryCode": "US",
     "citySlug": "jamestown-north-dakota",
     "category": "tourist-attractions",
@@ -14378,6 +14465,7 @@
   {
     "id": "west-okoboji-lake-spirit-lake",
     "name": "West Okoboji Lake Beach, Spirit Lake",
+    "displayName": "West Okoboji Lake Beach",
     "countryCode": "US",
     "citySlug": "spirit-lake",
     "category": "beaches",
@@ -14509,6 +14597,7 @@
   {
     "id": "pigeon-river-hartford-tennessee",
     "name": "Pigeon River, Hartford",
+    "displayName": "Pigeon River",
     "countryCode": "US",
     "citySlug": "hartford-tennessee",
     "category": "nature",
@@ -14574,6 +14663,7 @@
   {
     "id": "south-fork-snake-river-palisades-creek",
     "name": "South Fork of the Snake River, Lodge at Palisades Creek",
+    "displayName": "South Fork Snake River",
     "countryCode": "US",
     "citySlug": "swan-valley-idaho",
     "category": "nature",
@@ -14973,6 +15063,7 @@
   {
     "id": "snake-river-brewing-jackson",
     "name": "Snake River Brewing, Jackson",
+    "displayName": "Snake River Brewing",
     "countryCode": "US",
     "citySlug": "jackson-wyoming",
     "category": "city-views",
@@ -15106,6 +15197,7 @@
   {
     "id": "deerfield-beach-underwater-camera",
     "name": "Deerfield Beach Underwater Camera",
+    "displayName": "Deerfield Beach Underwater",
     "countryCode": "US",
     "citySlug": "deerfield-beach",
     "category": "wildlife",
@@ -15172,6 +15264,7 @@
   {
     "id": "deerfield-beach-surf-cam",
     "name": "Deerfield Beach Surf Cam, Kirk Cottrell Pavilion",
+    "displayName": "Deerfield Beach Surf",
     "countryCode": "US",
     "citySlug": "deerfield-beach",
     "category": "beaches",
@@ -15238,6 +15331,7 @@
   {
     "id": "deerfield-beach-arboretum-zen-cam",
     "name": "Deerfield Beach Arboretum Zen Cam",
+    "displayName": "Deerfield Beach Arboretum",
     "countryCode": "US",
     "citySlug": "deerfield-beach",
     "category": "nature",
@@ -15271,6 +15365,7 @@
   {
     "id": "deerfield-beach-beach-cam",
     "name": "Deerfield Beach Beach Cam",
+    "displayName": "Deerfield Beach Main Beach",
     "countryCode": "US",
     "citySlug": "deerfield-beach",
     "category": "beaches",
@@ -15370,6 +15465,7 @@
   {
     "id": "uw-lake-washington-cam",
     "name": "University of Washington Lake Washington Cam",
+    "displayName": "Lake Washington from UW",
     "countryCode": "US",
     "citySlug": "seattle",
     "category": "nature",
@@ -15403,6 +15499,7 @@
   {
     "id": "uw-quad-cherry-blossom-cam",
     "name": "University of Washington Quad Cherry Blossom Cam",
+    "displayName": "UW Quad Cherry Blossoms",
     "countryCode": "US",
     "citySlug": "seattle",
     "category": "city-views",
@@ -15436,6 +15533,7 @@
   {
     "id": "uw-tower-continuum-college-cam",
     "name": "UW Tower View, Seattle",
+    "displayName": "UW Tower View",
     "countryCode": "US",
     "citySlug": "seattle",
     "category": "city-views",
@@ -15502,6 +15600,7 @@
   {
     "id": "houston-abc13-tower-cam",
     "name": "Houston Tower Cam, Upper Kirby",
+    "displayName": "Houston Tower View, Upper Kirby",
     "countryCode": "US",
     "citySlug": "houston",
     "category": "city-views",
@@ -15700,6 +15799,7 @@
   {
     "id": "key-largo-dolphin-cam",
     "name": "Key Largo Dolphin Cam",
+    "displayName": "Key Largo Dolphins",
     "countryCode": "US",
     "citySlug": "key-largo",
     "category": "wildlife",
@@ -15766,6 +15866,7 @@
   {
     "id": "jewfish-creek-bridge-key-largo",
     "name": "Jewfish Creek Bridge, Key Largo",
+    "displayName": "Jewfish Creek Bridge",
     "countryCode": "US",
     "citySlug": "key-largo",
     "category": "traffic",
@@ -15898,6 +15999,7 @@
   {
     "id": "islamorada-little-basin",
     "name": "Little Basin, Islamorada",
+    "displayName": "Little Basin",
     "countryCode": "US",
     "citySlug": "islamorada",
     "category": "harbors",
@@ -15964,6 +16066,7 @@
   {
     "id": "sombrero-beach-marathon",
     "name": "Sombrero Beach, Marathon",
+    "displayName": "Sombrero Beach",
     "countryCode": "US",
     "citySlug": "marathon-florida",
     "category": "beaches",
@@ -16262,6 +16365,7 @@
   {
     "id": "church-street-marketplace-burlington",
     "name": "Church Street Marketplace, Burlington",
+    "displayName": "Church Street Marketplace",
     "countryCode": "US",
     "citySlug": "burlington-vermont",
     "category": "city-views",
@@ -16295,6 +16399,7 @@
   {
     "id": "ellsworth-city-hall-cupola",
     "name": "Ellsworth City Hall Cupola Cam",
+    "displayName": "Ellsworth City Hall Cupola",
     "countryCode": "US",
     "citySlug": "ellsworth-maine",
     "category": "city-views",
@@ -16361,6 +16466,7 @@
   {
     "id": "ellsworth-branch-lake",
     "name": "Branch Lake, Ellsworth",
+    "displayName": "Branch Lake",
     "countryCode": "US",
     "citySlug": "ellsworth-maine",
     "category": "weather-views",
@@ -16394,6 +16500,7 @@
   {
     "id": "north-ellsworth-tower-cam",
     "name": "North Ellsworth Tower Cam",
+    "displayName": "North Ellsworth Tower",
     "countryCode": "US",
     "citySlug": "ellsworth-maine",
     "category": "weather-views",
@@ -16427,6 +16534,7 @@
   {
     "id": "kitty-hawk-outer-banks-beach",
     "name": "Outer Banks Beach, Kitty Hawk",
+    "displayName": "Outer Banks Beach",
     "countryCode": "US",
     "citySlug": "kitty-hawk",
     "category": "beaches",
@@ -16559,6 +16667,7 @@
   {
     "id": "myrtle-beach-ocean-creek",
     "name": "Ocean Creek Resort, Myrtle Beach",
+    "displayName": "Ocean Creek Resort",
     "countryCode": "US",
     "citySlug": "myrtle-beach",
     "category": "beaches",
@@ -16592,6 +16701,7 @@
   {
     "id": "stein-eriksen-lodge-ski-cam",
     "name": "Stein Eriksen Lodge Ski Cam, Deer Valley",
+    "displayName": "Stein Eriksen Lodge, Deer Valley",
     "countryCode": "US",
     "citySlug": "park-city",
     "category": "ski-resorts",
@@ -16790,6 +16900,7 @@
   {
     "id": "bettendorf-i74-mississippi-bridge",
     "name": "I-74 Mississippi River Bridge, Bettendorf",
+    "displayName": "I-74 Mississippi River Bridge",
     "countryCode": "US",
     "citySlug": "bettendorf",
     "category": "city-views",
@@ -16823,6 +16934,7 @@
   {
     "id": "bettendorf-duck-creek",
     "name": "Duck Creek, Bettendorf",
+    "displayName": "Duck Creek",
     "countryCode": "US",
     "citySlug": "bettendorf",
     "category": "weather-views",
@@ -16856,6 +16968,7 @@
   {
     "id": "auburn-toomers-corner-quad",
     "name": "Toomer's Corner Quad Cam, Auburn",
+    "displayName": "Toomer's Corner Quad",
     "countryCode": "US",
     "citySlug": "auburn-alabama",
     "category": "city-views",
@@ -16889,6 +17002,7 @@
   {
     "id": "auburn-toomers-corner",
     "name": "Toomer's Corner, Auburn",
+    "displayName": "Toomer's Corner",
     "countryCode": "US",
     "citySlug": "auburn-alabama",
     "category": "city-views",
@@ -17153,6 +17267,7 @@
   {
     "id": "shipyard-cove-marina-friday-harbor",
     "name": "Shipyard Cove Marina, Friday Harbor",
+    "displayName": "Shipyard Cove Marina",
     "countryCode": "US",
     "citySlug": "friday-harbor",
     "category": "harbors",
@@ -17549,6 +17664,7 @@
   {
     "id": "champlain-marina-colchester",
     "name": "Champlain Marina, Colchester",
+    "displayName": "Champlain Marina",
     "countryCode": "US",
     "citySlug": "colchester-vermont",
     "category": "harbors",
@@ -17615,6 +17731,7 @@
   {
     "id": "milwaukee-river-cam",
     "name": "Milwaukee River Cam",
+    "displayName": "Milwaukee River",
     "countryCode": "US",
     "citySlug": "milwaukee",
     "category": "city-views",
@@ -17978,6 +18095,7 @@
   {
     "id": "monterey-bay-aquarium-shark-cam",
     "name": "Monterey Bay Aquarium Shark Cam",
+    "displayName": "Monterey Bay Aquarium Sharks",
     "countryCode": "US",
     "citySlug": "monterey",
     "category": "wildlife",
@@ -18044,6 +18162,7 @@
   {
     "id": "banzai-pipeline-north-shore",
     "name": "Banzai Pipeline Surf Cam, North Shore",
+    "displayName": "Banzai Pipeline, North Shore",
     "countryCode": "US",
     "citySlug": "haleiwa",
     "category": "beaches",
@@ -18143,6 +18262,7 @@
   {
     "id": "hellgate-ospreys-missoula",
     "name": "Hellgate Ospreys Nest, Missoula",
+    "displayName": "Hellgate Ospreys Nest",
     "countryCode": "US",
     "citySlug": "missoula",
     "category": "wildlife",
@@ -18209,6 +18329,7 @@
   {
     "id": "cornell-feederwatch-sapsucker-woods",
     "name": "Cornell Lab FeederWatch Cam, Sapsucker Woods",
+    "displayName": "Cornell Lab FeederWatch",
     "countryCode": "US",
     "citySlug": "ithaca",
     "category": "wildlife",
@@ -18275,6 +18396,7 @@
   {
     "id": "seal-island-gray-seal-pupping",
     "name": "Gray Seal Pupping Cam, Seal Island",
+    "displayName": "Seal Island Gray Seal Pupping",
     "countryCode": "US",
     "citySlug": "matinicus-isle",
     "category": "wildlife",
@@ -18638,6 +18760,7 @@
   {
     "id": "steamboat-champagne-powder-snow-cam",
     "name": "Steamboat Champagne Powder Snow Cam",
+    "displayName": "Steamboat Champagne Powder",
     "countryCode": "US",
     "citySlug": "steamboat-springs",
     "category": "ski-resorts",
@@ -19331,6 +19454,7 @@
   {
     "id": "rainbow-bridge-odaiba-fnn",
     "name": "Rainbow Bridge from Odaiba, FNN Camera",
+    "displayName": "Rainbow Bridge from Odaiba",
     "countryCode": "JP",
     "citySlug": "tokyo",
     "category": "city-views",
@@ -19397,6 +19521,8 @@
   {
     "id": "naha-airport-ntv",
     "name": "Naha Airport, NTV Camera",
+    "displayName": "Naha Airport (NTV)",
+    "h1": "Naha Airport Live Webcam (NTV)",
     "countryCode": "JP",
     "citySlug": "naha",
     "category": "airports",
@@ -19663,6 +19789,7 @@
   {
     "id": "osaka-nakanoshima-yodoyabashi",
     "name": "Nakanoshima and Yodoyabashi, Osaka",
+    "displayName": "Nakanoshima and Yodoyabashi",
     "countryCode": "JP",
     "citySlug": "osaka",
     "category": "city-views",
@@ -19696,6 +19823,7 @@
   {
     "id": "miyazaki-oyodo-river",
     "name": "Oyodo River, Miyazaki",
+    "displayName": "Oyodo River",
     "countryCode": "JP",
     "citySlug": "miyazaki",
     "category": "city-views",
@@ -20721,6 +20849,7 @@
   {
     "id": "kamakura-wakamiya-oji-sky-cam",
     "name": "Sky over Wakamiya-oji, Kamakura",
+    "displayName": "Sky over Wakamiya-oji",
     "countryCode": "JP",
     "citySlug": "kamakura",
     "category": "weather-views",
@@ -20787,6 +20916,7 @@
   {
     "id": "zaimokuza-yuigahama-beach",
     "name": "Zaimokuza and Yuigahama Beaches, Kamakura",
+    "displayName": "Zaimokuza and Yuigahama Beaches",
     "countryCode": "JP",
     "citySlug": "kamakura",
     "category": "beaches",
@@ -21018,6 +21148,7 @@
   {
     "id": "mount-fuji-from-lake-yamanaka-ktv",
     "name": "Mount Fuji from Lake Yamanaka, KTV Camera",
+    "displayName": "Mount Fuji from Lake Yamanaka",
     "countryCode": "JP",
     "citySlug": "yamanakako",
     "category": "mountains",
@@ -21084,6 +21215,7 @@
   {
     "id": "mount-fuji-from-lake-kawaguchi-ktv",
     "name": "Mount Fuji from Lake Kawaguchi, KTV Camera",
+    "displayName": "Mount Fuji from Lake Kawaguchi",
     "countryCode": "JP",
     "citySlug": "fujikawaguchiko",
     "category": "mountains",
@@ -21183,6 +21315,7 @@
   {
     "id": "kawaguchiko-station-uty",
     "name": "Kawaguchiko Station, UTY Camera",
+    "displayName": "Kawaguchiko Station",
     "countryCode": "JP",
     "citySlug": "fujikawaguchiko",
     "category": "mountains",
@@ -21414,6 +21547,7 @@
   {
     "id": "mount-fuji-from-fujiyama-tower",
     "name": "Mount Fuji from Fujiyama Tower, Fuji-Q Highland",
+    "displayName": "Mount Fuji from Fujiyama Tower",
     "countryCode": "JP",
     "citySlug": "fujiyoshida",
     "category": "mountains",
@@ -21546,6 +21680,7 @@
   {
     "id": "shimoda-shirahama-chuo-beach",
     "name": "Shirahama Chuo Beach, Shimoda",
+    "displayName": "Shirahama Chuo Beach",
     "countryCode": "JP",
     "citySlug": "shimoda",
     "category": "beaches",
@@ -21579,6 +21714,7 @@
   {
     "id": "shimoda-sotoura-beach",
     "name": "Sotoura Beach, Shimoda",
+    "displayName": "Sotoura Beach",
     "countryCode": "JP",
     "citySlug": "shimoda",
     "category": "beaches",
@@ -21612,6 +21748,7 @@
   {
     "id": "shimoda-tsumekizaki",
     "name": "Tsumekizaki, Shimoda",
+    "displayName": "Tsumekizaki",
     "countryCode": "JP",
     "citySlug": "shimoda",
     "category": "nature",
@@ -21711,6 +21848,7 @@
   {
     "id": "kanazawa-gyokusen-inmaru-garden",
     "name": "Gyokusen-inmaru Garden, Kanazawa",
+    "displayName": "Gyokusen-inmaru Garden",
     "countryCode": "JP",
     "citySlug": "kanazawa",
     "category": "tourist-attractions",
@@ -21777,6 +21915,7 @@
   {
     "id": "ishikawa-prefectural-office",
     "name": "Ishikawa Prefectural Office, Kanazawa",
+    "displayName": "Ishikawa Prefectural Office",
     "countryCode": "JP",
     "citySlug": "kanazawa",
     "category": "weather-views",
@@ -22570,6 +22709,7 @@
   {
     "id": "kobe-nankinmachi-chinatown",
     "name": "Nankinmachi Chinatown, Kobe",
+    "displayName": "Nankinmachi Chinatown",
     "countryCode": "JP",
     "citySlug": "kobe",
     "category": "city-views",
@@ -22603,6 +22743,7 @@
   {
     "id": "osaka-kitashinchi-hondori",
     "name": "Kitashinchi Hondori, Osaka",
+    "displayName": "Kitashinchi Hondori",
     "countryCode": "JP",
     "citySlug": "osaka",
     "category": "city-views",
@@ -22636,6 +22777,7 @@
   {
     "id": "osaka-ikuno-korea-town",
     "name": "Ikuno Korea Town, Osaka",
+    "displayName": "Ikuno Korea Town",
     "countryCode": "JP",
     "citySlug": "osaka",
     "category": "city-views",
@@ -22702,6 +22844,8 @@
   {
     "id": "itami-airport-ktv",
     "name": "Osaka Itami Airport, Kansai TV Camera",
+    "displayName": "Osaka Itami Airport (Kansai TV)",
+    "h1": "Osaka Itami Airport Live Webcam (Kansai TV)",
     "countryCode": "JP",
     "citySlug": "osaka",
     "category": "airports",
@@ -22735,6 +22879,8 @@
   {
     "id": "kobe-airport-ktv",
     "name": "Kobe Airport, Kansai TV Camera",
+    "displayName": "Kobe Airport (Kansai TV)",
+    "h1": "Kobe Airport Live Webcam (Kansai TV)",
     "countryCode": "JP",
     "citySlug": "kobe",
     "category": "airports",
@@ -22801,6 +22947,7 @@
   {
     "id": "shobara-michi-no-eki-takano",
     "name": "Michi-no-Eki Takano, Shobara",
+    "displayName": "Michi-no-Eki Takano",
     "countryCode": "JP",
     "citySlug": "shobara",
     "category": "weather-views",
@@ -23032,6 +23179,7 @@
   {
     "id": "naha-kokusai-dori-asato",
     "name": "Kokusai-dori, Asato Junction Side, Naha",
+    "displayName": "Kokusai-dori, Asato Junction Side",
     "countryCode": "JP",
     "citySlug": "naha",
     "category": "city-views",
@@ -23065,6 +23213,7 @@
   {
     "id": "ishigaki-island-rbc",
     "name": "Ishigaki Island, RBC Camera",
+    "displayName": "Ishigaki Island",
     "countryCode": "JP",
     "citySlug": "ishigaki",
     "category": "weather-views",
@@ -23230,6 +23379,7 @@
   {
     "id": "shinjuku-station-front-tbs",
     "name": "Shinjuku Station Front, TBS Camera",
+    "displayName": "Shinjuku Station Front",
     "countryCode": "JP",
     "citySlug": "tokyo",
     "category": "city-views",
@@ -23263,6 +23413,7 @@
   {
     "id": "haneda-terminal-1-tbs",
     "name": "Haneda Airport Terminal 1, TBS Camera",
+    "displayName": "Haneda Airport Terminal 1",
     "countryCode": "JP",
     "citySlug": "tokyo",
     "category": "airports",
@@ -23625,6 +23776,7 @@
   {
     "id": "gualdo-tadino-piazza-martiri",
     "name": "Gualdo Tadino Piazza Martiri della Libertà",
+    "displayName": "Piazza Martiri della Libertà",
     "countryCode": "IT",
     "citySlug": "gualdo-tadino",
     "category": "city-views",
@@ -24646,6 +24798,7 @@
   {
     "id": "playa-del-ingles-yumbo-centre",
     "name": "Yumbo Centre, Playa del Inglés",
+    "displayName": "Yumbo Centre",
     "countryCode": "ES",
     "citySlug": "playa-del-ingles",
     "category": "city-views",
@@ -24679,6 +24832,7 @@
   {
     "id": "playa-del-ingles-atlantico-centre",
     "name": "Atlántico Centre, Playa del Inglés",
+    "displayName": "Atlántico Centre",
     "countryCode": "ES",
     "citySlug": "playa-del-ingles",
     "category": "city-views",
@@ -24844,6 +24998,7 @@
   {
     "id": "fredericton-officers-square",
     "name": "Officers' Square, Fredericton",
+    "displayName": "Officers' Square",
     "countryCode": "CA",
     "thumbnail": null,
     "embeddingPermission": "allowed",
@@ -24980,6 +25135,7 @@
   {
     "id": "port-alberni-harbour-quay",
     "name": "Harbour Quay, Port Alberni",
+    "displayName": "Harbour Quay",
     "countryCode": "CA",
     "thumbnail": null,
     "embeddingPermission": "allowed",
@@ -25014,6 +25170,13 @@
   {
     "id": "sanctuary-of-our-lady-of-lourdes",
     "name": "Sanctuary of Our Lady of Lourdes",
+    "displayName": "Lourdes Sanctuary",
+    "originalName": "Sanctuaire Notre-Dame de Lourdes",
+    "aliases": [
+      "Sanctuary of Our Lady of Lourdes",
+      "Grotto of Massabielle",
+      "Lourdes Grotto"
+    ],
     "countryCode": "FR",
     "citySlug": "lourdes",
     "category": "sacred-sites",
@@ -25317,6 +25480,7 @@
   {
     "id": "nanai-road-patong",
     "name": "Nanai Road, Patong",
+    "displayName": "Nanai Road",
     "countryCode": "TH",
     "citySlug": "patong",
     "category": "city-views",
@@ -25350,6 +25514,7 @@
   {
     "id": "teign-estuary-teignmouth",
     "name": "Teign Estuary, Teignmouth",
+    "displayName": "Teign Estuary",
     "countryCode": "GB",
     "citySlug": "teignmouth",
     "category": "nature",
@@ -25654,6 +25819,7 @@
   {
     "id": "emerald-shores-miramar-beach",
     "name": "Emerald Shores, Miramar Beach",
+    "displayName": "Emerald Shores",
     "countryCode": "US",
     "citySlug": "miramar-beach",
     "category": "beaches",
@@ -25858,6 +26024,16 @@
   {
     "id": "jasna-gora-klasztor-ojcow-paulinow",
     "name": "Jasna Góra Klasztor Ojców Paulinów",
+    "displayName": "Jasna Góra Monastery",
+    "seoTitle": "Jasna Góra Live Webcam – Częstochowa, Poland",
+    "originalName": "Jasna Góra Klasztor Ojców Paulinów",
+    "aliases": [
+      "Jasna Gora",
+      "Jasnogórski Klasztor",
+      "Black Madonna of Częstochowa",
+      "Chapel of the Miraculous Image",
+      "Częstochowa Monastery"
+    ],
     "countryCode": "PL",
     "citySlug": "czestochowa",
     "category": "sacred-sites",

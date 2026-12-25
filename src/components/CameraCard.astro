@@ -1,7 +1,7 @@
 ---
 import type { Camera } from '../lib/data';
 import LiveBadge from './LiveBadge.astro';
-import { cameraUrl, countryByCode, cityBySlug, categoryBySlug, cardImage, CARD_SIZES, cameraHeading, shownStatus, formatDate } from '../lib/data';
+import { cameraUrl, countryByCode, cityBySlug, categoryBySlug, cardImage, CARD_SIZES, cameraHeading, shownStatus, formatDate, cameraDisplayName } from '../lib/data';
 interface Props { camera: Camera; eager?: boolean; headingLevel?: 'h2' | 'h3' }
 const { camera, eager = false, headingLevel = 'h3' } = Astro.props;
 const country = countryByCode(camera.countryCode);
@@ -21,7 +21,7 @@ const checked = camera.lastChecked ? ` at our last check, ${formatDate(camera.la
   data-category={camera.category}
   data-verification={camera.verificationStatus}
   data-availability={status}
-  data-search={`${camera.name} ${place} ${category?.name ?? ''}`.toLowerCase()}>
+  data-search={`${cameraDisplayName(camera)} ${camera.name} ${camera.originalName ?? ''} ${place} ${category?.name ?? ''}`.toLowerCase()}>
   <div class="cam-media">
     <img src={img.src} srcset={img.srcset} sizes={img.srcset ? CARD_SIZES : undefined} alt={`${cameraHeading(camera)}${place ? `, ${place}` : ''}`}
       width="320" height="180" loading={eager ? 'eager' : 'lazy'} decoding="async"
@@ -30,7 +30,7 @@ const checked = camera.lastChecked ? ` at our last check, ${formatDate(camera.la
       : status === 'offline' ? <span class="cam-badge" title={`Offline${checked}`}>Last check: offline</span> : null}
   </div>
   <div class="cam-body">
-    <H class="cam-title"><a href={cameraUrl(camera)}>{camera.name}</a></H>
+    <H class="cam-title"><a href={cameraUrl(camera)}>{cameraDisplayName(camera)}</a></H>
     {place && <p class="cam-place">{country?.flag} {place}</p>}
     {camera.verificationStatus !== 'verified' && <p class="mt-1 text-xs text-slate-600">Exact position unconfirmed</p>}
     <span class="cam-more">View camera</span>

@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import {
   cameras, countries, cities, categories, continents, countryByCode, cityBySlug, categoryBySlug, cameraUrl, countryUrl, cityUrl,
-  camerasInCountry, camerasInCity, isVerified, categoryUrl, continentUrl, stateHubs, stateUrl, regionKind,
+  camerasInCountry, camerasInCity, isVerified, categoryUrl, continentUrl, stateHubs, stateUrl, regionKind, cameraDisplayName,
 } from '../lib/data';
 
 /**
@@ -33,8 +33,12 @@ export const GET: APIRoute = () => {
       const country = countryByCode(c.countryCode);
       const city = cityBySlug(c.countryCode, c.citySlug);
       const category = categoryBySlug(c.category);
+      // The short display name is the label; the listing name, the original (local-language) name and verified aliases
+      // are searchable as names too, so "Jasna Góra Klasztor" and "Jasna Gora Monastery" both find the same camera.
+      const display = cameraDisplayName(c);
+      const alt = [c.name, c.originalName, ...(c.aliases ?? [])].filter((x): x is string => !!x && x !== display);
       return {
-        t: 'camera', n: c.name,
+        t: 'camera', n: display, ...(alt.length ? { a: words(...alt) } : {}),
         s: [city?.name, regionOf(city), country?.name].filter(Boolean).join(', '),
         u: cameraUrl(c),
         p: `${words(city?.name, city?.region, country?.name, continentName(country?.continent ?? ''))} ${codes(c.countryCode)}`,

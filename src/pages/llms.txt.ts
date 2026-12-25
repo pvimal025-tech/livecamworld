@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { SITE } from '../config';
-import { cameras, isVerified, isPageIndexable, countryIndexable, countriesWithCameras, countryUrl, countryByCode, cityBySlug, categoryBySlug, categoriesWithCameras, categoryIndexable, categoryUrl, camerasInCategory, verifiedCount, formatDate } from '../lib/data';
+import { cameras, cameraDisplayName, isVerified, isPageIndexable, countryIndexable, countriesWithCameras, countryUrl, countryByCode, cityBySlug, categoryBySlug, categoriesWithCameras, categoryIndexable, categoryUrl, camerasInCategory, verifiedCount, formatDate } from '../lib/data';
 import type { Camera } from '../lib/data';
 
 // One line per camera with the facts an answer engine needs: place, category, source and view.
@@ -8,7 +8,7 @@ const line = (c: Camera) => {
   const place = [cityBySlug(c.countryCode, c.citySlug)?.name, countryByCode(c.countryCode)?.name].filter(Boolean).join(', ');
   const facts = [isVerified(c) ? place : `Listed under ${place}; exact camera position unconfirmed`, categoryBySlug(c.category)?.name, `stream by ${c.sourceName}`, c.lastChecked && `${c.availabilityStatus === 'live' ? 'live' : c.availabilityStatus} at last check on ${formatDate(c.lastChecked)}`].filter(Boolean).join(' · ');
   const view = c.whatYouCanSee.length ? ` ${isVerified(c) ? 'Shows' : 'Listed views'}: ${c.whatYouCanSee.join('; ')}.` : '';
-  return `- [${c.name}](${SITE.url}/camera/${c.id}/): ${facts}.${view}`;
+  return `- [${cameraDisplayName(c)}](${SITE.url}/camera/${c.id}/): ${c.originalName ? `${c.originalName}; ` : ''}${facts}.${view}`;
 };
 
 export const GET: APIRoute = () => {

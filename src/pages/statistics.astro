@@ -7,8 +7,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 import {
   cameras, continents, countryByCode, countriesWithCameras, countryUrl, countryIndexable, citiesWithCameras,
   categoriesWithCameras, categoryUrl, camerasInCategory, camerasInCountry, camerasInContinent, continentHasPage, continentUrl,
-  isVerified, verifiedCount, cameraUrl, cityBySlug, formatDate, lastUpdated,
-} from '../lib/data';
+  isVerified, verifiedCount, cameraUrl, cityBySlug, formatDate, lastUpdated, cameraDisplayName } from '../lib/data';
 import { SITE } from '../config';
 
 const verified = cameras.filter(isVerified);
@@ -101,7 +100,7 @@ const jsonLd = {
   <ul>
     {recent.map((c) => {
       const place = [cityBySlug(c.countryCode, c.citySlug)?.name, countryByCode(c.countryCode)?.name].filter(Boolean).join(', ');
-      return <li><a href={cameraUrl(c)}>{c.name}</a>{place && `, ${place}`} (added {formatDate(c.addedDate)})</li>;
+      return <li><a href={cameraUrl(c)}>{cameraDisplayName(c)}</a>{place && `, ${place}`} (added {formatDate(c.addedDate)})</li>;
     })}
   </ul>
   <p>See every camera, newest first, on the <a href="/cameras/">Explore page</a>.</p>

@@ -14,7 +14,7 @@ import type { Camera } from '../../lib/data';
 import {
   cameras, countryByCode, cityBySlug, categoryBySlug, continentBySlug, relatedCameras, camerasInCountry,
   countryUrl, cityUrl, isVerified, isPageIndexable, isVideoIndexable, isFujiView, fujiHubUrl, thumbnailFor, hasVerifiedLocation, canEmbed,
-  cameraHeading, contentDate, categoryUrl, countryInSentence, shownStatus, camerasInCategory, cameraTimeZone, nearbyCameras, cameraUrl, formatDate, inSentence,
+  cameraHeading, cameraDisplayName, cameraH1, contentDate, categoryUrl, countryInSentence, shownStatus, camerasInCategory, cameraTimeZone, nearbyCameras, cameraUrl, formatDate, inSentence,
 } from '../../lib/data';
 import { countrySilhouette } from '../../lib/geo';
 import { cameraAdEligible } from '../../lib/ads';
@@ -46,10 +46,14 @@ const fujiView = isFujiView(camera);
 // Pin the city only once the camera's location is confirmed.
 const shape = country ? countrySilhouette(country.isoNumeric, 220, city && camera.locationVerified ? { lon: city.longitude, lat: city.latitude } : undefined) : null;
 
+// Naming (src/lib/data.ts): a short display name for lists and questions, an H1 without the location (the line under it
+// shows the flag, city and country), and the original or local-language name kept on the page and in search.
+const display = cameraDisplayName(camera);
+const pageH1 = cameraH1(camera);
 const crumbs = [
   ...(country ? [{ name: country.name, href: countryUrl(country) }] : []),
   ...(city ? [{ name: city.name, href: cityUrl(city) }] : []),
-  { name: camera.name, href: `/camera/${camera.id}/` },
+  { name: display, href: `/camera/${camera.id}/` },
 ];
 
 const title = cameraTitle(camera, city, country);
@@ -78,8 +82,6 @@ const descriptionOptions = !verified ? [
 ];
 const description = descriptionOptions.find((d) => d.length <= 155) ?? descriptionOptions[descriptionOptions.length - 1];
 
-// The title is optimized for snippets; the visible H1 identifies the full place.
-const h1 = heading + (place && !camera.name.toLowerCase().includes(place.toLowerCase()) ? ' – ' + place : '');
 
 // Geo meta only for a confirmed camera position.
 const geo = located && country ? { lat: camera.latitude!, lon: camera.longitude!, placename: place, region: country.code } : undefined;
@@ -88,7 +90,7 @@ const geo = located && country ? { lat: camera.latitude!, lon: camera.longitude!
 // the same rule as the video sitemap (isVideoIndexable). An offline stream is often private or deleted on YouTube
 // (three were on 2026-12-24), so describing it as a playable video would be wrong; the page itself stays indexable.
 const videoLd = isVideoIndexable(camera) ? {
-  '@type': 'VideoObject', '@id': `${url}#video`, name: heading, description: camera.description,
+  '@type': 'VideoObject', '@id': `${url}#video`, name: pageH1, description: camera.description,
   thumbnailUrl: [thumbnailFor(camera)], uploadDate: camera.uploadDate,
   // No contentUrl: Google wants the video file there, and only YouTube has it.
   embedUrl: `https://www.youtube.com/embed/${camera.youtubeVideoId}`, creditText: camera.sourceName,
@@ -119,6 +121,7 @@ const timeZone = cameraTimeZone(camera);
 // Sunrise and sunset, calculated in the browser (no request): the camera's verified position, otherwise its city centre.
 const sunAt = !timeZone ? null : located ? { lat: camera.latitude!, lon: camera.longitude! } : city ? { lat: city.latitude, lon: city.longitude } : null;
 const details = [
+  camera.originalName && { k: 'Original name', v: camera.originalName },
   place && { k: located ? 'Location' : 'Listed location', v: place },
   timeZone && { k: 'Local time', v: timeZone.replaceAll('_', ' '), clock: timeZone },
   sunAt && { k: 'Daylight', v: '', sun: sunAt },
@@ -127,7 +130,7 @@ const details = [
 
 const viewSummary = see.slice(0, 2).join('; ');
 const answer = [
-  `The ${heading} is a free public webcam listing for a YouTube stream by ${camera.sourceName}${located && place ? ` in ${place}` : place ? `, listed under ${place}` : ''}.`,
+  `The ${pageH1} is a free public webcam listing for a YouTube stream by ${camera.sourceName}${located && place ? ` in ${place}` : place ? `, listed under ${place}` : ''}.`,
   viewSummary && (verified ? `It shows ${viewSummary}.` : `The listing describes views of ${viewSummary}.`),
   !verified && `The exact camera position has not been independently confirmed; treat the listed view and location as provisional.`,
   isLive ? `The stream was live when we last checked it on ${formatDate(camera.lastChecked)}, and is free to watch with no account.` : isOffline ? `The stream was offline when we last checked it on ${formatDate(camera.lastChecked)}.` : '',
@@ -138,15 +141,15 @@ const categoryPeers = category ? camerasInCategory(category.slug).length : 0;
 const adEligible = cameraAdEligible(camera);
 
 const faq = [
-  { q: `Is the ${camera.name} camera live right now?`, a: camera.availabilityStatus === 'live' && camera.lastChecked
+  { q: `Is the ${display} camera live right now?`, a: camera.availabilityStatus === 'live' && camera.lastChecked
       ? `It is a live stream and was broadcasting when we last checked it on ${formatDate(camera.lastChecked)}. Owners can pause a stream at any time, so ${noEmbed ? 'open it on YouTube' : 'press play'} to see the current picture.`
       : camera.availabilityStatus === 'offline'
       ? `It was offline when we last checked it on ${formatDate(camera.lastChecked)}. Press play to see whether it has come back.`
       : `We have not confirmed its availability yet. Press play to load the player and see the stream's current state directly from YouTube.` },
   { q: 'Who runs this camera?', a: `The stream is published on YouTube by ${camera.sourceName}. GlobeLiveCams embeds it with YouTube's standard player and does not host the video.` },
-  { q: 'Is the ' + camera.name + ' webcam free?', a: 'Yes. The public stream is free to watch when available, without a GlobeLiveCams account or app. The video comes from the credited publisher through YouTube. If embedding is not allowed, use the source link.' },
+  { q: 'Is the ' + display + ' webcam free?', a: 'Yes. The public stream is free to watch when available, without a GlobeLiveCams account or app. The video comes from the credited publisher through YouTube. If embedding is not allowed, use the source link.' },
   { q: 'Can I watch this webcam on my phone?', a: 'Yes. Open this page in a mobile browser and press play if needed. Playback quality depends on your connection, device and the stream settings. No GlobeLiveCams app is required.' },
-  ...(verified ? [{ q: 'When is the best time to watch ' + camera.name + '?', a: advice.time + ' Check the local time on this page and the source for availability.' }] : []),
+  ...(verified ? [{ q: 'When is the best time to watch ' + display + '?', a: advice.time + ' Check the local time on this page and the source for availability.' }] : []),
   { q: 'Why is the picture frozen or not loading?', a: 'The owner may have paused the camera, changed the stream link, or be having network trouble. Weather, darkness and maintenance also affect what you see. Try again later, or let us know through the contact page so we can re-check it.' },
   { q: 'Can I report a problem or ask for removal?', a: 'Yes. Use the contact page to report a broken stream or wrong details. Stream owners can ask for removal under our Copyright and Removal Policy and we act on genuine requests promptly.' },
 ];
@@ -157,7 +160,7 @@ const faq = [
       <Breadcrumbs items={crumbs} />
       <div class="mt-5 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 class="text-2xl font-extrabold sm:text-4xl">{h1}</h1>
+          <h1 class="text-2xl leading-tight font-extrabold sm:text-3xl lg:text-4xl">{pageH1}</h1>
           <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-600">
             {place && <span class="inline-flex items-center gap-1.5">{country?.flag} {place}</span>}
             {category && <a href={categoryUrl(category)} class="inline-flex items-center gap-1.5 text-slate-600 no-underline hover:text-brand-600"><CategoryIcon slug={category.slug} size={16} class="text-brand-600" /> {category.name}</a>}

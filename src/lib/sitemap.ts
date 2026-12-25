@@ -9,7 +9,7 @@ import guides from '../data/editorial-guides.json';
 import {
   cameras, isPageIndexable, isVideoIndexable, contentDate, countriesWithCameras, citiesWithCameras, countryIndexable, cityIndexable, countryUrl, cityUrl, stateHubs, stateUrl,
   cameraUrl, camerasInCountry, camerasInCity, categoriesWithCameras, categoryIndexable, categoryUrl, camerasInCategory,
-  continentsWithPages, continentUrl, camerasInContinent, lastChanged, thumbnailFor, cameraHeading, fujiViewCameras, fujiHubUrl,
+  continentsWithPages, continentUrl, camerasInContinent, lastChanged, thumbnailFor, cameraH1, fujiViewCameras, fujiHubUrl,
 } from './data';
 import type { Camera } from './data';
 import { LOCALE_CODES } from '../i18n/locales';
@@ -57,7 +57,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 const abs = (path: string) => new URL(path, SITE.url).href;
 const lastmodTag = (d?: string | null) => (d ? `<lastmod>${d.slice(0, 10)}</lastmod>` : '');
 const videoTag = (c: Camera) =>
-  `<video:video><video:thumbnail_loc>${esc(thumbnailFor(c))}</video:thumbnail_loc><video:title>${esc(cameraHeading(c))}</video:title>` +
+  `<video:video><video:thumbnail_loc>${esc(thumbnailFor(c))}</video:thumbnail_loc><video:title>${esc(cameraH1(c))}</video:title>` +
   `<video:description>${esc(c.description.slice(0, 2048))}</video:description>` +
   `<video:player_loc>https://www.youtube.com/embed/${encodeURIComponent(c.youtubeVideoId)}</video:player_loc>` +
   `<video:publication_date>${esc(c.uploadDate!)}</video:publication_date><video:live>yes</video:live></video:video>`;

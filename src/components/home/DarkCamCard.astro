@@ -5,7 +5,7 @@
  * Styles: .dk-* in src/styles/global.css.
  */
 import type { Camera } from '../../lib/data';
-import { cameraUrl, cameraTimeZone, cityBySlug, countryByCode, shownStatus, cardImage } from '../../lib/data';
+import { cameraUrl, cameraTimeZone, cityBySlug, countryByCode, shownStatus, cardImage, cameraDisplayName } from '../../lib/data';
 import LiveBadge from '../LiveBadge.astro';
 interface Props { camera: Camera; layout?: 'tile' | 'row' | 'over'; headingLevel?: 'h3' | 'p' }
 const { camera, layout = 'tile', headingLevel = 'h3' } = Astro.props;
@@ -23,7 +23,7 @@ const tz = cameraTimeZone(camera);
     {live && <LiveBadge checked={camera.lastChecked} />}
   </div>
   <div class="dk-body">
-    <H class="dk-title"><a href={cameraUrl(camera)}>{camera.name}</a></H>
+    <H class="dk-title"><a href={cameraUrl(camera)}>{cameraDisplayName(camera)}</a></H>
     <p class="dk-meta">{country?.flag} {place}</p>
     {tz && <p class="dk-meta" data-tz={tz} data-prefix="Local time " hidden></p>}
   </div>

@@ -7,7 +7,7 @@
  * except for visitors in Europe who have not accepted the consent bar: they keep the play button.
  */
 import type { Camera } from '../lib/data';
-import { thumbnailFor, canEmbed, cameraHeading } from '../lib/data';
+import { thumbnailFor, canEmbed, cameraHeading, cameraDisplayName } from '../lib/data';
 import { SITE } from '../config';
 import { ExternalLink } from '@lucide/astro';
 interface Props { camera: Camera }
@@ -18,20 +18,20 @@ const allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyrosc
 ---
 {canEmbed(camera) && !SITE.loadPlayerOnClick ? (
   <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-950 shadow-xl ring-1 ring-navy-900/10">
-    <iframe src={embed} title={camera.name} allow={allow} referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="absolute inset-0 h-full w-full"></iframe>
+    <iframe src={embed} title={cameraDisplayName(camera)} allow={allow} referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="absolute inset-0 h-full w-full"></iframe>
   </div>
 ) : canEmbed(camera) ? (
-  <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-950 shadow-xl ring-1 ring-navy-900/10" data-yt-player data-src={embedSrc} data-auto-src={SITE.autoStartPlayer ? `${embedSrc}&mute=1` : undefined} data-title={camera.name}>
+  <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-950 shadow-xl ring-1 ring-navy-900/10" data-yt-player data-src={embedSrc} data-auto-src={SITE.autoStartPlayer ? `${embedSrc}&mute=1` : undefined} data-title={cameraDisplayName(camera)}>
     <img src={thumbnailFor(camera).replace('hqdefault', 'maxresdefault')} onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}else{this.style.display='none'}"
       alt={`${cameraHeading(camera)}: preview image from the stream`} class="absolute inset-0 h-full w-full object-cover opacity-90" width="1280" height="720" fetchpriority="high" decoding="async" />
     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/60 to-navy-950/10"></div>
-    <button type="button" class="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-white" aria-label={`Play ${camera.name}. Loads the player from YouTube`}>
+    <button type="button" class="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-white" aria-label={`Play ${cameraDisplayName(camera)}. Loads the player from YouTube`}>
       <span class="flex h-20 w-20 items-center justify-center rounded-full bg-brand-600 shadow-2xl ring-8 ring-white/15 transition-transform group-hover:scale-110 group-focus-visible:scale-110">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
       </span>
       <span class="rounded-full bg-navy-950/60 px-3 py-1 text-xs font-medium">Loads the player from YouTube</span>
     </button>
-    <noscript><iframe src={embed} title={camera.name} allow={allow} referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="absolute inset-0 h-full w-full"></iframe></noscript>
+    <noscript><iframe src={embed} title={cameraDisplayName(camera)} allow={allow} referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="absolute inset-0 h-full w-full"></iframe></noscript>
   </div>
 ) : (
   <div class="relative isolate flex aspect-video w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl bg-navy-950 p-6 text-center text-white shadow-xl" data-no-embed>

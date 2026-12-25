@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import { cameras, countriesWithCameras, citiesWithCameras, countryUrl, cityUrl, cameraUrl, countryByCode, continentsWithPages, continentUrl, categoriesWithCameras, categoryUrl } from '../lib/data';
+import { cameras, countriesWithCameras, citiesWithCameras, countryUrl, cityUrl, cameraUrl, countryByCode, continentsWithPages, continentUrl, categoriesWithCameras, categoryUrl, cameraDisplayName } from '../lib/data';
 ---
 <PageLayout title="Sitemap" heading="Sitemap" description="Every page on GlobeLiveCams in one place: cameras, countries, cities and information pages.">
   <h2>Explore</h2>
@@ -17,7 +17,7 @@ import { cameras, countriesWithCameras, citiesWithCameras, countryUrl, cityUrl, 
   <h2>Cities</h2>
   <ul>{citiesWithCameras().map((c) => <li><a href={cityUrl(c)}>{c.name}, {countryByCode(c.countryCode)?.name}</a></li>)}</ul>
   <h2>Cameras</h2>
-  <ul>{cameras.map((c) => <li><a href={cameraUrl(c)}>{c.name}</a></li>)}</ul>
+  <ul>{cameras.map((c) => <li><a href={cameraUrl(c)}>{cameraDisplayName(c)}</a></li>)}</ul>
   <h2>Information</h2>
   <ul>
     <li><a href="/guides/">Viewing guides</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li><li><a href="/faq/">FAQ</a></li>
