@@ -285,6 +285,33 @@ export const cardImage = (c: Camera) => {
 };
 export const CARD_SIZES = '(min-width: 1280px) 300px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw';
 
+/**
+ * Large preview image (camera page player, homepage hero), in YouTube's real sizes:
+ *  - phones (viewport under 768 px): sddefault, 640 px wide, whatever the screen density. The image is shown at about
+ *    360-430 CSS px, so 640 px stays sharp at up to 1.5-1.8x, and replaces a 1280 px file of up to ~430 KB;
+ *  - wider screens: `srcset`, so tablets, desktops and high-density screens still get maxresdefault (1280 px);
+ *  - `src` is hqdefault (480 px), which YouTube makes for every video: browsers without srcset, and the fallback.
+ * The 4:3 sizes (hqdefault, sddefault) carry letterbox bars that object-cover crops away in the 16:9 frame.
+ * About 6% of the videos have no maxresdefault and 3% no sddefault: YouTube then answers 404 with a 120x90 grey
+ * placeholder. PREVIEW_ONLOAD / PREVIEW_ONERROR switch to hqdefault in both cases, and hide the image if that fails too.
+ */
+export const PREVIEW_MOBILE_MEDIA = '(max-width: 767px)';
+export const previewImage = (c: Camera) => {
+  if (c.thumbnail) return { src: c.thumbnail, srcset: undefined, mobile: undefined };
+  const base = `https://i.ytimg.com/vi/${encodeURIComponent(c.youtubeVideoId)}`;
+  return { src: `${base}/hqdefault.jpg`, srcset: `${base}/sddefault.jpg 640w, ${base}/maxresdefault.jpg 1280w`, mobile: `${base}/sddefault.jpg` };
+};
+// Steps down one size at a time: maxresdefault → sddefault → hqdefault → hidden (the dark frame shows). The <source>
+// and srcset are dropped at the first step so the browser cannot pick the missing size again.
+const PREVIEW_FALLBACK = "function(i){var s=i.currentSrc||i.src,n=/maxresdefault/.test(s)?'sddefault':/sddefault/.test(s)?'hqdefault':'';if(!n){i.style.display='none';return}if(i.parentNode.tagName==='PICTURE')i.parentNode.querySelectorAll('source').forEach(function(e){e.remove()});i.removeAttribute('srcset');i.src=s.replace(/\\/[a-z0-9]+default\\.jpg$/,'/'+n+'.jpg')}";
+/** Inline handlers for a previewImage() <img>: a missing size (error, or YouTube's 120 px placeholder) → hqdefault. */
+export const PREVIEW_ONERROR = `(${PREVIEW_FALLBACK})(this)`;
+// YouTube answers a missing size with HTTP 404 *and* a valid 120x90 grey image, so browsers fire load, not error. The
+// img's own naturalWidth cannot tell (with srcset it is scaled by the chosen density: 81 px, 68 px...), so the file is
+// measured again in a plain Image (already cached, no new download). No < or > in these handlers: simple HTML scanners,
+// such as scripts/test-dist.mjs, read the first > as the end of the tag.
+export const PREVIEW_ONLOAD = `(function(i){var t=new Image();t.onload=function(){if(t.naturalWidth===120)(${PREVIEW_FALLBACK})(i)};t.src=i.currentSrc||i.src})(this)`;
+
 /** Great-circle distance in km. */
 export function distanceKm(a: { latitude: number; longitude: number }, b: { latitude: number; longitude: number }) {
   const r = Math.PI / 180, dLat = (b.latitude - a.latitude) * r, dLon = (b.longitude - a.longitude) * r;
