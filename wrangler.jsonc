@@ -18,5 +18,7 @@
   // The workers.dev address is for testing before the domain moves. Every page's canonical tag names
   // https://globelivecams.com; after the switch, set this to false so only the real domain answers.
   "workers_dev": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Lets Cloudflare build a preview for each branch (npx wrangler preview).
+  "previews": {}
 }
