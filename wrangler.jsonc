@@ -1,0 +1,24 @@
+// Cloudflare Workers hosting: a fully static site, served from dist/ as static assets (no adapter, no Worker code).
+// Cloudflare dashboard, Workers & Pages > this Worker > Settings > Build:
+//   Build command:  npm run build
+//   Deploy command: npx wrangler deploy
+// Headers live in public/_headers. The www → non-www 301 and HTTP → HTTPS are Cloudflare rules, set in the dashboard
+// (docs/hosting-cloudflare.md), because static assets cannot redirect by host name.
+{
+  // Must match the Worker's name in the Cloudflare dashboard, or the build is refused.
+  "name": "livecamworld",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown URLs get dist/404.html with a real 404 status (it is noindex).
+    "not_found_handling": "404-page",
+    // Pages live at /path/index.html and are linked as /path/ (Astro trailingSlash: 'always').
+    "html_handling": "auto-trailing-slash"
+  },
+  // The workers.dev address is for testing before the domain moves. Every page's canonical tag names
+  // https://globelivecams.com; after the switch, set this to false so only the real domain answers.
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // Lets Cloudflare build a preview for each branch (npx wrangler preview).
+  "previews": {}
+}

@@ -218,7 +218,20 @@ for (const m of (sm + index).matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) if (!/^\d
 const cfg = readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8');
 const ixKey = cfg.match(/indexNowKey: '([^']*)'/)?.[1];
 if (ixKey && readFileSync(join(DIST, `${ixKey}.txt`), 'utf8').trim() !== ixKey) problems.push('IndexNow key file does not match the key');
-for (const need of ['404.html', 'web.config', 'vercel.json', 'favicon.svg', 'og-image.png', 'llms.txt']) if (!existsSync(join(DIST, need))) problems.push(`missing ${need}`);
+for (const need of ['404.html', 'web.config', 'vercel.json', '_headers', 'favicon.svg', 'og-image.png', 'llms.txt']) if (!existsSync(join(DIST, need))) problems.push(`missing ${need}`);
+// Cloudflare hosting (wrangler.jsonc): static assets from dist/, no adapter and no Worker script, a real 404 page.
+// Cloudflare's automatic setup adds @astrojs/cloudflare only when no Wrangler config exists; it must never be needed.
+{
+  const w = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, ''));
+  if (w.assets?.directory !== './dist') problems.push('wrangler.jsonc: assets.directory must be ./dist');
+  if (w.assets?.not_found_handling !== '404-page') problems.push('wrangler.jsonc: not_found_handling must be 404-page');
+  if (w.main) problems.push('wrangler.jsonc: no Worker script expected for a static site (main is set)');
+  if (/@astrojs\/cloudflare/.test(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))) problems.push('package.json: @astrojs/cloudflare is not needed for a static site');
+  // Same security headers as vercel.json.
+  const cf = readFileSync(join(DIST, '_headers'), 'utf8');
+  const vercelHeaders = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).headers.find((h) => h.source === '/(.*)').headers;
+  for (const { key, value } of vercelHeaders) if (!cf.includes(`${key}: ${value}`)) problems.push(`_headers: missing ${key}: ${value} (set in vercel.json)`);
+}
 
 console.log(`Checked ${html.length} pages, ${links} internal links, ${smUrls.length} sitemap URLs, ${noindex.size} noindex pages.`);
 if (process.argv.includes('--report')) {

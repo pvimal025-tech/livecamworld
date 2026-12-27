@@ -9,3 +9,6 @@ dist/
 # Private exports (Search Console etc.) and stray scratch files: keep out of the repository.
 *.xlsx
 b10.json
+
+# Wrangler (Cloudflare) local state
+.wrangler/
