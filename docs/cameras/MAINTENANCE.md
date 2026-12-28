@@ -94,12 +94,25 @@ The scheduled runs of 2026-12-26 and 2026-12-27 failed at "Check streams, valida
 `Add the YOUTUBE_API_KEY secret first.`: the repository secret was never added, so no camera was checked and no pull
 request was opened. To repair it (owner only; nothing in the project holds the key):
 
-1. Create the restricted key as in steps 1–4 above. Leave **Application restrictions** at *None* (GitHub's runners have
-   changing IP addresses); the API restriction to YouTube Data API v3 still limits what the key can do.
+1. Create a **new** key used only for this workflow, as in steps 1–4 above (never the site's public browser key).
+   - **API restrictions → Restrict key → YouTube Data API v3 only.** The key can then call nothing else.
+   - **Application restrictions: None.** GitHub's runners have changing IP addresses, so an IP restriction would break
+     the check; the API restriction above is what limits the key.
+   - Optional, free and recommended: **APIs & Services → YouTube Data API v3 → Quotas** and lower *Queries per day*
+     to about 1,000 units. A full check uses about 16, so a leaked key could not burn the whole 10,000-unit quota.
+   - The key only reads public video data. It gives no access to the YouTube channel, Google account or billing.
 2. GitHub → repository → **Settings → Secrets and variables → Actions → New repository secret**: name
-   `YOUTUBE_API_KEY`, value the key. GitHub masks it in logs; never paste it into an issue, commit or chat.
-3. **Settings → Actions → General → Workflow permissions**: choose *Read and write permissions* and tick *Allow GitHub
-   Actions to create and approve pull requests* (needed for `gh pr create` with the built-in token).
+   `YOUTUBE_API_KEY`, value the key. GitHub encrypts it, masks it in logs and does not pass it to workflows run from
+   forks' pull requests. Never paste it into an issue, commit, chat or a workflow file.
+   (Stricter option: create an *Environment* named `camera-check` limited to the `main` branch, put the secret there
+   instead, and add `environment: camera-check` to the job, so only runs on `main` can read it.)
+3. **Settings → Actions → General → Workflow permissions**: least privilege is enough here.
+   - Leave the default on *Read repository contents and packages permissions*. The workflow file itself asks for only
+     `contents: write` (to push its `camera-check/*` branch) and `pull-requests: write` (to open the PR), and that
+     `permissions:` block applies to this workflow alone.
+   - Tick **Allow GitHub Actions to create and approve pull requests**. GitHub requires it for `gh pr create` with the
+     built-in token. The workflow never approves or merges its own pull request, and `main` should keep requiring a
+     person to merge.
 4. **Actions → Check cameras → Run workflow** (on `main`) to test at once instead of waiting for 04:17 UTC.
 5. Expected result: a `camera-check/<date>` branch and a pull request "Camera check <date>" when any camera changed,
    or "No data change." in the log. Review the diff and `docs/cameras/review-queue.json`, then merge.

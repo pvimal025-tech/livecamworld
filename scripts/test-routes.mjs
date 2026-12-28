@@ -320,7 +320,9 @@ for (const [path, lang] of Object.entries(langs)) {
   const h = page(`/camera/${live.id}/`)?.h ?? '';
   const pic = h.match(/<picture>[\s\S]*?<\/picture>/)?.[0] ?? '';
   check(/<source media="\(max-width: 767px\)" type="image\/webp" srcset="https:\/\/i\.ytimg\.com\/vi_webp\/[^"]+\/sddefault\.webp"/.test(pic), 'preview: phone WebP source missing');
-  check(pic.indexOf('vi_webp') < pic.indexOf('/vi/') && /<img [^>]*src="https:\/\/i\.ytimg\.com\/vi\/[^"]+\/hqdefault\.jpg"/.test(pic), 'preview: WebP must come first, JPEG img fallback must stay');
+  // Small phones first (hqdefault.jpg, the lightest real size), then WebP before the larger JPEGs, and the JPEG <img> fallback.
+  check(/^<picture>\s*<source media="\(max-width: 480px\)" srcset="https:\/\/i\.ytimg\.com\/vi\/[^"]+\/hqdefault\.jpg"/.test(pic), 'preview: small-phone hqdefault.jpg source must come first');
+  check(pic.indexOf('vi_webp') < pic.indexOf('/sddefault.jpg') && /<img [^>]*src="https:\/\/i\.ytimg\.com\/vi\/[^"]+\/hqdefault\.jpg"/.test(pic), 'preview: WebP must come before the larger JPEGs, JPEG img fallback must stay');
 }
 
 // 4h5. Removed from public discovery (doc 27): no page (404), not in any sitemap, search data or internal link.

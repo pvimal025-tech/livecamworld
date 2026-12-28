@@ -57,7 +57,7 @@ const shownCols = L ? [
   </div>
   <div class="border-t border-white/10">
     <div class="container-x flex flex-col gap-2 py-5 text-xs text-white/55 sm:flex-row sm:justify-between">
-      <p>© {year} {SITE.name}. Camera streams belong to their respective owners. Flag images: <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener nofollow">Twemoji</a>, CC-BY 4.0.</p>
+      <p>© {year} {SITE.name}. Camera streams belong to their respective owners. Flag images: <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener nofollow" class="text-white/80 underline hover:text-white">Twemoji</a>, CC-BY 4.0.</p>
       <p><button type="button" data-consent-open class="cursor-pointer text-white/60 underline hover:text-white">{L?.consent.settings ?? 'Cookie settings'}</button></p>
       {!L && <p>Continents: {continentsWithPages().map((c, i) => <>{i > 0 && ' · '}<a href={continentUrl(c.slug)} class="text-white/60 no-underline hover:text-white hover:underline">{c.name}</a></>)}</p>}
     </div>

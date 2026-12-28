@@ -7,15 +7,15 @@ import { PRIVACY_UPDATED } from '../lib/sitemap';
 <PageLayout title="Privacy Policy" heading="Privacy Policy" updated={formatDate(PRIVACY_UPDATED)} description="How GlobeLiveCams handles your data: no accounts or sign-up, what analytics records, and when YouTube receives data about your visit.">
   <p>This policy explains what information is processed when you visit {SITE.url.replace('https://', '')} (“GlobeLiveCams”, “we”).</p>
   <h2>Information we collect</h2>
-  <p>GlobeLiveCams has no user accounts, comments or sign-up forms, and we do not ask you for personal information. When you email us, we receive your email address and whatever you include in the message, and we use it only to reply.</p>
-  <h2>Server logs</h2>
-  <p>Like most websites, our hosting provider automatically records technical information such as IP address, browser type, the page requested and the time of the request. These logs are used for security and to keep the site running, and are kept only as long as the host retains them.</p>
+  <p>GlobeLiveCams has no user accounts, comments or sign-up forms, and we do not ask you for personal information. When you email us, we receive your email address and whatever you include in the message, and we use it only to reply. We keep emails for up to 12 months after the conversation ends and then delete them, unless you ask us to delete them sooner.</p>
+  <h2>Hosting and server logs</h2>
+  <p>The site is a set of static pages served by Cloudflare. Vercel is kept as a fallback host and serves the site only if we switch to it. Whichever is serving the site processes technical information for every request, such as IP address, browser type, the page requested and the time of the request, to deliver the page, protect the site from abuse and keep it running. We have no server or database of our own and do not store these logs ourselves. See the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a> and <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel</a> privacy policies for how long they keep them.</p>
   <h2>Cookies</h2>
   <p>GlobeLiveCams itself does not set cookies. If you are asked for consent, your choice is saved in your browser's local storage (as "glc-consent") so we do not ask again; it never leaves your device, and the Cookie settings link at the bottom of every page lets you change it.{!ADS.enabled && !SITE.analytics.ga4 && !SITE.analytics.gtm && ' We do not currently use analytics or advertising cookies.'}</p>
   {(SITE.analytics.ga4 || SITE.analytics.gtm) && (
     <>
       <h2>Analytics</h2>
-      <p>We use Google Analytics{SITE.analytics.gtm && ', loaded through Google Tag Manager,'} to count visits and see which pages are useful. It records information such as the pages you view, the cameras, links and filters you click, the words you type into our search, your approximate location (country or city, from your IP address), your device and browser. We do not send Google your name or email address. In the European Economic Area, the UK and Switzerland, analytics cookies are only set after you agree; elsewhere they are set when the page loads. You can block them in your browser settings or with Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">opt-out add-on</a>. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</p>
+      <p>We use Google Analytics{SITE.analytics.gtm && ', loaded through Google Tag Manager,'} to count visits and see which pages are useful. It records information such as the pages you view, the cameras, links and filters you click, the words you type into our search, your approximate location (country or city, from your IP address), your device and browser. We do not send Google your name or email address. Google Analytics keeps this user-level and event-level data for 2 months; after that only aggregated reports remain. In the European Economic Area, the UK and Switzerland, analytics cookies are only set after you agree; elsewhere they are set when the page loads. You can block them in your browser settings or with Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">opt-out add-on</a>. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</p>
     </>
   )}
   <h2>YouTube videos and preview images</h2>
@@ -32,7 +32,7 @@ import { PRIVACY_UPDATED } from '../lib/sitemap';
     </>
   )}
   <h2>Local time and daylight</h2>
-  <p>Local time, sunrise and sunset on camera pages are calculated in your browser from the camera's time zone and position. No request is sent anywhere for them.</p>
+  <p>Local time, sunrise and sunset, and whether it is currently light or dark at a camera, are calculated in your browser from the camera's time zone and position. No request is sent anywhere for them.</p>
   <h2>Sharing buttons</h2>
   <p>The share buttons are plain links. Nothing is sent to social networks unless you click one.</p>
   <h2>Your rights</h2>

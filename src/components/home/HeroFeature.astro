@@ -6,7 +6,7 @@
  * snapshot or time-lapse: the stream belongs to its owner and plays only in YouTube's player.
  */
 import type { Camera } from '../../lib/data';
-import { cameraUrl, cameraTimeZone, cityBySlug, countryByCode, shownStatus, formatDate, cameraHeading, cameraDisplayName, PREVIEW_MOBILE_MEDIA, PREVIEW_ONERROR, PREVIEW_ONLOAD } from '../../lib/data';
+import { cameraUrl, cameraTimeZone, cityBySlug, countryByCode, shownStatus, formatDate, cameraHeading, cameraDisplayName, PREVIEW_MOBILE_MEDIA, PREVIEW_SMALL_MEDIA, PREVIEW_ONERROR, PREVIEW_ONLOAD } from '../../lib/data';
 import { ArrowRight } from '@lucide/astro';
 import LiveBadge from '../LiveBadge.astro';
 interface Props { camera: Camera; label?: string }
@@ -28,6 +28,7 @@ const sizes = '(min-width: 1536px) 700px, (min-width: 1280px) 45vw, (min-width: 
   <div class="overflow-hidden rounded-3xl bg-ink-900">
     <div class="group relative aspect-video bg-ink-950" data-hero-player data-yt={camera.youtubeVideoId} data-title={cameraDisplayName(camera)}>
       <picture>
+        <source media={PREVIEW_SMALL_MEDIA} srcset={img} width="480" height="360" />
         <source media={PREVIEW_MOBILE_MEDIA} type="image/webp" srcset={`${webp}/sddefault.webp`} width="640" height="480" />
         <source media={PREVIEW_MOBILE_MEDIA} srcset={`${base}/sddefault.jpg`} width="640" height="480" />
         <source type="image/webp" srcset={`${webp}/sddefault.webp 640w, ${webp}/maxresdefault.webp 1280w`} sizes={sizes} width="1280" height="720" />
@@ -64,7 +65,7 @@ const sizes = '(min-width: 1536px) 700px, (min-width: 1280px) 45vw, (min-width: 
       </div>
       <p class="min-w-0 flex-1 truncate">
         {country?.flag} {place}
-        <span class="text-slate-400" data-tz={cameraTimeZone(camera)} data-prefix="· Local time " hidden></span>
+        <span class="text-slate-400" data-tz={cameraTimeZone(camera)} data-prefix="Â· Local time " hidden></span>
       </p>
       <a href={cameraUrl(camera)} class="inline-flex min-h-11 items-center gap-1 font-semibold text-glow-cyan no-underline hover:underline">Camera page <ArrowRight size={15} aria-hidden="true" /></a>
     </div>

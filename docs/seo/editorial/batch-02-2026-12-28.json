@@ -1,0 +1,438 @@
+{
+  "reviewedAt": "2026-12-28",
+  "method": "Written from the owner's YouTube stream description (read 2026-12-28) and the sources listed per camera. Every fact in description, whatYouCanSee and viewingTips is taken from one of those; nothing about the view is assumed. Where sources disagreed (for example the date of the Guglie Bridge spires or the exact altitude of Rifugio Sapienza) the disputed detail was left out or rounded. The owner's stream page is always the first source.",
+  "cameras": {
+    "matsumoto-castle-kuromon-gate": {
+      "description": "This is the second of the castle's own live cameras, run by the official Matsumoto Castle channel. It looks at the keep from the Kuromon, or Black Gate, at the entrance to the inner bailey, with the Northern Japan Alps behind. Matsumoto Castle was designated a National Treasure in 1936. Its five-storey keep is the oldest of its kind in Japan. The original Kuromon was pulled down in 1871, and the gate seen today was rebuilt in 1960.",
+      "whatYouCanSee": [
+        "The castle keep from the Kuromon side",
+        "The rebuilt Kuromon gate area",
+        "The Northern Japan Alps on clear days"
+      ],
+      "viewingTips": [
+        "The castle runs other live streams as well: a view of the castle garden from the Honmaru, a weather camera and time-lapse videos. They are linked in the stream description on YouTube.",
+        "The Alps behind the keep show only in clear weather, so a cloudy picture does not mean the camera has a problem."
+      ],
+      "sources": [
+        {
+          "title": "Preserving a National Treasure (Japan Tourism Agency multilingual commentary)",
+          "url": "https://www.mlit.go.jp/tagengo-db/en/R4-00240.html"
+        },
+        {
+          "title": "Kuromon Gate (Japan Tourism Agency multilingual commentary)",
+          "url": "https://www.mlit.go.jp/tagengo-db/common/001652762.docx"
+        }
+      ]
+    },
+    "hiroshima-hondori-crossing": {
+      "description": "Home TV Hiroshima, a local broadcaster, streams the Hondori crossing in central Hiroshima. Trams, buses, cars and people all pass through it, and the broadcaster calls it a symbolic part of the city where the 2023 G7 Summit was held. Hondori, the covered shopping arcade that starts here, is one of the city's main shopping streets. Aioi-dori, the main road used by cars and trams, runs alongside it.",
+      "viewingTips": [
+        "Home TV Hiroshima may switch this stream to live news coverage in an emergency, and it pauses the stream for maintenance. If the picture does not come back after a pause, reload the page.",
+        "The covered Hondori arcade runs east from the Peace Memorial Park, so the park is a short walk west of this crossing."
+      ],
+      "sources": [
+        {
+          "title": "Dive! Hiroshima: Hondori (Hiroshima Prefecture tourism site)",
+          "url": "https://dive-hiroshima.com/en/explore/3502"
+        },
+        {
+          "title": "japan-guide.com: Hondori shopping arcade",
+          "url": "https://www.japan-guide.com/e/e3406.html"
+        }
+      ]
+    },
+    "edinburgh-arthurs-seat": {
+      "description": "A pan-tilt-zoom camera run by woollyjumperfilms looks across Arthur's Seat, the 251-metre hill in the middle of Edinburgh, and the cliffs of Salisbury Crags. Historic Environment Scotland manages both as part of Holyrood Park, a scheduled monument. It says the hill and the crags are the remains of a volcano that erupted about 340 million years ago. The remains of prehistoric forts survive on both Arthur's Seat and Salisbury Crags.",
+      "whatYouCanSee": [
+        "Arthur's Seat",
+        "The cliffs of Salisbury Crags",
+        "Walkers on the skyline paths"
+      ],
+      "viewingTips": [
+        "The camera moves between views, so stay with it for a minute if it is not pointing at the hill you want.",
+        "The channel notes that you can get all four seasons in one day here, and the stream keeps a 12-hour rewind, so you can go back to see earlier weather or daylight."
+      ],
+      "sources": [
+        {
+          "title": "Historic Environment Scotland: Holyrood Park history and stories",
+          "url": "https://www.historicenvironment.scot/visit/all/holyrood-park/history-and-stories/"
+        },
+        {
+          "title": "British Geological Survey: a walking tour of the geology of Arthur's Seat",
+          "url": "https://www.bgs.ac.uk/discovering-geology/maps-and-resources/office-geology/geology-of-arthurs-seat/"
+        }
+      ]
+    },
+    "venice-ponte-delle-guglie": {
+      "description": "The Ponte delle Guglie, or Bridge of Spires, crosses the Cannaregio Canal, and this camera at Hotel Leone looks out over it. A wooden bridge stood here from 1285. The present stone and brick bridge replaced it in 1580 and was rebuilt in the 19th century. It takes its name from the pinnacles at each end, and it is the only bridge in Venice with spires. Gondolas and vaporetto water buses pass below.",
+      "whatYouCanSee": [
+        "The Ponte delle Guglie and its spires",
+        "Gondolas and vaporetti on the Cannaregio Canal",
+        "Historic buildings along the canal"
+      ],
+      "viewingTips": [
+        "The channel points to sunset and dusk, when the light reflects off the canal, as the most atmospheric time to watch.",
+        "Vaporetto water buses use the Cannaregio Canal, so you can watch boat traffic come and go under the bridge through the day."
+      ],
+      "sources": [
+        {
+          "title": "Ponte delle Guglie (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ponte_delle_Guglie"
+        },
+        {
+          "title": "Arte.it: Guglie Bridge",
+          "url": "https://www.arte.it/art-guide/venezia/must-see/monument/guglie-bridge-1145"
+        }
+      ]
+    },
+    "rome-monte-mario": {
+      "description": "This Webcam Italia camera looks from the Prati district towards Monte Mario and north-west Rome, with the district's roofs and buildings in front. At about 139 metres, Monte Mario is the highest point in the city. The buildings on its summit belong to the Rome Astronomical Observatory, part of Italy's national institute for astrophysics (INAF), which has its headquarters there. The wooded slopes are protected as the Monte Mario Nature Reserve.",
+      "whatYouCanSee": [
+        "Monte Mario and the observatory buildings",
+        "Rooftops of the Prati district",
+        "North-west Rome under changing skies"
+      ],
+      "viewingTips": [
+        "The channel notes that the hill and its observatory stand out most clearly on clear days."
+      ],
+      "sources": [
+        {
+          "title": "Turismo Roma: Monte Mario Nature Reserve (City of Rome tourism)",
+          "url": "https://www.turismoroma.it/en/places/monte-mario-nature-reserve"
+        },
+        {
+          "title": "Turismo Roma: Osservatorio Astronomico di Roma",
+          "url": "https://www.turismoroma.it/it/luoghi/osservatorio-astronomico-di-roma"
+        }
+      ]
+    },
+    "cannes-boulevard-du-midi": {
+      "description": "The City of Cannes runs this camera as part of a network of three webcams and two live weather stations for people going out on the sea. The Boulevard du Midi camera is one of the two sites with a weather station. The public beaches along the boulevard begin west of the port, towards Mandelieu-la-Napoule, and look out to the Esterel hills. The city's tourist office says they are quieter than the beaches on the Croisette.",
+      "whatYouCanSee": [
+        "The public beaches along the Boulevard du Midi",
+        "Sea and wind conditions",
+        "The Esterel hills to the west"
+      ],
+      "viewingTips": [
+        "Before going out on the water, check the city's webcams and weather stations page. Boulevard du Midi is one of the two places in Cannes with a real-time weather station.",
+        "The city's other two cameras, at Quai Laubeuf and Palm Beach, are linked in the stream description."
+      ],
+      "sources": [
+        {
+          "title": "City of Cannes: webcams and weather stations",
+          "url": "https://cannes.com/en/index/webcams-et-weather-stations.html"
+        },
+        {
+          "title": "Cannes tourist office: beaches of the Boulevard du Midi",
+          "url": "https://en.cannes-france.com/discover-visit/beaches/for-families/beaches-boulevard-du-midi/"
+        }
+      ]
+    },
+    "flight-93-memorial-tower-of-voices": {
+      "description": "EarthCam streams the Tower of Voices at the Flight 93 National Memorial near Shanksville, Pennsylvania. The memorial honours the passengers and crew of United Airlines Flight 93, who died in the September 11, 2001 attacks. The National Park Service describes the tower as a 93-foot musical instrument. It holds 40 wind chimes, one for each passenger and crew member, and each chime is tuned to a different note.",
+      "viewingTips": [
+        "The chimes are moved by the wind. The National Park Service says they begin to sound at around 7 to 10 mph, and some may stay still while others move."
+      ],
+      "sources": [
+        {
+          "title": "National Park Service: Tower of Voices",
+          "url": "https://home.nps.gov/flni/planyourvisit/tower-of-voices.htm"
+        },
+        {
+          "title": "National Park Service: Flight 93 memorial design elements",
+          "url": "https://home.nps.gov/flni/learn/design-elements.htm"
+        }
+      ]
+    },
+    "kyoto-fushimi-inari-back-approach": {
+      "description": "The Kyoto City Tourism Association streams the ura-sando, the back approach to Fushimi Inari Taisha in southern Kyoto, so that visitors can check the crowds and avoid the busiest times. The shrine is known for its paths up the 233-metre Mount Inari, lined with about 10,000 vermilion torii gates. Each gate was donated, and its inscription records the donor's name and the year.",
+      "viewingTips": [
+        "The association's Kyoto comfort map (ja.kyoto.travel/comfort) forecasts how busy sightseeing spots will be, so you can check it alongside this camera.",
+        "The association says the stream can pause because of system faults or poor signal when the area is crowded. It usually returns within a few hours."
+      ],
+      "sources": [
+        {
+          "title": "Japan National Tourism Organization: Fushimi Inari Taisha",
+          "url": "https://www.japan.travel/en/spot/1128/"
+        }
+      ]
+    },
+    "kyoto-kiyomizu-zaka": {
+      "description": "Kiyomizu-zaka is the street of shops that climbs to Kiyomizu-dera temple in eastern Kyoto. This stream shows it in real time so that visitors can avoid the busiest times. The temple is one of the 17 places that make up the UNESCO World Heritage Site Historic Monuments of Ancient Kyoto, listed in 1994. The stream is part of a network of crowd cameras across the city's sights, from Heian Shrine to Ginkaku-ji.",
+      "whatYouCanSee": [
+        "The Kiyomizu-zaka slope",
+        "Shops and visitors on the way to Kiyomizu-dera",
+        "How busy the approach is right now"
+      ],
+      "viewingTips": [
+        "Use the stream to check how busy the slope is before you go. The other crowd cameras in the network, including Higashioji-dori and Gojo-zaka, are linked in its description.",
+        "The channel says its Kyoto Smart Navi digital map gathers useful sightseeing information for the city."
+      ],
+      "sources": [
+        {
+          "title": "UNESCO World Heritage Centre: Historic Monuments of Ancient Kyoto",
+          "url": "https://whc.unesco.org/en/list/688/"
+        }
+      ]
+    },
+    "kagoshima-sakurajima-volcano-mbc": {
+      "description": "MBC, the Minami-Nippon Broadcasting company in Kagoshima, streams Sakurajima, the volcano across Kinko Bay from the city. Sakurajima is one of Japan's most active volcanoes. The Smithsonian Global Volcanism Program records frequent explosions, eruption plumes and ashfall. During an eruption in November 2025, ash rose up to 4,400 metres and flights at Kagoshima Airport were cancelled.",
+      "viewingTips": [
+        "MBC notes that the picture may not show at night or in fog, and that the stream can stop without notice.",
+        "For the current volcanic alert level, check the Japan Meteorological Agency. MBC's weather page publishes ashfall forecasts for Kagoshima."
+      ],
+      "sources": [
+        {
+          "title": "Smithsonian Global Volcanism Program: Sakurajima",
+          "url": "https://volcano.si.edu/volcano.cfm?vn=282080"
+        },
+        {
+          "title": "MBC weather and ashfall forecast (Japanese)",
+          "url": "https://www.mbc.co.jp/weather/"
+        },
+        {
+          "title": "The Japan Times: Sakurajima eruption and ashfall warning (16 November 2025)",
+          "url": "https://www.japantimes.co.jp/news/2025/11/16/japan/sakurajima-volcano-ashfall-warning"
+        }
+      ]
+    },
+    "lyme-regis-beach-cobb": {
+      "description": "Beach Life Cams streams this view from Swim, a cafe, bar and restaurant on the seafront at Lyme Regis. It takes in the town beach and the Cobb, the stone harbour wall that shelters the harbour from south-westerly gales. The Cobb is first recorded in 1328, when it was damaged in a storm. Much of it was rebuilt between 1783 and 1829, and it is now a Grade I listed structure. The view looks along the Jurassic Coast.",
+      "whatYouCanSee": [
+        "Lyme Regis beach",
+        "The Cobb harbour wall",
+        "The Jurassic Coast"
+      ],
+      "viewingTips": [
+        "Watch the Cobb in a south-westerly gale to see the job it was built for: sheltering the harbour behind it.",
+        "Swim is open all year, and the stream runs 24 hours a day, so winter seas can be watched as well as summer beach days."
+      ],
+      "sources": [
+        {
+          "title": "Dorset Council Historic Environment Record: The Cobb, Lyme Regis",
+          "url": "https://heritage.dorsetcouncil.gov.uk/Monument/MDO13133"
+        },
+        {
+          "title": "Lyme Regis Museum: the sea and the Cobb",
+          "url": "https://www.lymeregismuseum.co.uk/collection/sea-and-the-cobb/"
+        }
+      ]
+    },
+    "venice-teatro-la-fenice": {
+      "description": "This camera at the Fenice Hotel looks over the area around Teatro La Fenice, Venice's opera house, in the San Marco district. Fire destroyed the theatre on the night of 12 to 13 December 1836, and again on 29 January 1996. After the second fire it was rebuilt to a design by Aldo Rossi and reopened on 14 December 2003. Its facade faces Campo San Fantin.",
+      "viewingTips": [
+        "The view also takes in the historic palaces and narrow streets of the San Marco district around the theatre."
+      ],
+      "sources": [
+        {
+          "title": "Teatro La Fenice: history (official theatre document)",
+          "url": "https://www.teatrolafenice.it/wp-content/uploads/2020/01/FENICE-ENG.pdf"
+        },
+        {
+          "title": "Italia.it: La Fenice opera house",
+          "url": "https://www.italia.it/en/veneto/venice/la-fenice-opera-house"
+        }
+      ]
+    },
+    "warnemunde-lighthouse-harbour-entrance": {
+      "description": "This livespotting camera looks across the harbour entrance at Warnemünde, Rostock's seaside district on the Baltic. It takes in the lighthouse, the Teepott, the Alter Strom channel and the marina. The lighthouse was first lit in 1898 and is about 37 metres tall. The Teepott, with its curved shell roof by the engineer Ulrich Müther, was built in the 1960s. Until 1903 the Alter Strom was the main shipping route from the Baltic to Rostock.",
+      "whatYouCanSee": [
+        "The lighthouse and the Teepott",
+        "Ships passing through the harbour entrance",
+        "The Alter Strom and the marina"
+      ],
+      "viewingTips": [
+        "Ships sailing into Rostock's port from the Baltic pass through this harbour entrance, right past the lighthouse.",
+        "The stream is run with die-warnemuender.de, which lists events and accommodation in Warnemünde."
+      ],
+      "sources": [
+        {
+          "title": "Mecklenburg-Vorpommern tourism: Warnemünde lighthouse",
+          "url": "https://off-to-mv.com/destinations/a-leuchtturm-warnemuende"
+        },
+        {
+          "title": "ADAC: lighthouse and Teepott, Rostock",
+          "url": "https://maps.adac.de/poi/leuchtturm-und-teepott-rostock"
+        }
+      ]
+    },
+    "reykjanes-volcano-watch-cam-b": {
+      "description": "afarTV keeps this camera on the Sundhnúkur crater row north of Grindavík on Iceland's Reykjanes peninsula. Between November 2023 and July 2025 there were nine eruptions on the crater row. The most recent began on 16 July 2025 and ended on 5 August 2025. In December 2026 the Icelandic Meteorological Office reported that land uplift and magma accumulation were continuing beneath Svartsengi.",
+      "whatYouCanSee": [
+        "The Sundhnúkur crater row area",
+        "Lava fields from recent eruptions",
+        "Steam and weather over the peninsula"
+      ],
+      "viewingTips": [
+        "afarTV copies the latest update from the Icelandic Meteorological Office into the stream description. It is the quickest way to see whether an eruption is expected."
+      ],
+      "sources": [
+        {
+          "title": "Icelandic Meteorological Office: eruption begins on the Sundhnúkur fissure swarm",
+          "url": "https://en.vedur.is/about-imo/news/eruption-begins-on-the-sundhnukur-fissure-swarm"
+        },
+        {
+          "title": "EGU26-6017 abstract: Sundhnúkur intrusions and eruptions 2023–2025",
+          "url": "https://meetingorganizer.copernicus.org/EGU26/EGU26-6017.html"
+        }
+      ]
+    },
+    "yamanakako-hotel-mount-fuji": {
+      "description": "Hotel Mt. Fuji stands on the summit of Mount Odeyama beside Lake Yamanaka, and this stream shows its view of the volcano. Lake Yamanaka is the largest of the Fuji Five Lakes and the closest to Mount Fuji. From the lake, \"Diamond Fuji\" can be seen when the setting sun sinks behind the summit. The government's guide gives the season as mid-October to the end of February, weather permitting.",
+      "whatYouCanSee": [
+        "Mount Fuji",
+        "The Lake Yamanaka area",
+        "Sunrise and sunset colours on the mountain"
+      ],
+      "viewingTips": [
+        "For a chance of Diamond Fuji, watch at sunset between mid-October and the end of February on a clear day.",
+        "The hotel describes the view of Mount Fuji changing with each season and each hour, so it is worth checking back at different times of day."
+      ],
+      "sources": [
+        {
+          "title": "Japan Tourism Agency: Lake Yamanakako, the closest to the mountain",
+          "url": "https://www.mlit.go.jp/tagengo-db/en/R1-00132.html"
+        },
+        {
+          "title": "Government of Japan, Highlighting Japan (January 2023)",
+          "url": "https://gov-online.go.jp/eng/publicity/book/hlj/html/202301/202301_03_en.html"
+        },
+        {
+          "title": "Yamanashi tourism: Diamond Fuji at Lake Yamanakako",
+          "url": "https://www.yamanashi-kankou.jp/english/explore-by-area/fujisan-fujigoko/diamond-fuji-lake-yamanakako.html"
+        }
+      ]
+    },
+    "munich-marienplatz-ludwig-beck": {
+      "description": "The Ludwig Beck department store overlooks Marienplatz, Munich's central square, and streams it around the clock. In the store's words, you can watch the old town wake up in the morning, the square fill during the day and the lights come on in the evening. The New Town Hall on the square holds the Glockenspiel, which was added when the building was completed in 1908.",
+      "whatYouCanSee": [
+        "Marienplatz",
+        "The New Town Hall",
+        "The Christmas market in Advent"
+      ],
+      "viewingTips": [
+        "The Glockenspiel plays every day at 11 am and 12 noon, with an extra show at 5 pm from March to October. Watch at those times (Munich time) to see the crowd gather.",
+        "The city says the Glockenspiel stays silent on Good Friday, and that maintenance or events on the square can change the times."
+      ],
+      "sources": [
+        {
+          "title": "muenchen.de: Glockenspiel in the New City Hall (official city portal)",
+          "url": "https://www.muenchen.de/en/sights/munich-glockenspiel"
+        },
+        {
+          "title": "muenchen.de: Marienplatz",
+          "url": "https://www.muenchen.de/en/sights/marienplatz"
+        }
+      ]
+    },
+    "san-francisco-skyline-treasure-island": {
+      "description": "Teleport.camera streams this view from the Mersea restaurant on Treasure Island, in the middle of San Francisco Bay. It looks across the water to the city skyline and, in clear weather, the Golden Gate Bridge. Treasure Island is man-made: it was built from bay sand in 1936–37 for the Golden Gate International Exposition of 1939–40, the fair that celebrated the new Golden Gate and Bay bridges.",
+      "viewingTips": [
+        "The Golden Gate Bridge is only visible when there is no fog over the bay. On foggy days you will see the skyline, or only grey.",
+        "The skyline is lit after dark, so the evening is a good time to watch."
+      ],
+      "sources": [
+        {
+          "title": "California Office of Historic Preservation: Treasure Island, Golden Gate International Exposition 1939–40",
+          "url": "https://ohp.parks.ca.gov/ListedResources/Detail/987"
+        }
+      ]
+    },
+    "toronto-cn-tower-gardiner-spadina": {
+      "description": "This live view shows Toronto's CN Tower above the Gardiner Expressway at the Spadina Avenue exit, with traffic going in and out of downtown. The tower is 553.33 metres tall, including its 103-metre antenna mast. It opened to the public on 26 June 1976. Its LED lighting can show millions of colours, so its appearance at night changes.",
+      "viewingTips": [
+        "Watch after dark to see the tower's LED lighting, which changes colour."
+      ],
+      "sources": [
+        {
+          "title": "The Canadian Encyclopedia: CN Tower",
+          "url": "https://thecanadianencyclopedia.ca/en/article/cn-tower"
+        }
+      ]
+    },
+    "kyoto-arashiyama-bamboo-grove": {
+      "description": "The Kyoto City Tourism Association runs this camera on the Chikurin no Komichi, the bamboo grove path in Sagano, Arashiyama. Tall bamboo lines both sides of the path. Like the association's other cameras across the city, it is there so that visitors can see the crowds in real time and avoid the busiest hours.",
+      "viewingTips": [
+        "Use the association's Kyoto comfort map (ja.kyoto.travel/comfort) to see how busy Arashiyama is forecast to be.",
+        "The association says the stream may pause because of system faults or poor signal when the area is crowded, and usually returns within a few hours."
+      ]
+    },
+    "lulworth-cove-jurassic-coast": {
+      "description": "Beach Life Cams runs this stream in partnership with the Lulworth Estate. Lulworth Cove sits on the Jurassic Coast in Dorset. The sea broke through a ridge of hard Portland limestone here and then wore away the softer Purbeck and Wealden rocks behind it, leaving the almost circular bay. The owner's description says this happened with the help of glacial meltwater about 10,000 years ago. Durdle Door, the limestone arch, is along the same coast.",
+      "viewingTips": [
+        "The owner's description notes that boats rest in the calm water of the cove, which is sheltered by the cliffs almost all the way round."
+      ],
+      "sources": [
+        {
+          "title": "Geological Society: Lulworth Cove geosite",
+          "url": "https://www.geolsoc.org.uk/GeositesLulworth"
+        },
+        {
+          "title": "Royal Geographical Society: Lulworth Cove and Durdle Door",
+          "url": "https://www.rgs.org/schools/teaching-resources/jurassic-coast-of-dorset-and-east-devon/lulworth-cove-and-durdle-door"
+        }
+      ]
+    },
+    "etna-south-rifugio-sapienza": {
+      "description": "Weather Sicily's camera shows the square at Rifugio Sapienza, about 1,900 metres up the southern side of Mount Etna. It is the highest point on the volcano that can be reached by car or bus. The Etna cable car starts here and climbs to the Montagnola at about 2,500 metres. Old lava fields lie all around the square.",
+      "whatYouCanSee": [
+        "The Rifugio Sapienza square and cable car station",
+        "Lava fields and side craters",
+        "Snow on Etna in winter"
+      ],
+      "viewingTips": [
+        "Weather Sicily's site has the forecast for Nicolosi and Etna South and its other webcams. The channel also streams Etna's eruptions and snowfall.",
+        "In winter, snow can reach the square, and the camera shows whether the road and slopes are white."
+      ],
+      "sources": [
+        {
+          "title": "Italia.it: Rifugio Sapienza, Etna (Italian national tourism)",
+          "url": "https://www.italia.it/it/sicilia/catania/rifugio-sapienza-etna"
+        },
+        {
+          "title": "Funivia dell'Etna (cable car operator)",
+          "url": "https://www.funiviaetna.com/en/?p=11972"
+        }
+      ]
+    },
+    "tokyo-tower-official-live-camera": {
+      "description": "This is Tokyo Tower's official live camera, streamed by the tower's own channel. The 333-metre tower in Minato, Tokyo opened on 23 December 1958, and at the time it was the tallest free-standing tower in the world. At night the Landmark Light makes the tower look lit from within: orange for most of the year and silver in summer. The Diamond Veil lighting was added in 2008 for the tower's 50th anniversary.",
+      "whatYouCanSee": [
+        "Tokyo Tower",
+        "The Landmark Light or Diamond Veil illumination at night",
+        "The surrounding Minato district"
+      ],
+      "viewingTips": [
+        "Watch after dark to see the lighting. Summer brings the silver Landmark Light instead of the usual orange.",
+        "The Diamond Veil and special colours appear only on certain nights, so check Tokyo Tower's own site for the current schedule."
+      ],
+      "sources": [
+        {
+          "title": "Government of Japan, Highlighting Japan: Tokyo Tower, illuminated",
+          "url": "https://gov-online.go.jp/eng/publicity/book/hlj/html/202007/202007_02_en.html"
+        },
+        {
+          "title": "GO TOKYO (official Tokyo travel guide): Tokyo Tower",
+          "url": "https://www.gotokyo.org/en/spot/4/"
+        }
+      ]
+    },
+    "jerusalem-western-wall-earthcam": {
+      "description": "EarthCam streams the Western Wall and its plaza in Jerusalem's Old City. This is the holiest place where Jews are permitted to pray. According to the Western Wall Heritage Foundation, which manages the site, the prayer plaza is open all day, every day of the year. Worshippers and visitors come and go throughout the day and night.",
+      "viewingTips": [
+        "Because the plaza never closes, the camera shows people at the wall at almost any hour, including late at night (Jerusalem time).",
+        "The foundation's visitor pages explain how to reach the wall from central Jerusalem and the rules for filming and photography at the site."
+      ],
+      "sources": [
+        {
+          "title": "Western Wall Heritage Foundation: directions and visitor information",
+          "url": "https://thekotel.org/en/visitor_information/directions"
+        },
+        {
+          "title": "Western Wall Heritage Foundation: filming regulations",
+          "url": "https://thekotel.org/en/visitor_information/filming-regulations/"
+        }
+      ]
+    }
+  }
+}

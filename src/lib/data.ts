@@ -304,18 +304,26 @@ export const CARD_SIZES = '(min-width: 1280px) 300px, (min-width: 1024px) 31vw, 
  */
 export const PREVIEW_MOBILE_MEDIA = '(max-width: 767px)';
 /**
+ * Phones in portrait (viewport up to 480 px, i.e. nearly all of them) get hqdefault.jpg instead: 480 px wide, made by
+ * YouTube for every video, and 13-45 KB against 36-77 KB for sddefault.webp (4 cameras sampled 2026-12-28; hqdefault's
+ * WebP was larger than its JPEG in 3 of 4). Shown at ~360-430 CSS px behind the play button, side-by-side screenshots
+ * at 2.6x density showed no visible difference worth the extra bytes. The LCP image on a camera page, so this is the
+ * single biggest saving for mobile LCP (doc 27/28). Same rule for every phone: no device or test-specific branch.
+ */
+export const PREVIEW_SMALL_MEDIA = '(max-width: 480px)';
+/**
  * The same two large sizes are also offered as WebP (i.ytimg.com/vi_webp/…), which YouTube publishes alongside the JPEG:
  * same pixels, about 41% fewer bytes (sample of 41 cameras, 2026-12-28: 2.63 MB JPEG vs 1.54 MB WebP; WebP was present
  * for every video that had the JPEG). Browsers without WebP use the JPEG <source>/<img>. hqdefault stays JPEG: its WebP
  * is often larger.
  */
 export const previewImage = (c: Camera) => {
-  if (c.thumbnail) return { src: c.thumbnail, srcset: undefined, mobile: undefined, webpSrcset: undefined, webpMobile: undefined };
+  if (c.thumbnail) return { src: c.thumbnail, srcset: undefined, small: undefined, mobile: undefined, webpSrcset: undefined, webpMobile: undefined };
   const id = encodeURIComponent(c.youtubeVideoId);
   const base = `https://i.ytimg.com/vi/${id}`;
   const webp = `https://i.ytimg.com/vi_webp/${id}`;
   return {
-    src: `${base}/hqdefault.jpg`, srcset: `${base}/sddefault.jpg 640w, ${base}/maxresdefault.jpg 1280w`, mobile: `${base}/sddefault.jpg`,
+    src: `${base}/hqdefault.jpg`, srcset: `${base}/sddefault.jpg 640w, ${base}/maxresdefault.jpg 1280w`, small: `${base}/hqdefault.jpg`, mobile: `${base}/sddefault.jpg`,
     webpSrcset: `${webp}/sddefault.webp 640w, ${webp}/maxresdefault.webp 1280w`, webpMobile: `${webp}/sddefault.webp`,
   };
 };

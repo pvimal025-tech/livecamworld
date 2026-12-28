@@ -7,7 +7,7 @@
  * except for visitors in Europe who have not accepted the consent bar: they keep the play button.
  */
 import type { Camera } from '../lib/data';
-import { thumbnailFor, canEmbed, cameraHeading, cameraDisplayName, previewImage, PREVIEW_MOBILE_MEDIA, PREVIEW_ONERROR, PREVIEW_ONLOAD } from '../lib/data';
+import { thumbnailFor, canEmbed, cameraHeading, cameraDisplayName, previewImage, PREVIEW_MOBILE_MEDIA, PREVIEW_SMALL_MEDIA, PREVIEW_ONERROR, PREVIEW_ONLOAD } from '../lib/data';
 import { SITE } from '../config';
 import { ExternalLink } from '@lucide/astro';
 interface Props { camera: Camera }
@@ -27,6 +27,7 @@ const PLAYER_SIZES = '(min-width: 1280px) 864px, (min-width: 1024px) calc(100vw 
 ) : canEmbed(camera) ? (
   <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-950 shadow-xl ring-1 ring-navy-900/10" data-yt-player data-src={embedSrc} data-auto-src={SITE.autoStartPlayer ? `${embedSrc}&mute=1` : undefined} data-title={cameraDisplayName(camera)}>
     <picture>
+      {preview.small && <source media={PREVIEW_SMALL_MEDIA} srcset={preview.small} width="480" height="360" />}
       {preview.webpMobile && <source media={PREVIEW_MOBILE_MEDIA} type="image/webp" srcset={preview.webpMobile} width="640" height="480" />}
       {preview.mobile && <source media={PREVIEW_MOBILE_MEDIA} srcset={preview.mobile} width="640" height="480" />}
       {preview.webpSrcset && <source type="image/webp" srcset={preview.webpSrcset} sizes={PLAYER_SIZES} width="1280" height="720" />}
@@ -83,7 +84,7 @@ const PLAYER_SIZES = '(min-width: 1280px) 864px, (min-width: 1024px) calc(100vw 
     const status = document.createElement('p');
     status.className = 'absolute bottom-3 left-3 rounded-full bg-navy-950/70 px-3 py-1 text-xs font-medium text-white';
     status.setAttribute('role', 'status');
-    status.textContent = 'Loading the player from YouTube…';
+    status.textContent = 'Loading the player from YouTubeâ€¦';
     box.append(status, f);
     let shown = false;
     let timer = 0;

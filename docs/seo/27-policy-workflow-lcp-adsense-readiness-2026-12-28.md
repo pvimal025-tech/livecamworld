@@ -65,9 +65,7 @@ That breaks the visibility rule above, so v1 is withdrawn.
 1. In Google Cloud, create a **separate** API key restricted to *YouTube Data API v3*.
    - Application restriction: None, because GitHub runners have no fixed IP.
 2. GitHub → repository → Settings → Secrets and variables → Actions → New repository secret named `YOUTUBE_API_KEY`.
-3. Settings → Actions → General → Workflow permissions:
-   - choose **Read and write permissions**;
-   - tick **Allow GitHub Actions to create and approve pull requests**.
+3. Settings → Actions → General: tick **Allow GitHub Actions to create and approve pull requests**. The default workflow permissions can stay read-only, because the workflow's own `permissions:` block grants only what it needs (corrected in doc 28: least privilege).
 4. Actions → Check cameras → **Run workflow** once, then check that it opens a pull request (or reports no changes).
 
 ### Quota
