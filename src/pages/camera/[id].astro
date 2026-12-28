@@ -147,12 +147,17 @@ const faq = [
       ? `It was offline when we last checked it on ${formatDate(camera.lastChecked)}. Press play to see whether it has come back.`
       : `We have not confirmed its availability yet. Press play to load the player and see the stream's current state directly from YouTube.` },
   { q: 'Who runs this camera?', a: `The stream is published on YouTube by ${camera.sourceName}. GlobeLiveCams embeds it with YouTube's standard player and does not host the video.` },
-  { q: 'Is the ' + display + ' webcam free?', a: 'Yes. The public stream is free to watch when available, without a GlobeLiveCams account or app. The video comes from the credited publisher through YouTube. If embedding is not allowed, use the source link.' },
-  { q: 'Can I watch this webcam on my phone?', a: 'Yes. Open this page in a mobile browser and press play if needed. Playback quality depends on your connection, device and the stream settings. No GlobeLiveCams app is required.' },
-  ...(verified ? [{ q: 'When is the best time to watch ' + display + '?', a: advice.time + ' Check the local time on this page and the source for availability.' }] : []),
-  { q: 'Why is the picture frozen or not loading?', a: 'The owner may have paused the camera, changed the stream link, or be having network trouble. Weather, darkness and maintenance also affect what you see. Try again later, or let us know through the contact page so we can re-check it.' },
-  { q: 'Can I report a problem or ask for removal?', a: 'Yes. Use the contact page to report a broken stream or wrong details. Stream owners can ask for removal under our Copyright and Removal Policy and we act on genuine requests promptly.' },
+  // Only questions whose answer is specific to this camera. The general ones (is it free, phones, frozen pictures,
+  // reporting and removal) were the same on every camera page; they are answered once on /faq/.
 ];
+// Camera-specific facts from our own records and YouTube's data; nothing estimated. "Broadcast started" is YouTube's
+// actual start time of the current live broadcast, shown only while the stream is live at a fresh check.
+const streamFacts = [
+  { k: 'Operator', v: camera.sourceName },
+  shownStatus(camera) === 'live' && camera.liveStartDate && { k: 'Broadcast started', v: formatDate(camera.liveStartDate.slice(0, 10)), date: camera.liveStartDate.slice(0, 10) },
+  camera.addedDate && { k: 'Listed since', v: formatDate(camera.addedDate), date: camera.addedDate },
+  camera.lastChecked && { k: 'Last checked', v: formatDate(camera.lastChecked), date: camera.lastChecked.slice(0, 10) },
+].filter(Boolean) as { k: string; v: string; date?: string }[];
 ---
 <BaseLayout title={title} description={description} geo={geo} noindex={!indexable} ads={adEligible} ogType={verified && canEmbed(camera) ? "video.other" : "website"} image={thumbnailFor(camera)} imageAlt={`${heading}${place ? `, ${place}` : ''}`} jsonLd={pageLd}>
   <section class="bg-navy-50/60" data-camera-page={camera.id} data-country={camera.countryCode} data-city={camera.citySlug ?? ''} data-category={camera.category} data-status={camera.availabilityStatus}>
@@ -197,6 +202,9 @@ const faq = [
                 ) : <div class="flex justify-between gap-3"><dt class="text-slate-500">{d.k}</dt><dd class="text-right font-medium">{d.clock ? <span data-clock={d.clock} class="tabular-nums" title={`Time zone: ${d.v}`}>{d.v}</span> : d.v}</dd></div>)}
               </dl>
             )}
+            <dl class="mt-3 space-y-2 border-t border-slate-200 pt-3 text-sm" data-stream-facts>
+              {streamFacts.map((d) => <div class="flex justify-between gap-3"><dt class="text-slate-500">{d.k}</dt><dd class="text-right font-medium">{d.date ? <time datetime={d.date}>{d.v}</time> : d.v}</dd></div>)}
+            </dl>
             {(city || (category && categoryPeers > 1)) && (
               <ul class="mt-4 space-y-0.5 border-t border-slate-200 pt-3 text-sm">
                 {city && <li><a href={cityUrl(city)} class="inline-block py-1 font-semibold no-underline hover:underline">All {city.name} live webcams →</a></li>}
@@ -306,6 +314,7 @@ const faq = [
     <section class="pb-16" aria-labelledby="cfaq-h">
       <h2 id="cfaq-h" class="section-title mb-6">Frequently asked questions</h2>
       <FAQ items={faq} schema={indexable} />
+      <p class="mt-4 text-sm text-slate-600">General questions, such as apps, phones, paused streams, reporting a mistake or asking for removal, are answered in our <a href="/faq/">FAQ</a>.</p>
     </section>
   </div>
 </BaseLayout>

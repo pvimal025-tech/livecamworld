@@ -288,6 +288,18 @@ for (const [path, lang] of Object.entries(langs)) {
   check(sitemap.includes('<video:title>Jasna Góra Monastery Live Webcam</video:title>') || !sitemap.includes('jasna-gora-klasztor-ojcow-paulinow/</loc><video:video>'), 'naming: video sitemap title differs from the H1');
 }
 
+// 4h3. Camera pages carry only camera-specific FAQ answers (no text repeated on every camera page) and the
+// camera's own record (operator, check date) in plain HTML. docs/seo/25-adsense-seo-quality-audit-2026-12-28.md
+{
+  for (const c of cams.filter((x) => x.listed).slice(0, 400)) {
+    const h = page(`/camera/${c.id}/`)?.h;
+    if (!h) continue;
+    check(!/Can I watch this webcam on my phone\?|Why is the picture frozen or not loading\?|webcam free\?<|Can I report a problem or ask for removal\?/.test(h), `camera FAQ ${c.id}: generic question repeated on every camera page`);
+    check(/data-stream-facts/.test(h) && h.includes('<dt class="text-slate-500">Operator</dt>'), `camera ${c.id}: operator missing from the camera details`);
+    if (c.lastChecked) check(h.includes(`<time datetime="${c.lastChecked.slice(0, 10)}">`), `camera ${c.id}: last check date missing`);
+  }
+}
+
 // 4i. World map (homepage and /world-map/): built from the camera data. Country counts equal the listed cameras per
 // country, country links are the canonical country pages, every point is a listed camera with a verified location, and
 // the inline points and /map-cameras.json use the same order (a marker's first member is the camera it links to).
