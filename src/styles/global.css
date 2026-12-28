@@ -1,15 +1,10 @@
 @import 'tailwindcss';
 
-/* Country flags look the same on every device: Windows has no flag emoji and would show letters such as "IE".
-   unicode-range limits the font to the regional-indicator letters that make up flags, so it is downloaded only
-   on pages that show a flag and never changes any other text. Font: country-flag-emoji-polyfill 0.1.10 (MIT),
-   flag artwork Twemoji (CC-BY 4.0), credited in the footer. */
-@font-face {
-  font-family: 'Twemoji Country Flags';
-  unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
-  src: url('/fonts/TwemojiCountryFlags.woff2') format('woff2');
-  font-display: swap;
-}
+/* Country flags: Windows has no flag emoji and would show letters such as "IE". The 'Twemoji Country Flags' font
+   (country-flag-emoji-polyfill 0.1.10, MIT; flag artwork Twemoji, CC-BY 4.0, credited in the footer) is registered by
+   src/scripts/flag-font.ts only on systems that cannot draw flag emoji themselves, after the page has loaded, so phones
+   that have flags (Android, iOS, macOS) never download its 77 KB and it no longer competes with the first paint.
+   It stays first in --font-sans below; until it is registered that name simply matches no font. */
 
 @theme {
   --color-navy-950: #061226;

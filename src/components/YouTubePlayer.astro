@@ -54,12 +54,21 @@ const PLAYER_SIZES = '(min-width: 1280px) 864px, (min-width: 1024px) calc(100vw 
 <script>
   import { mayAutoplay } from '../scripts/consent';
   const YT_ORIGIN = 'https://www.youtube-nocookie.com';
-  // While YouTube's player starts a stream it briefly collapses and restores its own video area (measured in a Lighthouse
-  // trace on 2026-12-28: two shifts of 0.135 each, inside the embed frame). Visitors saw that as a flicker. The player is
-  // therefore loaded hidden behind the preview image and shown when it reports, over YouTube's postMessage API
-  // (enablejsapi=1), that it is playing, or ready when the browser blocks autoplay. A timeout shows it in any case.
-  const SHOW_AFTER_PLAYING_MS = 350;
-  const SHOW_ANYWAY_MS = 6000;
+  // Layout stability within YouTube's rules (Required Minimum Functionality, reviewed 2026-12-28, docs/seo/27-*).
+  // While YouTube's player *loads*, it collapses its own <video> element to 0x0 and restores it (measured on 2026-12-28:
+  // collapse ~170 ms before the frame's load event, restore ~40 ms after it, right after onReady; playback starts
+  // ~800 ms later). Visitors saw that as a flicker (CLS 0.27 mobile, 0.37 desktop). So the frame is kept
+  // visibility:hidden only while it loads, when nothing plays, and is shown:
+  //   - 300 ms after the player reports "unstarted" (-1), which it does after onReady, before playback begins
+  //     (600 ms after onReady if that report does not come);
+  //   - at once if the player reports buffering, playing, paused, cued or an error (nothing plays hidden);
+  //   - 300 ms after the frame's load event if no message arrives; 10 s after insertion if the frame never loads.
+  // Nothing covers the player once shown (the preview stays *behind* it), its size never changes, and an automatic start
+  // happens only while more than half of the player is on screen (RMF: autoplay only when the player is visible).
+  const SHOW_AFTER_READY_MS = 600;
+  const SHOW_AFTER_UNSTARTED_MS = 300;
+  const SHOW_AFTER_LOAD_MS = 300;
+  const SHOW_IF_NO_LOAD_MS = 10000;
   const load = (box: HTMLElement, src: string, focus: boolean) => {
     if (box.querySelector('iframe')) return;
     const f = document.createElement('iframe');
@@ -87,26 +96,38 @@ const PLAYER_SIZES = '(min-width: 1280px) 864px, (min-width: 1024px) calc(100vw 
       status.remove();
       if (focus) f.focus();
     };
+    const showSoon = (ms: number) => { clearTimeout(timer); timer = window.setTimeout(show, ms); };
     const onMessage = (e: MessageEvent) => {
       if (e.source !== f.contentWindow || e.origin !== YT_ORIGIN || typeof e.data !== 'string') return;
       let d: { event?: string; info?: unknown };
       try { d = JSON.parse(e.data); } catch { return; }
+      if (d.event === 'onError') return show(); // YouTube's own error message must be visible
+      if (d.event === 'onReady') return showSoon(SHOW_AFTER_READY_MS);
       const state = d.event === 'onStateChange' ? d.info : d.event === 'infoDelivery' ? (d.info as { playerState?: number } | null)?.playerState : undefined;
-      if (state === 1) { clearTimeout(timer); timer = window.setTimeout(show, SHOW_AFTER_PLAYING_MS); }
-      else if (state === 5 || state === 2) show(); // cued or paused: autoplay did not start, so show the player's own button
+      // -1 (unstarted): the restore follows within ~150 ms; playback began 580-840 ms after it in every measured run.
+      if (state === -1) return showSoon(SHOW_AFTER_UNSTARTED_MS);
+      // 1 playing, 2 paused, 3 buffering, 5 cued: playback has started or the player waits for the visitor.
+      if (state === 1 || state === 2 || state === 3 || state === 5) show();
     };
     window.addEventListener('message', onMessage);
-    timer = window.setTimeout(show, SHOW_ANYWAY_MS * 2); // also if the frame never loads
+    timer = window.setTimeout(show, SHOW_IF_NO_LOAD_MS);
     f.addEventListener('load', () => {
-      clearTimeout(timer);
       // Ask the player to report its state (the same handshake YouTube's iframe API uses).
       f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), YT_ORIGIN);
       f.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onStateChange'], id: 1, channel: 'widget' }), YT_ORIGIN);
-      timer = window.setTimeout(show, SHOW_ANYWAY_MS);
+      showSoon(SHOW_AFTER_LOAD_MS);
     }, { once: true });
   };
   const boxes = [...document.querySelectorAll<HTMLElement>('[data-yt-player]')];
-  const autoStart = () => boxes.forEach((b) => b.dataset.autoSrc && load(b, b.dataset.autoSrc, false));
+  // Automatic start only while more than half of the player is on screen; if the visitor has scrolled away, it waits.
+  const whenVisible = (b: HTMLElement, fn: () => void) => {
+    if (!('IntersectionObserver' in window)) return fn();
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((x) => x.intersectionRatio > 0.5)) { io.disconnect(); fn(); }
+    }, { threshold: [0.51] });
+    io.observe(b);
+  };
+  const autoStart = () => boxes.forEach((b) => b.dataset.autoSrc && whenVisible(b, () => load(b, b.dataset.autoSrc!, false)));
   boxes.forEach((box) => box.querySelector('button')?.addEventListener('click', () => load(box, box.dataset.src!, true)));
   // The YouTube player is about 1 MB of scripts: start it once the page itself has loaded, so text and links come first.
   const whenLoaded = (fn: () => void) => (document.readyState === 'complete' ? fn() : window.addEventListener('load', fn, { once: true }));

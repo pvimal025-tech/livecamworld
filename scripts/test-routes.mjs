@@ -323,8 +323,17 @@ for (const [path, lang] of Object.entries(langs)) {
   check(pic.indexOf('vi_webp') < pic.indexOf('/vi/') && /<img [^>]*src="https:\/\/i\.ytimg\.com\/vi\/[^"]+\/hqdefault\.jpg"/.test(pic), 'preview: WebP must come first, JPEG img fallback must stay');
 }
 
-// 4h5. Unverified cameras withdrawn from search in audit 26 stay reachable but noindex, and out of the sitemap.
-for (const id of ['los-angeles-skid-row-cam-1', 'sydney-harbour-visiontvaustralia']) {
+// 4h5. Removed from public discovery (doc 27): no page (404), not in any sitemap, search data or internal link.
+{
+  const id = 'los-angeles-skid-row-cam-1';
+  check(cams.find((x) => x.id === id)?.listed === false, `${id}: must stay unlisted`);
+  check(!page(`/camera/${id}/`), `${id}: page must not be built`);
+  check(!sitemap.includes(id), `${id}: must not be in a sitemap`);
+  const data = readdirSync(DIST, { recursive: true }).filter((f) => /\.(json|html|txt|xml)$/.test(String(f)));
+  check(!data.some((f) => readFileSync(DIST + f, 'utf8').includes(`/camera/${id}/`)), `${id}: still linked from a built file`);
+}
+// Unverified cameras withdrawn from search in audit 26 stay reachable but noindex, and out of the sitemap.
+for (const id of ['sydney-harbour-visiontvaustralia']) {
   const c = cams.find((x) => x.id === id);
   if (!c?.listed) continue;
   const h = page(`/camera/${id}/`)?.h ?? '';

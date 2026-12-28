@@ -88,6 +88,26 @@ This is a **second** key for the checker only. Never reuse the site's browser ke
 
 Quota: a full check uses about 16 of the 10,000 free units a day. **APIs & Services → Quotas** shows usage.
 
+### Daily check on GitHub Actions (`.github/workflows/check-cameras.yml`)
+
+The scheduled runs of 2026-12-26 and 2026-12-27 failed at "Check streams, validate and build" with
+`Add the YOUTUBE_API_KEY secret first.`: the repository secret was never added, so no camera was checked and no pull
+request was opened. To repair it (owner only; nothing in the project holds the key):
+
+1. Create the restricted key as in steps 1–4 above. Leave **Application restrictions** at *None* (GitHub's runners have
+   changing IP addresses); the API restriction to YouTube Data API v3 still limits what the key can do.
+2. GitHub → repository → **Settings → Secrets and variables → Actions → New repository secret**: name
+   `YOUTUBE_API_KEY`, value the key. GitHub masks it in logs; never paste it into an issue, commit or chat.
+3. **Settings → Actions → General → Workflow permissions**: choose *Read and write permissions* and tick *Allow GitHub
+   Actions to create and approve pull requests* (needed for `gh pr create` with the built-in token).
+4. **Actions → Check cameras → Run workflow** (on `main`) to test at once instead of waiting for 04:17 UTC.
+5. Expected result: a `camera-check/<date>` branch and a pull request "Camera check <date>" when any camera changed,
+   or "No data change." in the log. Review the diff and `docs/cameras/review-queue.json`, then merge.
+
+The workflow file is read from `main` for scheduled runs, so changes to it on a feature branch take effect only after
+they are merged. If the key is revoked or the daily quota (10,000 units) is ever exceeded, no camera is changed: a
+refused, rate-limited or unclear check keeps each camera's last result and date (header of `scripts/verify-youtube.mjs`).
+
 ## Resources and cost
 
 - Keyless mode: two public requests per camera (oEmbed + watch page) plus a pause. A 3-camera run took 6 s, so a full run of 764 cameras is roughly 25–40 minutes. No cost.

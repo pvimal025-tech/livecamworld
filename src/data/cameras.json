@@ -119,8 +119,8 @@
     "longitude": null,
     "addedDate": "2026-12-07",
     "featured": false,
-    "listed": true,
-    "notes": "Checked 2026-12-07: published by the Spotlight Rescue channel (@spotlightrescue), embeddable, live. The title says Skid Row, Los Angeles, but the description gives no street or building, so the location is unverified. Search indexing withdrawn 2026-12-28 (audit 26): the stream films people on a Skid Row street, a sensitive setting; the owner gives no location or context (description is chat rules only), so the page adds little and could expose vulnerable people. Kept listed for direct visitors, noindex until the site owner decides whether to keep it.",
+    "listed": false,
+    "notes": "Checked 2026-12-07: published by the Spotlight Rescue channel (@spotlightrescue), embeddable, live. The title says Skid Row, Los Angeles, but the description gives no street or building, so the location is unverified. Search indexing withdrawn 2026-12-28 (audit 26): the stream films people on a Skid Row street, a sensitive setting; the owner gives no location or context (description is chat rules only), so the page adds little and could expose vulnerable people. Kept listed for direct visitors, noindex until the site owner decides whether to keep it. Removed from public discovery 2026-12-28 at the site owner's request (listed: false): no page is built, so the URL returns 404; removal strategy in docs/seo/27-policy-workflow-lcp-adsense-readiness-2026-12-28.md.",
     "channelId": "UCQ1awPPNFA4AxnJ6dQyXfbg",
     "contentUpdatedAt": "2026-12-21"
   },

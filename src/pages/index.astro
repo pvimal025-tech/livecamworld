@@ -152,7 +152,8 @@ const continentStats = continents.map((ct) => {
     </ul>
   </section>
   <!-- MAP -->
-  <section class="section bg-navy-50/60" aria-labelledby="map-h">
+  <!-- cv-auto: the map is ~690 SVG elements far below the first screen; skipping its layout until it is near the viewport cuts mobile render delay (doc 27). -->
+  <section class="section bg-navy-50/60 cv-auto" aria-labelledby="map-h">
     <div class="container-x">
       <SectionHeader id="map-h" eyebrow="Interactive world map" title="Pick a spot on the globe" text="Highlighted countries have cameras listed. Choose a continent to zoom in, then click a country to see its cameras." href="/world-map/" linkText="Open the full map" />
       <WorldMap compact />
