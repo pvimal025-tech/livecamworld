@@ -88,6 +88,16 @@ for (const c of cameras) {
     if (!c.uploadDate) warn(id, 'no uploadDate, so VideoObject structured data will be skipped');
   }
   if (c.availabilityStatus !== 'unknown' && !c.lastChecked) err(id, 'availabilityStatus is set but lastChecked is empty');
+  // Camera-specific advice must be traceable: tips need listed sources, sources need a title and an https link.
+  if (c.viewingTips != null) {
+    if (!Array.isArray(c.viewingTips) || c.viewingTips.some((t) => typeof t !== 'string' || t.trim().length < 20)) err(id, 'viewingTips must be a list of full sentences');
+    if (!c.sources?.length) err(id, 'viewingTips need at least one entry in sources');
+  }
+  if (c.sources != null) {
+    if (!Array.isArray(c.sources) || c.sources.some((s) => !s?.title?.trim() || !/^https:\/\//.test(s?.url ?? ''))) err(id, 'each source needs a title and an https url');
+    if (new Set((c.sources ?? []).map((s) => s.url)).size !== (c.sources ?? []).length) err(id, 'duplicate source url');
+    if (!c.editorialReviewedAt) err(id, 'cameras with sources need editorialReviewedAt (date the text was reviewed)');
+  }
 }
 
 if (stale.length) warnings.push(`${stale.length} cameras were last checked more than ${STALE_DAYS} days ago. Run: npm run verify:youtube -- --write`);

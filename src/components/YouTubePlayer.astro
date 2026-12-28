@@ -27,7 +27,9 @@ const PLAYER_SIZES = '(min-width: 1280px) 864px, (min-width: 1024px) calc(100vw 
 ) : canEmbed(camera) ? (
   <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-950 shadow-xl ring-1 ring-navy-900/10" data-yt-player data-src={embedSrc} data-auto-src={SITE.autoStartPlayer ? `${embedSrc}&mute=1` : undefined} data-title={cameraDisplayName(camera)}>
     <picture>
+      {preview.webpMobile && <source media={PREVIEW_MOBILE_MEDIA} type="image/webp" srcset={preview.webpMobile} width="640" height="480" />}
       {preview.mobile && <source media={PREVIEW_MOBILE_MEDIA} srcset={preview.mobile} width="640" height="480" />}
+      {preview.webpSrcset && <source type="image/webp" srcset={preview.webpSrcset} sizes={PLAYER_SIZES} width="1280" height="720" />}
       <img src={preview.src} srcset={preview.srcset} sizes={preview.srcset ? PLAYER_SIZES : undefined} onerror={PREVIEW_ONERROR} onload={PREVIEW_ONLOAD}
         alt={`${cameraHeading(camera)}: preview image from the stream`} class="absolute inset-0 h-full w-full object-cover opacity-90" width="1280" height="720" fetchpriority="high" decoding="async" />
     </picture>
@@ -51,20 +53,57 @@ const PLAYER_SIZES = '(min-width: 1280px) 864px, (min-width: 1024px) calc(100vw 
 )}
 <script>
   import { mayAutoplay } from '../scripts/consent';
+  const YT_ORIGIN = 'https://www.youtube-nocookie.com';
+  // While YouTube's player starts a stream it briefly collapses and restores its own video area (measured in a Lighthouse
+  // trace on 2026-12-28: two shifts of 0.135 each, inside the embed frame). Visitors saw that as a flicker. The player is
+  // therefore loaded hidden behind the preview image and shown when it reports, over YouTube's postMessage API
+  // (enablejsapi=1), that it is playing, or ready when the browser blocks autoplay. A timeout shows it in any case.
+  const SHOW_AFTER_PLAYING_MS = 350;
+  const SHOW_ANYWAY_MS = 6000;
   const load = (box: HTMLElement, src: string, focus: boolean) => {
     if (box.querySelector('iframe')) return;
     const f = document.createElement('iframe');
-    f.src = src;
+    f.src = `${src}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
     f.title = box.dataset.title || 'YouTube video player';
     f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.allowFullscreen = true;
-    f.className = 'absolute inset-0 h-full w-full';
-    // The preview image stays underneath until the player paints, so there is no black flash or layout shift.
+    f.className = 'invisible absolute inset-0 h-full w-full';
     box.querySelector('button')?.remove();
     box.querySelector('.bg-gradient-to-t')?.remove();
-    box.append(f);
-    if (focus) f.focus();
+    const status = document.createElement('p');
+    status.className = 'absolute bottom-3 left-3 rounded-full bg-navy-950/70 px-3 py-1 text-xs font-medium text-white';
+    status.setAttribute('role', 'status');
+    status.textContent = 'Loading the player from YouTube…';
+    box.append(status, f);
+    let shown = false;
+    let timer = 0;
+    const show = () => {
+      if (shown) return;
+      shown = true;
+      clearTimeout(timer);
+      window.removeEventListener('message', onMessage);
+      f.classList.remove('invisible');
+      status.remove();
+      if (focus) f.focus();
+    };
+    const onMessage = (e: MessageEvent) => {
+      if (e.source !== f.contentWindow || e.origin !== YT_ORIGIN || typeof e.data !== 'string') return;
+      let d: { event?: string; info?: unknown };
+      try { d = JSON.parse(e.data); } catch { return; }
+      const state = d.event === 'onStateChange' ? d.info : d.event === 'infoDelivery' ? (d.info as { playerState?: number } | null)?.playerState : undefined;
+      if (state === 1) { clearTimeout(timer); timer = window.setTimeout(show, SHOW_AFTER_PLAYING_MS); }
+      else if (state === 5 || state === 2) show(); // cued or paused: autoplay did not start, so show the player's own button
+    };
+    window.addEventListener('message', onMessage);
+    timer = window.setTimeout(show, SHOW_ANYWAY_MS * 2); // also if the frame never loads
+    f.addEventListener('load', () => {
+      clearTimeout(timer);
+      // Ask the player to report its state (the same handshake YouTube's iframe API uses).
+      f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), YT_ORIGIN);
+      f.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onStateChange'], id: 1, channel: 'widget' }), YT_ORIGIN);
+      timer = window.setTimeout(show, SHOW_ANYWAY_MS);
+    }, { once: true });
   };
   const boxes = [...document.querySelectorAll<HTMLElement>('[data-yt-player]')];
   const autoStart = () => boxes.forEach((b) => b.dataset.autoSrc && load(b, b.dataset.autoSrc, false));

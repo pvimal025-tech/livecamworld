@@ -120,9 +120,8 @@
     "addedDate": "2026-12-07",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by the Spotlight Rescue channel (@spotlightrescue), embeddable, live. The title says Skid Row, Los Angeles, but the description gives no street or building, so the location is unverified.",
+    "notes": "Checked 2026-12-07: published by the Spotlight Rescue channel (@spotlightrescue), embeddable, live. The title says Skid Row, Los Angeles, but the description gives no street or building, so the location is unverified. Search indexing withdrawn 2026-12-28 (audit 26): the stream films people on a Skid Row street, a sensitive setting; the owner gives no location or context (description is chat rules only), so the page adds little and could expose vulnerable people. Kept listed for direct visitors, noindex until the site owner decides whether to keep it.",
     "channelId": "UCQ1awPPNFA4AxnJ6dQyXfbg",
-    "editorialReviewedAt": "2026-12-21",
     "contentUpdatedAt": "2026-12-21"
   },
   {
@@ -631,8 +630,8 @@
     "embeddingPermission": "allowed",
     "verificationStatus": "verified",
     "locationVerified": true,
-    "availabilityStatus": "live",
-    "lastChecked": "2026-12-24",
+    "availabilityStatus": "offline",
+    "lastChecked": "2026-12-28",
     "uploadDate": "2026-10-24T21:22:19-07:00",
     "liveStartDate": "2026-10-25T04:25:50+00:00",
     "latitude": 35.6595,
@@ -642,7 +641,8 @@
     "listed": true,
     "notes": "Checked 2026-12-07: published by ANNnewsCH, the news channel of TV Asahi (@ANNnewsCH), embeddable, live. Broadcaster stream of the Shibuya Scramble Crossing. Coordinates are those of the crossing.",
     "channelId": "UCGCZAYq5Xxojl_tSXcVJhiQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-21",
+    "statusChangedAt": "2026-12-28"
   },
   {
     "id": "bangkok-chao-phraya-river",
@@ -1231,9 +1231,8 @@
     "addedDate": "2026-12-07",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-24 (UTC): SiBrTdJW550 was no longer live; the same channel (UC3xZQUNYfFY7-i5uodTNvog) is streaming the same view as -AIZ84IfItw (\"Sydney Harbour\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-07: published by visiontvaustralia (@visiontvaustralia), embeddable, live. Description only says \"Sydney Harbour LIVE\".",
+    "notes": "Stream replaced 2026-12-24 (UTC): SiBrTdJW550 was no longer live; the same channel (UC3xZQUNYfFY7-i5uodTNvog) is streaming the same view as -AIZ84IfItw (\"Sydney Harbour\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-07: published by visiontvaustralia (@visiontvaustralia), embeddable, live. Description only says \"Sydney Harbour LIVE\". Search indexing withdrawn 2026-12-28 (audit 26): the owner's description is only \"Sydney Harbour\", the camera position is unknown and the verified McMahons Point camera already covers Sydney Harbour, so this page duplicates it without added information. Noindex until the position can be verified.",
     "channelId": "UC3xZQUNYfFY7-i5uodTNvog",
-    "editorialReviewedAt": "2026-12-21",
     "contentUpdatedAt": "2026-12-21",
     "statusChangedAt": "2026-12-24"
   },
@@ -2314,7 +2313,7 @@
     "category": "traffic",
     "youtubeVideoId": "6dp-bvQ7RWo",
     "thumbnail": null,
-    "description": "Live view of the Ogado crossing on the west side of Shinjuku Station, Tokyo, where Yasukuni-dori dives under the railway bridge that separates west Shinjuku from Kabukicho.",
+    "description": "This channel streams the Ogado crossing on the west side of Shinjuku Station in Tokyo, where Yasukuni-dori passes under the railway bridge between west Shinjuku and Kabukicho. The owner links a map placing the camera at the west-exit side of the bridge, and tags the stream with Omoide Yokocho, the lane of small bars and eateries beside the tracks.",
     "whatYouCanSee": [
       "The Ogado intersection",
       "Cars, buses and pedestrians",
@@ -2334,9 +2333,16 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 【LIVE】新宿 大ガード交差点 Tokyo Shinjuku Live Ch on YouTube, embeddable, live. Owner's description links a map of the Shinjuku west exit Ogado building; coordinates are taken from that map link.",
+    "notes": "Checked 2026-12-14: published by 【LIVE】新宿 大ガード交差点 Tokyo Shinjuku Live Ch on YouTube, embeddable, live. Owner's description links a map of the Shinjuku west exit Ogado building; coordinates are taken from that map link. Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
     "channelId": "UCpk2ftN35L3xfoV2S5xLN2A",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-28",
+    "sources": [
+      {
+        "title": "Stream description by Tokyo Shinjuku Live Ch on YouTube",
+        "url": "https://www.youtube.com/watch?v=6dp-bvQ7RWo"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "tokyo-seibu-shinjuku-station-square",
@@ -2763,11 +2769,12 @@
     "category": "city-views",
     "youtubeVideoId": "ITQrRCj8lOo",
     "thumbnail": null,
-    "description": "A day-and-night view of Ryogoku, the home of sumo wrestling in Sumida, Tokyo. The Kokugikan arena, JR Ryogoku Station and the Skytree are all in the neighbourhood this camera covers.",
+    "description": "Tokyo Live Cam streams this day-and-night view over Ryogoku in Sumida, Tokyo, the district of the Ryogoku Kokugikan, the sumo arena owned by the Japan Sumo Association and the only venue kept ready for sumo all year. According to the owner, the frame takes in the Kokugikan, the west side of JR Ryogoku Station with passing trains, the Tokyo Skytree on the skyline, the Edo-Tokyo Museum, the Ryogoku Edo Noren food hall and the Yokoami neighbourhood.",
     "whatYouCanSee": [
-      "Ryogoku Kokugikan arena",
-      "Trains at JR Ryogoku Station",
-      "Tokyo Skytree"
+      "The Ryogoku Kokugikan sumo arena",
+      "Trains at the west side of JR Ryogoku Station",
+      "Tokyo Skytree on the skyline",
+      "The Edo-Tokyo Museum and Ryogoku Edo Noren"
     ],
     "sourceName": "Tokyo Live Cam (NexSpark)",
     "sourceUrl": "https://www.youtube.com/watch?v=ITQrRCj8lOo",
@@ -2783,9 +2790,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 東京ライブカメラ | Tokyo Live Cam on YouTube, embeddable, live. Owner's description names Ryogoku and the landmarks in view. Coordinates are approximate (Ryogoku Station).",
+    "notes": "Checked 2026-12-14: published by 東京ライブカメラ | Tokyo Live Cam on YouTube, embeddable, live. Owner's description names Ryogoku and the landmarks in view. Coordinates are approximate (Ryogoku Station). Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
     "channelId": "UCkAB51Lbgor6SW8aE4S3zuQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "Grand sumo tournaments are held at the Kokugikan several times a year. Check the dates on the Japan Sumo Association's calendar to watch the area while the arena is in use."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Tokyo Live Cam (NexSpark) on YouTube",
+        "url": "https://www.youtube.com/watch?v=ITQrRCj8lOo"
+      },
+      {
+        "title": "Wikipedia: Honbasho (grand sumo tournaments and the Kokugikan)",
+        "url": "https://en.wikipedia.org/wiki/Honbasho"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "sapporo-tanukikoji-8-chome",
@@ -2925,7 +2946,7 @@
     "category": "airports",
     "youtubeVideoId": "Azbdr5jbN6o",
     "thumbnail": null,
-    "description": "Hokkaido broadcaster HTB keeps this weather camera on New Chitose Airport, the main airport for Sapporo. It is a quick way to see whether snow or fog is likely to affect flights.",
+    "description": "HTB Hokkaido Television streams New Chitose Airport around the clock as one of its 'Hokkaido on Tenki' weather cameras, which it runs to answer the question 'can planes fly to New Chitose right now?'. New Chitose is the main airport for Sapporo. HTB also streams the Susukino crossing, JR Sapporo Station, Sapporo Sosei Square and Es Con Field Hokkaido.",
     "whatYouCanSee": [
       "New Chitose Airport",
       "Aircraft and snow clearing",
@@ -2945,9 +2966,20 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by HTB北海道テレビ on YouTube, embeddable, live. Broadcaster's description names New Chitose Airport (CTS). Coordinates are those of the airport.",
+    "notes": "Checked 2026-12-14: published by HTB北海道テレビ on YouTube, embeddable, live. Broadcaster's description names New Chitose Airport (CTS). Coordinates are those of the airport. Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
     "channelId": "UCuY1i-Tic2G2xmox2_0h-Fw",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "In heavy snow, compare this view with HTB's Sapporo cameras to see whether the weather is hitting the city and the airport at the same time.",
+      "HTB notes that the picture may be unavailable during maintenance and emergencies."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by HTB Hokkaido TV on YouTube",
+        "url": "https://www.youtube.com/watch?v=Azbdr5jbN6o"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "hakodate-mount-hakodate-ropeway",
@@ -2989,7 +3021,7 @@
     "category": "city-views",
     "youtubeVideoId": "BUDHEe4zrKg",
     "thumbnail": null,
-    "description": "A 24-hour camera on the area in front of JR Hakodate Station, the rail gateway to southern Hokkaido. The morning market and the waterfront are only a short walk away.",
+    "description": "HAKODATE LIVE CAMERA runs this 24-hour camera in front of JR Hakodate Station in Hakodate, southern Hokkaido. Its YouTube live chat has a bot that answers questions about the current temperature, the weather, the population, the camera's location, high and low tide times and the moon. Commands work in Japanese, and the bot also answers 'weather' and 'location' in English and has commands in Chinese, Korean, Spanish and Russian.",
     "whatYouCanSee": [
       "The Hakodate Station area",
       "Trams, buses and taxis",
@@ -3009,10 +3041,20 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-24 (UTC): 5TlV9SPibac was no longer live; the same channel (UCynX4LJTQ_H7_KPy7QiIS2A) is streaming the same view as BUDHEe4zrKg (\"【Live-Japan】函館駅前ライブカメラ① #函館 #HAKODATE #函館湾 #JR函館駅\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-14: published by HAKODATE LIVE CAMERA on YouTube, embeddable, live. Owner's description names the front of Hakodate Station. Coordinates are those of the station.",
+    "notes": "Stream replaced 2026-12-24 (UTC): 5TlV9SPibac was no longer live; the same channel (UCynX4LJTQ_H7_KPy7QiIS2A) is streaming the same view as BUDHEe4zrKg (\"【Live-Japan】函館駅前ライブカメラ① #函館 #HAKODATE #函館湾 #JR函館駅\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-14: published by HAKODATE LIVE CAMERA on YouTube, embeddable, live. Owner's description names the front of Hakodate Station. Coordinates are those of the station. Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
     "channelId": "UCynX4LJTQ_H7_KPy7QiIS2A",
-    "contentUpdatedAt": "2026-12-21",
-    "statusChangedAt": "2026-12-24"
+    "contentUpdatedAt": "2026-12-28",
+    "statusChangedAt": "2026-12-24",
+    "viewingTips": [
+      "Type weather in the stream's YouTube live chat to get the bot's current weather report for Hakodate; the Japanese commands 満潮時刻は？ and 干潮時刻は？ return the high and low tide times. The owner notes that the bot sometimes answers slowly."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by HAKODATE LIVE CAMERA on YouTube",
+        "url": "https://www.youtube.com/watch?v=BUDHEe4zrKg"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "otofuke-tokachi-ohashi-bridge",
@@ -3022,7 +3064,7 @@
     "category": "nature",
     "youtubeVideoId": "hfs857Tsfcg",
     "thumbnail": null,
-    "description": "The Tokachi Mainichi newspaper shows the Tokachi Ohashi, a cable-stayed road bridge over the Tokachi River. Otofuke is in the foreground and the city of Obihiro lies on the far bank.",
+    "description": "The Tokachi Mainichi Shimbun, the local newspaper of the Tokachi region of Hokkaido, streams the Tokachi Ohashi, the bridge that carries National Route 241 over the Tokachi River. The town of Otofuke is in the foreground and the city of Obihiro is on the far bank.",
     "whatYouCanSee": [
       "The Tokachi Ohashi bridge",
       "The Tokachi River",
@@ -3042,9 +3084,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 十勝毎日新聞 on YouTube, embeddable, live. Owner states Otofuke is nearest the camera and Obihiro beyond. Coordinates are those of the bridge.",
+    "notes": "Checked 2026-12-14: published by 十勝毎日新聞 on YouTube, embeddable, live. Owner states Otofuke is nearest the camera and Obihiro beyond. Coordinates are those of the bridge. Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
     "channelId": "UCT-PZ211r3_9mFdF0zC1HHg",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "The newspaper runs live cameras at other places in Tokachi; they are listed on its website."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Tokachi Mainichi Shimbun on YouTube",
+        "url": "https://www.youtube.com/watch?v=hfs857Tsfcg"
+      },
+      {
+        "title": "Tokachi Mainichi Shimbun: live cameras (Japanese)",
+        "url": "https://kachimai.jp/livecamera/"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "obihiro-tokachi-obihiro-airport",
@@ -3443,7 +3499,7 @@
     "category": "beaches",
     "youtubeVideoId": "ESsZ9iB7tz0",
     "thumbnail": null,
-    "description": "Koshigoe is a quiet beach at the western end of Kamakura, close to the island of Enoshima on Sagami Bay. The owner recommends the early morning, when the sun comes up over the water.",
+    "description": "FlyingSuika (HviewCam) streams Koshigoe Beach, at the western end of Kamakura in Kanagawa, close to the island of Enoshima on Sagami Bay, as the third camera in its Enoshima series. The stream is 4K at 15 frames per second and runs about 30 seconds behind real time. The same owner also streams Katase East Beach and a zoomed view of the Shonan Port summer surf area.",
     "whatYouCanSee": [
       "Koshigoe Beach",
       "Sagami Bay and surfers",
@@ -3463,9 +3519,24 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by FlyingSuika on YouTube, embeddable, live. Owner's description gives Koshigoe beach, Kamakura. Coordinates are approximate (the beach).",
+    "notes": "Checked 2026-12-14: published by FlyingSuika on YouTube, embeddable, live. Owner's description gives Koshigoe beach, Kamakura. Coordinates are approximate (the beach). Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
     "channelId": "UCfoiWJgMmg4p9olz1WE0-9A",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "The owner says the early-morning sunrise is especially beautiful here and links a table of sunrise times for Enoshima, so check the time and tune in a little before.",
+      "For events around Enoshima, the owner points to the Fujisawa City Tourism Association."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by FlyingSuika (HviewCam) on YouTube",
+        "url": "https://www.youtube.com/watch?v=ESsZ9iB7tz0"
+      },
+      {
+        "title": "Fujisawa City Tourism Association (Japanese)",
+        "url": "https://www.fujisawa-kanko.jp/"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "yokosuka-kurihama-panorama",
@@ -4799,7 +4870,7 @@
     "category": "airports",
     "youtubeVideoId": "Yzl9offu5g8",
     "thumbnail": null,
-    "description": "Ryukyu Broadcasting's camera on Naha Airport, the gateway to Okinawa. Civil flights share the field with the Japan Self-Defense Forces, and the East China Sea lies just beyond the runways.",
+    "description": "Ryukyu Broadcasting (RBC) streams this view of Naha Airport, the main gateway to Okinawa. The airport is also home to Naha Air Base of the Japan Air Self-Defense Force. A second runway, 2,700 metres long and built on land reclaimed from the sea, opened on 26 March 2020, raising the airport's planned capacity from 135,000 to 240,000 flights a year.",
     "whatYouCanSee": [
       "Airliners at Naha Airport",
       "Runway activity",
@@ -4819,9 +4890,28 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 【琉球放送】RBC NEWS on YouTube, embeddable, live. Broadcaster's title names Naha Airport. Coordinates are those of the airport.",
+    "notes": "Checked 2026-12-14: published by 【琉球放送】RBC NEWS on YouTube, embeddable, live. Broadcaster's title names Naha Airport. Coordinates are those of the airport. Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
     "channelId": "UCl27leged0PT2kIrRtrFYKA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-28",
+    "sources": [
+      {
+        "title": "Stream description by RBC News (Ryukyu Broadcasting) on YouTube",
+        "url": "https://www.youtube.com/watch?v=Yzl9offu5g8"
+      },
+      {
+        "title": "Ryukyu Shimpo: Naha Airport's Runway No. 2 open for use (31 March 2020)",
+        "url": "https://english.ryukyushimpo.jp/2020/03/31/31813/"
+      },
+      {
+        "title": "Ryukyu Shimpo: Naha Airport's second runway to open next year (runway size and capacity)",
+        "url": "https://english.ryukyushimpo.jp/2019/12/04/31392/"
+      },
+      {
+        "title": "Wikipedia: Naha Airport",
+        "url": "https://en.wikipedia.org/wiki/Naha_Airport"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "nago-busena-beach",
@@ -4831,7 +4921,7 @@
     "category": "beaches",
     "youtubeVideoId": "VWpOgCVKoK4",
     "thumbnail": null,
-    "description": "The Busena Terrace resort looks onto this beach on Cape Busena, on the west coast of Okinawa Island. The camera runs all year and shows the changing blues of the East China Sea.",
+    "description": "The Busena Terrace resort streams Busena Beach, which lies in front of the hotel on Cape Busena in Nago, northern Okinawa, around the clock and every day of the year. The camera looks out over the East China Sea. On the same cape is Busena Marine Park, with an underwater observatory reached by a steep spiral staircase and a whale-shaped glass-bottom boat.",
     "whatYouCanSee": [
       "Busena Beach",
       "The East China Sea",
@@ -4851,9 +4941,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by TheTerraceHotels on YouTube, embeddable, live. Owner's description names Busena Beach at The Busena Terrace. Coordinates are approximate.",
+    "notes": "Checked 2026-12-14: published by TheTerraceHotels on YouTube, embeddable, live. Owner's description names Busena Beach at The Busena Terrace. Coordinates are approximate. Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
     "channelId": "UCcvSlpVp6ME4dSgzZsHI00w",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "The hotel notes that the picture can run a few tens of seconds behind real time, and that the stream may stop for equipment maintenance or connection problems."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by The Terrace Hotels on YouTube",
+        "url": "https://www.youtube.com/watch?v=VWpOgCVKoK4"
+      },
+      {
+        "title": "Okinawa Convention & Visitors Bureau: Busena Marine Park underwater observatory and glass-bottom boat",
+        "url": "https://mice.okinawastory.jp/en/en-contents/after-mice/c-254/"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "ishigaki-730-crossing",
@@ -6202,7 +6306,7 @@
     "category": "beaches",
     "youtubeVideoId": "l_x28vYFtqk",
     "thumbnail": null,
-    "description": "South Beach stretches for more than a mile below the cliffs of Tenby, with Caldey Island offshore. Puffin Cottage Holidays shares this view of the sand and Carmarthen Bay.",
+    "description": "Puffin Cottage Holidays, a holiday-cottage company in Tenby, streams this view of South Beach in Tenby, Pembrokeshire, Wales. The camera looks out over the sand and the changing waters of Carmarthen Bay, and the owner suggests it for checking the weather, watching the tide and planning a trip to the coast.",
     "whatYouCanSee": [
       "Tenby South Beach",
       "Caldey Island on clear days",
@@ -6223,8 +6327,18 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Puffin Cottage Holidays\" (https://www.youtube.com/@puffincottageholidays), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🌊 Tenby South Beach Live Webcam | Pembrokeshire Coast | Puffin Cottage Holidays 🌊\". Coordinates: OpenStreetMap, \"South Beach, Tenby, Pembrokeshire, Wales, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Puffin Cottage Holidays\" (https://www.youtube.com/@puffincottageholidays), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🌊 Tenby South Beach Live Webcam | Pembrokeshire Coast | Puffin Cottage Holidays 🌊\". Coordinates: OpenStreetMap, \"South Beach, Tenby, Pembrokeshire, Wales, United Kingdom\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "How much sand is uncovered changes with the tide, so compare the picture with the day's tide times before planning a beach walk."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Puffin Cottage Holidays on YouTube",
+        "url": "https://www.youtube.com/watch?v=l_x28vYFtqk"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "tenby-harbour",
@@ -6591,7 +6705,7 @@
     "category": "city-views",
     "youtubeVideoId": "tdE-Uu87XmE",
     "thumbnail": null,
-    "description": "Hotel San Cassiano occupies Ca' Favretto, once the home of the painter Giacomo Favretto. Opposite is the Ca' d'Oro, the best-known Gothic palace on the canal.",
+    "description": "I Love You Venice streams this view of the Grand Canal from Hotel San Cassiano, in the Santa Croce district on the canal's right bank. The hotel occupies Ca' Favretto, a 14th-century building named after the 19th-century Venetian painter Giacomo Favretto, who lived there. Directly across the water stands the Ca' d'Oro, the best-known Gothic palace on the Grand Canal.",
     "whatYouCanSee": [
       "The Grand Canal by the Ca' d'Oro",
       "Water buses",
@@ -6612,8 +6726,26 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:41 UTC: published by \"I Love You Venice\" (https://www.youtube.com/@iloveyouvenice), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 Spectacular View of Grand Canal - Live view from Hotel San Cassiano\". Coordinates: OpenStreetMap, \"Hotel San Cassiano, 2232, Santa Croce, Venezia-Murano-Burano, Venice, Venezia, Veneto, 30135, Italy\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:41 UTC: published by \"I Love You Venice\" (https://www.youtube.com/@iloveyouvenice), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 Spectacular View of Grand Canal - Live view from Hotel San Cassiano\". Coordinates: OpenStreetMap, \"Hotel San Cassiano, 2232, Santa Croce, Venezia-Murano-Burano, Venice, Venezia, Veneto, 30135, Italy\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "For another angle on Venice from the same channel, the San Marco Basin camera from La Rosa dei Venti shows the open water at the lagoon end of the Grand Canal."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by I Love You Venice on YouTube",
+        "url": "https://www.youtube.com/watch?v=tdE-Uu87XmE"
+      },
+      {
+        "title": "Reid's Italy: Hotel San Cassiano Ca' Favretto",
+        "url": "https://www.reidsitaly.com/destinations/veneto/venice/hotels/hotel_san_cassiano.html"
+      },
+      {
+        "title": "Venice Explorer: Hotel San Cassiano Ca' Favretto",
+        "url": "https://venicexplorer.com/the-city/explore-venice/venice-hotels/hotel-san-cassiano-ca-favretto"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "venice-san-marco-basin-rosa-dei-venti",
@@ -6623,7 +6755,7 @@
     "category": "harbors",
     "youtubeVideoId": "ASqGNET31VY",
     "thumbnail": null,
-    "description": "The basin of San Marco is the wide water in front of the Doge's Palace where the Grand Canal meets the lagoon. Ferries, gondolas and working boats cross it all day.",
+    "description": "I Love You Venice streams the Basin of San Marco (Bacino di San Marco) from the B&B La Rosa dei Venti, whose position the owner marks on a map in the stream description. The basin is the wide stretch of water in front of the Doge's Palace, where the Grand Canal and the Giudecca Canal open into the lagoon, so water buses, gondolas, water taxis and working boats cross it all day.",
     "whatYouCanSee": [
       "The Basin of San Marco",
       "Lagoon ferries",
@@ -6644,8 +6776,18 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:41 UTC: published by \"I Love You Venice\" (https://www.youtube.com/@iloveyouvenice), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 Venice Live Cam - San Marco Basin in Live Streaming - Webcam en direct ベネチア ライブ\". Coordinates: OpenStreetMap, \"Fondamenta Orseolo, San Marco, Venezia-Murano-Burano, Lido, Venice, Venezia, Veneto, 30124, Italy\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:41 UTC: published by \"I Love You Venice\" (https://www.youtube.com/@iloveyouvenice), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 Venice Live Cam - San Marco Basin in Live Streaming - Webcam en direct ベネチア ライブ\". Coordinates: OpenStreetMap, \"Fondamenta Orseolo, San Marco, Venezia-Murano-Burano, Lido, Venice, Venezia, Veneto, 30124, Italy\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "For a closer view of palace facades from the same channel, the Hotel San Cassiano camera looks across the Grand Canal to the Ca' d'Oro."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by I Love You Venice on YouTube",
+        "url": "https://www.youtube.com/watch?v=ASqGNET31VY"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "venice-st-marks-basin-tribute-to-music",
@@ -7086,7 +7228,7 @@
     "category": "beaches",
     "youtubeVideoId": "wWNriS9CSFE",
     "thumbnail": null,
-    "description": "The Spiaggia della Purità is a small crescent of sand under the walls of Gallipoli's old town, once used by fishermen to land their boats. It faces west over the Ionian Sea.",
+    "description": "Webcam Italia streams this panorama of the Spiaggia della Purità, the sandy bay inside the old town of Gallipoli, in the province of Lecce in Puglia. The camera is in the old-town area and, as the owner describes it, takes in the curve of the beach, the ancient walls that enclose the old town and the clear water of the Ionian Sea. It is one of the best-known views of the town, set between historic buildings and the sea.",
     "whatYouCanSee": [
       "The town beach",
       "Old town walls",
@@ -7107,8 +7249,15 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:41 UTC: published by \"Webcam Italia\" (https://www.youtube.com/@Webcam-Italia), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Gallipoli Live Cam - Spiaggia della Purità\". Coordinates: OpenStreetMap, \"Gallipoli, Lecce, Apulia, 73014, Italy\" (town centre, approximate).",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:41 UTC: published by \"Webcam Italia\" (https://www.youtube.com/@Webcam-Italia), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Gallipoli Live Cam - Spiaggia della Purità\". Coordinates: OpenStreetMap, \"Gallipoli, Lecce, Apulia, 73014, Italy\" (town centre, approximate). Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "sources": [
+      {
+        "title": "Stream description by Webcam Italia on YouTube",
+        "url": "https://www.youtube.com/watch?v=wWNriS9CSFE"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "gallipoli-lungomare-galileo-galilei",
@@ -7808,7 +7957,7 @@
     "category": "sacred-sites",
     "youtubeVideoId": "KH9-7Wn_Afs",
     "thumbnail": null,
-    "description": "Darshan of Sri Radha Vrindavan Chandra, streamed by the temple itself. The published schedule runs from mangala aarti at 4:30 am to the closing of darshan at 8:30 pm Indian time.",
+    "description": "Vrindavan Chandrodaya Mandir, a temple in Vrindavan, Uttar Pradesh, streams daily darshan of its deities, Sri Radha Vrindavan Chandra, together with aarti ceremonies, kirtan and discourses (pravachan). The temple publishes its daily programme in the stream description, from mangala aarti at 4:30 am to the closing of darshan at 8:30 pm, Indian Standard Time.",
     "whatYouCanSee": [
       "Sri Radha Vrindavan Chandra",
       "Aarti and kirtan",
@@ -7829,8 +7978,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:41 UTC: published by \"Vrindavan Chandrodaya Mandir\" (https://www.youtube.com/@VrindavanChandrodayaMandir), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 Live Darshan - Vrindavan Chandrodaya Mandir | Aarti | Kirtan | Pravachan\". Coordinates: OpenStreetMap, \"Vrindavan Chandrodaya Mandir, Bhaktivedanta Swami Marg, Chhatikara, Mathura, Uttar Pradesh, 281121, India\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:41 UTC: published by \"Vrindavan Chandrodaya Mandir\" (https://www.youtube.com/@VrindavanChandrodayaMandir), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 Live Darshan - Vrindavan Chandrodaya Mandir | Aarti | Kirtan | Pravachan\". Coordinates: OpenStreetMap, \"Vrindavan Chandrodaya Mandir, Bhaktivedanta Swami Marg, Chhatikara, Mathura, Uttar Pradesh, 281121, India\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "Aarti times from the temple's published schedule (Indian Standard Time, UTC+5:30): Mangala Aarti 4:30 am, Sri Narasimha Aarti 4:45 am, Darshan Aarti 7:15 am, Rajbhog Aarti 12:20 pm, Dhupa Aarti 4:15 pm, Sandhya Aarti 7:00 pm and Shayana Darshan 8:15 pm.",
+      "Darshan closes at 8:30 pm IST; outside the aarti times the stream shows the deities and the temple's other programmes."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Vrindavan Chandrodaya Mandir (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=KH9-7Wn_Afs"
+      },
+      {
+        "title": "Vrindavan Chandrodaya Mandir (official website)",
+        "url": "https://www.vcm.org.in"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "bengaluru-iskcon-hare-krishna-hill",
@@ -7905,7 +8069,7 @@
     "category": "mountains",
     "youtubeVideoId": "hoN9su9T-G4",
     "thumbnail": null,
-    "description": "The middle of France's highest commune, at 2,042 metres in the Queyras. Snow often lies here from late autumn to spring, and the village is one of the Most Beautiful Villages of France.",
+    "description": "Vision-Environnement streams this camera in the centre of Saint-Véran which, at 2,042 metres, is the highest commune in France. The village lies in the heart of the Queyras Regional Natural Park and is listed among the Most Beautiful Villages of France. The commune also includes the hamlets of Le Raux and La Chalp, and the area offers alpine and cross-country skiing in winter and hiking in summer.",
     "whatYouCanSee": [
       "Larch-wood houses",
       "Snow cover",
@@ -7926,8 +8090,15 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:42 UTC: published by \"🔴 Vision-Environnement - Webcams LIVE\" (https://www.youtube.com/@Vision-environnement), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Webcam Saint-Véran - Centre Village\". Coordinates: OpenStreetMap, \"Saint-Véran, Briançon, Hautes-Alpes, Provence-Alpes-Côte d'Azur, Metropolitan France, 05350, France\" (town centre, approximate).",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:42 UTC: published by \"🔴 Vision-Environnement - Webcams LIVE\" (https://www.youtube.com/@Vision-environnement), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Webcam Saint-Véran - Centre Village\". Coordinates: OpenStreetMap, \"Saint-Véran, Briançon, Hautes-Alpes, Provence-Alpes-Côte d'Azur, Metropolitan France, 05350, France\" (town centre, approximate). Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "sources": [
+      {
+        "title": "Stream description by Vision-Environnement - Webcams LIVE on YouTube",
+        "url": "https://www.youtube.com/watch?v=hoN9su9T-G4"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "martinique-les-anses-d-arlet",
@@ -8004,7 +8175,7 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "MMAvHrvjsH4",
     "thumbnail": null,
-    "description": "The square granite tower of the Kermorvan lighthouse has marked this western corner of Brittany since 1849. Ferries to Molène and Ouessant pass on their way out of Le Conquet.",
+    "description": "Vision-Environnement streams this view of the Kermorvan lighthouse at Le Conquet, at the western tip of Brittany in Finistère. The light was first lit on 1 July 1849 on an 18-metre square masonry tower designed by the engineers Plantier and Menu du Mesnil. Today it is controlled remotely from Brest and is not open to visitors, so the camera is one of the easiest ways to watch it.",
     "whatYouCanSee": [
       "The Kermorvan lighthouse",
       "Island ferries",
@@ -8025,8 +8196,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:42 UTC: published by \"🔴 Vision-Environnement - Webcams LIVE\" (https://www.youtube.com/@Vision-environnement), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Webcam Le Conquet - Phare Kermorvan\". Coordinates: OpenStreetMap, \"Lighthouse Kermorvan, Digue Sainte-Barbe, Kernaod, Lochrist, Le Conquet, Brest, Finistère, Brittany, Metropolitan France, 29217, France\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:42 UTC: published by \"🔴 Vision-Environnement - Webcams LIVE\" (https://www.youtube.com/@Vision-environnement), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Webcam Le Conquet - Phare Kermorvan\". Coordinates: OpenStreetMap, \"Lighthouse Kermorvan, Digue Sainte-Barbe, Kernaod, Lochrist, Le Conquet, Brest, Finistère, Brittany, Metropolitan France, 29217, France\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "sources": [
+      {
+        "title": "Stream description by Vision-Environnement - Webcams LIVE on YouTube",
+        "url": "https://www.youtube.com/watch?v=MMAvHrvjsH4"
+      },
+      {
+        "title": "French Ministry of Culture, Mérimée heritage database: Phare de Kermorvan",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/IA29000448"
+      },
+      {
+        "title": "Figaro Nautisme: the Pointe de Kermorvan",
+        "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2021-09-13/60740-top-3-des-merveilles-de-la-pointe-de-kermorvan"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "pointe-du-raz-brittany",
@@ -8859,7 +9045,7 @@
     "category": "harbors",
     "youtubeVideoId": "7AWAGFNept8",
     "thumbnail": null,
-    "description": "The Baltic gateway of the Kiel Canal, the busiest artificial waterway for seagoing ships in the world by number of vessels. Freighters, yachts and cruise ships wait their turn here.",
+    "description": "livespotting streams the locks at Kiel-Holtenau, the Baltic end of the Kiel Canal (Nord-Ostsee-Kanal). The canal crosses Schleswig-Holstein for about 98 km to Brunsbüttel on the Elbe and opened in June 1895. It is the busiest artificial waterway for seagoing ships in the world, with about 32,600 ships in 2014. Freighters, cruise ships, sailing yachts and ferries lock through here between the canal and the Kiel Fjord.",
     "whatYouCanSee": [
       "Ships locking through",
       "The Kiel Fjord",
@@ -8880,8 +9066,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:42 UTC: published by \"livespotting\" (https://www.youtube.com/@Livespotting), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 LIVE: Kiel-Holtenau Schleuse – Webcam am Nord-Ostsee-Kanal & Kieler Förde\". Coordinates: OpenStreetMap, \"Schleuse, Kanalstraße, Holtenau, Kiel, Altenholz, Schleswig-Holstein, 24159, Germany\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:42 UTC: published by \"livespotting\" (https://www.youtube.com/@Livespotting), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 LIVE: Kiel-Holtenau Schleuse – Webcam am Nord-Ostsee-Kanal & Kieler Förde\". Coordinates: OpenStreetMap, \"Schleuse, Kanalstraße, Holtenau, Kiel, Altenholz, Schleswig-Holstein, 24159, Germany\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "sources": [
+      {
+        "title": "Stream description by livespotting on YouTube",
+        "url": "https://www.youtube.com/watch?v=7AWAGFNept8"
+      },
+      {
+        "title": "Wikipedia: Kiel Canal",
+        "url": "https://en.wikipedia.org/wiki/Kiel_Canal"
+      },
+      {
+        "title": "Kiel Canal: history",
+        "url": "https://www.kiel-canal.de/history/"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "munich-marienplatz-ludwig-beck",
@@ -8988,7 +9189,7 @@
     "category": "wildlife",
     "youtubeVideoId": "2_jsAG7mM8o",
     "thumbnail": null,
-    "description": "Mundenhof is a free animal park on the edge of Freiburg. Its meerkats have shared an enclosure with ostriches since 2023, with plenty of room to dig and keep watch.",
+    "description": "regiowebcam streams the meerkat enclosure at Mundenhof, the animal and nature park of Freiburg im Breisgau. Meerkats came back to Mundenhof in May 2023, in a new enclosure shared with ostriches that is much larger than the old one and gives the animals room to play, dig, climb and keep watch. The 38-hectare park keeps farm and domestic animals from around the world, from sheep, goats and cows to llamas, camels and yaks, as well as Javan macaques and gibbons.",
     "whatYouCanSee": [
       "Meerkats on guard",
       "Digging and play",
@@ -9009,8 +9210,18 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:42 UTC: published by \"regiowebcam\" (https://www.youtube.com/@regiowebcam-live), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Erdmännchen Mundenhof Freiburg live!\". Coordinates: OpenStreetMap, \"Mundenhof, Freiburg im Breisgau, Baden-Württemberg, Germany\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:42 UTC: published by \"regiowebcam\" (https://www.youtube.com/@regiowebcam-live), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Erdmännchen Mundenhof Freiburg live!\". Coordinates: OpenStreetMap, \"Mundenhof, Freiburg im Breisgau, Baden-Württemberg, Germany\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "According to the stream description, Mundenhof is open around the clock and entry is free, so the meerkats can also be visited in person on the edge of Freiburg."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by regiowebcam on YouTube",
+        "url": "https://www.youtube.com/watch?v=2_jsAG7mM8o"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "leutershausen-stork-nests",
@@ -9776,7 +9987,7 @@
     "category": "airports",
     "youtubeVideoId": "yrx0fvj-4QI",
     "thumbnail": null,
-    "description": "Tenerife North, at around 630 metres above sea level, is known for low cloud and strong winds. The camera turns by itself to follow aircraft on the runway and taxiway.",
+    "description": "LanzaroteWebcam runs this 24/7 camera on the runway and taxiway of Tenerife North Airport, on the Los Rodeos plateau above San Cristóbal de La Laguna. The camera detects aircraft as they land and take off and pans, tilts and zooms on its own to follow them. At about 633 metres above sea level, the airport is prone to fog and low cloud, which regularly delays or diverts flights.",
     "whatYouCanSee": [
       "Aircraft tracked automatically",
       "Cloud rolling over the runway",
@@ -9797,8 +10008,30 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:43 UTC: published by \"LanzaroteWebcam\" (https://www.youtube.com/@LanzaroteWebcam), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"LIVE 🔴 WEBCAM from TENERIFE AIRPORT - (Canary Islands, Spain)\". Coordinates: OpenStreetMap, \"Tenerife North Airport, Camino Alfredo Hernandez Canino, La Cruz Chica, El Ortigal, San Cristóbal de La Laguna, Santa Cruz de Tenerife, Canary Islands, 38340, Spain\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:43 UTC: published by \"LanzaroteWebcam\" (https://www.youtube.com/@LanzaroteWebcam), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"LIVE 🔴 WEBCAM from TENERIFE AIRPORT - (Canary Islands, Spain)\". Coordinates: OpenStreetMap, \"Tenerife North Airport, Camino Alfredo Hernandez Canino, La Cruz Chica, El Ortigal, San Cristóbal de La Laguna, Santa Cruz de Tenerife, Canary Islands, 38340, Spain\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "The owner's website pairs this camera with live flight tracking, so you can see which aircraft is about to land or take off before it appears on screen."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by LanzaroteWebcam on YouTube",
+        "url": "https://www.youtube.com/watch?v=yrx0fvj-4QI"
+      },
+      {
+        "title": "LanzaroteWebcam: Tenerife North airport live webcam and flight tracking",
+        "url": "https://lanzarotewebcam.com/tenerife-airport-live-webcam/"
+      },
+      {
+        "title": "SKYbrary: Tenerife North airport (GCXO)",
+        "url": "https://skybrary.aero/index.php/GCXO"
+      },
+      {
+        "title": "ENAIRE AIP: GCXO aerodrome data (elevation)",
+        "url": "https://aip.enaire.es/aip/contenido_AMDT/LE_Amdt_2026_410_AD_2_GCXO_en.html"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "rincon-de-la-victoria-beach-malaga",
@@ -11254,7 +11487,7 @@
     "category": "nature",
     "youtubeVideoId": "-q7PIgn8YLY",
     "thumbnail": null,
-    "description": "Lisbon Falls drops 94 metres in separate streams near Graskop, on the Panorama Route. It is one of the highest waterfalls in the province of Mpumalanga.",
+    "description": "Africam streams Lisbon Falls in full HD from the waterfall country of Mpumalanga, South Africa, near Graskop on the Panorama Route. According to Africam, the falls are 94 metres high and plunge in two distinct streams from the clifftop into Lisbon Creek, which makes them one of the highest waterfalls in the province.",
     "whatYouCanSee": [
       "The twin streams of the falls",
       "Mist and rainbows",
@@ -11275,8 +11508,15 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:44 UTC: published by \"Africam\" (https://www.youtube.com/@Africamvideos), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Lisbon Falls Relaxing Live Stream Full HD Africam\". Coordinates: OpenStreetMap, \"Lisbon Falls, Thaba Chweu Local Municipality, Ehlanzeni District Municipality, Mpumalanga, 1270, South Africa\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:44 UTC: published by \"Africam\" (https://www.youtube.com/@Africamvideos), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Lisbon Falls Relaxing Live Stream Full HD Africam\". Coordinates: OpenStreetMap, \"Lisbon Falls, Thaba Chweu Local Municipality, Ehlanzeni District Municipality, Mpumalanga, 1270, South Africa\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "sources": [
+      {
+        "title": "Stream description by Africam on YouTube",
+        "url": "https://www.youtube.com/watch?v=-q7PIgn8YLY"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "skukuza-kruger-shalati",
@@ -14207,7 +14447,7 @@
     "category": "city-views",
     "youtubeVideoId": "9r_RnFZx02E",
     "thumbnail": null,
-    "description": "A panorama of Drniš in the Dalmatian hinterland. The sculptor Ivan Meštrović grew up in the nearby village of Otavice.",
+    "description": "A live panorama of Drniš, a small town in the Dalmatian hinterland of Šibenik-Knin County, Croatia, from the Croatia - Live panorama view channel. Drniš lies where the Promina plateau, the plain of Petrovo polje and the Zagora meet. Above the Čikola canyon stand the remains of Gradina, a medieval fortress of the Nelipić family that was later held by the Ottomans and abandoned in the 19th century. The town also gives its protected name to Drniš pršut, a smoked and air-dried ham.",
     "whatYouCanSee": [
       "Drniš and its ruins",
       "Petrovo polje fields",
@@ -14228,9 +14468,28 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-24 (UTC): jCBmsJkWmbc was no longer live; the same channel (UC78C9zrxD8sWgQiGgi8VCrQ) is streaming the same view as 9r_RnFZx02E (\"Drniš, Croatia - Live panorama view\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-14 17:46 UTC: published by \"Croatia - Live panorama view\" (https://www.youtube.com/@croatia_live), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Drniš, Croatia - Live panorama view\". Coordinates: OpenStreetMap, \"Drniš, Grad Drniš, Šibenik-Knin County, 22320, Croatia\" (town centre, approximate).",
+    "notes": "Stream replaced 2026-12-24 (UTC): jCBmsJkWmbc was no longer live; the same channel (UC78C9zrxD8sWgQiGgi8VCrQ) is streaming the same view as 9r_RnFZx02E (\"Drniš, Croatia - Live panorama view\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-14 17:46 UTC: published by \"Croatia - Live panorama view\" (https://www.youtube.com/@croatia_live), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Drniš, Croatia - Live panorama view\". Coordinates: OpenStreetMap, \"Drniš, Grad Drniš, Šibenik-Knin County, 22320, Croatia\" (town centre, approximate). Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
     "statusChangedAt": "2026-12-24",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-28",
+    "sources": [
+      {
+        "title": "Stream description by Croatia - Live panorama view on YouTube",
+        "url": "https://www.youtube.com/watch?v=9r_RnFZx02E"
+      },
+      {
+        "title": "Drniš Tourist Board: medieval fortifications",
+        "url": "https://www.tz-drnis.hr/index.php/en/visit/medieval-fortifications"
+      },
+      {
+        "title": "Šibenik Region: Gradina fortress",
+        "url": "https://sibenikregion.com/en/cultural-heritage/fortifications/gradina"
+      },
+      {
+        "title": "Wikipedia: Drniš",
+        "url": "https://en.wikipedia.org/wiki/Drni%C5%A1"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "nazare-praia-do-norte-big-waves",
@@ -14273,11 +14532,12 @@
     "category": "city-views",
     "youtubeVideoId": "vYedsV6r2l0",
     "thumbnail": null,
-    "description": "EarthCam and the Sheraton Lincoln Harbor Hotel stream this view across the Hudson River from Weehawken, New Jersey. Midtown Manhattan fills the far bank, with ferries and river traffic in front.",
+    "description": "EarthCam and the Sheraton Lincoln Harbor Hotel stream this view across the Hudson River from Weehawken, New Jersey. According to EarthCam, the camera takes in the Intrepid Museum, Hudson Yards, One World Trade Center and Chelsea Piers on the Manhattan side, with ferries and river traffic in between.",
     "whatYouCanSee": [
-      "Midtown Manhattan skyline",
-      "The Hudson River",
-      "Ferries and boats"
+      "Midtown Manhattan and Hudson Yards",
+      "The Intrepid Museum on the West Side waterfront",
+      "One World Trade Center downtown",
+      "Ferries and boats on the Hudson River"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=vYedsV6r2l0",
@@ -14294,8 +14554,15 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:40 UTC: published by \"EarthCam\" (http://www.youtube.com/@earthcam), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"EarthCam Live:  Lincoln Harbor (New York City)\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Sheraton Lincoln Harbor, 500, Harbor Boulevard, Lincoln Harbor, Weehawken, Hudson County, New Jersey, 07086, United States\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:40 UTC: published by \"EarthCam\" (http://www.youtube.com/@earthcam), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"EarthCam Live:  Lincoln Harbor (New York City)\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Sheraton Lincoln Harbor, 500, Harbor Boulevard, Lincoln Harbor, Weehawken, Hudson County, New Jersey, 07086, United States\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=vYedsV6r2l0"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "greenville-zoo-giraffe-barn",
@@ -14438,7 +14705,7 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "mG2gAWY_Guw",
     "thumbnail": null,
-    "description": "EarthCam streams this view from the top of the Washington Monument, the highest point in the capital. It looks along the National Mall towards the Capitol and the museums on either side.",
+    "description": "EarthCam streams this view from the top of the Washington Monument, the highest point in the U.S. capital, looking out over the National Mall. Its 5G camera looks through a hole only 3 inches across, which engineers drilled in 2011 so climbers could rappel down the monument to inspect earthquake damage. EarthCam fitted custom 3D-printed parts and a laser-cut lens to get a wide view through the small opening.",
     "whatYouCanSee": [
       "The National Mall",
       "The U.S. Capitol",
@@ -14459,8 +14726,15 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:40 UTC: published by \"EarthCam\" (http://www.youtube.com/@earthcam), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"EarthCam Live:  Washington Monument (Washington, D.C.)\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Washington Monument, 2, 15th Street Northwest, Ward 2, Washington, District of Columbia, 20024, United States\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:40 UTC: published by \"EarthCam\" (http://www.youtube.com/@earthcam), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"EarthCam Live:  Washington Monument (Washington, D.C.)\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Washington Monument, 2, 15th Street Northwest, Ward 2, Washington, District of Columbia, 20024, United States\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=mG2gAWY_Guw"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "west-okoboji-lake-spirit-lake",
@@ -15069,7 +15343,7 @@
     "category": "city-views",
     "youtubeVideoId": "mFB0Qopptlg",
     "thumbnail": null,
-    "description": "See Jackson Hole streams a street view from Snake River Brewing, a brewpub in the town of Jackson.",
+    "description": "See Jackson Hole (SeeJH) streams this street view from Snake River Brewing at 265 South Millward Street in Jackson, Wyoming. Albert and Joni Upsher opened the brewpub in 1994 in an old cinder-block building that had been the base of a Coca-Cola distributor, and the brewery describes itself as Wyoming's oldest microbrewery. The camera gives a street-level look at the weather and town life in Jackson.",
     "whatYouCanSee": [
       "Jackson street scene",
       "Brewpub patio area",
@@ -15089,10 +15363,28 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:42 UTC: published by \"See Jackson Hole\" (http://www.youtube.com/@Seejh), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Snake River Brewing - SeeJH.ai\". Location from the owner's title and description. Coordinates: approximate, the centre of Jackson (OpenStreetMap); the landmark \"Snake River Brewing, Jackson, Wyoming\" could not be geocoded. Stream replaced 2026-12-19 (UTC): p2JxnMjLe78 ended; the same channel restarted it as mFB0Qopptlg (same title and place).",
+    "notes": "Checked 2026-12-16 03:42 UTC: published by \"See Jackson Hole\" (http://www.youtube.com/@Seejh), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Snake River Brewing - SeeJH.ai\". Location from the owner's title and description. Coordinates: approximate, the centre of Jackson (OpenStreetMap); the landmark \"Snake River Brewing, Jackson, Wyoming\" could not be geocoded. Stream replaced 2026-12-19 (UTC): p2JxnMjLe78 ended; the same channel restarted it as mFB0Qopptlg (same title and place). Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
     "statusChangedAt": "2026-12-19",
-    "contentUpdatedAt": "2026-12-21",
-    "liveStartDate": "2026-12-16T12:43:53+00:00"
+    "contentUpdatedAt": "2026-12-28",
+    "liveStartDate": "2026-12-16T12:43:53+00:00",
+    "viewingTips": [
+      "See Jackson Hole runs a network of live streams around Jackson Hole and western Wyoming, so you can compare the weather in town with the views on its other cameras."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by See Jackson Hole (SeeJH) on YouTube",
+        "url": "https://www.youtube.com/watch?v=mFB0Qopptlg"
+      },
+      {
+        "title": "Snake River Brewing: About",
+        "url": "https://www.snakeriverbrewing.com/about"
+      },
+      {
+        "title": "The Brewer Magazine: the launch of Snake River Brewing in 1994",
+        "url": "https://thebrewermagazine.com/?p=30473"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "swan-valley-river-retreat-lodge",
@@ -16204,7 +16496,7 @@
     "category": "railways",
     "youtubeVideoId": "DKpD6rCgU_I",
     "thumbnail": null,
-    "description": "The Mount Washington Cog Railway streams its Base Station on the western slope of Mount Washington, where trains start the climb.",
+    "description": "The Mount Washington Cog Railway streams its own camera at Marshfield Base Station, about 2,700 feet up near Bretton Woods, New Hampshire, where its trains begin the climb. The railway opened in 1869 as the world's first mountain-climbing cog railway. From late October to early May trains do not go to the summit: they run to Waumbek Station at 4,000 feet, a round trip of about an hour.",
     "whatYouCanSee": [
       "Cog railway trains",
       "Base Station",
@@ -16216,8 +16508,8 @@
     "embeddingPermission": "allowed",
     "verificationStatus": "verified",
     "locationVerified": true,
-    "availabilityStatus": "live",
-    "lastChecked": "2026-12-24",
+    "availabilityStatus": "offline",
+    "lastChecked": "2026-12-28",
     "uploadDate": "2026-12-21T05:44:02-08:00",
     "liveStartDate": "2026-12-21T13:45:09+00:00",
     "latitude": 44.273,
@@ -16225,9 +16517,28 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-24 (UTC): xzL54wCZmI0 was no longer live; the same channel (UC9diDJiKGl6K0TuugYZxNkQ) is streaming the same view as DKpD6rCgU_I (\"Mount Washington Cog Railway Live Webcam\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-16 03:45 UTC: published by \"Mount Washington Cog Railway\" (http://www.youtube.com/@MountWashingtonCogRailway), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Mount Washington Cog Railway Live Webcam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Mount Washington Cog Railway, Jewell Trail, Marshfield Station, Thompson and Meserve's Purchase, Coös County, New Hampshire, 03589, United States\".",
-    "statusChangedAt": "2026-12-24",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Stream replaced 2026-12-24 (UTC): xzL54wCZmI0 was no longer live; the same channel (UC9diDJiKGl6K0TuugYZxNkQ) is streaming the same view as DKpD6rCgU_I (\"Mount Washington Cog Railway Live Webcam\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-16 03:45 UTC: published by \"Mount Washington Cog Railway\" (http://www.youtube.com/@MountWashingtonCogRailway), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Mount Washington Cog Railway Live Webcam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Mount Washington Cog Railway, Jewell Trail, Marshfield Station, Thompson and Meserve's Purchase, Coös County, New Hampshire, 03589, United States\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "statusChangedAt": "2026-12-28",
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "The railway's stream description gives the winter timetable: biodiesel trips to Waumbek Station from 10:15 am, with the last train at 2:00 pm (US Eastern Time). Watch in that window to see trains leave the Base Station.",
+      "The stream is not live around the clock. When it is off, the railway's website has the current timetable and tickets."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Mount Washington Cog Railway (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=DKpD6rCgU_I"
+      },
+      {
+        "title": "Mount Washington Cog Railway: the Cog in winter",
+        "url": "https://thecog.com/the-cog-in-winter"
+      },
+      {
+        "title": "ASME: Mount Washington Cog Railway, historic engineering landmark",
+        "url": "https://www.asme.org/about-asme/engineering-history/landmarks/18-mount-washington-cog-railway"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "valdez-city-cameras",
@@ -16237,7 +16548,7 @@
     "category": "harbors",
     "youtubeVideoId": "6WRsoxYDOC0",
     "thumbnail": null,
-    "description": "The City of Valdez streams its public cameras around the port. Views can change, as the city may move them for its own work.",
+    "description": "The City of Valdez streams its own public cameras from this port town on Prince William Sound, Alaska. Valdez is the northernmost ice-free port in the United States and the southern end of the Trans-Alaska Pipeline, where North Slope oil is loaded onto tankers all year. The Good Friday earthquake of 27 March 1964 destroyed the original waterfront, and the town was rebuilt a few miles from the old site.",
     "whatYouCanSee": [
       "Valdez waterfront",
       "Prince William Sound fjord",
@@ -16257,10 +16568,28 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:45 UTC: published by \"City of Valdez, Alaska\" (http://www.youtube.com/@CityofValdezAlaska), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"City of Valdez, Alaska Live Stream Cameras\". Location from the owner's title and description. Coordinates: the centre of Valdez (OpenStreetMap); the camera's exact position is not published. Stream replaced 2026-12-19 (UTC): xif_fPgkZ6Y ended; the same channel restarted it as 6WRsoxYDOC0 (same title and place).",
+    "notes": "Checked 2026-12-16 03:45 UTC: published by \"City of Valdez, Alaska\" (http://www.youtube.com/@CityofValdezAlaska), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"City of Valdez, Alaska Live Stream Cameras\". Location from the owner's title and description. Coordinates: the centre of Valdez (OpenStreetMap); the camera's exact position is not published. Stream replaced 2026-12-19 (UTC): xif_fPgkZ6Y ended; the same channel restarted it as 6WRsoxYDOC0 (same title and place). Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
     "statusChangedAt": "2026-12-19",
-    "contentUpdatedAt": "2026-12-21",
-    "liveStartDate": "2026-12-18T00:57:24+00:00"
+    "contentUpdatedAt": "2026-12-28",
+    "liveStartDate": "2026-12-18T00:57:24+00:00",
+    "viewingTips": [
+      "The city says these cameras exist for city business and may be added, removed or re-aimed at any time, so the views on the stream can change without notice. It also notes that a camera being on the stream does not mean it is recording."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by City of Valdez, Alaska (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=6WRsoxYDOC0"
+      },
+      {
+        "title": "U.S. Coast Guard Proceedings: the northernmost ice-free port",
+        "url": "https://www.dco.uscg.mil/Featured-Content/Proceedings-Magazine/Online-Exclusive/Article/4300507/relationships-and-resilience-in-the-northernmost-ice-free-port/"
+      },
+      {
+        "title": "Visit Valdez: history",
+        "url": "https://www.valdezalaska.org/discover/history/"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "downtown-laramie",
@@ -17074,11 +17403,11 @@
     "category": "ski-resorts",
     "youtubeVideoId": "3INg_0i89WU",
     "thumbnail": null,
-    "description": "A Sugarloaf camera on Narrow Gauge, a long trail on the mountain in western Maine.",
+    "description": "Sugarloaf's own camera on Narrow Gauge, one of the best-known trails at the resort in Carrabassett Valley, western Maine. Narrow Gauge hosted World Cup racing in 1971 and is the course of the Tall Timber Classic race. It was also the first trail at Sugarloaf to get snowmaking, installed top to bottom during the snow shortage of 1973–74. The men's downhill course on it drops about 2,430 feet over 8,220 feet of length.",
     "whatYouCanSee": [
-      "Narrow Gauge trail",
-      "Skiers",
-      "Snow conditions"
+      "The Narrow Gauge trail",
+      "Skiers and riders in season",
+      "Snow cover on the trail"
     ],
     "sourceName": "Sugarloaf (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=3INg_0i89WU",
@@ -17095,9 +17424,20 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-24 (UTC): e66yj2vN96A was no longer live; the same channel (UCNWXkj9xILCTHfn7dwbdkgg) is streaming the same view as 3INg_0i89WU (\"Sugarloaf Web Cam - Narrow Gauage\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-16 03:50 UTC: published by \"Sugarloaf\" (http://www.youtube.com/@Sugarloafers), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Sugarloaf Web Cam - Narrow Gauage\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Sugarloaf, 5092, Carrabassett Valley, Franklin County, Maine, 04947, United States\".",
+    "notes": "Stream replaced 2026-12-24 (UTC): e66yj2vN96A was no longer live; the same channel (UCNWXkj9xILCTHfn7dwbdkgg) is streaming the same view as 3INg_0i89WU (\"Sugarloaf Web Cam - Narrow Gauage\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-16 03:50 UTC: published by \"Sugarloaf\" (http://www.youtube.com/@Sugarloafers), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Sugarloaf Web Cam - Narrow Gauage\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Sugarloaf, 5092, Carrabassett Valley, Franklin County, Maine, 04947, United States\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
     "statusChangedAt": "2026-12-24",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-28",
+    "sources": [
+      {
+        "title": "Stream description by Sugarloaf (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=3INg_0i89WU"
+      },
+      {
+        "title": "Wikipedia: Sugarloaf (ski resort)",
+        "url": "https://en.wikipedia.org/wiki/Sugarloaf_(ski_resort)"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "sugarloaf-the-beach",
@@ -19692,33 +20032,44 @@
     "countryCode": "JP",
     "citySlug": "sapporo",
     "category": "city-views",
-    "youtubeVideoId": "-xEqDUc2sN4",
+    "youtubeVideoId": "R-RC_yAyjJc",
     "thumbnail": null,
-    "description": "Hokkaido Kurashi no Yomimono streams an intersection in Chuo ward, central Sapporo, useful for checking road and snow conditions. The stream plays lofi music.",
+    "description": "Hokkaido Kurashi no Yomimono streams this intersection in Chuo ward, central Sapporo, with lofi music instead of street sound. The owner says it is a 3-minute walk from Odori Park, 10 minutes from the Nikka Whisky sign at Susukino and 15 minutes from the Sapporo TV Tower and the Clock Tower. The camera is there so people can check snow depth, road conditions and snow clearing, even in the middle of the night.",
     "whatYouCanSee": [
-      "Sapporo intersection",
-      "Snow and roads",
-      "City traffic"
+      "An intersection in central Sapporo",
+      "Snow depth on the roads and pavements",
+      "Snow-clearing work, including at night"
     ],
     "sourceName": "Hokkaido Kurashi no Yomimono",
-    "sourceUrl": "https://www.youtube.com/watch?v=-xEqDUc2sN4",
+    "sourceUrl": "https://www.youtube.com/watch?v=R-RC_yAyjJc",
     "channelId": "UCIMs8atP2qoxcfAvhiFlzGQ",
     "embeddingPermission": "allowed",
     "verificationStatus": "verified",
     "locationVerified": true,
     "availabilityStatus": "live",
-    "lastChecked": "2026-12-24",
-    "uploadDate": "2026-12-23T03:44:42-08:00",
+    "lastChecked": "2026-12-28",
+    "uploadDate": "2026-12-25T01:09:30-08:00",
     "latitude": 43.0619,
     "longitude": 141.3543,
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-24 (UTC): g_tmqk4BvGo ended; the same channel (UCIMs8atP2qoxcfAvhiFlzGQ, \"Hokkaido Kurashi no Yomimono\") restarted it as -xEqDUc2sN4. Evidence: identical owner title, the same description (Tanukikoji 8-chome intersection, near Odori Park), and a live frame matching the old stream thumbnail (same diagonal street, crosswalk and corner building). Live, embeddable, available in 249 countries, no reuse ban. Checked 2026-12-16 04:20 UTC: published by \"Hokkaido Kurashi no Yomimono\" (http://www.youtube.com/@hokkaidodo), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Sapporo in Winter, lofi radio 24 hours | December, 2026 | 札幌市中央区交差点\". Location from the owner's title and description. Coordinates: the centre of Sapporo (OpenStreetMap); the camera's exact position is not published. Stream replaced 2026-12-19 (UTC): yTfxc1b4FaU ended; the same channel restarted it as g_tmqk4BvGo (same title and place).",
-    "statusChangedAt": "2026-12-24",
-    "contentUpdatedAt": "2026-12-21",
-    "liveStartDate": "2026-12-23T11:45:10+00:00",
-    "streamTitle": "Sapporo in Winter, lofi radio 24 hours | December, 2026 | 札幌市中央区交差点"
+    "notes": "Stream replaced 2026-12-28 automatically: -xEqDUc2sN4 ended; the same channel (UCIMs8atP2qoxcfAvhiFlzGQ) is live as R-RC_yAyjJc with the identical owner title \"Sapporo in Winter, lofi radio 24 hours | December, 2026 | 札幌市中央区交差点\", embedding allowed, worldwide, no reuse ban. Stream replaced 2026-12-24 (UTC): g_tmqk4BvGo ended; the same channel (UCIMs8atP2qoxcfAvhiFlzGQ, \"Hokkaido Kurashi no Yomimono\") restarted it as -xEqDUc2sN4. Evidence: identical owner title, the same description (Tanukikoji 8-chome intersection, near Odori Park), and a live frame matching the old stream thumbnail (same diagonal street, crosswalk and corner building). Live, embeddable, available in 249 countries, no reuse ban. Checked 2026-12-16 04:20 UTC: published by \"Hokkaido Kurashi no Yomimono\" (http://www.youtube.com/@hokkaidodo), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Sapporo in Winter, lofi radio 24 hours | December, 2026 | 札幌市中央区交差点\". Location from the owner's title and description. Coordinates: the centre of Sapporo (OpenStreetMap); the camera's exact position is not published. Stream replaced 2026-12-19 (UTC): yTfxc1b4FaU ended; the same channel restarted it as g_tmqk4BvGo (same title and place). Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "statusChangedAt": "2026-12-28",
+    "contentUpdatedAt": "2026-12-28",
+    "liveStartDate": "2026-12-25T09:09:56+00:00",
+    "streamTitle": "Sapporo in Winter, lofi radio 24 hours | December, 2026 | 札幌市中央区交差点",
+    "viewingTips": [
+      "The owner points out that snow depth and snow clearing can be checked even in the middle of the night, when the roads are quiet.",
+      "If you are nearby, the owner asks you to stay off the roadway and follow the traffic signals rather than step into the road to appear on camera."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Hokkaido Kurashi no Yomimono on YouTube",
+        "url": "https://www.youtube.com/watch?v=R-RC_yAyjJc"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "sapporo-streetcar-minami-1-jo",
@@ -22953,11 +23304,11 @@
     "category": "weather-views",
     "youtubeVideoId": "FbNN7y6nMKM",
     "thumbnail": null,
-    "description": "Home TV Hiroshima streams the Takano roadside station in Shobara, often under snow in winter.",
+    "description": "Home TV Hiroshima, a Hiroshima broadcaster, streams this view of Michi-no-Eki Takano, a roadside station in the Takano district of Shobara at the northern tip of Hiroshima Prefecture. The station opened in April 2013 beside the Takano interchange of the Matsue Expressway. It is known for Takano apples, which are left to ripen on the tree, and for its yukimuro, a snow store that uses the area's heavy snowfall as a natural refrigerator.",
     "whatYouCanSee": [
-      "Roadside station",
-      "Snow",
-      "Mountain road"
+      "The roadside station and its car park",
+      "Snow-covered scenery in winter",
+      "The mountain road past the station"
     ],
     "sourceName": "Hiroshima Home TV News (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=FbNN7y6nMKM",
@@ -22974,9 +23325,28 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-24 (UTC): HfPpZYYw0wY was made private; the same channel (UCRnFGOp_mjaCYEhMzsE2iHA, @home-news) restarted it as FbNN7y6nMKM with the identical title, live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-16 04:23 UTC: published by \"【公式】HOME広島ニュース\" (http://www.youtube.com/@home-news), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【LIVE】いまの庄原市「道の駅たかの」／Shobara-shi, Hiroshima, Japan.\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"道の駅たかの, 三次高野線, 高野町下門田, 庄原市, 広島県, 727-0421, 日本\".",
+    "notes": "Stream replaced 2026-12-24 (UTC): HfPpZYYw0wY was made private; the same channel (UCRnFGOp_mjaCYEhMzsE2iHA, @home-news) restarted it as FbNN7y6nMKM with the identical title, live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-16 04:23 UTC: published by \"【公式】HOME広島ニュース\" (http://www.youtube.com/@home-news), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【LIVE】いまの庄原市「道の駅たかの」／Shobara-shi, Hiroshima, Japan.\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"道の駅たかの, 三次高野線, 高野町下門田, 庄原市, 広島県, 727-0421, 日本\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
     "statusChangedAt": "2026-12-24",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "The broadcaster describes the snowy winter scenery as the most beautiful time to watch, when the station is covered in snow.",
+      "Home TV Hiroshima may switch this stream to live news coverage in an emergency and pauses it for maintenance; if the picture does not come back after a pause, reload the page."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Hiroshima Home TV News (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=FbNN7y6nMKM"
+      },
+      {
+        "title": "Dive! Hiroshima: Michi-no-Eki Takano (Hiroshima Prefecture tourism site, Japanese)",
+        "url": "https://dive-hiroshima.com/explore/335/"
+      },
+      {
+        "title": "Walkerplus: Michi-no-Eki Takano listing (opening date, Japanese)",
+        "url": "https://summer.walkerplus.com/odekake/detail/ar0834s44603/"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "hiroshima-airport",
@@ -24738,7 +25108,7 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "6FLSjlQhiKo",
     "thumbnail": null,
-    "description": "From McMahons Point on the north shore, this camera has a clear view across Sydney Harbour to the Harbour Bridge and the Opera House, with ferries and cruise ships passing.",
+    "description": "Sydney Harbour LIVE streams this view from McMahons Point on Sydney's lower north shore, with what the owner describes as an unobstructed view of the Sydney Harbour Bridge, the Sydney Opera House and passing vessels. The same channel runs a second stream with cruise ship information and statistics.",
     "whatYouCanSee": [
       "Sydney Harbour Bridge",
       "Sydney Opera House",
@@ -24759,8 +25129,22 @@
     "addedDate": "2026-12-17",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-17 04:11 UTC: published by \"Sydney Harbour LIVE\" (http://www.youtube.com/@SydneyHarbourLIVE), live, embedding allowed, available in 249 countries; no reuse ban in the description. Owner's title: \"Sydney Harbour Live Camera 🇦🇺 | Clean Bridge & Opera House View\". Found through the owner's other streams already listed here. Coordinates: OpenStreetMap, \"McMahons Point, Lower North Shore, Sydney, New South Wales, Australia\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-17 04:11 UTC: published by \"Sydney Harbour LIVE\" (http://www.youtube.com/@SydneyHarbourLIVE), live, embedding allowed, available in 249 countries; no reuse ban in the description. Owner's title: \"Sydney Harbour Live Camera 🇦🇺 | Clean Bridge & Opera House View\". Found through the owner's other streams already listed here. Coordinates: OpenStreetMap, \"McMahons Point, Lower North Shore, Sydney, New South Wales, Australia\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "contentUpdatedAt": "2026-12-28",
+    "viewingTips": [
+      "The Port Authority of New South Wales publishes the cruise ship schedule for Sydney Harbour; use it to find out when a ship is due to pass under the bridge."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Sydney Harbour LIVE on YouTube",
+        "url": "https://www.youtube.com/watch?v=6FLSjlQhiKo"
+      },
+      {
+        "title": "Port Authority of New South Wales: Sydney Harbour cruise schedule",
+        "url": "https://www.portauthoritynsw.com.au/cruise/sydney-harbour/sydney-harbour-full-cruise-schedule"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-28"
   },
   {
     "id": "port-of-newcastle-harbour",

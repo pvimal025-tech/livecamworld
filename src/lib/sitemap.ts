@@ -16,7 +16,7 @@ import { LOCALE_CODES } from '../i18n/locales';
 import { localeCountries, localeCountryUrl, localeHome } from '../i18n/routes';
 
 const POLICY_UPDATED = '2026-12-07';
-export const PRIVACY_UPDATED = '2026-12-23';
+export const PRIVACY_UPDATED = '2026-12-28';
 
 export interface Entry { loc: string; lastmod?: string | null; video?: Camera }
 

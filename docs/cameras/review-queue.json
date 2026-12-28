@@ -238,5 +238,26 @@
     "since": "2026-12-24",
     "lastSeen": "2026-12-24",
     "action": "check the suggested stream and replace the video id"
+  },
+  {
+    "id": "mount-washington-cog-railway-base",
+    "name": "Mount Washington Cog Railway Base Station",
+    "countryCode": "US",
+    "sourceUrl": "https://www.youtube.com/watch?v=DKpD6rCgU_I",
+    "problem": "offline",
+    "since": "2026-12-28",
+    "lastSeen": "2026-12-28",
+    "action": "wait and re-check"
+  },
+  {
+    "id": "tokyo-shibuya-scramble-crossing-ann",
+    "name": "Shibuya Scramble Crossing",
+    "countryCode": "JP",
+    "sourceUrl": "https://www.youtube.com/watch?v=5B4LmH4JbnY",
+    "problem": "video removed or private",
+    "detail": "private video",
+    "since": "2026-12-28",
+    "lastSeen": "2026-12-28",
+    "action": "wait and re-check"
   }
 ]

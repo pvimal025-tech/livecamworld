@@ -300,6 +300,38 @@ for (const [path, lang] of Object.entries(langs)) {
   }
 }
 
+// 4h4. Sourced editorial text (docs/seo/26-content-cls-lcp-progress-2026-12-28.md): every camera with viewing tips shows
+// them instead of the category's generic advice, and every camera with sources lists each source link, the owner's
+// stream first. The large preview offers YouTube's WebP sizes before the JPEG ones, and the player's JPEG fallback stays.
+{
+  const withSources = cams.filter((x) => x.listed && x.sources?.length);
+  check(withSources.length > 0, 'editorial: no camera has sources (batch not applied?)');
+  for (const c of withSources) {
+    const h = page(`/camera/${c.id}/`)?.h;
+    if (!h) { check(false, `editorial ${c.id}: page missing`); continue; }
+    check(h.includes('data-camera-sources'), `editorial ${c.id}: Sources section missing`);
+    check(c.sources[0].url === c.sourceUrl, `editorial ${c.id}: the owner's stream must be the first source`);
+    for (const s of c.sources) check(h.includes(`href="${s.url.replace(/&/g, '&amp;')}"`), `editorial ${c.id}: source link missing ${s.url}`);
+    if (c.viewingTips?.length) {
+      check(h.includes('data-viewing-tips') && !h.includes('Best time to watch and what to look for'), `editorial ${c.id}: camera tips must replace the generic advice`);
+    }
+  }
+  const live = cams.find((x) => x.listed && x.embeddingPermission === 'allowed' && !x.thumbnail);
+  const h = page(`/camera/${live.id}/`)?.h ?? '';
+  const pic = h.match(/<picture>[\s\S]*?<\/picture>/)?.[0] ?? '';
+  check(/<source media="\(max-width: 767px\)" type="image\/webp" srcset="https:\/\/i\.ytimg\.com\/vi_webp\/[^"]+\/sddefault\.webp"/.test(pic), 'preview: phone WebP source missing');
+  check(pic.indexOf('vi_webp') < pic.indexOf('/vi/') && /<img [^>]*src="https:\/\/i\.ytimg\.com\/vi\/[^"]+\/hqdefault\.jpg"/.test(pic), 'preview: WebP must come first, JPEG img fallback must stay');
+}
+
+// 4h5. Unverified cameras withdrawn from search in audit 26 stay reachable but noindex, and out of the sitemap.
+for (const id of ['los-angeles-skid-row-cam-1', 'sydney-harbour-visiontvaustralia']) {
+  const c = cams.find((x) => x.id === id);
+  if (!c?.listed) continue;
+  const h = page(`/camera/${id}/`)?.h ?? '';
+  check(/<meta name="robots" content="noindex/.test(h), `${id}: should be noindex`);
+  check(!sitemap.includes(`/camera/${id}/<`), `${id}: should not be in the sitemap`);
+}
+
 // 4i. World map (homepage and /world-map/): built from the camera data. Country counts equal the listed cameras per
 // country, country links are the canonical country pages, every point is a listed camera with a verified location, and
 // the inline points and /map-cameras.json use the same order (a marker's first member is the camera it links to).

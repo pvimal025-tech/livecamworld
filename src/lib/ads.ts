@@ -35,7 +35,7 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
  */
 export const cameraAdEligible = (c: Camera) =>
   isPageIndexable(c) && isVerified(c) && canEmbed(c) && isAvailable(c) && checkedWithin(c, 7) && c.whatYouCanSee.length > 0 &&
-  words(`${c.description} ${c.whatYouCanSee.join(' ')}`) >= ADS.minCameraWords;
+  words(`${c.description} ${c.whatYouCanSee.join(' ')} ${(c.viewingTips ?? []).join(' ')}`) >= ADS.minCameraWords;
 
 /** What a placement shows: a live ad unit (with its slot id), a preview box, or nothing. */
 export function placement(position: string, pageEligible: boolean) {

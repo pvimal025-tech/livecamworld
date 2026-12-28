@@ -20,6 +20,13 @@ export interface Camera {
   thumbnail: string | null;
   description: string;
   whatYouCanSee: string[];
+  /**
+   * Camera-specific viewing advice written from the sources below (operator's stream text, official site, schedules).
+   * Shown instead of the category's generic advice. Never invented: each tip must be supported by a listed source.
+   */
+  viewingTips?: string[];
+  /** References used for this camera's editorial text, shown on the page under "Sources". */
+  sources?: { title: string; url: string }[];
   sourceName: string;
   sourceUrl: string;
   /** YouTube channel of the owner, saved by the stream check so that a restarted stream can be found again. */
@@ -296,14 +303,26 @@ export const CARD_SIZES = '(min-width: 1280px) 300px, (min-width: 1024px) 31vw, 
  * placeholder. PREVIEW_ONLOAD / PREVIEW_ONERROR switch to hqdefault in both cases, and hide the image if that fails too.
  */
 export const PREVIEW_MOBILE_MEDIA = '(max-width: 767px)';
+/**
+ * The same two large sizes are also offered as WebP (i.ytimg.com/vi_webp/…), which YouTube publishes alongside the JPEG:
+ * same pixels, about 41% fewer bytes (sample of 41 cameras, 2026-12-28: 2.63 MB JPEG vs 1.54 MB WebP; WebP was present
+ * for every video that had the JPEG). Browsers without WebP use the JPEG <source>/<img>. hqdefault stays JPEG: its WebP
+ * is often larger.
+ */
 export const previewImage = (c: Camera) => {
-  if (c.thumbnail) return { src: c.thumbnail, srcset: undefined, mobile: undefined };
-  const base = `https://i.ytimg.com/vi/${encodeURIComponent(c.youtubeVideoId)}`;
-  return { src: `${base}/hqdefault.jpg`, srcset: `${base}/sddefault.jpg 640w, ${base}/maxresdefault.jpg 1280w`, mobile: `${base}/sddefault.jpg` };
+  if (c.thumbnail) return { src: c.thumbnail, srcset: undefined, mobile: undefined, webpSrcset: undefined, webpMobile: undefined };
+  const id = encodeURIComponent(c.youtubeVideoId);
+  const base = `https://i.ytimg.com/vi/${id}`;
+  const webp = `https://i.ytimg.com/vi_webp/${id}`;
+  return {
+    src: `${base}/hqdefault.jpg`, srcset: `${base}/sddefault.jpg 640w, ${base}/maxresdefault.jpg 1280w`, mobile: `${base}/sddefault.jpg`,
+    webpSrcset: `${webp}/sddefault.webp 640w, ${webp}/maxresdefault.webp 1280w`, webpMobile: `${webp}/sddefault.webp`,
+  };
 };
-// Steps down one size at a time: maxresdefault → sddefault → hqdefault → hidden (the dark frame shows). The <source>
-// and srcset are dropped at the first step so the browser cannot pick the missing size again.
-const PREVIEW_FALLBACK = "function(i){var s=i.currentSrc||i.src,n=/maxresdefault/.test(s)?'sddefault':/sddefault/.test(s)?'hqdefault':'';if(!n){i.style.display='none';return}if(i.parentNode.tagName==='PICTURE')i.parentNode.querySelectorAll('source').forEach(function(e){e.remove()});i.removeAttribute('srcset');i.src=s.replace(/\\/[a-z0-9]+default\\.jpg$/,'/'+n+'.jpg')}";
+// Steps down one size at a time: maxresdefault → sddefault → hqdefault → hidden (the dark frame shows), always as JPEG
+// once a step is taken. The <source> elements and srcset are dropped at the first step so the browser cannot pick the
+// missing size again.
+const PREVIEW_FALLBACK = "function(i){var s=i.currentSrc||i.src,n=/maxresdefault/.test(s)?'sddefault':/sddefault/.test(s)?'hqdefault':'';if(!n){i.style.display='none';return}if(i.parentNode.tagName==='PICTURE')i.parentNode.querySelectorAll('source').forEach(function(e){e.remove()});i.removeAttribute('srcset');i.src=s.replace('/vi_webp/','/vi/').replace(/\\/[a-z0-9]+default\\.(jpg|webp)$/,'/'+n+'.jpg')}";
 /** Inline handlers for a previewImage() <img>: a missing size (error, or YouTube's 120 px placeholder) → hqdefault. */
 export const PREVIEW_ONERROR = `(${PREVIEW_FALLBACK})(this)`;
 // YouTube answers a missing size with HTTP 404 *and* a valid 120x90 grey image, so browsers fire load, not error. The

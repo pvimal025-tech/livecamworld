@@ -21,7 +21,8 @@ for (const c of cams.filter(c=>c.listed)) {
   assert(s.includes('https://globelivecams.com/'+route+'/'), route+' canonical path missing');
   assert(s.includes('What can you see on this webcam?') || !c.whatYouCanSee.length, route+' missing view section');
   assert(s.includes('does not host or record this video'), route+' ownership disclosure missing');
-  if (c.verificationStatus==='verified') assert(s.includes('Best time to watch and what to look for'),route+' viewing guidance missing');
+  // Verified cameras get viewing guidance: their own sourced tips when they have them, otherwise the category advice.
+  if (c.verificationStatus==='verified') assert(c.viewingTips?.length ? s.includes('Tips for watching this camera') : s.includes('Best time to watch and what to look for'),route+' viewing guidance missing');
   if (c.verificationStatus!=='verified') assert(!s.includes('"@type":"VideoObject"'),route+' unverified video markup');
 }
 const siteMap = fs.readFileSync('dist/sitemap-pages.xml','utf8');

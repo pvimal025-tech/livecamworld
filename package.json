@@ -20,6 +20,8 @@
     "make:globe": "node scripts/make-globe-dots.mjs",
     "test:indexing": "node scripts/test-indexing.mjs",
     "check:gsc": "node scripts/check-gsc.mjs",
+    "check:gsc-export": "node scripts/check-gsc-export.mjs",
+    "apply:editorial": "node scripts/apply-editorial.mjs",
     "test:seo-editorial": "node scripts/test-seo-editorial.mjs",
     "test:maintenance": "node scripts/test-camera-check.mjs",
     "maintain": "node scripts/maintain-cameras.mjs"

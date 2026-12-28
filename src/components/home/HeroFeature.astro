@@ -19,6 +19,7 @@ const live = shownStatus(camera) === 'live';
 // srcset, so high-density tablets and desktops still get YouTube's 1280 px one (which can weigh over 400 KB).
 // The 4:3 sizes carry letterbox bars that object-cover crops away in the 16:9 frame.
 const base = `https://i.ytimg.com/vi/${encodeURIComponent(camera.youtubeVideoId)}`;
+const webp = `https://i.ytimg.com/vi_webp/${encodeURIComponent(camera.youtubeVideoId)}`; // same sizes as WebP (see previewImage)
 const img = `${base}/hqdefault.jpg`;
 const srcset = `${base}/mqdefault.jpg 320w, ${base}/hqdefault.jpg 480w, ${base}/sddefault.jpg 640w, ${base}/maxresdefault.jpg 1280w`;
 const sizes = '(min-width: 1536px) 700px, (min-width: 1280px) 45vw, (min-width: 1024px) 55vw, 100vw';
@@ -27,7 +28,9 @@ const sizes = '(min-width: 1536px) 700px, (min-width: 1280px) 45vw, (min-width: 
   <div class="overflow-hidden rounded-3xl bg-ink-900">
     <div class="group relative aspect-video bg-ink-950" data-hero-player data-yt={camera.youtubeVideoId} data-title={cameraDisplayName(camera)}>
       <picture>
+        <source media={PREVIEW_MOBILE_MEDIA} type="image/webp" srcset={`${webp}/sddefault.webp`} width="640" height="480" />
         <source media={PREVIEW_MOBILE_MEDIA} srcset={`${base}/sddefault.jpg`} width="640" height="480" />
+        <source type="image/webp" srcset={`${webp}/sddefault.webp 640w, ${webp}/maxresdefault.webp 1280w`} sizes={sizes} width="1280" height="720" />
         <img src={img} srcset={srcset} sizes={sizes} onerror={PREVIEW_ONERROR} onload={PREVIEW_ONLOAD}
           alt={`${cameraHeading(camera)}: preview image from the stream`} width="1280" height="720" fetchpriority="high" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
       </picture>

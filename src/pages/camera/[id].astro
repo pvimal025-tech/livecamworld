@@ -235,11 +235,20 @@ const streamFacts = [
           </>
         )}
 
-        {verified && (
+        {camera.viewingTips?.length ? (
+          <>
+            <h2>Tips for watching this camera</h2>
+            <ul data-viewing-tips>{camera.viewingTips.map((t) => <li>{t}</li>)}</ul>
+          </>
+        ) : verified && (
           <>
             <h2>Best time to watch and what to look for</h2>
             <p>{advice.time} {timeZone && <>Check the local clock ({timeZone.replaceAll('_', ' ')}).</>}</p>
             <p>{advice.tip}</p>
+          </>
+        )}
+        {verified && (
+          <>
             <p>See <a href="/guides/best-time-to-watch-webcams/">the best local times to watch live webcams</a>{camera.category === 'city-views' && <> and our <a href="/guides/city-webcam-travel-guide/">guide to city street and skyline webcams</a></>}{fujiView && <>, compare this view with <a href={fujiHubUrl()}>other Mount Fuji live webcams</a></>}, or read our <a href="/guides/using-public-webcams/">guide to interpreting public webcams</a>.</p>
           </>
         )}
@@ -258,6 +267,14 @@ const streamFacts = [
             {city?.timeZone && <p class="flex items-center gap-2 text-sm text-slate-500"><Clock size={15} aria-hidden="true" /> Local time in {city.name}: <span data-localtime={city.timeZone}>{city.timeZone.replaceAll('_', ' ')}</span></p>}
           </>
         )}
+
+        {camera.sources?.length ? (
+          <section data-camera-sources>
+            <h2>Sources</h2>
+            <p class="text-sm text-slate-600">The text on this page was written by GlobeLiveCams from these references{camera.editorialReviewedAt && <> and last reviewed on <time datetime={camera.editorialReviewedAt}>{formatDate(camera.editorialReviewedAt)}</time></>}. Facts about the stream itself come from the owner's YouTube page.</p>
+            <ul class="text-sm">{camera.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.title}</a></li>)}</ul>
+          </section>
+        ) : null}
       </article>
 
       <aside class="space-y-4">
