@@ -4,8 +4,8 @@
  */
 import { ADS } from '../config';
 import type { Camera } from './data';
-import { isPageIndexable, isVerified, canEmbed, isAvailable, checkedWithin, cameras as allCameras } from './data';
-import { contentIssues, repetitiveText, type QualityContext } from './quality';
+import { isPageIndexable, isVerified, canEmbed, isAvailable, checkedWithin, cameras as allCameras, BUILD_DAY } from './data';
+import { contentIssues, repetitiveText, cameraStates, type QualityContext } from './quality';
 import humanReviewRaw from '../../docs/cameras/human-review.json';
 
 /**
@@ -35,19 +35,23 @@ const qualityContext: QualityContext = {
   repetitive: repetitiveText(allCameras),
 };
 export const cameraContentIssues = (c: Camera) => contentIssues(c, qualityContext);
+/** All separate states of a camera page (src/lib/quality.ts), for the page, the ads and the audits. */
+export const cameraStatesOf = (c: Camera) => cameraStates(c, qualityContext, { indexable: isPageIndexable(c), today: BUILD_DAY });
 
 /**
  * Project standard (not a Google threshold; Google publishes none): a camera page carries ads only when
  *  - the stream is usable: indexable, verified, the owner allows embedding, live at a check in the last 7 days (no ads
- *    next to a dead or blocked player); and
- *  - the page has standalone editorial value by the evidence criteria in src/lib/quality.ts: reviewed, position
- *    verified, no human-review blocker, sourced beyond the stream owner (two independent sites or one authoritative
- *    primary source), names something specific to see, not a copy of a sibling page, not near-empty
- *    (Google Publisher Policies: replicated content; YouTube API Services Developer Policies III.G.1.d).
+ *    next to a dead or blocked player);
+ *  - the page meets the editorial evidence criteria in src/lib/quality.ts: researched, position verified, no blocker,
+ *    sourced beyond the stream owner, names something specific, not a copy of a sibling page, not near-empty
+ *    (Google Publisher Policies: replicated content; YouTube API Services Developer Policies III.G.1.d);
+ *  - a person has approved the text and watched the stream (humanReview: approved, moderation cleared). AI-assisted
+ *    research alone is not enough; and
+ *  - the owner's usage terms were scanned and state no reuse restriction.
+ * Pages meeting everything except the human steps are "content-ready, awaiting human review" in the audits.
  */
 export const cameraAdEligible = (c: Camera) =>
-  isPageIndexable(c) && isVerified(c) && canEmbed(c) && isAvailable(c) && checkedWithin(c, 7) &&
-  cameraContentIssues(c).length === 0;
+  isVerified(c) && canEmbed(c) && isAvailable(c) && checkedWithin(c, 7) && cameraStatesOf(c).adEligible;
 
 /**
  * Country, city and category pages are lists of links to camera pages: navigation screens in the sense of Google's

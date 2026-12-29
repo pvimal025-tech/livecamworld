@@ -46,6 +46,10 @@ export interface Camera {
   contentUpdatedAt?: string | null;
   /** Editorial review of an existing source-attributed listing; NOT location verification. */
   editorialReviewedAt?: string | null;
+  /** A person's decision on this page (scripts/apply-human-review.mjs). AI-assisted batches never set it. */
+  humanReview?: import('./quality').HumanReview | null;
+  /** Removed camera: the id of the camera its URL 301-redirects to. */
+  redirectTo?: string;
   /** Last time the stream check changed availability or embedding (YYYY-MM-DD). Set by verify-youtube. Optional. */
   statusChangedAt?: string | null;
   /** The owner's stream title at the last live check (set by verify-youtube); evidence for matching a restarted stream. */
@@ -402,6 +406,8 @@ export const verificationLabel = (c: Camera) =>
  */
 export { LIVE_FRESH_DAYS };
 const BUILT_AT = Date.now();
+/** The build day (UTC), YYYY-MM-DD, for date comparisons in src/lib/quality.ts. */
+export const BUILD_DAY = new Date(BUILT_AT).toISOString().slice(0, 10);
 export const checkedWithin = (c: Camera, days: number) => checkedWithinAt(c.lastChecked, days, BUILT_AT);
 export const shownStatus = (c: Camera): Camera['availabilityStatus'] => shownStatusAt(c, BUILT_AT) as Camera['availabilityStatus'];
 export const availabilityLabel = (c: Camera) =>

@@ -75,6 +75,16 @@ for (const c of cameras) {
     else if (c[k] > new Date().toISOString().slice(0, 10)) err(id, `${k} is in the future`);
     else if (c[k] < c.addedDate) err(id, `${k} is before addedDate`);
   }
+  // A human review is a person's recorded decision: it needs a real date (not before the AI research it reviews) and a reviewer.
+  if (c.humanReview != null) {
+    const h = c.humanReview;
+    if (!['approved', 'rejected', 'corrections'].includes(h.decision)) err(id, 'humanReview.decision must be approved, rejected or corrections');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(h.date ?? '') || h.date > new Date().toISOString().slice(0, 10)) err(id, 'humanReview.date must be a past YYYY-MM-DD');
+    else if (c.editorialReviewedAt && h.date < c.editorialReviewedAt) err(id, 'humanReview.date is before the text it reviews (editorialReviewedAt)');
+    if (!String(h.reviewer ?? '').trim()) err(id, 'humanReview needs the reviewer');
+    if (!['cleared', 'concern', 'not-checked'].includes(h.moderation)) err(id, 'humanReview.moderation must be cleared, concern or not-checked');
+  }
+  if (c.redirectTo != null && c.listed) err(id, 'a camera with redirectTo must be listed: false');
   // From 17 Dec 2026, a camera is published only with embedding confirmed as allowed (not just "not refused").
   if (c.listed && c.addedDate >= '2026-12-17' && c.embeddingPermission !== 'allowed') err(id, 'new listed cameras need embeddingPermission: allowed');
   if (c.listed && c.lastChecked && (Date.now() - Date.parse(c.lastChecked)) / 864e5 > STALE_DAYS) stale.push(id);

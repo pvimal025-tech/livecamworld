@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cameraSearchEligible } from '../src/lib/indexing.ts';
-import { contentIssues, repetitiveText, sourceEvidence } from '../src/lib/quality.ts';
+import { contentIssues, repetitiveText, sourceEvidence, usageTerms } from '../src/lib/quality.ts';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const SITE = 'https://globelivecams.com';
 // The AdSense settings, read from the source so the test follows the config (src/config.ts → ADS).
@@ -112,6 +112,8 @@ for (const f of html) {
         if (!cam.locationVerified) p(f, 'ad-eligible camera page without a verified location');
         if (HUMAN_REVIEW.has(cam.id)) p(f, 'ad-eligible camera page with an open human-review blocker');
         if (!['independent', 'authoritative-primary'].includes(sourceEvidence(cam))) p(f, 'ad-eligible camera page sourced only by the stream owner or one non-authoritative site');
+        if (cam.humanReview?.decision !== 'approved' || cam.humanReview?.moderation !== 'cleared') p(f, 'ad-eligible camera page without a human approval and moderation check');
+        if (usageTerms(cam) !== 'none-found') p(f, `ad-eligible camera page whose owner terms are ${usageTerms(cam)}`);
         const issues = contentIssues(cam, QUALITY_CTX);
         if (issues.length) p(f, `ad-eligible camera page with quality issues: ${issues.join('; ')}`);
       }
@@ -263,6 +265,11 @@ if (!/User-agent: \*\nAllow: \//.test(robots)) problems.push('robots.txt does no
     for (const k of readFileSync(f, 'utf8').match(/AIza[0-9A-Za-z_-]{35}/g) ?? []) {
       if (k !== allowed) problems.push(`${relative(DIST, f)}: contains a Google API key that is not the approved browser key`);
     }
+    // Other credentials that must never reach public files (GitHub, OpenAI/Anthropic-style keys, private keys, Cloudflare tokens).
+    const text = readFileSync(f, 'utf8');
+    for (const [name, re] of [['GitHub token', /\b(ghp|gho|ghs|ghu|github_pat)_[0-9A-Za-z_]{20,}/], ['secret key', /\bsk-(ant-|proj-)?[0-9A-Za-z_-]{24,}/],
+      ['private key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/], ['YOUTUBE_API_KEY value', /YOUTUBE_API_KEY\s*[=:]\s*['"]?AIza/], ['Cloudflare API token', /CLOUDFLARE_API_TOKEN\s*[=:]\s*['"]?[0-9A-Za-z_-]{30,}/]])
+      if (re.test(text)) problems.push(`${relative(DIST, f)}: contains what looks like a ${name}`);
   }
 }
 // Every indexable page must be reachable from the homepage by ordinary links, and must have real content.

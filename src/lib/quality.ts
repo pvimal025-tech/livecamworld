@@ -105,6 +105,71 @@ export function repetitiveText(cams: QualityCamera[]) {
 
 export interface QualityContext { humanReview: Set<string>; repetitive: Map<string, string> }
 
+/**
+ * Separate states of a camera page. Each answers one question from its own evidence; none implies another.
+ * In particular, AI-assisted research (editorialReviewedAt, set by docs/seo/editorial/batch-*.json) is not human review,
+ * and an embeddable YouTube video is not proof of every usage right.
+ */
+export interface HumanReview {
+  decision: 'approved' | 'rejected' | 'corrections';
+  date: string;           // YYYY-MM-DD, the day the person made the decision
+  reviewer: string;       // who decided (as the owner wants it recorded)
+  moderation: 'cleared' | 'concern' | 'not-checked'; // did the person watch the stream and find it appropriate?
+  notes?: string;
+}
+export interface StateCamera extends QualityCamera {
+  availabilityStatus: string; embeddingPermission: string; verificationStatus: string; lastChecked: string | null; notes?: string;
+  humanReview?: HumanReview | null;
+}
+
+/**
+ * Usage terms found in the owner's stream description, as recorded in the camera notes by the stream checks.
+ *  - restriction-noted: the owner states a condition (reuse prohibited without permission, apply for footage, credit
+ *    required). Embedding the owner's own player may still be allowed, but a person should read the terms.
+ *  - none-found: the description was scanned and states no reuse restriction.
+ *  - not-scanned: no record that the description was checked for terms.
+ * Operator consent was never requested for any camera; that is recorded separately and stays false.
+ */
+export function usageTerms(c: StateCamera): 'restriction-noted' | 'none-found' | 'not-scanned' {
+  const n = c.notes ?? '';
+  if (/prohibit|without permission|asks? TV producers|apply for footage|allows reuse if|reproduction|copyright holder/i.test(n)) return 'restriction-noted';
+  if (/no reuse ban/i.test(n)) return 'none-found';
+  return 'not-scanned';
+}
+
+export interface CameraStates {
+  published: boolean;          // listed: the page is built
+  indexable: boolean;          // passed in from src/lib/indexing.ts (the page's robots rule)
+  functional: boolean;         // live and embeddable at a check within 7 days of `today`
+  factsSourced: boolean;       // facts rest on two independent sites or one authoritative primary source
+  aiResearched: boolean;       // an AI-assisted editorial batch rewrote and sourced the text
+  humanReviewed: boolean;      // a person approved the text (humanReview.decision === 'approved')
+  moderationCleared: boolean;  // a person watched the stream and found it appropriate
+  usageTermsClear: boolean;    // embedding allowed and no restriction noted in the owner's terms
+  operatorConsent: boolean;    // written permission from the operator: never recorded, always false
+  contentReady: boolean;       // every editorial evidence criterion holds (contentIssues is empty)
+  adEligible: boolean;         // all of the above that ads need, human review and moderation included
+}
+
+const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
+
+export function cameraStates(c: StateCamera, ctx: QualityContext, opts: { indexable: boolean; today: string }): CameraStates {
+  const published = c.listed !== false;
+  const functional = published && c.availabilityStatus === 'live' && c.embeddingPermission === 'allowed' && !!c.lastChecked && daysBetween(c.lastChecked, opts.today) <= 7;
+  const ev = sourceEvidence(c);
+  const hr = c.humanReview;
+  const humanReviewed = !!hr && hr.decision === 'approved' && /^\d{4}-\d{2}-\d{2}$/.test(hr.date) && hr.date <= opts.today && !!hr.reviewer;
+  const moderationCleared = humanReviewed && hr!.moderation === 'cleared';
+  const usageTermsClear = c.embeddingPermission === 'allowed' && usageTerms(c) === 'none-found';
+  const contentReady = published && contentIssues(c, ctx).length === 0;
+  return {
+    published, indexable: opts.indexable, functional,
+    factsSourced: ev === 'independent' || ev === 'authoritative-primary',
+    aiResearched: !!c.editorialReviewedAt, humanReviewed, moderationCleared, usageTermsClear, operatorConsent: false, contentReady,
+    adEligible: published && opts.indexable && c.verificationStatus === 'verified' && functional && contentReady && humanReviewed && moderationCleared && usageTermsClear,
+  };
+}
+
 /** Editorial-quality issues of one camera page; an empty list means the page meets the project standard. */
 export function contentIssues(c: QualityCamera, ctx: QualityContext): string[] {
   const issues: string[] = [];
