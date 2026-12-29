@@ -100,3 +100,18 @@ Sunrise, sunset and local time are computed in the browser from coordinates and 
 - Whether Google treats an embedded YouTube livestream as "publisher-content" under 11169917.
 - Whether the AdSense reviewer considers 55 reviewed camera pages enough "substantial added value". Google publishes no threshold.
 - Per-channel licensing beyond YouTube's embed setting and the description text. No written permissions from operators are on file.
+
+## 7. Status after Phases 2 and 3 (2026-12-29)
+
+Details: `docs/seo/30-…` and `docs/seo/31-phase-3-readiness-2026-12-29.md`.
+
+**Findings now fixed**
+- Deleted stream: Revo Kitchen now 301s, one hop, to a verified same-intent camera.
+- Offline streams: from 18 to 10. 7 were replaced after a manual check that the same channel shows the same place, and 1 (Revo Kitchen, deleted) was removed. Berneray went offline later and was also replaced from its own channel.
+- Ad eligibility rests on evidence criteria in `src/lib/quality.ts`; only reviewed camera pages qualify (111).
+
+**Still open**
+- 546 camera pages carry only the owner's text.
+- 4 cameras await human review.
+- Lab CLS of 0.06–0.11 on offline camera pages; cause not found.
+- The owner actions in doc 31 §8.

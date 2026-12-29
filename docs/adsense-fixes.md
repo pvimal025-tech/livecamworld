@@ -61,3 +61,14 @@ Branch `feature/adsense-seo-quality-recovery`. Nothing is deployed, ads are off,
 | Skid Row camera removed (invasive) | `cameras.json` (`listed: false`) | Live 404 |
 | YouTube player is RMF-compliant: autoplay only when more than 50% visible, at most one, no overlays | `YouTubePlayer.astro` | Doc 27 |
 | CLS 0.269 → 0; LCP and score improvements; WebP previews; map anchors fixed; first card image at high fetch priority | various | Doc 29 §4, Lighthouse medians |
+
+## Phase 3 (2026-12-29)
+
+- **Evidence-based ad standard.** `src/lib/quality.ts` replaces the 90-word, two-source, three-item and tip counts. A tip is required nowhere, because requiring one rewards invented advice. A page needs one of:
+  - two independent websites; or
+  - one authoritative primary source.
+  The ads, test-dist and the inventory audit all use the same module.
+- **Revo Kitchen removal.** `listed: false` and `redirectTo`, with 301s in `public/_redirects` and both `vercel.json` files. test-dist checks that they agree and that there are no chains. Verified on the local Cloudflare runtime.
+- **Editorial batches 10–14:** 67 cameras. Each fact comes from the owner's page or a page actually read; unsourced earlier claims were removed.
+- **Search Console queue:** `npm run gsc:priority -- Pages.csv`. Runs locally, needs no credentials.
+- **Privacy:** retention values stay empty until the owner confirms them.

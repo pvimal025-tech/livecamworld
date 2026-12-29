@@ -427,12 +427,11 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "nviU2HYj-Jc",
     "thumbnail": null,
-    "description": "A 4K live view of the Rialto Bridge and the Grand Canal, streamed from Palazzo Bembo on the canal bank. Gondolas, vaporetto water buses and delivery boats pass beneath the oldest of the four bridges across the Grand Canal throughout the day.",
+    "description": "I Love You Venice streams the Rialto Bridge and the Grand Canal in 4K from Palazzo Bembo on the canal bank. The Rialto is the oldest of the four bridges across the Grand Canal. It links the San Marco and San Polo districts and has been rebuilt several times since the first pontoon bridge of 1173. The present bridge is a single stone span. The Rialto area beside it was for centuries the financial and commercial heart of Venice and is still known for its markets.",
     "whatYouCanSee": [
       "The Rialto Bridge",
-      "The Grand Canal",
-      "Gondolas, vaporetti and boat traffic",
-      "Historic palaces along the canal"
+      "Boat traffic on the Grand Canal",
+      "Palaces along the canal"
     ],
     "sourceName": "I Love You Venice",
     "sourceUrl": "https://www.youtube.com/watch?v=nviU2HYj-Jc",
@@ -448,9 +447,24 @@
     "addedDate": "2026-12-07",
     "featured": true,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by I Love You Venice (@iloveyouvenice), embeddable, live. Owner's description places the camera at Palazzo Bembo, facing the Rialto Bridge. Coordinates are approximate (Palazzo Bembo).",
+    "notes": "Checked 2026-12-07: published by I Love You Venice (@iloveyouvenice), embeddable, live. Owner's description places the camera at Palazzo Bembo, facing the Rialto Bridge. Coordinates are approximate (Palazzo Bembo). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UCMpn1qLudF-zb4M4bqxLIbw",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by I Love You Venice on YouTube",
+        "url": "https://www.youtube.com/watch?v=nviU2HYj-Jc"
+      },
+      {
+        "title": "Rialto Bridge (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Rialto_Bridge"
+      },
+      {
+        "title": "Rialto (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Rialto"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "madrid-skyline-cuatro-torres",
@@ -491,11 +505,10 @@
     "category": "city-views",
     "youtubeVideoId": "Gd9d4q6WvUY",
     "thumbnail": null,
-    "description": "An ultra-HD pan-tilt-zoom camera over Dam Square, the historic heart of Amsterdam. The square is home to the Royal Palace and the National Monument and is the setting for many national events, as well as a constant flow of visitors, trams and cyclists.",
+    "description": "Now4Rent streams Dam Square with a 4K pan-tilt-zoom camera, so the view changes as the camera moves. The Dam is the town square at the historic heart of Amsterdam. Its notable buildings and frequent events make it one of the best-known and most important places in the city and in the Netherlands. On 7 May 1945, during the liberation, German soldiers fired into a crowd celebrating there and killed more than 30 people.",
     "whatYouCanSee": [
       "Dam Square",
-      "The Royal Palace",
-      "The National Monument",
+      "Its surrounding historic buildings",
       "Trams, cyclists and visitors"
     ],
     "sourceName": "Now4Rent",
@@ -512,9 +525,24 @@
     "addedDate": "2026-12-07",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by Now4Rent (@Now4Rent), embeddable, live. Owner's description: PTZ camera on De Dam, Amsterdam. Coordinates are approximate (centre of Dam Square).",
+    "notes": "Checked 2026-12-07: published by Now4Rent (@Now4Rent), embeddable, live. Owner's description: PTZ camera on De Dam, Amsterdam. Coordinates are approximate (centre of Dam Square). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UCWsoep0hJKhGbYosMeQIyXA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Now4Rent on YouTube",
+        "url": "https://www.youtube.com/watch?v=Gd9d4q6WvUY"
+      },
+      {
+        "title": "Dam Square (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dam_Square"
+      },
+      {
+        "title": "1945 Dam Square shooting (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/1945_Dam_Square_shooting"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "lucerne-city-view-hauptpost",
@@ -963,12 +991,11 @@
     "category": "city-views",
     "youtubeVideoId": "RVvYQghFCXk",
     "thumbnail": null,
-    "description": "A 4K live view of the Han River and Banpo Bridge in Seoul, running since 2020 with jazz and lo-fi music. In the warmer months the bridge's Moonlight Rainbow Fountain lights up the river at night; it pauses for the winter.",
+    "description": "Daily Seoul Hangang Live Cam has streamed the Han River and Banpo Bridge in 4K since 2020, with jazz and lo-fi music. Banpo is a double-decked road bridge in central Seoul, built above the pedestrian Jamsu Bridge. From April to October its Moonlight Rainbow Fountain runs daily with light shows, and the bridge holds the Guinness record for the longest fountain bridge. The owner reports that the fountain has stopped for the winter and should restart next April.",
     "whatYouCanSee": [
       "The Han River",
-      "Banpo Bridge",
-      "The Moonlight Rainbow Fountain (April to autumn)",
-      "The Seoul skyline"
+      "Banpo Bridge and Jamsu Bridge below it",
+      "The Moonlight Rainbow Fountain from April to October"
     ],
     "sourceName": "Daily Seoul Hangang Live Cam",
     "sourceUrl": "https://www.youtube.com/watch?v=RVvYQghFCXk",
@@ -984,9 +1011,27 @@
     "addedDate": "2026-12-07",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by Daily Seoul Hangang Live Cam (@DailySeoul), embeddable, live. Owner's description: Hangang and Banpo Bridge. Stream has background music and a 30 to 60 second delay. Coordinates are approximate (Banpo Bridge).",
+    "notes": "Checked 2026-12-07: published by Daily Seoul Hangang Live Cam (@DailySeoul), embeddable, live. Owner's description: Hangang and Banpo Bridge. Stream has background music and a 30 to 60 second delay. Coordinates are approximate (Banpo Bridge). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UCQKQTgZJo3PlxA-9V1Z51XA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The feed runs 30 to 60 seconds behind real time and can be rewound up to 12 hours."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Daily Seoul Hangang Live Cam on YouTube",
+        "url": "https://www.youtube.com/watch?v=RVvYQghFCXk"
+      },
+      {
+        "title": "Banpo Bridge (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Banpo_Bridge"
+      },
+      {
+        "title": "Hangang Park (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hangang_Park"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "bali-kintamani-mount-batur-arkaluna",
@@ -1105,7 +1150,7 @@
     "category": "harbors",
     "youtubeVideoId": "wVtzYZkjQS8",
     "thumbnail": null,
-    "description": "A 4K live view over Auckland's Viaduct Harbour towards the Auckland Harbour Bridge. Ferries start running around six in the morning, the sun rises behind the bridge, and on Friday and Saturday nights the bridge's light show reflects across the basin.",
+    "description": "Auckland Viaduct View streams Viaduct Harbour and the Auckland Harbour Bridge in 4K, 24 hours a day. The owner says the sun rises behind the bridge and the ferries start around six. On Friday and Saturday nights, the bridge's light show reflects across the basin. Viaduct Harbour, once called Viaduct Basin, was a commercial harbour on the edge of the city centre. It was redeveloped with apartments, offices and restaurants, and was the centre of activity for the 2000 America's Cup.",
     "whatYouCanSee": [
       "Viaduct Harbour",
       "The Auckland Harbour Bridge",
@@ -1126,9 +1171,20 @@
     "addedDate": "2026-12-07",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by Auckland Viaduct View (@aucklandviaduct), embeddable, live. Owner's description: Viaduct Harbour with the Harbour Bridge. Coordinates are approximate (Viaduct Harbour).",
+    "notes": "Checked 2026-12-07: published by Auckland Viaduct View (@aucklandviaduct), embeddable, live. Owner's description: Viaduct Harbour with the Harbour Bridge. Coordinates are approximate (Viaduct Harbour). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UCfNoVlW5-BHsoCKTGs_F0WQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Auckland Viaduct View on YouTube",
+        "url": "https://www.youtube.com/watch?v=wVtzYZkjQS8"
+      },
+      {
+        "title": "Viaduct Harbour (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Viaduct_Harbour"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "rio-de-janeiro-copacabana-posto-6",
@@ -1186,10 +1242,10 @@
     "category": "wildlife",
     "youtubeVideoId": "sQAhSkjRKGk",
     "thumbnail": null,
-    "description": "Africam's 24/7 live safari camera at the waterhole of Nkorho Bush Lodge, in the Sabi Sand Game Reserve, which shares an unfenced border with Kruger National Park. Elephants, lions, leopards and many other animals come to drink, day and night.",
+    "description": "Africam streams the waterhole at Nkorho Bush Lodge, around the clock, in the Sabi Sand Game Reserve. Sabi Sand is a group of private reserves in the Lowveld of Mpumalanga that shares an unfenced border with Kruger National Park. It is named after the Sabie River on its southern boundary and the Sand River that runs through it, and covers about 650 km². The owner says elephants, leopards and lions are among the visitors to the waterhole.",
     "whatYouCanSee": [
       "The Nkorho Bush Lodge waterhole",
-      "Elephants, lions, leopards and buffalo",
+      "Elephants, leopards and lions",
       "Antelope and birdlife"
     ],
     "sourceName": "Africam",
@@ -1206,9 +1262,20 @@
     "addedDate": "2026-12-07",
     "featured": true,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by Africam (@Africamvideos), embeddable, live. Africam stream at Nkorho Bush Lodge, Sabi Sand Game Reserve. Coordinates are approximate (Sabi Sand).",
+    "notes": "Checked 2026-12-07: published by Africam (@Africamvideos), embeddable, live. Africam stream at Nkorho Bush Lodge, Sabi Sand Game Reserve. Coordinates are approximate (Sabi Sand). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-13-2026-12-29.json).",
     "channelId": "UCuoNAKa3P0QR1Lw9QdpmoVg",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Africam on YouTube",
+        "url": "https://www.youtube.com/watch?v=sQAhSkjRKGk"
+      },
+      {
+        "title": "Sabi Sand Game Reserve (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sabi_Sand_Game_Reserve"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "toronto-cn-tower-gardiner-spadina",
@@ -1363,12 +1430,11 @@
     "listed": true,
     "category": "city-views",
     "youtubeVideoId": "w_Dg2vC0tUE",
-    "description": "A Full HD live view of Nevsky Prospekt, St. Petersburg's main avenue, at Gostiny Dvor, the city's historic 18th-century shopping arcade. The camera watches the busy pavement where passengers come up from the metro, with the avenue's traffic and crowds beyond.",
+    "description": "Mobotix Webcams Russia streams Nevsky Prospekt at Gostiny Dvor in Full HD, watching people come up from the metro. Great Gostiny Dvor, on the corner of Nevsky Prospekt and Sadovaya Street, is the city's oldest shopping centre and one of the first shopping arcades in the world. Its outer walls run for more than a kilometre. Gostiny Dvor metro station is beside it.",
     "whatYouCanSee": [
-      "Nevsky Prospekt, the main avenue of St. Petersburg",
-      "The Gostiny Dvor shopping arcade area",
-      "Pedestrians leaving the metro",
-      "City traffic day and night"
+      "Nevsky Prospekt",
+      "The Great Gostiny Dvor arcade",
+      "Passengers coming up from the metro"
     ],
     "sourceName": "Mobotix Webcams Russia",
     "sourceUrl": "https://www.youtube.com/watch?v=w_Dg2vC0tUE",
@@ -1376,9 +1442,24 @@
     "liveStartDate": "2025-10-20T15:57:33+00:00",
     "latitude": 59.9338,
     "longitude": 30.3331,
-    "notes": "Checked 2026-12-07: published by Mobotix Webcams Russia (@msbud2), embeddable, live. Title and description place the view on Nevsky Prospekt at Gostiny Dvor (Гостиный двор). Coordinates are approximate (Gostiny Dvor metro exit).",
+    "notes": "Checked 2026-12-07: published by Mobotix Webcams Russia (@msbud2), embeddable, live. Title and description place the view on Nevsky Prospekt at Gostiny Dvor (Гостиный двор). Coordinates are approximate (Gostiny Dvor metro exit). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UCz1GKiqSoG2DSesCQ3SoFYg",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Mobotix Webcams Russia on YouTube",
+        "url": "https://www.youtube.com/watch?v=w_Dg2vC0tUE"
+      },
+      {
+        "title": "Great Gostiny Dvor (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Great_Gostiny_Dvor"
+      },
+      {
+        "title": "Gostiny Dvor (disambiguation) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Gostiny_Dvor_(disambiguation)"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "st-petersburg-cruiser-aurora",
@@ -1428,12 +1509,11 @@
     "addedDate": "2026-12-07",
     "featured": false,
     "listed": true,
-    "description": "NamibiaCam's 24/7 live stream from a remote waterhole in the Gondwana Namib Park, next to the Namib-Naukluft Park in the Namib Desert. Oryx, springbok, zebra and other desert animals come to drink against a backdrop of red dunes and open plains.",
+    "description": "NamibiaCam, run by the Gondwana Collection, streams a remote waterhole in its Namib Park, next to the vast Namib-Naukluft Park. The owner describes red dunes meeting open plains, with wild animals free to roam. The Namib is a coastal desert that, by its widest definition, runs for more than 2,000 km along the Atlantic coasts of Angola, Namibia and north-western South Africa.",
     "whatYouCanSee": [
-      "A desert waterhole in the Namib",
-      "Oryx, springbok, zebra and other desert wildlife",
-      "Red dunes and open plains",
-      "Sunrise and sunset over the desert"
+      "The waterhole in the Namib",
+      "Desert animals coming to drink",
+      "Red dunes and open plains"
     ],
     "sourceName": "NamibiaCam (Gondwana Collection Namibia)",
     "sourceUrl": "https://www.youtube.com/watch?v=ydYDqZQpim8",
@@ -1441,9 +1521,20 @@
     "liveStartDate": "2021-11-30T08:04:55+00:00",
     "latitude": -24.11,
     "longitude": 16,
-    "notes": "Checked 2026-12-07: published by NamibiaCam (@NamibiaCam), Gondwana Collection Namibia's channel, embeddable, live. Description places it at a waterhole in Gondwana Namib Park beside the Namib-Naukluft Park. Coordinates are approximate (Gondwana Namib Park area).",
+    "notes": "Checked 2026-12-07: published by NamibiaCam (@NamibiaCam), Gondwana Collection Namibia's channel, embeddable, live. Description places it at a waterhole in Gondwana Namib Park beside the Namib-Naukluft Park. Coordinates are approximate (Gondwana Namib Park area). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UC9X6gGKDv2yhMoofoeS7-Gg",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by NamibiaCam (Gondwana Collection Namibia) on YouTube",
+        "url": "https://www.youtube.com/watch?v=ydYDqZQpim8"
+      },
+      {
+        "title": "Namib (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Namib"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "pretoria-garden-bird-feeder-birdwatchinghq",
@@ -1461,11 +1552,11 @@
     "addedDate": "2026-12-07",
     "featured": false,
     "listed": true,
-    "description": "Bird Watching HQ's 24/7 bird feeder and wildlife camera, set about 6 metres up in the trees of a suburban garden near Pretoria. Hoopoes, hornbills and many other South African birds visit by day, and nocturnal animals sometimes appear after dark.",
+    "description": "Bird Watching HQ streams a feeder in a suburban garden near Pretoria, 24 hours a day. The camera is about 6 m up in the trees, at an elevation of about 1,400 m (4,600 ft). The owner's title names hoopoes and hornbills among the visitors. The same garden has a separate wildlife camera. Pretoria is South Africa's executive capital. It straddles the Apies River and spreads west into the foothills of the Magaliesberg.",
     "whatYouCanSee": [
-      "A garden bird feeder",
+      "The garden bird feeder",
       "Hoopoes, hornbills and other South African birds",
-      "Night-time wildlife visitors"
+      "The trees of a Pretoria garden"
     ],
     "sourceName": "Bird Watching HQ",
     "sourceUrl": "https://www.youtube.com/watch?v=JtRWAKUmd2U",
@@ -1473,9 +1564,20 @@
     "liveStartDate": "2026-10-01T10:18:56+00:00",
     "latitude": -25.7479,
     "longitude": 28.2293,
-    "notes": "Checked 2026-12-07: published by Bird Watching HQ (@BirdWatchingHQ), embeddable, live. Description says a suburban garden near Pretoria. Private home: coordinates deliberately set to Pretoria city centre, not the camera position.",
+    "notes": "Checked 2026-12-07: published by Bird Watching HQ (@BirdWatchingHQ), embeddable, live. Description says a suburban garden near Pretoria. Private home: coordinates deliberately set to Pretoria city centre, not the camera position. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UCuL60_Ko4m9xCaa4QDNgJrw",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Bird Watching HQ on YouTube",
+        "url": "https://www.youtube.com/watch?v=JtRWAKUmd2U"
+      },
+      {
+        "title": "Pretoria (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pretoria"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-bay-rainbow-bridge-tokyo-views",
@@ -1517,11 +1619,11 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "tErYxn2UM5Y",
     "thumbnail": null,
-    "description": "EarthCam's live view of the Brooklyn Bridge, the stone-towered suspension bridge that has carried traffic and walkers between Manhattan and Brooklyn over the East River since 1883. It is a US National Historic Landmark and one of New York's best-known sights.",
+    "description": "EarthCam streams the Brooklyn Bridge, which spans the East River between Manhattan and Brooklyn. It opened on 24 May 1883 as the first fixed crossing of the East River. With a main span of 486 m, it was then the longest suspension bridge in the world, and it is a National Historic Landmark. Brooklyn Bridge Park runs along the Brooklyn shore beneath it.",
     "whatYouCanSee": [
-      "The Brooklyn Bridge and its Gothic-arched towers",
+      "The Brooklyn Bridge and its towers",
       "The East River",
-      "Lower Manhattan and Brooklyn waterfronts"
+      "The Lower Manhattan and Brooklyn waterfronts"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=tErYxn2UM5Y",
@@ -1537,9 +1639,24 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. The video description names the Brooklyn Bridge. Coordinates are approximate (the bridge).",
+    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. The video description names the Brooklyn Bridge. Coordinates are approximate (the bridge). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=tErYxn2UM5Y"
+      },
+      {
+        "title": "Brooklyn Bridge (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge"
+      },
+      {
+        "title": "Brooklyn Bridge Park (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge_Park"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "bangkok-sukhumvit-soi-19-el-gaucho",
@@ -1550,11 +1667,11 @@
     "category": "city-views",
     "youtubeVideoId": "Q71sLS8h9a4",
     "thumbnail": null,
-    "description": "A 4K street camera hosted by the El Gaucho steakhouse on Soi 19, a side street off Sukhumvit Road in the Asok area of central Bangkok. It shows the everyday life of the soi: tuk-tuks, taxis, scooters, street vendors and passers-by, day and night.",
+    "description": "The Real Samui Webcam streams Soi 19 off Sukhumvit Road in 4K from El Gaucho's Soi 19 branch. The same owner also streams the chain's Soi 11 branch in Bangkok and its Fisherman's Village branch on Koh Samui. El Gaucho is an Argentine-themed steakhouse chain founded in 2011, with branches in Europe and Asia. Sukhumvit Road, the start of Thailand's Highway 3, is one of Bangkok's main roads.",
     "whatYouCanSee": [
-      "Sukhumvit Soi 19 in the Asok area",
+      "Sukhumvit Soi 19",
       "Taxis, tuk-tuks and motorbikes",
-      "Street-side restaurants and pedestrians"
+      "Restaurants and pedestrians on the soi"
     ],
     "sourceName": "The Real Samui Webcam",
     "sourceUrl": "https://www.youtube.com/watch?v=Q71sLS8h9a4",
@@ -1570,9 +1687,20 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by The Real Samui Webcam on YouTube, embeddable, live. The channel states the camera is hosted by El Gaucho at Soi 19, Sukhumvit Road, Bangkok. Coordinates are approximate (Soi Sukhumvit 19).",
+    "notes": "Checked 2026-12-11: published by The Real Samui Webcam on YouTube, embeddable, live. The channel states the camera is hosted by El Gaucho at Soi 19, Sukhumvit Road, Bangkok. Coordinates are approximate (Soi Sukhumvit 19). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UCmYyJaUxYiF5IbLx-0jFXHQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by The Real Samui Webcam on YouTube",
+        "url": "https://www.youtube.com/watch?v=Q71sLS8h9a4"
+      },
+      {
+        "title": "Sukhumvit Road (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sukhumvit_Road"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "bangkok-sukhumvit-soi-11-el-gaucho",
@@ -1658,12 +1786,11 @@
     "category": "beaches",
     "youtubeVideoId": "9nOjBJE9AUU",
     "thumbnail": null,
-    "description": "A 24/7 live beach camera on the first line of Playa de Sabinillas in Manilva, on the quiet western Costa del Sol near Estepona. The on-screen panel shows the weather, sea temperature, wind, UV index and sunrise and sunset times.",
+    "description": "This beach camera stands on the front line of Playa de Sabinillas, in San Luis de Sabinillas in the municipality of Manilva, Málaga. The owner describes it as an Andalusian fishing town on the quiet western Costa del Sol, about 15 minutes from Estepona. The camera sits next to the chiringuitos, the beach bars, and the seafront. An on-screen panel shows the live weather, sea temperature, wind, UV index and sunrise and sunset times.",
     "whatYouCanSee": [
       "Playa de Sabinillas and the Mediterranean",
-      "The seafront promenade and beach bars",
-      "Sunrise over the sea",
-      "Live weather and sea temperature overlay"
+      "The seafront and its chiringuitos",
+      "The live weather and sea temperature panel"
     ],
     "sourceName": "SabinillasBeach · Holidays on the Costa Del Sol",
     "sourceUrl": "https://www.youtube.com/watch?v=9nOjBJE9AUU",
@@ -1679,9 +1806,19 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by SabinillasBeach · Holidays on the Costa Del Sol on YouTube, embeddable, live. The channel describes a beach view at San Luis de Sabinillas (Manilva, Málaga). Coordinates are approximate (Sabinillas seafront).",
+    "notes": "Checked 2026-12-11: published by SabinillasBeach · Holidays on the Costa Del Sol on YouTube, embeddable, live. The channel describes a beach view at San Luis de Sabinillas (Manilva, Málaga). Coordinates are approximate (Sabinillas seafront). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-13-2026-12-29.json).",
     "channelId": "UC-RfBSYoXA1v8kH7pB-1o1Q",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Check the on-screen panel for wind and UV before heading to the beach."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by SabinillasBeach · Holidays on the Costa Del Sol on YouTube",
+        "url": "https://www.youtube.com/watch?v=9nOjBJE9AUU"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "palma-mallorca-golf-son-muntaner-earthcam",
@@ -1691,11 +1828,11 @@
     "category": "nature",
     "youtubeVideoId": "jtdyLykT_XY",
     "thumbnail": null,
-    "description": "EarthCam's live view over the Son Muntaner golf course in the hills just outside Palma, Mallorca. The course is home to Na Capitana, said to be the oldest olive tree on the island, among Mediterranean pines and fairways.",
+    "description": "EarthCam streams Golf Son Muntaner, a golf course just outside Palma, the capital of Mallorca. EarthCam notes that golfers here can see 'Na Capitana', the oldest olive tree on the island. The course has hosted the Mallorca Golf Open on the European Tour, in 2021 and 2022. Since 2023 it has hosted the Mallorca Ladies Open on the Ladies European Tour.",
     "whatYouCanSee": [
-      "The Son Muntaner golf course",
-      "Mediterranean trees and countryside",
-      "Golfers on the fairways"
+      "The Son Muntaner fairways",
+      "Mediterranean trees and countryside near Palma",
+      "Golfers on the course"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=jtdyLykT_XY",
@@ -1711,9 +1848,20 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. The video description places the camera at Golf Son Muntaner near Palma. Coordinates are approximate (the golf course).",
+    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. The video description places the camera at Golf Son Muntaner near Palma. Coordinates are approximate (the golf course). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-13-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=jtdyLykT_XY"
+      },
+      {
+        "title": "Mallorca Ladies Open (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mallorca_Ladies_Open"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "scrub-island-resort-earthcam",
@@ -1723,11 +1871,11 @@
     "category": "beaches",
     "youtubeVideoId": "t55kv94nEzc",
     "thumbnail": null,
-    "description": "A live view of Scrub Island, a private resort island about 1.5 miles off the coast of Tortola in the British Virgin Islands, streamed by EarthCam with the Scrub Island Resort, Spa & Marina. Turquoise coves and Caribbean sea fill the frame.",
+    "description": "EarthCam and Scrub Island Resort, Spa & Marina stream Scrub Island in the British Virgin Islands. The island lies about 1.5 miles off Tortola, the largest island of the territory. The owner describes three beaches shelving into the Caribbean, sheltered coves and nature trails. Scrub Island belongs to the Lesser Antilles, a chain of young volcanic and coral islands.",
     "whatYouCanSee": [
       "Scrub Island and its coves",
       "The Caribbean Sea",
-      "The resort marina and boats"
+      "The resort marina"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=t55kv94nEzc",
@@ -1743,9 +1891,24 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. The video description places the camera at Scrub Island Resort, Spa & Marina, BVI. Coordinates are approximate (Scrub Island).",
+    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. The video description places the camera at Scrub Island Resort, Spa & Marina, BVI. Coordinates are approximate (Scrub Island). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=t55kv94nEzc"
+      },
+      {
+        "title": "Scrub Island (British Virgin Islands) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Scrub_Island_(British_Virgin_Islands)"
+      },
+      {
+        "title": "British Virgin Islands (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/British_Virgin_Islands"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "philadelphia-benjamin-franklin-parkway-earthcam",
@@ -1755,11 +1918,11 @@
     "category": "city-views",
     "youtubeVideoId": "EE0L-iPdoeU",
     "thumbnail": null,
-    "description": "A live camera from EarthCam and The Franklin Institute looking along the Benjamin Franklin Parkway in Philadelphia, with Logan Square and the Philadelphia Museum of Art. The parkway is the route of many of the city's marathons and parades.",
+    "description": "EarthCam and The Franklin Institute stream the Benjamin Franklin Parkway in Philadelphia, with Logan Square and the Philadelphia Museum of Art. The owner mentions the museum's famous Rocky Steps. The mile-long boulevard cuts diagonally across the street grid of Center City, from City Hall around Logan Circle to the museum, and often hosts marathons and parades. The museum's main building was completed in 1928 on Fairmount hill, and its collections hold more than 240,000 objects.",
     "whatYouCanSee": [
       "The Benjamin Franklin Parkway",
       "Logan Square",
-      "The Philadelphia Museum of Art"
+      "The Philadelphia Museum of Art and its steps"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=EE0L-iPdoeU",
@@ -1775,9 +1938,24 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. Partnership with The Franklin Institute per the video description. Coordinates are approximate (The Franklin Institute).",
+    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. Partnership with The Franklin Institute per the video description. Coordinates are approximate (The Franklin Institute). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-13-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=EE0L-iPdoeU"
+      },
+      {
+        "title": "Benjamin Franklin Parkway (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Benjamin_Franklin_Parkway"
+      },
+      {
+        "title": "Philadelphia Museum of Art (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Philadelphia_Museum_of_Art"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "fort-myers-caloosahatchee-river-earthcam",
@@ -2117,10 +2295,10 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "F1EQEDL4ddU",
     "thumbnail": null,
-    "description": "A live camera inside the Liberty Bell Center, presented by EarthCam with the National Park Service. It shows the cracked Liberty Bell, cast in 1752, with Independence Hall, where the Declaration of Independence and the Constitution were adopted, in the background.",
+    "description": "EarthCam and the National Park Service stream the Liberty Bell from inside the Liberty Bell Center, with Independence Hall in the background. The bell was cast in 1752 for the Pennsylvania State House, now Independence Hall, and once hung in its steeple. It was first called the Liberty Bell by abolitionists, who used it as a symbol. Despite its famous crack, it remains an icon of American independence. Today it stands across the street from the building it was made for.",
     "whatYouCanSee": [
-      "The Liberty Bell",
-      "Independence Hall",
+      "The Liberty Bell and its crack",
+      "Independence Hall in the background",
       "Visitors at the Liberty Bell Center"
     ],
     "sourceName": "EarthCam",
@@ -2137,9 +2315,20 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. Video description: Liberty Bell Center, in partnership with the National Park Service. Coordinates are approximate (Liberty Bell Center).",
+    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. Video description: Liberty Bell Center, in partnership with the National Park Service. Coordinates are approximate (Liberty Bell Center). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=F1EQEDL4ddU"
+      },
+      {
+        "title": "Liberty Bell (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Liberty_Bell"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "roswell-new-mexico-earthcam",
@@ -2298,11 +2487,11 @@
     "category": "harbors",
     "youtubeVideoId": "pvq6V9UbOgI",
     "thumbnail": null,
-    "description": "A live webcam from Vision-Environnement over the harbour of Saint-Quay-Portrieux in Brittany. The town has an old drying harbour, where boats settle on the sand at low tide, and the deep-water Port d'Armor marina for fishing and sailing boats.",
+    "description": "Vision-Environnement streams the harbour of Saint-Quay-Portrieux, a seaside resort on the Goëlo coast in the Côtes-d'Armor department of Brittany. The owner says its harbour is one of the most important in northern Brittany for both fishing and pleasure boats. It is made up of three separate ports. The oldest is a drying harbour, used mainly by small fishing boats, where boats rest on the seabed at low tide.",
     "whatYouCanSee": [
       "The Saint-Quay-Portrieux harbour",
-      "Fishing and sailing boats",
-      "Tides in the Bay of Saint-Brieuc"
+      "Fishing and pleasure boats",
+      "The tide rising and falling"
     ],
     "sourceName": "Vision-Environnement",
     "sourceUrl": "https://www.youtube.com/watch?v=pvq6V9UbOgI",
@@ -2318,9 +2507,20 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by 🔴 Vision-Environnement - Webcams LIVE on YouTube, embeddable, live. Title: Webcam Saint-Quay-Portrieux - Le Port. Coordinates are approximate (Port d'Armor).",
+    "notes": "Checked 2026-12-11: published by 🔴 Vision-Environnement - Webcams LIVE on YouTube, embeddable, live. Title: Webcam Saint-Quay-Portrieux - Le Port. Coordinates are approximate (Port d'Armor). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-13-2026-12-29.json).",
     "channelId": "UCfkbmwi67lrETUqnOmf-Hqw",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Vision-Environnement on YouTube",
+        "url": "https://www.youtube.com/watch?v=pvq6V9UbOgI"
+      },
+      {
+        "title": "Saint-Quay-Portrieux (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Saint-Quay-Portrieux"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "gourette-ski-resort-front-de-neige",
@@ -3385,10 +3585,10 @@
     "category": "city-views",
     "youtubeVideoId": "RBHsITnIoI0",
     "thumbnail": null,
-    "description": "The Asahi Shimbun newspaper shows the Odori Park and Sapporo TV Tower area from its Hokkaido office in the Sapporo Sosei Square tower. The park runs through the centre of the city and hosts the Sapporo Snow Festival each February.",
+    "description": "The Asahi Shimbun streams the Odori Park and Sapporo TV Tower area from its Hokkaido office in the Sapporo Sosei Square tower. Odori, 'large street', runs east to west through the heart of Sapporo for about 1.5 km and divides the city into north and south. It was first planned as the main street before becoming a park.",
     "whatYouCanSee": [
-      "The Odori Park area",
-      "Sapporo TV Tower",
+      "Odori Park",
+      "The Sapporo TV Tower",
       "City weather and snow"
     ],
     "sourceName": "The Asahi Shimbun LIVE",
@@ -3405,9 +3605,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 朝日新聞LIVE on YouTube, embeddable, live. Owner states the view is from Sapporo Sosei Square. Coordinates are approximate (Odori Park, TV Tower end).",
+    "notes": "Checked 2026-12-14: published by 朝日新聞LIVE on YouTube, embeddable, live. Owner states the view is from Sapporo Sosei Square. Coordinates are approximate (Odori Park, TV Tower end). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-13-2026-12-29.json).",
     "channelId": "UCaHr0a1x8zmQ1dxanCeuesA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The newspaper notes that maintenance or connection problems can pause the stream."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by The Asahi Shimbun LIVE on YouTube",
+        "url": "https://www.youtube.com/watch?v=RBHsITnIoI0"
+      },
+      {
+        "title": "Odori Park (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Odori_Park"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "chitose-new-chitose-airport",
@@ -3460,11 +3674,11 @@
     "category": "mountains",
     "youtubeVideoId": "s--MDmshT3I",
     "thumbnail": null,
-    "description": "Streamed from the top of 334-metre Mount Hakodate, this camera looks over the narrow waist of land on which Hakodate is built, with the sea on both sides. The night view is one of the most famous in Japan.",
+    "description": "This 24-hour stream comes from a camera on the summit of Mount Hakodate, 334 m high, operated by Hakodate Mount Ropeway and broadcast through the FM Iruka channel. By day it shows the city, the sea and the seasons, and at night the city lights. Mount Hakodate is a dormant volcano known for its view over the bay and the city. The Michelin Green Guide gives the view three stars and ranks it with those of Naples and Hong Kong. The summit can be reached on foot, by bike or by the ropeway.",
     "whatYouCanSee": [
-      "The city of Hakodate from above",
-      "The bays on either side",
-      "The famous night view"
+      "Hakodate city from the summit",
+      "The bay and harbour",
+      "The night view of the city lights"
     ],
     "sourceName": "FM Iruka / Mt. Hakodate Ropeway",
     "sourceUrl": "https://www.youtube.com/watch?v=s--MDmshT3I",
@@ -3480,9 +3694,27 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by ＦＭいるか on YouTube, embeddable, live. Owner states the camera is on the summit, run by Mt. Hakodate Ropeway. Coordinates are those of the summit.",
+    "notes": "Checked 2026-12-14: published by ＦＭいるか on YouTube, embeddable, live. Owner states the camera is on the summit, run by Mt. Hakodate Ropeway. Coordinates are those of the summit. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-13-2026-12-29.json).",
     "channelId": "UCwJceIUpEJAkS7mVUJoEmYg",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The operator warns that summit weather can hide the view entirely."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by FM Iruka / Mt. Hakodate Ropeway on YouTube",
+        "url": "https://www.youtube.com/watch?v=s--MDmshT3I"
+      },
+      {
+        "title": "Mount Hakodate (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mount_Hakodate"
+      },
+      {
+        "title": "Hakodate (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hakodate"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "hakodate-station-front",
@@ -3631,11 +3863,11 @@
     "category": "weather-views",
     "youtubeVideoId": "cElpVZpu1wI",
     "thumbnail": null,
-    "description": "A fixed camera on the centre of Shihoro, a farming town in Hokkaido's Tokachi region, looking towards the eastern sky. The building facing the camera is the town bus waiting room, and winter mornings often start with deep snow and pink light.",
+    "description": "The Jagaimon Project of Shihoro town streams the town centre and the eastern sky from a fixed camera, without sound. The owner suggests it for checking the weather, snow cover, sunrise and morning glow before a drive. The building facing the camera is the Shihoro bus waiting room. The owner notes that the camera recorded a clock tower collapsing on 15 October 2021. Shihoro is a town of about 5,600 people in the Tokachi area of Hokkaido.",
     "whatYouCanSee": [
       "Shihoro town centre",
-      "Snow and sunrise",
-      "The bus waiting room"
+      "The Shihoro bus waiting room",
+      "Snow, sunrise and the eastern sky"
     ],
     "sourceName": "Jagaimon Project, Shihoro",
     "sourceUrl": "https://www.youtube.com/watch?v=cElpVZpu1wI",
@@ -3651,9 +3883,20 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by ジャガイモンプロジェクト 北海道士幌町 on YouTube, embeddable, live. Owner's description gives the town centre of Shihoro. Coordinates are approximate (town centre).",
+    "notes": "Checked 2026-12-14: published by ジャガイモンプロジェクト 北海道士幌町 on YouTube, embeddable, live. Owner's description gives the town centre of Shihoro. Coordinates are approximate (town centre). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UCpp9pwi4t0rKWoGvKZaAESA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Jagaimon Project, Shihoro on YouTube",
+        "url": "https://www.youtube.com/watch?v=cElpVZpu1wI"
+      },
+      {
+        "title": "Shihoro (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Shihoro"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "sendai-station-khb",
@@ -3663,11 +3906,11 @@
     "category": "city-views",
     "youtubeVideoId": "AinAZQgQp_s",
     "thumbnail": null,
-    "description": "Regional broadcaster khb normally streams the front of Sendai Station with its raised pedestrian decks. During the Sendai Christmas Market, from 4 to 25 December 2026, the picture switches to the market in Nishikicho Park during opening hours.",
+    "description": "The broadcaster khb Higashi Nippon streams the front of Sendai Station, with its raised pedestrian decks. The camera moves now and then, and the owner's tags name the S-PAL and JR Sendai East Gate buildings, Sendai PARCO and Yodobashi Camera around the station. Sendai Station is a stop for every Tohoku, Hokkaido and Akita Shinkansen train. Sendai, the capital of Miyagi Prefecture, is the largest city in the Tōhoku region. It is known as the City of Trees for the zelkovas lining its main streets.",
     "whatYouCanSee": [
       "The front of Sendai Station",
       "The pedestrian decks",
-      "The Christmas market in December"
+      "Buses, commuters and city weather"
     ],
     "sourceName": "khb Higashinippon Broadcasting",
     "sourceUrl": "https://www.youtube.com/watch?v=AinAZQgQp_s",
@@ -3683,9 +3926,27 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by khb東日本放送 on YouTube, embeddable, live. Broadcaster's description names both views. Coordinates are those of Sendai Station. Review the Christmas market wording after 25 December 2026.",
+    "notes": "Checked 2026-12-14: published by khb東日本放送 on YouTube, embeddable, live. Broadcaster's description names both views. Coordinates are those of Sendai Station. Review the Christmas market wording after 25 December 2026. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-13-2026-12-29.json).",
     "channelId": "UCkW_baVbq6aGPWeYY4hOPCA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The owner notes that the picture may switch or stop during maintenance or emergencies."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by khb Higashinippon Broadcasting on YouTube",
+        "url": "https://www.youtube.com/watch?v=AinAZQgQp_s"
+      },
+      {
+        "title": "Sendai Station (Miyagi) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sendai_Station_(Miyagi)"
+      },
+      {
+        "title": "Sendai (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sendai"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "sendai-castle-site",
@@ -3799,11 +4060,11 @@
     "category": "ski-resorts",
     "youtubeVideoId": "NBf5LeevhYQ",
     "thumbnail": null,
-    "description": "The Marunuma Kogen resort shows its slopes and Mount Nikko-Shirane, which at 2,578 metres is the highest peak in Japan from the Kanto region northwards. Skiers use the hill in winter and hikers ride the ropeway in summer.",
+    "description": "MARUNUMA, the official channel of Marunuma Kogen ski resort in Katashina, Gunma, streams the resort with Mount Nikko-Shirane behind it. The owner's title calls Nikko-Shirane the highest peak north of the Kanto region. The mountain is a stratovolcano in Nikkō National Park, 2,578 m high, and no higher mountain stands to its north or east. Its summit, Okushirane, is a lava dome, and it is one of the 100 Famous Mountains of Japan. The owner's tags also name the Nikko-Shirane ropeway.",
     "whatYouCanSee": [
       "Mount Nikko-Shirane",
       "The Marunuma Kogen slopes",
-      "Snow and cloud conditions"
+      "Snow and cloud on the mountain"
     ],
     "sourceName": "Marunuma Kogen (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=NBf5LeevhYQ",
@@ -3819,11 +4080,22 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-29 after manual review: 0Q2YZBnp7vk was offline; the same channel (UCVh1-I9rKs7w7C7_LuUhwcg) is live and embeddable as NBf5LeevhYQ; the owner title names Mount Nikko-Shirane, the view this page describes. Checked 2026-12-14: published by MARUNUMA on YouTube, embeddable, live. Official resort channel; title names Marunuma Kogen and Nikko-Shirane. Coordinates are those of the resort.",
+    "notes": "Stream replaced 2026-12-29 after manual review: 0Q2YZBnp7vk was offline; the same channel (UCVh1-I9rKs7w7C7_LuUhwcg) is live and embeddable as NBf5LeevhYQ; the owner title names Mount Nikko-Shirane, the view this page describes. Checked 2026-12-14: published by MARUNUMA on YouTube, embeddable, live. Official resort channel; title names Marunuma Kogen and Nikko-Shirane. Coordinates are those of the resort. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UCVh1-I9rKs7w7C7_LuUhwcg",
     "statusChangedAt": "2026-12-29",
-    "contentUpdatedAt": "2026-12-21",
-    "streamTitle": "【ライブ配信】関東以北最高峰日光白根山"
+    "contentUpdatedAt": "2026-12-29",
+    "streamTitle": "【ライブ配信】関東以北最高峰日光白根山",
+    "sources": [
+      {
+        "title": "Stream description by Marunuma Kogen (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=NBf5LeevhYQ"
+      },
+      {
+        "title": "Mount Nikkō-Shirane (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mount_Nikk%C5%8D-Shirane"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "katashina-marunuma-kogen-sky-terrace",
@@ -4128,11 +4400,11 @@
     "category": "city-views",
     "youtubeVideoId": "hVGdqZAd1xA",
     "thumbnail": null,
-    "description": "A long view over Kurihama, a small town on the eastern side of the Miura Peninsula in Yokosuka. Keikyu trains pass on the right, the hills of Kurihama Flower World stand behind, and aircraft lights heading for Haneda cross the night sky.",
+    "description": "kimopy has streamed this long view over Kurihama, on the east of the Miura Peninsula in Yokosuka, around the clock since May 2020. The owner explains the scene. The hill at the back is Kurihama Flower World, the centre looks towards Keikyu Kurihama Station, and on the right are Keikyu's Kurihama depot and a level crossing. The woods on the left lead to the site of Nuta Castle from the Heian period. In clear weather the Boso Peninsula appears far left, and at night the lights in the sky are aircraft landing at Haneda. Kurihama is where Commodore Perry landed in July 1853 for the first talks on opening Japan.",
     "whatYouCanSee": [
-      "Kurihama and its surrounding hills",
-      "Keikyu trains",
-      "Aircraft lights at night"
+      "Kurihama Flower World on the hill",
+      "Keikyu trains and the Kurihama depot",
+      "Aircraft lights heading for Haneda at night"
     ],
     "sourceName": "kimopy",
     "sourceUrl": "https://www.youtube.com/watch?v=hVGdqZAd1xA",
@@ -4148,9 +4420,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by kimopy (kimopy) on YouTube, embeddable, live. Owner's description names Kurihama and the landmarks in view. Coordinates are approximate (Kurihama Station).",
+    "notes": "Checked 2026-12-14: published by kimopy (kimopy) on YouTube, embeddable, live. Owner's description names Kurihama and the landmarks in view. Coordinates are approximate (Kurihama Station). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UCTTbcfIcioz1eGwlLIYmDIg",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Look far left on clear days for the Boso Peninsula across the bay."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by kimopy on YouTube",
+        "url": "https://www.youtube.com/watch?v=hVGdqZAd1xA"
+      },
+      {
+        "title": "Kurihama, Yokosuka (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kurihama,_Yokosuka"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "fujikawaguchiko-oishi-park-mount-fuji",
@@ -4646,11 +4932,11 @@
     "category": "mountains",
     "youtubeVideoId": "Iv2VUE_UhRQ",
     "thumbnail": null,
-    "description": "The wooden Kappa Bridge crosses the clear Azusa River in Kamikochi, an alpine valley 1,500 metres up in the Northern Alps. The Gosenjaku Hotel streams the scene with the Hotaka peaks behind, including in winter when the valley is closed to traffic.",
+    "description": "The Gosenjaku Hotel Kamikochi streams the Kappa Bridge with the Hotaka range behind it, 24 hours a day. Kamikochi is a remote highland valley in the Hida Mountains, in western Nagano Prefecture. It is kept in its natural state within Chūbu-Sangaku National Park and is designated both a Special Natural Monument and a Special Place of Scenic Beauty.",
     "whatYouCanSee": [
       "The Kappa Bridge",
-      "The Azusa River",
-      "The Hotaka mountains"
+      "The Hotaka range",
+      "The Kamikochi valley through the seasons"
     ],
     "sourceName": "Gosenjaku Hotel Kamikochi",
     "sourceUrl": "https://www.youtube.com/watch?v=Iv2VUE_UhRQ",
@@ -4666,9 +4952,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 五千尺ホテル上高地 on YouTube, embeddable, live. Owner states the camera is at the hotel facing the Kappa Bridge and Hotaka range. Coordinates are those of the bridge.",
+    "notes": "Checked 2026-12-14: published by 五千尺ホテル上高地 on YouTube, embeddable, live. Owner states the camera is at the hotel facing the Kappa Bridge and Hotaka range. Coordinates are those of the bridge. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
     "channelId": "UCVUyX8T-vYwJYraM6957r9Q",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The hotel says the stream address can change; its website and YouTube channel always list the current one."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Gosenjaku Hotel Kamikochi on YouTube",
+        "url": "https://www.youtube.com/watch?v=Iv2VUE_UhRQ"
+      },
+      {
+        "title": "Kamikōchi (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kamik%C5%8Dchi"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "kanazawa-kenrokuen-garden",
@@ -4781,11 +5081,11 @@
     "category": "city-views",
     "youtubeVideoId": "TJsy_Z7wgPs",
     "thumbnail": null,
-    "description": "From the third floor of the Chubu Electric Power Mirai Tower, the former Nagoya TV Tower, this camera looks north along Hisaya Odori Park in the Sakae district. Lawns, cafes and shops run down the middle of the avenue.",
+    "description": "Trinity, a camera shop, streams the north side of Hisaya Odori Park from the Chubu Electric Power MIRAI TOWER. The camera is hosted by THE TOWER LOUNGE CASHIME, a rentable space on the tower's third floor. The park is in Sakae, in Nagoya's Naka Ward. Sakae is named after its central crossing and stations and, with the area around Nagoya Station, is one of the city's two main commercial districts.",
     "whatYouCanSee": [
       "The north side of Hisaya Odori Park",
-      "Park visitors and events",
-      "Sakae's buildings"
+      "Visitors and events in the park",
+      "The Sakae streets around it"
     ],
     "sourceName": "Trinity Live",
     "sourceUrl": "https://www.youtube.com/watch?v=TJsy_Z7wgPs",
@@ -4801,9 +5101,24 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by トリニティーライブ on YouTube, embeddable, live. Owner states the camera is in Mirai Tower facing the north side of the park. Coordinates are approximate (the tower).",
+    "notes": "Checked 2026-12-14: published by トリニティーライブ on YouTube, embeddable, live. Owner states the camera is in Mirai Tower facing the north side of the park. Coordinates are approximate (the tower). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-13-2026-12-29.json).",
     "channelId": "UCHoJiBhfhNVyFcennfJr7Yg",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Trinity Live on YouTube",
+        "url": "https://www.youtube.com/watch?v=TJsy_Z7wgPs"
+      },
+      {
+        "title": "Hisaya Ōdori Park (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hisaya_%C5%8Cdori_Park"
+      },
+      {
+        "title": "Sakae, Nagoya (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sakae,_Nagoya"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "nagoya-station-trains-ctv",
@@ -4864,11 +5179,11 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "2WB7nCKjijg",
     "thumbnail": null,
-    "description": "The Kyoto City Tourism Association shows the northern end of the Togetsukyo Bridge in Arashiyama, so visitors can avoid the busiest times. The long bridge crosses the Katsura River below hills known for cherry blossom and autumn leaves.",
+    "description": "The Kyoto City Tourism Association streams the northern end of the Togetsukyo Bridge in Saga-Arashiyama. It is one of 13 cameras the association runs so that visitors can see how crowded a sight is and avoid the busiest times. Arashiyama is a district on the western outskirts of Kyoto. The name also refers to the mountain across the Ōi River that forms its backdrop. The area is a nationally designated historic site and place of scenic beauty.",
     "whatYouCanSee": [
-      "The north end of Togetsukyo Bridge",
-      "How busy Arashiyama is now",
-      "Seasonal hillsides"
+      "The north end of the Togetsukyo Bridge",
+      "How busy Arashiyama is right now",
+      "The Arashiyama hills across the river"
     ],
     "sourceName": "Kyoto City Tourism Association (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=2WB7nCKjijg",
@@ -4884,9 +5199,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 京都市観光協会_Live配信 on YouTube, embeddable, live. Official tourism channel names the north end of the bridge. Coordinates are those of the spot.",
+    "notes": "Checked 2026-12-14: published by 京都市観光協会_Live配信 on YouTube, embeddable, live. Official tourism channel names the north end of the bridge. Coordinates are those of the spot. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-13-2026-12-29.json).",
     "channelId": "UCLpgVZwl9CaXierI3oq08mQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The association's 'comfort map' on its site rates crowding at Kyoto sights. The stream is not recorded, and any outage usually ends within a few hours."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Kyoto City Tourism Association (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=2WB7nCKjijg"
+      },
+      {
+        "title": "Arashiyama (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Arashiyama"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "kyoto-arashiyama-bamboo-grove",
@@ -6059,11 +6388,11 @@
     "category": "city-views",
     "youtubeVideoId": "5u1QhOehO_A",
     "thumbnail": null,
-    "description": "The 730 crossing marks the day, 30 July 1978, when Okinawa switched from driving on the right to driving on the left. It is the central junction of Ishigaki, close to the ferry terminal for the Yaeyama Islands.",
+    "description": "Ishigaki Island Live Camera streams the 730 crossing in the centre of Ishigaki, around the clock. The owner says the new camera gives a clear picture at night too. The crossing's name, 730 (nana-san-maru), recalls 30 July 1978, when Okinawa Prefecture switched back from driving on the right to driving on the left. The owner also links Ishigaki City's disaster map, so residents can check their evacuation buildings.",
     "whatYouCanSee": [
       "The 730 crossing",
-      "Scooters, cars and visitors",
-      "Subtropical weather"
+      "Cars, scooters and pedestrians",
+      "Ishigaki weather by day and night"
     ],
     "sourceName": "Ishigaki Island Live Camera",
     "sourceUrl": "https://www.youtube.com/watch?v=5u1QhOehO_A",
@@ -6079,11 +6408,25 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-29 after manual review: QtXV_YsPeh4 was offline; the same channel (UCQJE3qm7Sjc5-JXAYjAfkrw) is live and embeddable as 5u1QhOehO_A; the owner title names the 730 crossing. Stream replaced on 2026-12-16: the earlier video o-nVYYx4kcg ended (\"This live stream recording is not available\"). The same channel (\"石垣島ライブカメラ -ishigaki island-\", http://www.youtube.com/@-ishigakiisland-2224) now streams the 730 Crossing as QtXV_YsPeh4: live, embedding allowed, available in 249 countries. Checked 2026-12-14: published by 石垣島ライブカメラ -ishigaki island- on YouTube, embeddable, live. Owner's title names the 730 crossing. Coordinates are those of the crossing.",
-    "contentUpdatedAt": "2026-12-21",
+    "notes": "Stream replaced 2026-12-29 after manual review: QtXV_YsPeh4 was offline; the same channel (UCQJE3qm7Sjc5-JXAYjAfkrw) is live and embeddable as 5u1QhOehO_A; the owner title names the 730 crossing. Stream replaced on 2026-12-16: the earlier video o-nVYYx4kcg ended (\"This live stream recording is not available\"). The same channel (\"石垣島ライブカメラ -ishigaki island-\", http://www.youtube.com/@-ishigakiisland-2224) now streams the 730 Crossing as QtXV_YsPeh4: live, embedding allowed, available in 249 countries. Checked 2026-12-14: published by 石垣島ライブカメラ -ishigaki island- on YouTube, embeddable, live. Owner's title names the 730 crossing. Coordinates are those of the crossing. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-14-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
     "channelId": "UCQJE3qm7Sjc5-JXAYjAfkrw",
     "statusChangedAt": "2026-12-29",
-    "streamTitle": "石垣島７３０交差点ＬＩＶＥカメラ"
+    "streamTitle": "石垣島７３０交差点ＬＩＶＥカメラ",
+    "viewingTips": [
+      "The stream can be rewound up to 12 hours with the YouTube timeline, so you can see the daytime scene at night."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Ishigaki Island Live Camera on YouTube",
+        "url": "https://www.youtube.com/watch?v=5u1QhOehO_A"
+      },
+      {
+        "title": "730 (transport) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/730_(transport)"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "london-bridge-golden-hinde-thames",
@@ -6248,11 +6591,11 @@
     "category": "railways",
     "youtubeVideoId": "OE7Q7oxD5_w",
     "thumbnail": null,
-    "description": "A trackside view south of Barking in East London, about three quarters of a mile from the station on the Tilbury loop. Freight trains run day and night beside London Overground services to Barking Riverside and c2c trains.",
+    "description": "Railcam UK streams the line south of Barking in East London, about three quarters of a mile from Barking station on the Tilbury Loop. Busy freight traffic passes the camera 24 hours a day. There are also London Overground trains every ten minutes to and from Barking Riverside, and c2c trains from Fenchurch Street to Grays. Barking station is on the London, Tilbury and Southend line, about 12 km from Fenchurch Street. Barking Riverside, the end of the Overground's Suffragette line, opened in July 2022 to serve a regeneration area.",
     "whatYouCanSee": [
       "Freight trains at all hours",
-      "London Overground services",
-      "c2c trains to Essex"
+      "London Overground trains to Barking Riverside",
+      "c2c trains between Fenchurch Street and Grays"
     ],
     "sourceName": "Railcam Live1",
     "sourceUrl": "https://www.youtube.com/watch?v=OE7Q7oxD5_w",
@@ -6269,8 +6612,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:39 UTC: published by \"Railcam Live1\" (https://www.youtube.com/@railcamlive-Live-Streams1), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Barking Railcam\". Coordinates: OpenStreetMap, \"Barking Riverside, Station Square, Barking Riverside, London Borough of Barking and Dagenham, Greater London, England, IG11 0YP, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:39 UTC: published by \"Railcam Live1\" (https://www.youtube.com/@railcamlive-Live-Streams1), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Barking Railcam\". Coordinates: OpenStreetMap, \"Barking Riverside, Station Square, Barking Riverside, London Borough of Barking and Dagenham, Greater London, England, IG11 0YP, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-13-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Railcam Live1 on YouTube",
+        "url": "https://www.youtube.com/watch?v=OE7Q7oxD5_w"
+      },
+      {
+        "title": "Barking station (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Barking_station"
+      },
+      {
+        "title": "Barking Riverside railway station (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Barking_Riverside_railway_station"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "weymouth-beach-cactus-tearooms",
@@ -13270,11 +13628,11 @@
     "category": "wildlife",
     "youtubeVideoId": "ljLeMq_KXpY",
     "thumbnail": null,
-    "description": "The Hide is a camp on the eastern boundary of Hwange National Park. Its waterhole is one of the few places to drink nearby in the dry months, and a hippo known as Moto Moto often wallows here.",
+    "description": "Africam streams the waterhole at The Hide, a camp on a private concession on the eastern boundary of Hwange National Park in Zimbabwe. The owner says a resident hippo called Moto Moto visits daily, along with many other animals. Hwange, formerly the Wankie Game Reserve, is Zimbabwe's largest protected area, at about 14,600 km². It was founded in 1928 and lies in the north-west, between Bulawayo and Victoria Falls. It is home to more than 100 mammal and 400 bird species.",
     "whatYouCanSee": [
-      "Elephants, often in large herds",
-      "Sable and other antelope",
-      "Lions at night"
+      "The waterhole at The Hide",
+      "Moto Moto, the resident hippo",
+      "Elephants and antelope coming to drink"
     ],
     "sourceName": "Africam",
     "sourceUrl": "https://www.youtube.com/watch?v=ljLeMq_KXpY",
@@ -13291,8 +13649,19 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:44 UTC: published by \"Africam\" (https://www.youtube.com/@Africamvideos), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live Wildlife Camera at The Hide | Hwange Waterhole, Zimbabwe\". Coordinates: OpenStreetMap, \"The Hide Safari Camp, Hwange, Matabeleland North Province, Zimbabwe\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:44 UTC: published by \"Africam\" (https://www.youtube.com/@Africamvideos), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live Wildlife Camera at The Hide | Hwange Waterhole, Zimbabwe\". Coordinates: OpenStreetMap, \"The Hide Safari Camp, Hwange, Matabeleland North Province, Zimbabwe\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-13-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Africam on YouTube",
+        "url": "https://www.youtube.com/watch?v=ljLeMq_KXpY"
+      },
+      {
+        "title": "Hwange National Park (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hwange_National_Park"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "hwange-deteema-springs",

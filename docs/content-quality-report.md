@@ -60,3 +60,24 @@ Text counted: description, what you can see, and viewing tips. This is a measure
 - The 18 offline streams need a decision: replace from the review queue, or unlist.
 - No written permission from operators is on file. The embed setting and the description terms are the permission basis.
 - Image-level moderation of each stream was not done. The removal process is in `/editorial-policy/` and `/copyright-removal/`.
+
+## Update after Phase 3 (2026-12-29)
+
+**Editorial review:** 219 of 788 listed cameras (was 152 after Phase 2 and 103 before it).
+
+**Inventory** (`npm run classify:inventory`), by class:
+- verified-useful 111;
+- needs-content 633 (87 reviewed but thinly sourced, 546 unreviewed);
+- needs-verification 24;
+- unavailable 10;
+- removed 2;
+- human-review 4;
+- repetitive-text 6.
+
+**Source evidence of reviewed pages:**
+- two or more independent sites: 92;
+- one authoritative primary source: 20;
+- one other site: 68;
+- the owner only: 39.
+
+All batch texts are AI-assisted research, not checked by a person. See doc 31 for the method and what remains.

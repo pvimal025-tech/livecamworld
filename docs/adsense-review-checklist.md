@@ -59,3 +59,17 @@ Google publishes no threshold, so no number guarantees approval. A reasonable ne
 2. Settle the 18 offline streams.
 3. Complete the owner items above.
 4. Deploy, then let Google recrawl for a few weeks.
+
+## Phase 3 status (2026-12-29)
+
+| Item | Status |
+|---|---|
+| Revo Kitchen 301 (Cloudflare and Vercel), sitemap and links cleaned | DONE (verified locally on the Cloudflare runtime) |
+| Remaining priority cameras | 26 reviewed; 4 in human review |
+| 626-page content backlog | 67 reviewed this phase; 546 unreviewed: NOT DONE |
+| Evidence-based ad standard | DONE (111 eligible; ads still off) |
+| Offline streams | 10 (4 private, 6 ended); the 14-day rule applies from 2027-01-02 |
+| Search Console queue script | DONE; waiting for an export |
+| Owner identity, mailbox test, GA4 and email retention, certified CMP, `YOUTUBE_API_KEY` | MANUAL (doc 31 §8) |
+| Human check of the AI-assisted texts | MANUAL |
+| Request an AdSense review | NOT READY |
