@@ -157,6 +157,10 @@ const streamFacts = [
   shownStatus(camera) === 'live' && camera.liveStartDate && { k: 'Broadcast started', v: formatDate(camera.liveStartDate.slice(0, 10)), date: camera.liveStartDate.slice(0, 10) },
   camera.addedDate && { k: 'Listed since', v: formatDate(camera.addedDate), date: camera.addedDate },
   camera.lastChecked && { k: 'Last checked', v: formatDate(camera.lastChecked), date: camera.lastChecked.slice(0, 10) },
+  // From our own check history: the first check at which the stream had its current status. No uptime figure: periodic
+  // checks cannot measure one.
+  camera.availabilityStatus === 'live' && camera.statusChangedAt && camera.lastChecked && camera.statusChangedAt < camera.lastChecked.slice(0, 10)
+    && { k: 'Live at every check since', v: formatDate(camera.statusChangedAt), date: camera.statusChangedAt },
 ].filter(Boolean) as { k: string; v: string; date?: string }[];
 ---
 <BaseLayout title={title} description={description} geo={geo} noindex={!indexable} ads={adEligible} ogType={verified && canEmbed(camera) ? "video.other" : "website"} image={thumbnailFor(camera)} imageAlt={`${heading}${place ? `, ${place}` : ''}`} jsonLd={pageLd}>
@@ -212,6 +216,7 @@ const streamFacts = [
                 {category && categoryPeers > 1 && <li><a href={categoryUrl(category)} class="inline-block py-1 font-semibold no-underline hover:underline">More {category.title.toLowerCase()} →</a></li>}
               </ul>
             )}
+            <p class="mt-2 text-sm"><a href={`/compare/?c=${camera.id}`} rel="nofollow" class="inline-block py-1 font-semibold no-underline hover:underline">Compare with other cameras →</a></p>
             {!verified && <p class="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">Exact camera position not yet verified. <a href="/about/#verification">How we verify</a></p>}
             {SITE.contactEmail && (
               <p class="mt-3 border-t border-slate-200 pt-3 text-xs text-slate-500">Stream not working or details wrong? <a href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent(`[GlobeLiveCams] Problem with ${camera.name}`)}&body=${encodeURIComponent(`Camera page: ${url}\nWhat is wrong:\n`)}`} data-report-camera>Report a problem</a></p>
@@ -338,6 +343,10 @@ const streamFacts = [
 </BaseLayout>
 
 <script>
+  // Recently viewed (this browser only), listed on My Favorites.
+  import { noteRecent } from '../../scripts/cams';
+  const pageId = document.querySelector<HTMLElement>('[data-camera-page]')?.dataset.cameraPage;
+  if (pageId) noteRecent(pageId);
   // Today's sunrise and sunset at the camera, from the standard sunrise equation (accurate to a minute or two).
   // Calculated here in the browser: no request, no third-party data.
   document.querySelectorAll<HTMLElement>('[data-sun]').forEach((row) => {
