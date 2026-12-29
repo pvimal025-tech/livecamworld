@@ -147,8 +147,10 @@ export const ADS = {
  *  - owner: the person or business responsible for the site, exactly as it should appear. Empty = not shown.
  */
 export const PRIVACY = {
+  // Owner to fill in from the real settings; no value is assumed. Each sentence is published only when `confirmed` is
+  // true and its own value is set.
   confirmed: false,
-  analyticsRetention: '2 months',
-  emailRetention: '12 months',
+  analyticsRetention: '',
+  emailRetention: '',
   owner: '',
 };

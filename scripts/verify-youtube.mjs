@@ -183,6 +183,8 @@ if (suspicious) {
     if (`${c.availabilityStatus}|${c.embeddingPermission}` !== before) c.statusChangedAt = today;
   }
   for (const { c, cand, evidence } of accepted) {
+    // A reviewed page cites the owner's stream first; keep that citation on the live stream.
+    if (c.sources?.[0]?.url === c.sourceUrl) c.sources[0].url = `https://www.youtube.com/watch?v=${cand.youtubeVideoId}`;
     Object.assign(c, {
       youtubeVideoId: cand.youtubeVideoId, sourceUrl: `https://www.youtube.com/watch?v=${cand.youtubeVideoId}`,
       ...(cand.uploadDate ? { uploadDate: cand.uploadDate } : {}), ...(cand.liveStart ? { liveStartDate: cand.liveStart } : {}),

@@ -41,7 +41,7 @@ Legend:
 | Item | Status |
 |---|---|
 | Owner or operator name for the privacy policy | MANUAL |
-| GA4 data retention set to 2 months; confirm 12-month email retention; then `PRIVACY.confirmed = true` | MANUAL |
+| Owner reads the actual GA4 data retention (Admin → Data collection and modification → Data retention) and decides the email retention, enters both in `PRIVACY` (src/config.ts; now empty, nothing assumed), then sets `PRIVACY.confirmed = true` | MANUAL |
 | The `contact@globelivecams.com` mailbox works (Cloudflare Email Routing) | MANUAL |
 | `YOUTUBE_API_KEY` repository secret, so the daily stream check runs (`docs/cameras/MAINTENANCE.md`) | MANUAL |
 

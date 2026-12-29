@@ -180,7 +180,7 @@ const streamFacts = [
           <PlayerActions camera={camera} url={url} />
           <p class="mt-4 text-base font-medium leading-relaxed text-navy-900">{answer}</p>
           {isOffline && (
-            <p class="mt-3 rounded-2xl bg-slate-100 p-4 text-sm text-slate-700 ring-1 ring-slate-200" data-list="offline_alternatives">This stream was offline when we last checked it on {formatDate(camera.lastChecked)}. It may come back, so press play to try it.{alternatives.length > 0 && <> Live at our last check: {alternatives.map((c, i) => <>{i > 0 && ', '}<a href={cameraUrl(c)}>{c.name}</a></>)}.</>}</p>
+            <p class="mt-3 rounded-2xl bg-slate-100 p-4 text-sm text-slate-700 ring-1 ring-slate-200" data-list="offline_alternatives">This stream was offline when we last checked it on {formatDate(camera.lastChecked)}{camera.statusChangedAt && camera.lastChecked && camera.statusChangedAt < camera.lastChecked &&<> (offline at every check since {formatDate(camera.statusChangedAt)})</>}. It may come back, so press play to try it.{alternatives.length > 0 && <> Live at our last check: {alternatives.map((c, i) => <>{i > 0 && ', '}<a href={cameraUrl(c)}>{c.name}</a></>)}.</>}</p>
           )}
           {noEmbed && !isOffline && alternatives.length > 0 && (
             <p class="mt-3 rounded-2xl bg-slate-100 p-4 text-sm text-slate-700 ring-1 ring-slate-200" data-list="embeddable_alternatives">Nearby cameras that play on this page: {alternatives.map((c, i) => <>{i > 0 && ', '}<a href={cameraUrl(c)}>{c.name}</a></>)}.</p>

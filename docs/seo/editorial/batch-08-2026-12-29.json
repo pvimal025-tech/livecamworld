@@ -1,0 +1,52 @@
+{
+  "reviewedAt": "2026-12-29",
+  "method": "Written from the owner's YouTube stream description (read 2026-12-28) and the sources listed per camera. Every fact comes from one of those. Disputed details were left out: the year the Dawlish black swans arrived (1906 or 1907) and who brought them, the age of Mudeford's Dutch cottages, the temple's opening hours. Traditional accounts of the Siddhivinayak temple's founding motive were not used.",
+  "cameras": {
+    "nagasaki-mount-nabekanmuri": {
+      "description": "Nagasaki Cable Media streams the harbour and city from Mount Nabekanmuri, a 169-metre hill above Glover Garden. Because it is not very high, the view is close and layered: the long harbour, the Megami Bridge and the city climbing the hills around it. Its panorama is listed as one of Japan's nightscape heritage spots.",
+      "whatYouCanSee": ["Nagasaki harbour", "The Megami Bridge", "City lights on the hills at night"],
+      "viewingTips": ["To go up yourself, take the Glover Sky Road lift and walk about 10 minutes from Glover Garden's second gate. The park closes on some days, including over the New Year, so check Discover Nagasaki first. The owner notes the stream is for a limited period and may end without notice."],
+      "sources": [
+        { "title": "Discover Nagasaki: Mt. Nabekanmuri Park & Observatory", "url": "https://discover-nagasaki.com/en/sightseeing/60842" },
+        { "title": "Discover Nagasaki: Nightscape panorama", "url": "https://www.discover-nagasaki.com/en/featured-topics/nightscape-panorama" }
+      ]
+    },
+    "shirahama-shirarahama-beach": {
+      "description": "The town of Shirahama streams Shirarahama, its white-sand beach of about 620 metres on the Kii Peninsula in Wakayama. Erosion had carried much of the original sand away, so from 1989 the prefecture brought in sand from Perth, Australia. The camera was installed as a disaster-monitoring camera on a resilient wireless network built with NICT, and is shared with the public.",
+      "whatYouCanSee": ["The white sand of Shirarahama", "Pacific waves", "Beach weather"],
+      "viewingTips": ["The town may stop the camera without notice for maintenance."],
+      "sources": [
+        { "title": "JR Central: Shirarahama Beach", "url": "https://global.jr-central.co.jp/en/onlinebooking/featured-theme/mysterious-kiipeninsula/spot/shirarahama" },
+        { "title": "Shirahama, Wakayama (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Shirahama,_Wakayama" },
+        { "title": "Lonely Planet: Shirara-hama", "url": "https://www.lonelyplanet.com/points-of-interest/shirara-hama/1231894" }
+      ]
+    },
+    "christchurch-mudeford-quay": {
+      "description": "Beach Life Cams streams Mudeford Quay from the Haven House Inn. The quay overlooks the Run, the narrow channel between the quay and Mudeford Spit through which the whole of Christchurch Harbour fills and empties. A shifting bar and very strong tidal streams make it a tricky passage for boats. A summer ferry crosses the Run to the spit and Hengistbury Head.",
+      "whatYouCanSee": ["The Run and its currents", "Boats at the quay", "Mudeford Spit and Hengistbury Head"],
+      "viewingTips": ["Watch around the turn of the tide: the ebb runs hardest through the Run as the harbour empties."],
+      "sources": [
+        { "title": "BCP Council: Visit Mudeford Quay", "url": "https://www.bcpcouncil.gov.uk/beaches-and-seafront/visit-mudeford-quay" },
+        { "title": "Visit My Harbour: Christchurch Harbour", "url": "https://www.visitmyharbour.com/harbour/christchurch/" },
+        { "title": "Mudeford (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mudeford" }
+      ]
+    },
+    "dawlish-black-swans": {
+      "description": "Dawlish Beach Cams and Dawlish Town Council run this camera on Dawlish Water, the brook through the town centre where Dawlish's black swans live. Black swans are native to Australia; the first came to Dawlish in the early 1900s, and new birds have been introduced since, the latest pair in 2021. The swans are the town's best-known emblem. The camera can also turn to the sea.",
+      "whatYouCanSee": ["Black swans on the brook", "Ducks and other waterfowl", "Dawlish Water in the town centre"],
+      "sources": [
+        { "title": "ITV News: Two new black swans introduced in Devon town", "url": "https://itv.com/news/westcountry/2021-04-14/two-new-black-swans-introduced-in-devon-town" },
+        { "title": "Dawlish (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Dawlish" }
+      ]
+    },
+    "mumbai-siddhivinayak-temple": {
+      "description": "The Shree Siddhivinayak Ganapati Temple Trust streams darshan from its temple in Prabhadevi, Mumbai, dedicated to Lord Ganesha. The temple was built in 1801 by Laxman Vithu and Deubai Patil; it began as a small square brick shrine with a dome. The trust that runs it today is governed by a state act of 1980.",
+      "whatYouCanSee": ["The idol of Shree Siddhivinayak", "Aarti and puja", "Temple decorations on festival days"],
+      "sources": [
+        { "title": "Incredible India: Siddhivinayak Temple", "url": "https://www.incredibleindia.gov.in/en/maharashtra/mumbai/siddhivinayak-temple" },
+        { "title": "Mumbai City District: Siddhivinayak Temple", "url": "https://mumbaicity.gov.in/tourist-place/siddhivinayak-temple/" },
+        { "title": "Siddhivinayak Temple, Mumbai (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Siddhivinayak_Temple,_Mumbai" }
+      ]
+    }
+  }
+}

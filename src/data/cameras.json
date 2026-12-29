@@ -1017,7 +1017,7 @@
     "countryCode": "MX",
     "citySlug": "mexico-city",
     "category": "tourist-attractions",
-    "youtubeVideoId": "gj6lXqFzzbQ",
+    "youtubeVideoId": "_3HCFccLKCw",
     "thumbnail": null,
     "description": "Webcams de México streams this live view of the Zócalo, Mexico City's vast main square. It is surrounded by the Metropolitan Cathedral and the National Palace and hosts the country's biggest celebrations, concerts and gatherings.",
     "whatYouCanSee": [
@@ -1027,23 +1027,24 @@
       "Events and crowds in the square"
     ],
     "sourceName": "Webcams de México",
-    "sourceUrl": "https://www.youtube.com/watch?v=gj6lXqFzzbQ",
+    "sourceUrl": "https://www.youtube.com/watch?v=_3HCFccLKCw",
     "embeddingPermission": "allowed",
     "verificationStatus": "verified",
     "locationVerified": true,
-    "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "availabilityStatus": "live",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-10-17T08:03:53-07:00",
-    "liveStartDate": "2026-10-17T15:05:16+00:00",
+    "liveStartDate": "2026-12-16T15:05:07+00:00",
     "latitude": 19.4326,
     "longitude": -99.1332,
     "addedDate": "2026-12-07",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by webcamsdemexico (@webcamsdemexico), embeddable, live. Webcams de México stream of the Zócalo (source webcamsdemexico.com). Coordinates are those of the square.",
+    "notes": "Stream replaced 2026-12-29 after manual review: gj6lXqFzzbQ was offline; the same channel (UColBcWm6ybTbQnNuQS8JaKg) is live and embeddable as _3HCFccLKCw; the owner title names the Zócalo panorama. Checked 2026-12-07: published by webcamsdemexico (@webcamsdemexico), embeddable, live. Webcams de México stream of the Zócalo (source webcamsdemexico.com). Coordinates are those of the square.",
     "channelId": "UColBcWm6ybTbQnNuQS8JaKg",
-    "statusChangedAt": "2026-12-19",
-    "contentUpdatedAt": "2026-12-21"
+    "statusChangedAt": "2026-12-29",
+    "contentUpdatedAt": "2026-12-21",
+    "streamTitle": "En vivo Panorámica del Zócalo de la Ciudad de México"
   },
   {
     "id": "sydney-harbour-webcamsydney-1",
@@ -1737,12 +1738,11 @@
     "category": "harbors",
     "youtubeVideoId": "oDHhffUOgWM",
     "thumbnail": null,
-    "description": "EarthCam's view from the Luminary Hotel in downtown Fort Myers, overlooking the Caloosahatchee River, the Caloosa Sound Amphitheater and Centennial Park. Boats pass on their way to the Gulf of Mexico.",
+    "description": "EarthCam and the Luminary Hotel stream downtown Fort Myers over the Caloosahatchee River, the Caloosa Sound Amphitheater and Centennial Park. The city-owned amphitheater, managed by the hotel, opened in 2022 and holds about 4,000 people. The 10-acre Centennial Park has a riverside walk and a sculpture of Thomas Edison, Henry Ford and Harvey Firestone.",
     "whatYouCanSee": [
       "The Caloosahatchee River",
-      "Caloosa Sound Amphitheater",
-      "Centennial Park",
-      "Boats heading for the Gulf"
+      "The Caloosa Sound Amphitheater",
+      "Centennial Park and boats on the river"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=oDHhffUOgWM",
@@ -1758,9 +1758,24 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. Partnership with Luminary Hotel & Co. per the video description. Coordinates are approximate (Luminary Hotel).",
+    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. Partnership with Luminary Hotel & Co. per the video description. Coordinates are approximate (Luminary Hotel). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-07-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=oDHhffUOgWM"
+      },
+      {
+        "title": "WINK News: Caloosa Sound Amphitheater holds grand opening",
+        "url": "https://www.winknews.com/2022/05/25/caloosa-sound-amphitheater-holds-grand-opening-in-downtown-fort-myers/"
+      },
+      {
+        "title": "Luminary Hotel: Caloosa Sound Amphitheater concert season",
+        "url": "https://www.luminaryhotel.com/press/caloosa-sound-amphitheater-announces-fall-spring-concert-season/"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "jerusalem-western-wall-earthcam",
@@ -1821,11 +1836,11 @@
     "category": "beaches",
     "youtubeVideoId": "V71MwYtM6OY",
     "thumbnail": null,
-    "description": "An EarthCam view from the rooftop of a steakhouse on the Seaside Heights boardwalk at Webster Avenue, looking north along the Jersey Shore with the Casino Pier amusement park in the distance.",
+    "description": "EarthCam's camera on the roof of Midway Steakhouse, on the Seaside Heights boardwalk at Webster Avenue, looks north along the Jersey Shore towards Casino Pier. In October 2012 Hurricane Sandy's storm surge brought down part of the pier and swept its Star Jet roller coaster into the Atlantic, where it became an image of the storm. A shortened pier reopened in 2013, and a new coaster, Hydrus, was built on the beach instead of the pier.",
     "whatYouCanSee": [
       "The Seaside Heights boardwalk",
-      "The beach and Atlantic Ocean",
-      "Casino Pier amusement park"
+      "The beach and the Atlantic",
+      "Casino Pier in the distance"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=V71MwYtM6OY",
@@ -1841,9 +1856,24 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. Video description: rooftop of Midway Steakhouse on the Boardwalk at Webster Avenue, facing north. Coordinates are approximate (Webster Avenue).",
+    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. Video description: rooftop of Midway Steakhouse on the Boardwalk at Webster Avenue, facing north. Coordinates are approximate (Webster Avenue). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-07-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=V71MwYtM6OY"
+      },
+      {
+        "title": "Casino Pier (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Casino_Pier"
+      },
+      {
+        "title": "NPR: Brand new coaster replaces one tossed into the waves by Superstorm Sandy",
+        "url": "https://www.npr.org/sections/thetwo-way/2017/05/26/530196463/brand-new-coaster-replaces-one-tossed-into-the-waves-by-superstorm-sandy"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "gaylord-snowman-cam-earthcam",
@@ -1919,11 +1949,11 @@
     "category": "beaches",
     "youtubeVideoId": "wiVzU1mcCTA",
     "thumbnail": null,
-    "description": "EarthCam's camera at the Club Nàutic Tamariu looks over the cove and beach of this small Costa Brava village. In summer it shows swimmers, boats and the club's regattas and swimming races.",
+    "description": "EarthCam's camera at the Club Nàutic Tamariu looks over the cove of Tamariu, a former fishing village in the municipality of Palafrugell on the Costa Brava. The deep cove faces south-east, with a beach, restaurants and kayak hire, and its seabed is popular with divers.",
     "whatYouCanSee": [
       "Tamariu cove and beach",
-      "The Mediterranean Sea",
-      "Boats and swimmers"
+      "Swimmers and small boats",
+      "The Mediterranean beyond the headlands"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=wiVzU1mcCTA",
@@ -1939,9 +1969,27 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. Video description: located at Club Nàutic Tamariu. Coordinates are approximate (Club Nàutic Tamariu).",
+    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. Video description: located at Club Nàutic Tamariu. Coordinates are approximate (Club Nàutic Tamariu). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Summer is the busiest time to watch: EarthCam recommends tuning in then for the beach life."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=wiVzU1mcCTA"
+      },
+      {
+        "title": "Costa Brava Tourist Board: Tamariu (Palafrugell)",
+        "url": "https://costabrava.org/en/a-donde-ir/comarcas/baix-emporda/tamariu-palafrugell"
+      },
+      {
+        "title": "Tamariu (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Tamariu"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "chicago-midway-airport-earthcam",
@@ -2232,11 +2280,11 @@
     "category": "ski-resorts",
     "youtubeVideoId": "EjEmf1TLXVk",
     "thumbnail": null,
-    "description": "A live webcam from Vision-Environnement at the foot of the slopes (the front de neige) of Gourette, a ski resort in the Pyrenees. It shows snow conditions, skiers and the surrounding peaks.",
+    "description": "Vision-Environnement streams the foot of the slopes at Gourette, a ski resort at about 1,400 metres in the commune of Eaux-Bonnes, Pyrénées-Atlantiques. Its road continues over the Col d'Aubisque, which at 1,710 metres is closed in winter, usually from November to May.",
     "whatYouCanSee": [
-      "The foot of the Gourette ski slopes",
-      "Skiers and snow conditions",
-      "Pyrenean peaks"
+      "The foot of the ski slopes",
+      "Snow cover and skiers",
+      "The surrounding Pyrenean peaks"
     ],
     "sourceName": "Vision-Environnement",
     "sourceUrl": "https://www.youtube.com/watch?v=EjEmf1TLXVk",
@@ -2252,9 +2300,24 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by 🔴 Vision-Environnement - Webcams LIVE on YouTube, embeddable, live. Title: Webcam Gourette - Front de Neige. Coordinates are approximate (Gourette resort).",
+    "notes": "Checked 2026-12-11: published by 🔴 Vision-Environnement - Webcams LIVE on YouTube, embeddable, live. Title: Webcam Gourette - Front de Neige. Coordinates are approximate (Gourette resort). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-07-2026-12-29.json).",
     "channelId": "UCfkbmwi67lrETUqnOmf-Hqw",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Vision-Environnement on YouTube",
+        "url": "https://www.youtube.com/watch?v=EjEmf1TLXVk"
+      },
+      {
+        "title": "Gourette (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Gourette"
+      },
+      {
+        "title": "Guide Béarn Pyrénées: Gourette",
+        "url": "https://www.guide-bearn-pyrenees.com/en/tourism/entertainment/snow/ski-resorts/eaux-bonnes-138/gourette-805.html"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "brest-hotel-de-ville",
@@ -2690,11 +2753,11 @@
     "category": "railways",
     "youtubeVideoId": "ZkFJRRDDpbM",
     "thumbnail": null,
-    "description": "A trainspotter's view from the Furukawa Sangyo head office in Shimbashi, Tokyo, near the starting point of Japan's first railway, opened in 1872. Shinkansen, Yamanote, Keihin-Tohoku and Yurikamome trains all go by.",
+    "description": "Furukawa Sangyo streams the railway at Shimbashi from its head office, under the name 'Mile Zero Shimbashi'. Japan's first railway opened in 1872 between Shimbashi and Yokohama. The Old Shimbashi Station site nearby, with its 'mile zero' marker, is a National Historic Site, and a replica of the station building opened as a museum in 2003. The company lists the trains that pass: Tokaido Shinkansen, the Tokaido, Keihin-Tohoku, Yamanote and Joban lines, Odoriko limited expresses and the Sunrise Izumo sleeper.",
     "whatYouCanSee": [
       "Tokaido Shinkansen trains",
-      "JR commuter lines at Shimbashi",
-      "The Yurikamome line"
+      "JR commuter and limited express trains",
+      "The Shimbashi and Shiodome area"
     ],
     "sourceName": "Furukawa Sangyo Kaisha",
     "sourceUrl": "https://www.youtube.com/watch?v=ZkFJRRDDpbM",
@@ -2710,9 +2773,24 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 古河産業株式会社 on YouTube, embeddable, live. Owner states the camera is at its Shimbashi head office. Coordinates are approximate (Shimbashi Station).",
+    "notes": "Checked 2026-12-14: published by 古河産業株式会社 on YouTube, embeddable, live. Owner states the camera is at its Shimbashi head office. Coordinates are approximate (Shimbashi Station). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-06-2026-12-29.json).",
     "channelId": "UCpeOSC88eDaWC-0bfuJJlhQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Furukawa Sangyo Kaisha on YouTube",
+        "url": "https://www.youtube.com/watch?v=ZkFJRRDDpbM"
+      },
+      {
+        "title": "Japan Travel: Old Shimbashi Station",
+        "url": "https://en.japantravel.com/tokyo/old-shimbashi-station/3696"
+      },
+      {
+        "title": "Nippon.com: Japan's first railway line",
+        "url": "https://nippon.com/en/japan-topics/b06911"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-haneda-airport-terminal-2-ntv",
@@ -2722,11 +2800,11 @@
     "category": "airports",
     "youtubeVideoId": "2PIdi3Xa7TY",
     "thumbnail": null,
-    "description": "Nippon TV's news camera at Terminal 2 of Haneda, officially Tokyo International Airport. Haneda is the busiest airport in Japan, so there is nearly always an aircraft taxiing, parking or taking off.",
+    "description": "Nippon TV's news channel streams Terminal 2 of Haneda, officially Tokyo International Airport and the busiest airport in Japan by passengers. Terminal 2 is ANA's terminal for domestic flights and also handles some of its international flights. Terminal 1 is JAL's domestic terminal, and Terminal 3 has most international flights.",
     "whatYouCanSee": [
       "Aircraft at Terminal 2",
-      "Taxiways and runway activity",
-      "Weather over Tokyo Bay"
+      "Taxiing and parked aircraft",
+      "Weather over the airport"
     ],
     "sourceName": "NTV News",
     "sourceUrl": "https://www.youtube.com/watch?v=2PIdi3Xa7TY",
@@ -2742,9 +2820,27 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 日テレNEWS on YouTube, embeddable, live. Broadcaster states the camera is installed at Haneda Terminal 2. Coordinates are those of the terminal.",
+    "notes": "Checked 2026-12-14: published by 日テレNEWS on YouTube, embeddable, live. Broadcaster states the camera is installed at Haneda Terminal 2. Coordinates are those of the terminal. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-07-2026-12-29.json).",
     "channelId": "UCuTAXTexrhetbOe3zgskJBQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Nippon TV also streams Terminal 1; switch between them to compare ANA and JAL traffic."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by NTV News on YouTube",
+        "url": "https://www.youtube.com/watch?v=2PIdi3Xa7TY"
+      },
+      {
+        "title": "Tokyo Convention & Visitors Bureau (GO TOKYO): Haneda Airport",
+        "url": "https://www.gotokyo.org/en/plan/airport-access/haneda-airport/index.html"
+      },
+      {
+        "title": "ANA: Tokyo International Airport (Haneda)",
+        "url": "https://www.ana.co.jp/en/ph/travel-information/airport-and-city-info/haneda/"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-odaiba-marine-park-en-daiba",
@@ -2855,7 +2951,7 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "MwcMURMzJ7A",
     "thumbnail": null,
-    "description": "The boat house Amisei shows the Sumida River from Kaminarimon in Asakusa, with the 634-metre Tokyo Skytree rising on the far bank. Its own yakatabune pleasure boats set out from here towards Odaiba.",
+    "description": "Amisei, a yakatabune boat house near Kaminarimon in Asakusa, streams the Sumida River in 4K, with Tokyo Skytree on the far bank in Sumida ward. The tower's spire reaches 634 metres; it opened on 22 May 2012 as the world's tallest broadcast tower. Amisei's own boats run from Azumabashi down the river towards Odaiba.",
     "whatYouCanSee": [
       "The Sumida River",
       "Tokyo Skytree",
@@ -2875,9 +2971,24 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 船宿あみ清 on YouTube, embeddable, live. Owner's description gives Kaminarimon, Taito, and the view of the river and Skytree. Coordinates are approximate (Azumabashi bridge).",
+    "notes": "Checked 2026-12-14: published by 船宿あみ清 on YouTube, embeddable, live. Owner's description gives Kaminarimon, Taito, and the view of the river and Skytree. Coordinates are approximate (Azumabashi bridge). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
     "channelId": "UCuS18SHV5Nhqi9OtreOBmnA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Amisei boat house on YouTube",
+        "url": "https://www.youtube.com/watch?v=MwcMURMzJ7A"
+      },
+      {
+        "title": "Amisei boat house",
+        "url": "https://amisei.com/"
+      },
+      {
+        "title": "CTBUH Skyscraper Center: Tokyo Sky Tree",
+        "url": "https://www.skyscrapercenter.com/building/id/9107"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-akihabara-chuo-dori-onoden",
@@ -2999,11 +3110,11 @@
     "category": "city-views",
     "youtubeVideoId": "T8K4Lp_AY9s",
     "thumbnail": null,
-    "description": "Live view of the Susukino crossing in central Sapporo, at the heart of northern Japan's largest entertainment district. Trams, taxis and neon signs set the scene, with temperature and snow depth shown on screen.",
+    "description": "HTB's SODANE channel streams the Susukino crossing, where Ekimae-dori meets Tsukisamu-dori at the heart of Sapporo's entertainment district, often described as the largest north of Tokyo. Its best-known landmark is the Nikka Whisky sign on the Susukino Building, whose colours change. The temperature and snow depth on screen come from Japan Meteorological Agency observations.",
     "whatYouCanSee": [
-      "The Susukino intersection",
-      "Neon signs and trams",
-      "Current temperature and snow depth"
+      "The Susukino crossing",
+      "The Nikka sign and neon",
+      "Trams, taxis and snow in winter"
     ],
     "sourceName": "SODANE (HTB)",
     "sourceUrl": "https://www.youtube.com/watch?v=T8K4Lp_AY9s",
@@ -3019,10 +3130,25 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-24 (UTC): wRYonRnKsKw was no longer live; the same channel (UCmluFv8LmQmKpmq0wyCAVgA) is streaming the same view as T8K4Lp_AY9s (\"【LIVE】いまの札幌・すすきの交差点　| 24時間ライブカメラ\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-14: published by SODANEチャンネル on YouTube, embeddable, live. Owner's title and description name the Susukino crossing. Coordinates are those of Susukino Station.",
+    "notes": "Stream replaced 2026-12-24 (UTC): wRYonRnKsKw was no longer live; the same channel (UCmluFv8LmQmKpmq0wyCAVgA) is streaming the same view as T8K4Lp_AY9s (\"【LIVE】いまの札幌・すすきの交差点　| 24時間ライブカメラ\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-14: published by SODANEチャンネル on YouTube, embeddable, live. Owner's title and description name the Susukino crossing. Coordinates are those of Susukino Station. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-07-2026-12-29.json).",
     "channelId": "UCmluFv8LmQmKpmq0wyCAVgA",
     "statusChangedAt": "2026-12-24",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by SODANE (HTB) on YouTube",
+        "url": "https://www.youtube.com/watch?v=T8K4Lp_AY9s"
+      },
+      {
+        "title": "Sapporo Travel: Susukino night view",
+        "url": "https://www.sapporo.travel/en/spot/nightview/susukino/"
+      },
+      {
+        "title": "Susukino (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Susukino"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "sapporo-mount-moiwa-summit",
@@ -3375,10 +3501,10 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "Ado_7_DMTdc",
     "thumbnail": null,
-    "description": "The site of Sendai Castle, also called Aoba Castle, stands on a wooded hill west of the city centre. Date Masamune built the castle in the early 1600s, and his statue on horseback is the symbol of the city.",
+    "description": "Discover SENDAI streams the site of Sendai Castle, also called Aoba Castle, on Mount Aoba west of the city centre. Date Masamune, first lord of the Sendai domain and founder of the city, began it at the start of the 17th century, and it was his clan's seat through the Edo period. No castle buildings survive, only stone walls and foundations. The ruins are a National Historic Site, and the inner compound is now a park overlooked by the statue of Masamune on horseback.",
     "whatYouCanSee": [
-      "The Sendai Castle site",
-      "Visitors on Aoba hill",
+      "The Sendai Castle site on Mount Aoba",
+      "Visitors at the Honmaru",
       "Sendai weather"
     ],
     "sourceName": "Discover SENDAI",
@@ -3395,9 +3521,31 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by Discover SENDAI on YouTube, embeddable, live. Title names the Sendai Castle site; stream has no description. Coordinates are approximate (castle site).",
+    "notes": "Checked 2026-12-14: published by Discover SENDAI on YouTube, embeddable, live. Title names the Sendai Castle site; stream has no description. Coordinates are approximate (castle site). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-09-2026-12-29.json).",
     "channelId": "UClaKuQ4CsCqpPQpIB-ieqIg",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The Sendai City Museum is about ten minutes' walk below the site, and the Honmaru Kaikan on site has a small castle museum."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Discover SENDAI on YouTube",
+        "url": "https://www.youtube.com/watch?v=Ado_7_DMTdc"
+      },
+      {
+        "title": "Nippon.com: Sendai, home of warlord Date Masamune and Aoba Castle",
+        "url": "https://nippon.com/en/guide-to-japan/gu900153"
+      },
+      {
+        "title": "Japan Tourism Agency multilingual commentary: Aoba Castle Honmaru Kaikan",
+        "url": "https://www.mlit.go.jp/tagengo-db/common/001550811.docx"
+      },
+      {
+        "title": "Visit Miyagi: Aoba Castle and Honmaru Museum",
+        "url": "https://visitmiyagi.com/contents/aoba-castle-and-honmaru-museum"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "nikko-shinkyo-bridge",
@@ -3455,7 +3603,7 @@
     "countryCode": "JP",
     "citySlug": "katashina",
     "category": "ski-resorts",
-    "youtubeVideoId": "0Q2YZBnp7vk",
+    "youtubeVideoId": "NBf5LeevhYQ",
     "thumbnail": null,
     "description": "The Marunuma Kogen resort shows its slopes and Mount Nikko-Shirane, which at 2,578 metres is the highest peak in Japan from the Kanto region northwards. Skiers use the hill in winter and hikers ride the ropeway in summer.",
     "whatYouCanSee": [
@@ -3464,23 +3612,24 @@
       "Snow and cloud conditions"
     ],
     "sourceName": "Marunuma Kogen (official)",
-    "sourceUrl": "https://www.youtube.com/watch?v=0Q2YZBnp7vk",
+    "sourceUrl": "https://www.youtube.com/watch?v=NBf5LeevhYQ",
     "embeddingPermission": "allowed",
     "verificationStatus": "verified",
     "locationVerified": true,
-    "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "availabilityStatus": "live",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2021-04-07T19:20:08-07:00",
-    "liveStartDate": "2021-04-08T02:21:03+00:00",
+    "liveStartDate": "2026-12-17T06:33:41+00:00",
     "latitude": 36.8115,
     "longitude": 139.3464,
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by MARUNUMA on YouTube, embeddable, live. Official resort channel; title names Marunuma Kogen and Nikko-Shirane. Coordinates are those of the resort.",
+    "notes": "Stream replaced 2026-12-29 after manual review: 0Q2YZBnp7vk was offline; the same channel (UCVh1-I9rKs7w7C7_LuUhwcg) is live and embeddable as NBf5LeevhYQ; the owner title names Mount Nikko-Shirane, the view this page describes. Checked 2026-12-14: published by MARUNUMA on YouTube, embeddable, live. Official resort channel; title names Marunuma Kogen and Nikko-Shirane. Coordinates are those of the resort.",
     "channelId": "UCVh1-I9rKs7w7C7_LuUhwcg",
-    "statusChangedAt": "2026-12-19",
-    "contentUpdatedAt": "2026-12-21"
+    "statusChangedAt": "2026-12-29",
+    "contentUpdatedAt": "2026-12-21",
+    "streamTitle": "【ライブ配信】関東以北最高峰日光白根山"
   },
   {
     "id": "katashina-marunuma-kogen-sky-terrace",
@@ -3836,11 +3985,11 @@
     "category": "mountains",
     "youtubeVideoId": "lh-UzVVcowc",
     "thumbnail": null,
-    "description": "A camera in front of Kawaguchiko Station, the end of the railway line and the hub for buses around the lakes. Visitors can check here whether Mount Fuji is clear of cloud before setting out.",
+    "description": "fuji-net streams Mount Fuji from in front of Kawaguchiko Station, the terminus of the 26.6 km Fujikyuko Line from Otsuki and the main bus hub of the Fuji Five Lakes. Highway buses, local buses and the retro sightseeing buses around Lake Kawaguchi and Lake Saiko all leave from the station.",
     "whatYouCanSee": [
-      "Mount Fuji",
+      "Mount Fuji, cloud permitting",
       "The Kawaguchiko Station area",
-      "Cloud cover on the mountain"
+      "Weather on the mountain"
     ],
     "sourceName": "fuji-net",
     "sourceUrl": "https://www.youtube.com/watch?v=lh-UzVVcowc",
@@ -3856,9 +4005,27 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by fuji-net on YouTube, embeddable, live. Owner's description gives the front of Kawaguchiko Station. Coordinates are those of the station.",
+    "notes": "Checked 2026-12-14: published by fuji-net on YouTube, embeddable, live. Owner's description gives the front of Kawaguchiko Station. Coordinates are those of the station. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-07-2026-12-29.json).",
     "channelId": "UCiIA2H7KnbK7Wsyhpw1_glw",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Check here whether the summit is clear before taking a bus to a viewpoint; the sightseeing bus stops are directly outside the station."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by fuji-net on YouTube",
+        "url": "https://www.youtube.com/watch?v=lh-UzVVcowc"
+      },
+      {
+        "title": "Fuji Five Lakes Tourism: Kawaguchiko Station",
+        "url": "https://www.fujisan.ne.jp/en/pages/287/"
+      },
+      {
+        "title": "Yamanashi Tourism: Kawaguchiko area tour retro bus",
+        "url": "https://www.yamanashi-kankou.jp/english/explore-by-area/fujisan-fujigoko/kawaguchiko-area-tour-retro-bus.html"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "fujikawaguchiko-panoramic-ropeway-mount-fuji",
@@ -4039,7 +4206,7 @@
     "category": "beaches",
     "youtubeVideoId": "_Upz1dlQgpg",
     "thumbnail": null,
-    "description": "Shirahama Ohama is the largest beach in Shimoda on the Izu Peninsula, with pale sand, blue water and surf all year. The camera is run by the city and the Shimoda tourist association.",
+    "description": "Shimoda City's tourism section and the Shimoda tourist association stream Shirahama Ohama, the largest of Shimoda's nine beaches on the Izu Peninsula. The long Shirahama shore is split in two by Shirahama Shrine, whose vermilion torii stands on the rocks by the sea; Ohama is the southern part.",
     "whatYouCanSee": [
       "Shirahama Ohama Beach",
       "Surfers and swimmers",
@@ -4059,9 +4226,24 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by LIVE SHIMODA on YouTube, embeddable, live. Official tourism stream names Shirahama Ohama beach, Shimoda. Coordinates are approximate (the beach).",
+    "notes": "Checked 2026-12-14: published by LIVE SHIMODA on YouTube, embeddable, live. Official tourism stream names Shirahama Ohama beach, Shimoda. Coordinates are approximate (the beach). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
     "channelId": "UCKqYWckqq6044l6zUxISqkw",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by LIVE SHIMODA on YouTube",
+        "url": "https://www.youtube.com/watch?v=_Upz1dlQgpg"
+      },
+      {
+        "title": "JNTO: Shirahama Beach",
+        "url": "https://www.japan.travel/en/spot/1273/"
+      },
+      {
+        "title": "FUN! JAPAN: Shirahama Ohama Beach",
+        "url": "https://www.fun-japan.jp/en/articles/10632"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "nagano-zenkoji-temple",
@@ -4231,7 +4413,7 @@
     "countryCode": "JP",
     "citySlug": "kanazawa",
     "category": "nature",
-    "youtubeVideoId": "Cy03efFcGyk",
+    "youtubeVideoId": "y77RD5gNpzQ",
     "thumbnail": null,
     "description": "Ishikawa Prefecture streams Kenroku-en, counted among the three great gardens of Japan. In winter the pine branches are held up by cone-shaped ropes called yukitsuri to protect them from heavy snow.",
     "whatYouCanSee": [
@@ -4240,23 +4422,24 @@
       "Winter yukitsuri ropes"
     ],
     "sourceName": "Ishikawa Prefecture Parks Division",
-    "sourceUrl": "https://www.youtube.com/watch?v=Cy03efFcGyk",
+    "sourceUrl": "https://www.youtube.com/watch?v=y77RD5gNpzQ",
     "embeddingPermission": "allowed",
     "verificationStatus": "verified",
     "locationVerified": true,
-    "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "availabilityStatus": "live",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-05-17T17:00:19-07:00",
-    "liveStartDate": "2026-05-18T00:05:27+00:00",
+    "liveStartDate": "2026-12-28T00:47:46+00:00",
     "latitude": 36.5624,
     "longitude": 136.6624,
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 石川県土木部公園緑地課 on YouTube, embeddable, live. Official prefectural channel; title names Kenroku-en. Owner asks TV producers to apply for footage use; embedding is enabled. Coordinates are those of the garden.",
+    "notes": "Stream replaced 2026-12-29 after manual review: Cy03efFcGyk was offline; the same channel (UCI-AmuPKmbTweBgZgTqjXuw) is live and embeddable as y77RD5gNpzQ; the owner title names Kenroku-en; the owner warns that equipment faults may interrupt the stream. Checked 2026-12-14: published by 石川県土木部公園緑地課 on YouTube, embeddable, live. Official prefectural channel; title names Kenroku-en. Owner asks TV producers to apply for footage use; embedding is enabled. Coordinates are those of the garden.",
     "channelId": "UCI-AmuPKmbTweBgZgTqjXuw",
     "contentUpdatedAt": "2026-12-21",
-    "statusChangedAt": "2026-12-24"
+    "statusChangedAt": "2026-12-29",
+    "streamTitle": "兼六園ライブカメラ"
   },
   {
     "id": "kanazawa-station-shinkansen",
@@ -4349,11 +4532,11 @@
     "category": "railways",
     "youtubeVideoId": "pk0XeLGu1yM",
     "thumbnail": null,
-    "description": "Chukyo TV keeps a fixed camera on the tracks running into Nagoya Station from its western side. Tokaido Shinkansen, JR Central and JR Freight trains all pass through the frame.",
+    "description": "Chukyo TV keeps a fixed camera on the lines running into Nagoya Station, moved to the western side of the station on 11 February 2025. Tokaido Shinkansen, JR Central conventional and JR Freight trains pass through the frame. The station, topped by the JR Central Towers, is also where the Meitetsu and Kintetsu lines and the Nagoya subway meet.",
     "whatYouCanSee": [
       "Tokaido Shinkansen trains",
-      "JR lines and freight trains",
-      "The Nagoya Station area"
+      "JR Central and JR Freight trains",
+      "The tracks west of Nagoya Station"
     ],
     "sourceName": "Chukyo TV News",
     "sourceUrl": "https://www.youtube.com/watch?v=pk0XeLGu1yM",
@@ -4369,10 +4552,28 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-24 (UTC): gfz2-fSadKQ was no longer live; the same channel (UCxiRdfyH0FtFCRZTRfRsdsA) is streaming the same view as pk0XeLGu1yM (\"【ライブ配信】名古屋駅　Nagoya Station , Japan　#中京テレビ\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-14: published by 中京テレビNEWS on YouTube, embeddable, live. Broadcaster's description names Nagoya Station and the lines in view. Coordinates are those of the station.",
+    "notes": "Stream replaced 2026-12-24 (UTC): gfz2-fSadKQ was no longer live; the same channel (UCxiRdfyH0FtFCRZTRfRsdsA) is streaming the same view as pk0XeLGu1yM (\"【ライブ配信】名古屋駅　Nagoya Station , Japan　#中京テレビ\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-14: published by 中京テレビNEWS on YouTube, embeddable, live. Broadcaster's description names Nagoya Station and the lines in view. Coordinates are those of the station. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
     "channelId": "UCxiRdfyH0FtFCRZTRfRsdsA",
-    "contentUpdatedAt": "2026-12-21",
-    "statusChangedAt": "2026-12-24"
+    "contentUpdatedAt": "2026-12-29",
+    "statusChangedAt": "2026-12-24",
+    "viewingTips": [
+      "Chukyo TV notes that it may change the view, or pause the stream for maintenance."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Chukyo TV News on YouTube",
+        "url": "https://www.youtube.com/watch?v=pk0XeLGu1yM"
+      },
+      {
+        "title": "Aichi Now: Nagoya Station",
+        "url": "https://www.aichinow.pref.aichi.jp/en/omotenashiaichi/station/nagoya/"
+      },
+      {
+        "title": "Nagoya Station (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Nagoya_Station"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "kyoto-arashiyama-togetsukyo-bridge",
@@ -4601,10 +4802,10 @@
     "category": "traffic",
     "youtubeVideoId": "ABJKHT5ZrF4",
     "thumbnail": null,
-    "description": "The bus stops outside Kyoto Station are where most sightseeing trips begin. This official camera shows how long the queues are, so you can decide whether to wait or take the subway.",
+    "description": "The Kyoto City Tourism Association streams the bus terminal in front of Kyoto Station. It is one of 13 live cameras the association runs so that visitors can see how crowded places are and plan around the busiest times. It also publishes a 'comfort map' with crowd forecasts for sightseeing spots.",
     "whatYouCanSee": [
       "The Kyoto Station bus terminal",
-      "Bus queues",
+      "Queues at the bus stops",
       "City buses and travellers"
     ],
     "sourceName": "Kyoto City Tourism Association (official)",
@@ -4621,9 +4822,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 京都市観光協会_Live配信 on YouTube, embeddable, live. Official tourism channel names the Kyoto Station bus stops. Coordinates are those of the terminal.",
+    "notes": "Checked 2026-12-14: published by 京都市観光協会_Live配信 on YouTube, embeddable, live. Official tourism channel names the Kyoto Station bus stops. Coordinates are those of the terminal. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-06-2026-12-29.json).",
     "channelId": "UCLpgVZwl9CaXierI3oq08mQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "If the queues look long, the association's comfort map shows forecast crowding for the places you plan to visit."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Kyoto City Tourism Association (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=ABJKHT5ZrF4"
+      },
+      {
+        "title": "Kyoto City Tourism Association: Kyoto Tourism Comfort Map",
+        "url": "https://ja.kyoto.travel/comfort/"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "osaka-dotonbori-mbs",
@@ -4707,7 +4922,7 @@
     "countryCode": "JP",
     "citySlug": "osaka",
     "category": "airports",
-    "youtubeVideoId": "1dY5_2BScEE",
+    "youtubeVideoId": "M9tb1eYl1TI",
     "thumbnail": null,
     "description": "Kansai International Airport is built on an artificial island in Osaka Bay and opened in 1994. Kansai TV's camera mainly shows Terminal 1, designed by Renzo Piano, and the aircraft parked along it.",
     "whatYouCanSee": [
@@ -4716,23 +4931,24 @@
       "Weather over Osaka Bay"
     ],
     "sourceName": "Kansai TV News",
-    "sourceUrl": "https://www.youtube.com/watch?v=1dY5_2BScEE",
+    "sourceUrl": "https://www.youtube.com/watch?v=M9tb1eYl1TI",
     "embeddingPermission": "allowed",
     "verificationStatus": "verified",
     "locationVerified": true,
-    "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "availabilityStatus": "live",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-10-19T19:40:32-07:00",
-    "liveStartDate": "2026-10-20T02:41:42+00:00",
+    "liveStartDate": "2026-12-24T04:50:49+00:00",
     "latitude": 34.4342,
     "longitude": 135.2225,
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by カンテレNEWS on YouTube, embeddable, live. Broadcaster states the camera mainly shows Terminal 1. Coordinates are those of the airport.",
+    "notes": "Stream replaced 2026-12-29 after manual review: 1dY5_2BScEE was offline; the same channel (UCQhaZjODkIjuv38d-i5TVRw) is live and embeddable as M9tb1eYl1TI; the owner title and description name Terminal 1 of Kansai Airport, as before. Checked 2026-12-14: published by カンテレNEWS on YouTube, embeddable, live. Broadcaster states the camera mainly shows Terminal 1. Coordinates are those of the airport.",
     "channelId": "UCQhaZjODkIjuv38d-i5TVRw",
     "contentUpdatedAt": "2026-12-21",
-    "statusChangedAt": "2026-12-24"
+    "statusChangedAt": "2026-12-29",
+    "streamTitle": "【LIVE】関西国際空港(KIX)ライブカメラ　第1ターミナル｜ Kansai International Airport - Osaka, Japan＜カンテレNEWS＞"
   },
   {
     "id": "osaka-itami-airport",
@@ -4891,7 +5107,7 @@
     "category": "beaches",
     "youtubeVideoId": "KXbqUNKtAOs",
     "thumbnail": null,
-    "description": "The town of Shirahama streams its famous white-sand beach, about 620 metres long, on the Pacific side of the Kii Peninsula. The camera was installed for disaster monitoring and is shared with visitors the rest of the time.",
+    "description": "The town of Shirahama streams Shirarahama, its white-sand beach of about 620 metres on the Kii Peninsula in Wakayama. Erosion had carried much of the original sand away, so from 1989 the prefecture brought in sand from Perth, Australia. The camera was installed as a disaster-monitoring camera on a resilient wireless network built with NICT, and is shared with the public.",
     "whatYouCanSee": [
       "The white sand of Shirarahama",
       "Pacific waves",
@@ -4911,9 +5127,31 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by Movie Shirahama-Town（白浜町公式チャンネル） on YouTube, embeddable, live. Official town channel names Shirarahama. Coordinates are approximate (the beach).",
+    "notes": "Checked 2026-12-14: published by Movie Shirahama-Town（白浜町公式チャンネル） on YouTube, embeddable, live. Official town channel names Shirarahama. Coordinates are approximate (the beach). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-08-2026-12-29.json).",
     "channelId": "UCZBtrisIssVz8n0NbeHvlPA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The town may stop the camera without notice for maintenance."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Shirahama Town (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=KXbqUNKtAOs"
+      },
+      {
+        "title": "JR Central: Shirarahama Beach",
+        "url": "https://global.jr-central.co.jp/en/onlinebooking/featured-theme/mysterious-kiipeninsula/spot/shirarahama"
+      },
+      {
+        "title": "Shirahama, Wakayama (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Shirahama,_Wakayama"
+      },
+      {
+        "title": "Lonely Planet: Shirara-hama",
+        "url": "https://www.lonelyplanet.com/points-of-interest/shirara-hama/1231894"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "yasugi-adachi-museum-of-art-garden",
@@ -5171,11 +5409,11 @@
     "category": "harbors",
     "youtubeVideoId": "ECA5G89gogI",
     "thumbnail": null,
-    "description": "From 169-metre Mount Nabekanmuri the long, narrow harbour of Nagasaki is laid out below, with the city climbing the hills around it. Nagasaki counts its night view among the best in the world.",
+    "description": "Nagasaki Cable Media streams the harbour and city from Mount Nabekanmuri, a 169-metre hill above Glover Garden. Because it is not very high, the view is close and layered: the long harbour, the Megami Bridge and the city climbing the hills around it. Its panorama is listed as one of Japan's nightscape heritage spots.",
     "whatYouCanSee": [
       "Nagasaki harbour",
-      "Ships and the Megami Bridge area",
-      "City lights on the hills"
+      "The Megami Bridge",
+      "City lights on the hills at night"
     ],
     "sourceName": "Nagasaki Cable Media (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=ECA5G89gogI",
@@ -5191,9 +5429,27 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 長崎ケーブルメディア[公式] on YouTube, embeddable, live. Owner's description names Mount Nabekanmuri and the harbour view. Coordinates are those of the hilltop park.",
+    "notes": "Checked 2026-12-14: published by 長崎ケーブルメディア[公式] on YouTube, embeddable, live. Owner's description names Mount Nabekanmuri and the harbour view. Coordinates are those of the hilltop park. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-08-2026-12-29.json).",
     "channelId": "UCpOBAWYh0T5Zz5S7uKIiEmQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "To go up yourself, take the Glover Sky Road lift and walk about 10 minutes from Glover Garden's second gate. The park closes on some days, including over the New Year, so check Discover Nagasaki first. The owner notes the stream is for a limited period and may end without notice."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Nagasaki Cable Media (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=ECA5G89gogI"
+      },
+      {
+        "title": "Discover Nagasaki: Mt. Nabekanmuri Park & Observatory",
+        "url": "https://discover-nagasaki.com/en/sightseeing/60842"
+      },
+      {
+        "title": "Discover Nagasaki: Nightscape panorama",
+        "url": "https://www.discover-nagasaki.com/en/featured-topics/nightscape-panorama"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "nagasaki-station-kamome-shinkansen",
@@ -5474,7 +5730,7 @@
     "countryCode": "JP",
     "citySlug": "ishigaki",
     "category": "city-views",
-    "youtubeVideoId": "QtXV_YsPeh4",
+    "youtubeVideoId": "5u1QhOehO_A",
     "thumbnail": null,
     "description": "The 730 crossing marks the day, 30 July 1978, when Okinawa switched from driving on the right to driving on the left. It is the central junction of Ishigaki, close to the ferry terminal for the Yaeyama Islands.",
     "whatYouCanSee": [
@@ -5483,23 +5739,24 @@
       "Subtropical weather"
     ],
     "sourceName": "Ishigaki Island Live Camera",
-    "sourceUrl": "https://www.youtube.com/watch?v=QtXV_YsPeh4",
+    "sourceUrl": "https://www.youtube.com/watch?v=5u1QhOehO_A",
     "embeddingPermission": "allowed",
     "verificationStatus": "verified",
     "locationVerified": true,
-    "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "availabilityStatus": "live",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-12-15T06:43:05-08:00",
-    "liveStartDate": "2026-12-15T14:43:35+00:00",
+    "liveStartDate": "2026-12-19T23:34:54+00:00",
     "latitude": 24.3383,
     "longitude": 124.1577,
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced on 2026-12-16: the earlier video o-nVYYx4kcg ended (\"This live stream recording is not available\"). The same channel (\"石垣島ライブカメラ -ishigaki island-\", http://www.youtube.com/@-ishigakiisland-2224) now streams the 730 Crossing as QtXV_YsPeh4: live, embedding allowed, available in 249 countries. Checked 2026-12-14: published by 石垣島ライブカメラ -ishigaki island- on YouTube, embeddable, live. Owner's title names the 730 crossing. Coordinates are those of the crossing.",
+    "notes": "Stream replaced 2026-12-29 after manual review: QtXV_YsPeh4 was offline; the same channel (UCQJE3qm7Sjc5-JXAYjAfkrw) is live and embeddable as 5u1QhOehO_A; the owner title names the 730 crossing. Stream replaced on 2026-12-16: the earlier video o-nVYYx4kcg ended (\"This live stream recording is not available\"). The same channel (\"石垣島ライブカメラ -ishigaki island-\", http://www.youtube.com/@-ishigakiisland-2224) now streams the 730 Crossing as QtXV_YsPeh4: live, embedding allowed, available in 249 countries. Checked 2026-12-14: published by 石垣島ライブカメラ -ishigaki island- on YouTube, embeddable, live. Owner's title names the 730 crossing. Coordinates are those of the crossing.",
     "contentUpdatedAt": "2026-12-21",
     "channelId": "UCQJE3qm7Sjc5-JXAYjAfkrw",
-    "statusChangedAt": "2026-12-19"
+    "statusChangedAt": "2026-12-29",
+    "streamTitle": "石垣島７３０交差点ＬＩＶＥカメラ"
   },
   {
     "id": "london-bridge-golden-hinde-thames",
@@ -5710,11 +5967,11 @@
     "category": "beaches",
     "youtubeVideoId": "-kEGYQcdeXQ",
     "thumbnail": null,
-    "description": "The Saltwater Shack hosts this view of Weymouth seafront near the Pier Bandstand, an Art Deco building opened in 1939. Waves, boats and sunrise over the bay are the main events.",
+    "description": "Beach Life Cams streams Weymouth seafront from the Saltwater Shack, near the Pier Bandstand. The Art Deco bandstand opened on 25 May 1939 and once reached about 200 feet into the bay, seating 2,400 people. The main structure was demolished in 1986; the entrance building on the shore survives and was restored in 1999–2000.",
     "whatYouCanSee": [
-      "The Pier Bandstand area",
-      "Waves on Weymouth Bay",
-      "Boats passing offshore"
+      "Weymouth Bay and the seafront",
+      "The Pier Bandstand building",
+      "Waves and boats offshore"
     ],
     "sourceName": "Beach Life Cams",
     "sourceUrl": "https://www.youtube.com/watch?v=-kEGYQcdeXQ",
@@ -5731,8 +5988,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:39 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Weymouth Beach / Bandstand Webcam Live @ Saltwater Shack\". Coordinates: OpenStreetMap, \"Jubilee Clock, Esplanade, Melcombe Regis, Weymouth, Dorset, England, DT4 7RN, United Kingdom\" (on the beach front).",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:39 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Weymouth Beach / Bandstand Webcam Live @ Saltwater Shack\". Coordinates: OpenStreetMap, \"Jubilee Clock, Esplanade, Melcombe Regis, Weymouth, Dorset, England, DT4 7RN, United Kingdom\" (on the beach front). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Beach Life Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=-kEGYQcdeXQ"
+      },
+      {
+        "title": "Dorset Council Historic Environment Record: Weymouth Pier Bandstand",
+        "url": "https://heritage.dorsetcouncil.gov.uk/Monument/MDO29792"
+      },
+      {
+        "title": "Pier Bandstand, Weymouth (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pier_Bandstand,_Weymouth"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "weymouth-greenhill-beach",
@@ -5876,11 +6148,11 @@
     "category": "harbors",
     "youtubeVideoId": "ovU2trEjeWc",
     "thumbnail": null,
-    "description": "This camera faces the RNLI lifeboat station and the mouth of Weymouth Harbour. Fishing boats, yachts and the lifeboat itself come and go, with chalk cliffs visible on a clear day.",
+    "description": "Beach Life Cams streams the mouth of Weymouth Harbour from Jurassic Jet Ski Tours, facing the RNLI lifeboat station on Nothe Parade. Weymouth has had a lifeboat since 1869. The station runs a Severn-class all-weather lifeboat, the largest class in the RNLI fleet, and an Atlantic 85 inshore lifeboat. The owner adds that the White Nothe cliffs are visible on a clear day.",
     "whatYouCanSee": [
       "The RNLI lifeboat berth",
       "The harbour entrance",
-      "Fishing boats and yachts"
+      "Fishing boats, yachts and the lifeboats"
     ],
     "sourceName": "Beach Life Cams",
     "sourceUrl": "https://www.youtube.com/watch?v=ovU2trEjeWc",
@@ -5897,8 +6169,27 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Weymouth Harbour Webcam @ Jurassic Jet Ski Tours\". Coordinates: OpenStreetMap, \"Weymouth Lifeboat Station, Nothe Parade, Rodwell, Wyke Regis, Weymouth, Dorset, England, DT4 8TX, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Weymouth Harbour Webcam @ Jurassic Jet Ski Tours\". Coordinates: OpenStreetMap, \"Weymouth Lifeboat Station, Nothe Parade, Rodwell, Wyke Regis, Weymouth, Dorset, England, DT4 8TX, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Beach Life Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=ovU2trEjeWc"
+      },
+      {
+        "title": "RNLI: Weymouth lifeboat station",
+        "url": "https://rnli.org/find-my-nearest/lifeboat-stations/weymouth-lifeboat-station"
+      },
+      {
+        "title": "RNLI: Severn class lifeboat",
+        "url": "https://rnli.org/what-we-do/lifeboats-and-stations/our-lifeboat-fleet/severn-class-lifeboat"
+      },
+      {
+        "title": "Weymouth Lifeboat Station (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Weymouth_Lifeboat_Station"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "weymouth-harbour-george-bar",
@@ -5908,11 +6199,11 @@
     "category": "harbors",
     "youtubeVideoId": "ev1hgKJlnQA",
     "thumbnail": null,
-    "description": "The quayside at The George looks over the inner part of Weymouth Harbour towards the Town Bridge, which lifts to let masts through. Old merchants' houses line both sides of the water.",
+    "description": "The George Bar & Grill hosts this view of the inner harbour at Weymouth and its Town Bridge. The present twin-leaf bascule bridge, the sixth crossing at this spot since 1597, was opened by the Duke of York, the future King George VI, on 4 July 1930. It is Grade II listed. It still lifts to let masted boats in and out of the inner harbour.",
     "whatYouCanSee": [
-      "The lifting Town Bridge",
-      "Boats on Custom House Quay",
-      "Harbour life"
+      "The Town Bridge, raised and lowered",
+      "Boats in the inner harbour",
+      "Quayside life"
     ],
     "sourceName": "Beach Life Cams",
     "sourceUrl": "https://www.youtube.com/watch?v=ev1hgKJlnQA",
@@ -5929,8 +6220,30 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Weymouth Harbour Live Webcam @ The George Bar & Grill\". Coordinates: OpenStreetMap, \"Custom House Quay, Rodwell, Wyke Regis, Weymouth, Dorset, England, DT4 8EB, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Weymouth Harbour Live Webcam @ The George Bar & Grill\". Coordinates: OpenStreetMap, \"Custom House Quay, Rodwell, Wyke Regis, Weymouth, Dorset, England, DT4 8EB, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-06-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "According to the harbour, the bridge is raised every two hours for boat traffic on almost every day of the year; check its published lifting times to catch it."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Beach Life Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=ev1hgKJlnQA"
+      },
+      {
+        "title": "Weymouth Harbour: Town Bridge",
+        "url": "https://www.weymouth-harbour.co.uk/townbridge/"
+      },
+      {
+        "title": "Dorset Council Historic Environment Record: Weymouth Town Bridge",
+        "url": "https://heritage.dorsetcouncil.gov.uk/Monument/MWX338"
+      },
+      {
+        "title": "Weymouth Town Bridge (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Weymouth_Town_Bridge"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "weston-super-mare-grand-pier-south",
@@ -5940,9 +6253,9 @@
     "category": "beaches",
     "youtubeVideoId": "wC2-DdhJbJc",
     "thumbnail": null,
-    "description": "From the entrance building of the Grand Pier the view runs south along the sand to the Tropicana and the long ridge of Brean Down. At low tide the sea retreats far across the mudflats.",
+    "description": "Beach Life Cams streams Weston-super-Mare beach looking south from the entrance building of the Grand Pier. The pier opened on 11 June 1904. A fire on 28 July 2008 destroyed its pavilion, and the rebuilt pier reopened in October 2010. The view runs along the sands towards the Tropicana and the headland of Brean Down.",
     "whatYouCanSee": [
-      "Weston beach at high or low tide",
+      "Weston beach at high and low tide",
       "The Tropicana",
       "Brean Down on the horizon"
     ],
@@ -5961,8 +6274,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Weston-super-Mare Beach Live @ The Grand Pier\". Coordinates: OpenStreetMap, \"The Grand Pier, The Promenade, Whitecross Village, Weston-super-Mare, North Somerset, England, BS23 1BT, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Weston-super-Mare Beach Live @ The Grand Pier\". Coordinates: OpenStreetMap, \"The Grand Pier, The Promenade, Whitecross Village, Weston-super-Mare, North Somerset, England, BS23 1BT, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-09-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Beach Life Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=wC2-DdhJbJc"
+      },
+      {
+        "title": "Historic England list entry: Grand Pier, Weston-super-Mare",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1137759"
+      },
+      {
+        "title": "Grand Pier, Weston-super-Mare (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Grand_Pier,_Weston-super-Mare"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "weston-super-mare-grand-pier-knightstone",
@@ -6105,11 +6433,11 @@
     "category": "harbors",
     "youtubeVideoId": "66rFlJJcPOI",
     "thumbnail": null,
-    "description": "The Run is the narrow, fast-flowing channel through which Christchurch Harbour fills and empties. From the Haven House Inn you can watch boats fight the tide, with Hengistbury Head behind.",
+    "description": "Beach Life Cams streams Mudeford Quay from the Haven House Inn. The quay overlooks the Run, the narrow channel between the quay and Mudeford Spit through which the whole of Christchurch Harbour fills and empties. A shifting bar and very strong tidal streams make it a tricky passage for boats. A summer ferry crosses the Run to the spit and Hengistbury Head.",
     "whatYouCanSee": [
       "The Run and its currents",
-      "Fishing boats at the quay",
-      "Hengistbury Head and the Isle of Wight"
+      "Boats at the quay",
+      "Mudeford Spit and Hengistbury Head"
     ],
     "sourceName": "Beach Life Cams",
     "sourceUrl": "https://www.youtube.com/watch?v=66rFlJJcPOI",
@@ -6126,8 +6454,30 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Mudeford Quay Live Webcam @ Haven House Inn & Cafe\". Coordinates: OpenStreetMap, \"Mudeford Quay, Mudeford, Christchurch, Bournemouth, Christchurch and Poole, England, BH23 4AE, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Mudeford Quay Live Webcam @ Haven House Inn & Cafe\". Coordinates: OpenStreetMap, \"Mudeford Quay, Mudeford, Christchurch, Bournemouth, Christchurch and Poole, England, BH23 4AE, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-08-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Watch around the turn of the tide: the ebb runs hardest through the Run as the harbour empties."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Beach Life Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=66rFlJJcPOI"
+      },
+      {
+        "title": "BCP Council: Visit Mudeford Quay",
+        "url": "https://www.bcpcouncil.gov.uk/beaches-and-seafront/visit-mudeford-quay"
+      },
+      {
+        "title": "Visit My Harbour: Christchurch Harbour",
+        "url": "https://www.visitmyharbour.com/harbour/christchurch/"
+      },
+      {
+        "title": "Mudeford (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mudeford"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "lulworth-cove-jurassic-coast",
@@ -6238,11 +6588,11 @@
     "category": "nature",
     "youtubeVideoId": "5n3GIqQIXHs",
     "thumbnail": null,
-    "description": "This round, man-made reservoir below the Mendip Hills dates from the 1930s. Bristol Corinthian Yacht Club and Cheddar Watersports sail here, and it is an important winter site for water birds.",
+    "description": "Beach Life Cams streams Cheddar Reservoir in Somerset from the base of Cheddar Watersports and Bristol Corinthian Yacht Club. Bristol Water's reservoir is man-made: Sir Robert McAlpine completed it in 1937, and it was the first reservoir in Britain to allow sailing. Its open water, of more than 265 acres according to the camera's host, is also one of the county's best sites for water birds, and scarce visitors turn up regularly.",
     "whatYouCanSee": [
-      "Dinghies and windsurfers",
-      "The Mendip Hills",
-      "Wind and water conditions"
+      "Dinghies and windsurfers on the reservoir",
+      "The open water and its shoreline",
+      "Wind and weather over the Mendips"
     ],
     "sourceName": "Beach Life Cams",
     "sourceUrl": "https://www.youtube.com/watch?v=5n3GIqQIXHs",
@@ -6259,8 +6609,26 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Cheddar Reservoir (UK) Live Webcam @ Cheddar Watersports / BCYC\". Coordinates: OpenStreetMap, \"Cheddar Reservoir SSSI, Hythe, Cheddar, Somerset, England, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Cheddar Reservoir (UK) Live Webcam @ Cheddar Watersports / BCYC\". Coordinates: OpenStreetMap, \"Cheddar Reservoir SSSI, Hythe, Cheddar, Somerset, England, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Birdwatchers: Somerset Birding suggests combining the reservoir with nearby Mendip sites such as Crook Peak and Shute Shelve."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Beach Life Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=5n3GIqQIXHs"
+      },
+      {
+        "title": "Cheddar Reservoir (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cheddar_Reservoir"
+      },
+      {
+        "title": "Somerset Birding: Cheddar Reservoir",
+        "url": "https://somersetbirding.org.uk/sites/cheddar-reservoir"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "portland-harbour-otc-watersports",
@@ -6270,11 +6638,11 @@
     "category": "harbors",
     "youtubeVideoId": "T1XepttGILw",
     "thumbnail": null,
-    "description": "Portland Harbour is enclosed by long Victorian breakwaters and hosted the sailing at the 2012 Olympics. The camera at the OTC centre faces north-west over the water used by windsurfers and foilers.",
+    "description": "This camera at the OTC Watersports Centre, next to the Weymouth and Portland National Sailing Academy at Portland Marina, faces north-west over Portland Harbour. Convicts quarried the stone for the harbour's Victorian breakwaters, begun in 1849. Together with Chesil Beach, the breakwaters shelter the water from big waves and currents, which is why the academy was chosen to host the sailing events of the London 2012 Olympics.",
     "whatYouCanSee": [
-      "Windsurfers and wing-foilers",
-      "The enclosed harbour",
-      "Chesil Beach beyond"
+      "Windsurfers, wing-foilers and dinghies",
+      "The sheltered harbour water",
+      "Wind and weather over Portland"
     ],
     "sourceName": "Beach Life Cams",
     "sourceUrl": "https://www.youtube.com/watch?v=T1XepttGILw",
@@ -6291,8 +6659,27 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"OTC Watersports Portland Harbour (UK) Live Webcam\". Coordinates: OpenStreetMap, \"National Sailing Academy, Hamm Beach Road, Osprey Quay Business Park, Portland, Chiswell, Dorset, England, DT5 1SA, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"OTC Watersports Portland Harbour (UK) Live Webcam\". Coordinates: OpenStreetMap, \"National Sailing Academy, Hamm Beach Road, Osprey Quay Business Park, Portland, Chiswell, Dorset, England, DT5 1SA, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Beach Life Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=T1XepttGILw"
+      },
+      {
+        "title": "Portland Harbour (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Portland_Harbour"
+      },
+      {
+        "title": "Weymouth and Portland National Sailing Academy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Weymouth_and_Portland_National_Sailing_Academy"
+      },
+      {
+        "title": "WPNSA: About the academy",
+        "url": "https://www.wpnsa.org.uk/about/"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "portland-chesil-beach-quiddles",
@@ -6335,11 +6722,11 @@
     "category": "beaches",
     "youtubeVideoId": "OQVtLmweYCk",
     "thumbnail": null,
-    "description": "A pebble bay in East Devon framed by the white cliffs of Beer on one side and red cliffs on the other. The Spot On Kiosk hosts the camera on the seafront.",
+    "description": "Beach Life Cams streams Seaton's seafront from the Spot On Kiosk. Seaton faces Lyme Bay between Beer and Axmouth on the Jurassic Coast World Heritage Site. Its mostly shingle beach runs for about a mile. To the west, white chalk cliffs reach to Beer Head, brought to the surface by the Seaton Fault at Seaton Hole; to the east, red Triassic sandstone runs towards the mouth of the Axe.",
     "whatYouCanSee": [
-      "Seaton's pebble beach",
-      "The white cliffs of Beer Head",
-      "Sea and sky over Lyme Bay"
+      "Seaton's shingle beach",
+      "The white cliffs towards Beer Head",
+      "Lyme Bay"
     ],
     "sourceName": "Beach Life Cams",
     "sourceUrl": "https://www.youtube.com/watch?v=OQVtLmweYCk",
@@ -6356,8 +6743,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Seaton Beach Live Webcam @ Spot On Kiosk\". Coordinates: OpenStreetMap, \"Esplanade, Seaton, Beer, East Devon, Devon, Devon and Torbay, England, EX12 2LP, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Seaton Beach Live Webcam @ Spot On Kiosk\". Coordinates: OpenStreetMap, \"Esplanade, Seaton, Beer, East Devon, Devon, Devon and Torbay, England, EX12 2LP, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-09-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Beach Life Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=OQVtLmweYCk"
+      },
+      {
+        "title": "Seaton Town Council: Heart of the Jurassic Coast",
+        "url": "https://seaton.gov.uk/jurassic-coast"
+      },
+      {
+        "title": "Seaton, Devon (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Seaton,_Devon"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "poole-quay-oriel",
@@ -6451,10 +6853,10 @@
     "category": "harbors",
     "youtubeVideoId": "Z9u__twkjm4",
     "thumbnail": null,
-    "description": "West Bay's little harbour sits between two piers on the Dorset coast. Harbour Amusements streams the moorings, the kiosks that sell fish and chips, and the comings and goings of small boats.",
+    "description": "Harbour Amusements streams the harbour at West Bay, Bridport's small port on Dorset's Jurassic Coast. The harbour is man-made and has been rebuilt many times after silting and storms. The village was called Bridport Harbour until the railway arrived in 1884. Its piers and sea defences were last rebuilt in a three-year, £18 million scheme finished in 2005. The cliffs nearby were the backdrop of the TV drama Broadchurch.",
     "whatYouCanSee": [
-      "The inner harbour",
-      "Small fishing boats",
+      "The inner harbour and moorings",
+      "Small fishing and pleasure boats",
       "Visitors on the quay"
     ],
     "sourceName": "Beach Life Cams",
@@ -6472,8 +6874,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"West Bay (Bridport) Harbour Live Webcam @ Harbour Amusements\". Coordinates: OpenStreetMap, \"West Bay Harbour, Esplanade, West Bay, Bothenhampton, Bridport, Dorset, England, DT6 4GZ, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"West Bay (Bridport) Harbour Live Webcam @ Harbour Amusements\". Coordinates: OpenStreetMap, \"West Bay Harbour, Esplanade, West Bay, Bothenhampton, Bridport, Dorset, England, DT6 4GZ, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Beach Life Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=Z9u__twkjm4"
+      },
+      {
+        "title": "West Bay heritage: history",
+        "url": "https://www.westbay.co.uk/heritage/history.php"
+      },
+      {
+        "title": "West Bay, Dorset (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/West_Bay,_Dorset"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "fort-william-loch-linnhe",
@@ -6516,10 +6933,10 @@
     "category": "railways",
     "youtubeVideoId": "VjmeEdvxyPM",
     "thumbnail": null,
-    "description": "Brunel's railway runs between the town and the sea at Dawlish, on a wall rebuilt and raised after storms breached it in 2014. Trains pass within metres of the waves.",
+    "description": "Coast Cams' Blenheim camera, sponsored by the Shoe Centre, looks along the sea wall at Dawlish, where the railway to Devon and Cornwall runs between the town and the sea. Storms on 4 and 5 February 2014 washed away part of the wall and about 80 metres of track, cutting the line for eight weeks. Network Rail has since built a higher, wider wall in front of the old one, starting in 2019.",
     "whatYouCanSee": [
       "Trains on the sea wall",
-      "Waves breaking in rough weather",
+      "Waves against the wall in rough weather",
       "Dawlish beach"
     ],
     "sourceName": "Coast Cams",
@@ -6537,8 +6954,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Coast Cams\" (https://www.youtube.com/@CoastCams247), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Blenheim Webcam Dawlish Live Cam | Sponsored by Shoe Centre & Co\". Coordinates: OpenStreetMap, \"Marine Parade, Dawlish, Holcombe, Teignbridge, Devon, Devon and Torbay, England, EX7 9EX, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Coast Cams\" (https://www.youtube.com/@CoastCams247), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Blenheim Webcam Dawlish Live Cam | Sponsored by Shoe Centre & Co\". Coordinates: OpenStreetMap, \"Marine Parade, Dawlish, Holcombe, Teignbridge, Devon, Devon and Torbay, England, EX7 9EX, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Coast Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=VjmeEdvxyPM"
+      },
+      {
+        "title": "Network Rail: Ten years since Dawlish's railway washed away",
+        "url": "https://www.networkrail.co.uk/stories/ten-years-since-dawlishs-railway-washed-away/"
+      },
+      {
+        "title": "Network Rail: New sea wall helping protect railway through Dawlish",
+        "url": "https://www.networkrailmediacentre.co.uk/news/new-sea-wall-helping-protect-railway-through-dawlish-seven-years-on-from-devastating-storm"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "dawlish-sea-breeze-cam",
@@ -6582,11 +7014,11 @@
     "category": "wildlife",
     "youtubeVideoId": "7NkekAjAb5c",
     "thumbnail": null,
-    "description": "Black swans, native to Australia, have lived on Dawlish Water for over a century and are the emblem of the town. Dawlish Town Council is a partner in this camera, which can also turn to the sea.",
+    "description": "Dawlish Beach Cams and Dawlish Town Council run this camera on Dawlish Water, the brook through the town centre where Dawlish's black swans live. Black swans are native to Australia; the first came to Dawlish in the early 1900s, and new birds have been introduced since, the latest pair in 2021. The swans are the town's best-known emblem. The camera can also turn to the sea.",
     "whatYouCanSee": [
-      "Black swans",
+      "Black swans on the brook",
       "Ducks and other waterfowl",
-      "Dawlish Water and the gardens"
+      "Dawlish Water in the town centre"
     ],
     "sourceName": "Black Swans of Dawlish with Dawlish Town Council",
     "sourceUrl": "https://www.youtube.com/watch?v=7NkekAjAb5c",
@@ -6603,8 +7035,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Black Swans of Dawlish\" (https://www.youtube.com/@blackswansofdawlish), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Black Swan Cam Dawlish\". Coordinates: OpenStreetMap, \"The Lawn, Dawlish, Holcombe, Teignbridge, Devon, Devon and Torbay, England, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Black Swans of Dawlish\" (https://www.youtube.com/@blackswansofdawlish), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Black Swan Cam Dawlish\". Coordinates: OpenStreetMap, \"The Lawn, Dawlish, Holcombe, Teignbridge, Devon, Devon and Torbay, England, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-08-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Black Swans of Dawlish with Dawlish Town Council on YouTube",
+        "url": "https://www.youtube.com/watch?v=7NkekAjAb5c"
+      },
+      {
+        "title": "ITV News: Two new black swans introduced in Devon town",
+        "url": "https://itv.com/news/westcountry/2021-04-14/two-new-black-swans-introduced-in-devon-town"
+      },
+      {
+        "title": "Dawlish (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dawlish"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "dawlish-warren-brunel-holiday-park",
@@ -6614,10 +7061,10 @@
     "category": "beaches",
     "youtubeVideoId": "4Na__R9kWV0",
     "thumbnail": null,
-    "description": "Dawlish Warren is a sand spit at the mouth of the Exe, with a resort beach on one side and a nature reserve for wading birds on the other. The camera is at Brunel Holiday Park.",
+    "description": "Coast Cams streams Dawlish Warren from Brunel Holiday Park, with Discover Dawlish as sponsor. The Warren is a sand spit across the mouth of the Exe Estuary. On one side is a family resort beach; on the other, a National Nature Reserve where thousands of wading birds roost at high tide while the estuary's mudflats are covered. Erosion of the spit is an ongoing concern.",
     "whatYouCanSee": [
-      "Dawlish Warren resort",
-      "Sky and weather over the Exe estuary",
+      "The Dawlish Warren resort area",
+      "The sky and weather over the Exe estuary",
       "Holidaymakers in season"
     ],
     "sourceName": "Coast Cams",
@@ -6635,8 +7082,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Coast Cams\" (https://www.youtube.com/@CoastCams247), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Dawlish Warren Webcam - Brunel Holiday Park Cam - Sponsored by Discover Dawlish and Dawlish Warren\". Coordinates: OpenStreetMap, \"Dawlish Warren Beach, Eastdon, Dawlish, Dawlish Warren, Teignbridge, Devon, Devon and Torbay, England, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Coast Cams\" (https://www.youtube.com/@CoastCams247), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Dawlish Warren Webcam - Brunel Holiday Park Cam - Sponsored by Discover Dawlish and Dawlish Warren\". Coordinates: OpenStreetMap, \"Dawlish Warren Beach, Eastdon, Dawlish, Dawlish Warren, Teignbridge, Devon, Devon and Torbay, England, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-09-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Coast Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=4Na__R9kWV0"
+      },
+      {
+        "title": "Dawlish Warren National Nature Reserve (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dawlish_Warren_National_Nature_Reserve"
+      },
+      {
+        "title": "Visit Devon: The Exe Estuary, a wildlife wonderland",
+        "url": "https://www.visitdevon.co.uk/east-devon/explore-east-devon/nature-wildlife/discover-east-devons-nature-reserves/the-exe-estuary-a-wildlife-wonderland/"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "teignmouth-back-beach",
@@ -6779,10 +7241,10 @@
     "category": "harbors",
     "youtubeVideoId": "bNHCJhP6WCs",
     "thumbnail": null,
-    "description": "The Linlithgow Union Canal Society keeps its trip boats and a small museum at this basin. The Union Canal opened in 1822 to link Edinburgh with the Forth and Clyde Canal at Falkirk.",
+    "description": "The Linlithgow Union Canal Society streams the canal basin on Manse Road, where it runs trip boats on the Union Canal. Its free Union Canal museum, opened in 1977, is in the former canal stable buildings. It tells the story of the building, decline and revival of Scotland's Lowland canals.",
     "whatYouCanSee": [
-      "Canal boats at their moorings",
-      "The towpath",
+      "Trip boats at their moorings",
+      "The canal basin and towpath",
       "Scottish weather"
     ],
     "sourceName": "Linlithgow Union Canal Society (LUCS)",
@@ -6800,8 +7262,26 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"LUCS\" (https://www.youtube.com/@lucs9814), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Linlithgow Canal Basin, LUCS Webcam\". Coordinates: OpenStreetMap, \"Linlithgow Canal Centre, Manse Road, Linlithgow, West Lothian, Scotland, EH49 6AJ, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"LUCS\" (https://www.youtube.com/@lucs9814), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Linlithgow Canal Basin, LUCS Webcam\". Coordinates: OpenStreetMap, \"Linlithgow Canal Centre, Manse Road, Linlithgow, West Lothian, Scotland, EH49 6AJ, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The society's museum and boat trips run mainly at weekends from Easter to September, with extra weekday afternoons in summer; check its website for current times."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Linlithgow Union Canal Society (LUCS) on YouTube",
+        "url": "https://www.youtube.com/watch?v=bNHCJhP6WCs"
+      },
+      {
+        "title": "LUCS: the society and the museum",
+        "url": "https://www.lucs.org.uk/lucs-and-the-museum"
+      },
+      {
+        "title": "West Lothian Council: Linlithgow Canal Centre",
+        "url": "https://westlothian.gov.uk/article/44459/Linlithgow-Canal-Centre"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "millport-seafront-isle-of-cumbrae",
@@ -6877,11 +7357,11 @@
     "category": "harbors",
     "youtubeVideoId": "bmNAteGGFpA",
     "thumbnail": null,
-    "description": "Porthcawl's breakwater and white lighthouse take the full force of the Bristol Channel, and big waves here are photographed around the world. The camera is at the RNLI lifeboat station.",
+    "description": "PC1 Limited streams the view from Porthcawl's RNLI lifeboat station over the breakwater, its lighthouse and the Bristol Channel. The lighthouse at the end of the breakwater is a hexagonal cast-iron tower, one of only two surviving cast-iron lighthouses in Wales. Its lantern was rebuilt after a storm in 1911, and it was electrified only in 1997.",
     "whatYouCanSee": [
       "The breakwater and lighthouse",
       "Surf and storm waves",
-      "One of the world's largest tidal ranges"
+      "The Bristol Channel"
     ],
     "sourceName": "PC1 Limited",
     "sourceUrl": "https://www.youtube.com/watch?v=bmNAteGGFpA",
@@ -6898,8 +7378,26 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"PC1 Limited\" (https://www.youtube.com/@pc1limited651), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Porthcawl Live Webcam 24/7 | RNLI Lifeboat Station, Pier and Surf Cam, South Wales\". Coordinates: OpenStreetMap, \"Porthcawl Lifeboat Station, Esplanade, Nottage, Porthcawl, Bridgend County Borough, Wales, CF36 3YE, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"PC1 Limited\" (https://www.youtube.com/@pc1limited651), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Porthcawl Live Webcam 24/7 | RNLI Lifeboat Station, Pier and Surf Cam, South Wales\". Coordinates: OpenStreetMap, \"Porthcawl Lifeboat Station, Esplanade, Nottage, Porthcawl, Bridgend County Borough, Wales, CF36 3YE, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-07-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The owner suggests the camera for checking the surf, weather and sea state before setting off."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by PC1 Limited on YouTube",
+        "url": "https://www.youtube.com/watch?v=bmNAteGGFpA"
+      },
+      {
+        "title": "Cadw listed building report: lighthouse on the breakwater, Porthcawl",
+        "url": "https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=11370"
+      },
+      {
+        "title": "British Listed Buildings: lighthouse on breakwater, Porthcawl harbour",
+        "url": "https://britishlistedbuildings.co.uk/300011370-lighthouse-on-breakwater-porthcawl-harbour-porthcawl"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tenby-south-beach",
@@ -6951,11 +7449,11 @@
     "category": "harbors",
     "youtubeVideoId": "RQwqT7xnZlI",
     "thumbnail": null,
-    "description": "Tenby's small harbour dries out at low tide, leaving boats resting on the sand below rows of coloured houses. At high water the Caldey Island boats leave from here.",
+    "description": "TenbyHarbourCam streams Tenby's harbour in Pembrokeshire, the starting point for boat trips to Caldey Island. Boats to Caldey run from Easter to October, and tickets are sold at the kiosk at the top of the harbour.",
     "whatYouCanSee": [
       "Boats in the harbour",
-      "Pastel houses on the hill",
-      "The tide coming and going"
+      "The town rising above the quay",
+      "The tide coming in and going out"
     ],
     "sourceName": "TenbyHarbourCam Live 24hrs",
     "sourceUrl": "https://www.youtube.com/watch?v=RQwqT7xnZlI",
@@ -6972,8 +7470,26 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"TenbyHarbourCam Live 24hrs\" (https://www.youtube.com/@TenbyHarbourCam-x2q), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Tenby Harbour Webcam LIVE 24/7 | Pembrokeshire, Wales\". Coordinates: OpenStreetMap, \"Tenby Harbour, Tenby, Pembrokeshire, Wales, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"TenbyHarbourCam Live 24hrs\" (https://www.youtube.com/@TenbyHarbourCam-x2q), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Tenby Harbour Webcam LIVE 24/7 | Pembrokeshire, Wales\". Coordinates: OpenStreetMap, \"Tenby Harbour, Tenby, Pembrokeshire, Wales, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-06-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Caldey boats leave from the harbour at high tide and from the landing stage on Castle Beach at low tide, so the camera shows you which applies before you walk down."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by TenbyHarbourCam Live 24hrs on YouTube",
+        "url": "https://www.youtube.com/watch?v=RQwqT7xnZlI"
+      },
+      {
+        "title": "Caldey Island: how to get here",
+        "url": "https://www.caldeyislandwales.com/how-to-get-here"
+      },
+      {
+        "title": "Visit Wales: Tenby Harbour",
+        "url": "https://visitwales.com/node/2938"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "saundersfoot-beach",
@@ -7016,10 +7532,10 @@
     "category": "city-views",
     "youtubeVideoId": "L9ZF139ihQ8",
     "thumbnail": null,
-    "description": "The Royal Oak has served Saundersfoot since 1837. Its camera shows the street outside, a few steps from the harbour and beach, so you can see how busy the village is.",
+    "description": "The Royal Oak on Wogan Terrace streams the street outside, in the centre of Saundersfoot, Pembrokeshire, a few steps from the harbour and beach. The pub says it has served the village since 1837. In the 19th century it was a meeting place for the sea captains who traded from the harbour, according to the local CAMRA branch.",
     "whatYouCanSee": [
       "The village centre",
-      "People walking to the beach",
+      "People heading to the harbour and beach",
       "Local weather"
     ],
     "sourceName": "Royal Oak Saundersfoot Village Cam",
@@ -7037,8 +7553,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Royal Oak Saundersfoot Village Cam\" (https://www.youtube.com/@royaloaksaundersfootcam), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live Camera from the Royal Oak Saundersfoot, Pembrokeshire\". Coordinates: OpenStreetMap, \"Royal Oak Inn, Wogan Terrace, Saundersfoot, Pembrokeshire, Wales, SA69 9HA, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Royal Oak Saundersfoot Village Cam\" (https://www.youtube.com/@royaloaksaundersfootcam), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live Camera from the Royal Oak Saundersfoot, Pembrokeshire\". Coordinates: OpenStreetMap, \"Royal Oak Inn, Wogan Terrace, Saundersfoot, Pembrokeshire, Wales, SA69 9HA, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Royal Oak Saundersfoot Village Cam on YouTube",
+        "url": "https://www.youtube.com/watch?v=L9ZF139ihQ8"
+      },
+      {
+        "title": "CAMRA: Royal Oak Inn, Saundersfoot",
+        "url": "https://camra.org.uk/pubs/royal-oak-inn-saundersfoot-159881"
+      },
+      {
+        "title": "Pembrokeshire CAMRA: Royal Oak history",
+        "url": "https://www.pembrokeshire.camra.org.uk/viewnode.php?id=22406"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "edinburgh-arthurs-seat",
@@ -7486,11 +8017,11 @@
     "category": "harbors",
     "youtubeVideoId": "V7YQ_vYyz38",
     "thumbnail": null,
-    "description": "From Hotel Ca' Formenta in the Castello district the camera faces the basin and San Giorgio island. Via Garibaldi next door is the widest street in Venice and a very local one.",
+    "description": "Hotel Ca' Formenta in Castello streams the Bacino di San Marco and the island of San Giorgio Maggiore from the corner of Via Garibaldi. The street, the widest in Venice, was a canal until Napoleon's government had it filled in during the early 19th century. It was first named Via Eugenia, after the viceroy Eugène de Beauharnais, and took Garibaldi's name in 1866.",
     "whatYouCanSee": [
-      "San Giorgio island",
+      "San Giorgio Maggiore across the basin",
       "The Castello waterfront",
-      "Ferries to the Lido"
+      "Vaporetti and boats on the basin"
     ],
     "sourceName": "I Love You Venice",
     "sourceUrl": "https://www.youtube.com/watch?v=V7YQ_vYyz38",
@@ -7507,8 +8038,27 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:41 UTC: published by \"I Love You Venice\" (https://www.youtube.com/@iloveyouvenice), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 Bacino di San Marco from Via Garibaldi - Live View from Hotel Ca' Formenta Venezia\". Coordinates: OpenStreetMap, \"Hotel Ca'Formenta, 1650, Via Giuseppe Garibaldi, Castello, Venezia-Murano-Burano, Lido, Venice, Venezia, Veneto, 30122, Italy\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:41 UTC: published by \"I Love You Venice\" (https://www.youtube.com/@iloveyouvenice), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 Bacino di San Marco from Via Garibaldi - Live View from Hotel Ca' Formenta Venezia\". Coordinates: OpenStreetMap, \"Hotel Ca'Formenta, 1650, Via Giuseppe Garibaldi, Castello, Venezia-Murano-Burano, Lido, Venice, Venezia, Veneto, 30122, Italy\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-06-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by I Love You Venice on YouTube",
+        "url": "https://www.youtube.com/watch?v=V7YQ_vYyz38"
+      },
+      {
+        "title": "Hotel Ca' Formenta",
+        "url": "https://www.hotelcaformenta.it"
+      },
+      {
+        "title": "GPSmyCity: Via Garibaldi (Garibaldi Street), Venice",
+        "url": "https://www.gpsmycity.com/attractions/via-garibaldi-(garibaldi-street)-12356.html"
+      },
+      {
+        "title": "Regione Veneto: Giardini Napoleonici",
+        "url": "https://venetoaroundme.regione.veneto.it/en/node/128479"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "venice-teatro-la-fenice",
@@ -8503,11 +9053,11 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "y3sMI1HtZfE",
     "thumbnail": null,
-    "description": "The Pont Bessières opened in 1910 and is named after the jeweller and banker Charles Bessières, who left money for it. It links the cathedral quarter with the other side of the Flon valley.",
+    "description": "The City of Lausanne streams the Pont Bessières, the furthest upstream of the three bridges over the Flon valley. Built from 1908 to 1910, it carries the road from the Cité hill, home of the cathedral and the cantonal administration, to Rue Caroline and the eastern districts on an 80-metre metal arch. It was inaugurated on 24 October 1910. It is named after the Lausanne banker and jeweller Charles Bessières, who left 500,000 francs for it.",
     "whatYouCanSee": [
       "The Pont Bessières",
-      "The cathedral quarter",
-      "Buses and pedestrians"
+      "The Cité hill",
+      "Traffic and pedestrians on the bridge"
     ],
     "sourceName": "City of Lausanne (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=y3sMI1HtZfE",
@@ -8524,8 +9074,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:41 UTC: published by \"VilleLausanne\" (https://www.youtube.com/@CommuneLausanne), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Lausanne, pont Bessières\". Coordinates: OpenStreetMap, \"Pont Bessières, Rue Saint-Martin, Lausanne, District de Lausanne, Vaud, 1003, Switzerland\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:41 UTC: published by \"VilleLausanne\" (https://www.youtube.com/@CommuneLausanne), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Lausanne, pont Bessières\". Coordinates: OpenStreetMap, \"Pont Bessières, Rue Saint-Martin, Lausanne, District de Lausanne, Vaud, 1003, Switzerland\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-06-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by City of Lausanne (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=y3sMI1HtZfE"
+      },
+      {
+        "title": "Ville de Lausanne: Pont Bessières",
+        "url": "https://www.lausanne.ch/portrait/carte-identite/architecture-et-monuments/patrimoine-architectural/lausanne-1900/pont-bessieres.html"
+      },
+      {
+        "title": "Historical Dictionary of Switzerland: Charles Bessières",
+        "url": "https://hls-dhs-dss.ch/fr/articles/030705/"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "le-bouveret-harbour-lake-geneva",
@@ -8601,7 +9166,7 @@
     "category": "sacred-sites",
     "youtubeVideoId": "qiW284EssQk",
     "thumbnail": null,
-    "description": "Live darshan from the Shree Siddhivinayak Ganapati Temple in Prabhadevi, one of the most visited temples in Mumbai. The temple was first consecrated in 1801, and the stream is run by its trust.",
+    "description": "The Shree Siddhivinayak Ganapati Temple Trust streams darshan from its temple in Prabhadevi, Mumbai, dedicated to Lord Ganesha. The temple was built in 1801 by Laxman Vithu and Deubai Patil; it began as a small square brick shrine with a dome. The trust that runs it today is governed by a state act of 1980.",
     "whatYouCanSee": [
       "The idol of Shree Siddhivinayak",
       "Aarti and puja",
@@ -8621,10 +9186,29 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-24 (UTC): PsCvbCXiF3I was no longer live; the same channel (UCF9FdiMBENIbM6jb44zWmCQ) is streaming the same view as qiW284EssQk (\"Shree Siddhivinayak Ganapati Temple Trust Live Stream\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-14 17:41 UTC: published by \"Shree Siddhivinayak Ganapati Temple Trust\" (https://www.youtube.com/@ShreeSiddhivinayakTemple), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Shree Siddhivinayak Ganapati Temple Trust Live Stream\". Coordinates: OpenStreetMap, \"Siddhivinayak Temple, Dadar West, G/N Ward, Mumbai Zone 2, Mumbai, Mumbai City District, Maharashtra, 400014, India\" (temple). Stream replaced 2026-12-19 (UTC): OPGGdDgP0QY ended; the same channel restarted it as PsCvbCXiF3I (same title and place).",
+    "notes": "Stream replaced 2026-12-24 (UTC): PsCvbCXiF3I was no longer live; the same channel (UCF9FdiMBENIbM6jb44zWmCQ) is streaming the same view as qiW284EssQk (\"Shree Siddhivinayak Ganapati Temple Trust Live Stream\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-14 17:41 UTC: published by \"Shree Siddhivinayak Ganapati Temple Trust\" (https://www.youtube.com/@ShreeSiddhivinayakTemple), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Shree Siddhivinayak Ganapati Temple Trust Live Stream\". Coordinates: OpenStreetMap, \"Siddhivinayak Temple, Dadar West, G/N Ward, Mumbai Zone 2, Mumbai, Mumbai City District, Maharashtra, 400014, India\" (temple). Stream replaced 2026-12-19 (UTC): OPGGdDgP0QY ended; the same channel restarted it as PsCvbCXiF3I (same title and place). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-08-2026-12-29.json).",
     "statusChangedAt": "2026-12-24",
-    "contentUpdatedAt": "2026-12-21",
-    "liveStartDate": "2026-12-21T00:55:39+00:00"
+    "contentUpdatedAt": "2026-12-29",
+    "liveStartDate": "2026-12-21T00:55:39+00:00",
+    "sources": [
+      {
+        "title": "Stream description by Shree Siddhivinayak Ganapati Temple Trust (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=qiW284EssQk"
+      },
+      {
+        "title": "Incredible India: Siddhivinayak Temple",
+        "url": "https://www.incredibleindia.gov.in/en/maharashtra/mumbai/siddhivinayak-temple"
+      },
+      {
+        "title": "Mumbai City District: Siddhivinayak Temple",
+        "url": "https://mumbaicity.gov.in/tourist-place/siddhivinayak-temple/"
+      },
+      {
+        "title": "Siddhivinayak Temple, Mumbai (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Siddhivinayak_Temple,_Mumbai"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "ahmedabad-kalupur-swaminarayan-mandir",
@@ -8714,11 +9298,11 @@
     "category": "sacred-sites",
     "youtubeVideoId": "8lllk7ivf0Y",
     "thumbnail": null,
-    "description": "The ISKCON temple on Hare Krishna Hill in Rajajinagar was inaugurated in 1997 and is one of the largest Krishna temples in the world. The temple streams its daily darshan.",
+    "description": "ISKCON Bangalore streams the daily darshan from its temple on Hare Krishna Hill in Rajajinagar. Work on the temple began in 1990 under its president, Madhu Pandit Dasa, and ended in 1997 with the installation of the deities. The temple streams the Mangala and darshan aratis and, on festival days, abhishekas of its deities.",
     "whatYouCanSee": [
       "Darshan of Sri Radha Krishnachandra",
-      "Mangala and evening aarti",
-      "Abhisheka on special days"
+      "Morning and evening arati",
+      "Abhisheka on festival days"
     ],
     "sourceName": "ISKCON Bangalore (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=8lllk7ivf0Y",
@@ -8735,8 +9319,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:41 UTC: published by \"ISKCON Bangalore\" (https://www.youtube.com/@iskconbangalore), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴LIVE Darshan I ISKCON Bangalore I Hare Krishna Hill\". Coordinates: OpenStreetMap, \"ISKCON Temple, Chord Road, Rajajinagara 1st R Block, Basaveshwaranagar, Kethamaranahalli, Bengaluru West City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560010, India\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:41 UTC: published by \"ISKCON Bangalore\" (https://www.youtube.com/@iskconbangalore), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴LIVE Darshan I ISKCON Bangalore I Hare Krishna Hill\". Coordinates: OpenStreetMap, \"ISKCON Temple, Chord Road, Rajajinagara 1st R Block, Basaveshwaranagar, Kethamaranahalli, Bengaluru West City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560010, India\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-06-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by ISKCON Bangalore (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=8lllk7ivf0Y"
+      },
+      {
+        "title": "ISKCON Bangalore: temple history",
+        "url": "https://www.iskconbangalore.org/temple-history/"
+      },
+      {
+        "title": "ISKCON Temple Bangalore (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ISKCON_Temple_Bangalore"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "bengaluru-iskcon-vaikuntha-hill",
@@ -9049,11 +9648,11 @@
     "category": "harbors",
     "youtubeVideoId": "igv2OEZVtzo",
     "thumbnail": null,
-    "description": "Fishing boats tie up in the middle of Trouville, opposite Deauville, and sell much of their catch at the fish market on the quay. The harbour empties at low tide.",
+    "description": "Vision-Environnement streams the fishing port of Trouville-sur-Mer on the River Touques, facing Deauville across the river. Trawlers still work from the quay along Boulevard Fernand-Moureaux, downstream of the Pont des Belges. The main building on the quay is the fish market, a neo-Norman hall built in 1935 and listed as a historic monument.",
     "whatYouCanSee": [
       "Fishing boats on the Touques",
-      "The quayside",
-      "Tides in the harbour"
+      "The quayside and fish market area",
+      "The harbour as the tide changes"
     ],
     "sourceName": "Vision-Environnement - Webcams LIVE",
     "sourceUrl": "https://www.youtube.com/watch?v=igv2OEZVtzo",
@@ -9070,8 +9669,26 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:42 UTC: published by \"🔴 Vision-Environnement - Webcams LIVE\" (https://www.youtube.com/@Vision-environnement), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Webcam Trouville-sur-Mer - Le Port\". Coordinates: OpenStreetMap, \"Boulevard Fernand Moureaux, Trouville-sur-Mer, Lisieux, Calvados, Normandy, Metropolitan France, 14360, France\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:42 UTC: published by \"🔴 Vision-Environnement - Webcams LIVE\" (https://www.youtube.com/@Vision-environnement), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Webcam Trouville-sur-Mer - Le Port\". Coordinates: OpenStreetMap, \"Boulevard Fernand Moureaux, Trouville-sur-Mer, Lisieux, Calvados, Normandy, Metropolitan France, 14360, France\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Trouville and Deauville face each other across the Touques; the Pont des Belges links them on foot."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Vision-Environnement - Webcams LIVE on YouTube",
+        "url": "https://www.youtube.com/watch?v=igv2OEZVtzo"
+      },
+      {
+        "title": "Trouville-sur-Mer tourist office: the fish market and the quays",
+        "url": "https://en.trouvillesurmer.org/decouvrir/ambiances-de-quartiers/la-poissonnerie-et-les-quais/"
+      },
+      {
+        "title": "Port of Trouville-sur-Mer (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Port_of_Trouville-sur-Mer"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "arc-sous-cicon-jura",
@@ -9933,11 +10550,11 @@
     "category": "harbors",
     "youtubeVideoId": "u77Jm5mDV7c",
     "thumbnail": null,
-    "description": "A private camera looking west over the ferry harbour of Schlüttsiel to the Wadden Sea World Heritage Site and the Halligen islands. Twice a day the sea disappears and the mudflats emerge.",
+    "description": "A private camera looks over Schlüttsiel, the small ferry harbour in North Frisia from which the WDR ferries sail to the Halligen islands of Hooge and Langeneß. The harbour was built in 1959 when the Hauke-Haien-Koog was diked. The Halligen lie in the middle of the Wadden Sea National Park, where the tide uncovers the mudflats twice a day.",
     "whatYouCanSee": [
-      "The Halligen ferry",
-      "Tides on the mudflats",
-      "North Sea sunsets"
+      "The ferry harbour and the Halligen ferry",
+      "The Wadden Sea at high and low tide",
+      "North Sea skies and sunsets"
     ],
     "sourceName": "Schlüttsiel Webcam",
     "sourceUrl": "https://www.youtube.com/watch?v=u77Jm5mDV7c",
@@ -9954,8 +10571,26 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:42 UTC: published by \"Schlüttsiel Webcam\" (https://www.youtube.com/@schluettsielwebcam), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 Schlüttsiel LIVE | North Sea Webcam | Nordsee · Wattenmeer · Nordfriesland\". Coordinates: OpenStreetMap, \"Schlüttsiel, Ockholm, Mittleres Nordfriesland, Northern Friesland, Schleswig-Holstein, 25842, Germany\" (town centre, approximate).",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:42 UTC: published by \"Schlüttsiel Webcam\" (https://www.youtube.com/@schluettsielwebcam), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 Schlüttsiel LIVE | North Sea Webcam | Nordsee · Wattenmeer · Nordfriesland\". Coordinates: OpenStreetMap, \"Schlüttsiel, Ockholm, Mittleres Nordfriesland, Northern Friesland, Schleswig-Holstein, 25842, Germany\" (town centre, approximate). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-06-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The crossing takes roughly 1 hour 15 minutes to Hooge and 1 hour 45 minutes to Langeneß. Sailings change with the season and can be cancelled in storms or very high water, so check the WDR timetable before you travel."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Schlüttsiel Webcam on YouTube",
+        "url": "https://www.youtube.com/watch?v=u77Jm5mDV7c"
+      },
+      {
+        "title": "Wikivoyage (de): Schlüttsiel",
+        "url": "https://de.wikivoyage.org/wiki/Schl%C3%BCttsiel"
+      },
+      {
+        "title": "W.D.R. ferries: excursions to Hallig Langeneß and Hallig Hooge",
+        "url": "https://www.faehre.de/en/excursions/detail/excursions-to-hallig-langeness-and-hallig-hooge"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "kirchzarten-stork-nest",
@@ -11560,11 +12195,11 @@
     "category": "nature",
     "youtubeVideoId": "Njur5IV7icE",
     "thumbnail": null,
-    "description": "From the edge of the Rift Valley escarpment, about 300 metres above the plains, this camera looks over the whole Mara Triangle. Balloons often drift past at dawn.",
+    "description": "Africam streams the Maasai Mara from Angama Mara, a lodge on the Oloololo Escarpment at the edge of the Great Rift Valley, about 300 metres above the plains. The view takes in the Mara Triangle, where the lodge's guests go on game drives. Angama is a Swahili word meaning 'suspended in mid-air'.",
     "whatYouCanSee": [
       "The Mara plains from above",
-      "Dawn light and balloons",
-      "Storms crossing the savannah"
+      "Weather moving across the savannah",
+      "Dawn and sunset over the Rift Valley"
     ],
     "sourceName": "Africam",
     "sourceUrl": "https://www.youtube.com/watch?v=Njur5IV7icE",
@@ -11581,8 +12216,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:43 UTC: published by \"Africam\" (https://www.youtube.com/@Africamvideos), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live from Angama Mara | Maasai Mara, Kenya\". Coordinates: OpenStreetMap, \"Oloololo Gate, E176, Transmara West, Narok, Kenya\" (nearest mapped place, approximate).",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:43 UTC: published by \"Africam\" (https://www.youtube.com/@Africamvideos), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live from Angama Mara | Maasai Mara, Kenya\". Coordinates: OpenStreetMap, \"Oloololo Gate, E176, Transmara West, Narok, Kenya\" (nearest mapped place, approximate). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Africam on YouTube",
+        "url": "https://www.youtube.com/watch?v=Njur5IV7icE"
+      },
+      {
+        "title": "Angama: Angama Mara",
+        "url": "https://angama.com/angama-mara/"
+      },
+      {
+        "title": "Mara Triangle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mara_Triangle"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "ol-pejeta-porini-rhino-camp",
@@ -11672,11 +12322,11 @@
     "category": "wildlife",
     "youtubeVideoId": "BaEFc79IMCA",
     "thumbnail": null,
-    "description": "The busiest crossing point on this stretch of the Mara. Herds can gather on the bank for hours before the first animal jumps, so patience pays.",
+    "description": "Africam streams Main Crossing, one of the busiest crossing points on the Mara River in the Maasai Mara. Each year wildebeest, zebra and antelope move between the Serengeti and the Mara, and the river crossings are the most dramatic part of that migration.",
     "whatYouCanSee": [
-      "The Main Crossing point",
-      "Wildebeest from July to October",
-      "Lions and vultures near the banks"
+      "The crossing point and riverbanks",
+      "Herds gathering in migration season",
+      "Other wildlife along the river"
     ],
     "sourceName": "Africam",
     "sourceUrl": "https://www.youtube.com/watch?v=BaEFc79IMCA",
@@ -11693,8 +12343,26 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:44 UTC: published by \"Africam\" (https://www.youtube.com/@Africamvideos), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"LIVE: Mara River Main Crossing | Masai Mara Wildlife Cam 24/7\". Coordinates: OpenStreetMap, \"Masai Mara National Reserve, Narok, Kenya\" (reserve area, approximate).",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:44 UTC: published by \"Africam\" (https://www.youtube.com/@Africamvideos), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"LIVE: Mara River Main Crossing | Masai Mara Wildlife Cam 24/7\". Coordinates: OpenStreetMap, \"Masai Mara National Reserve, Narok, Kenya\" (reserve area, approximate). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Crossings in the Mara usually peak from late July to September, but timing shifts from year to year with the rains, and herds may wait on the bank for hours before crossing."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Africam on YouTube",
+        "url": "https://www.youtube.com/watch?v=BaEFc79IMCA"
+      },
+      {
+        "title": "Asilia Africa: the Great Migration river crossings",
+        "url": "https://www.asiliaafrica.com/blog/the-great-migration-river-crossings/"
+      },
+      {
+        "title": "Jacada Travel: guide to the Great Migration in Kenya",
+        "url": "https://www.jacadatravel.com/africa/kenya/travel-guides/our-guide-to-the-great-migration-in-kenya/"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "amboseli-tortilis-camp-waterhole",
@@ -12034,11 +12702,11 @@
     "category": "wildlife",
     "youtubeVideoId": "RZFMYVNhd4k",
     "thumbnail": null,
-    "description": "Meno a Kwena, \"teeth of the crocodile\", stands on a cliff above the Boteti River. In the dry season thousands of zebra come down to the water from the Makgadikgadi grasslands.",
+    "description": "Africam and Natural Selection stream the Boteti River from Meno a Kwena, a clifftop camp on tribal land on the western boundary of Makgadikgadi Pans National Park in Botswana. In the dry season the Boteti is the main water source for the zebra and wildebeest that migrate through the area, so large herds come down to drink below the camp.",
     "whatYouCanSee": [
-      "Zebra migration in the dry season",
-      "Elephants in the river",
-      "Crocodiles and hippos"
+      "Zebra coming to drink in the dry season",
+      "Elephants and other animals at the river",
+      "The Boteti River valley"
     ],
     "sourceName": "Africam",
     "sourceUrl": "https://www.youtube.com/watch?v=RZFMYVNhd4k",
@@ -12055,8 +12723,26 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:44 UTC: published by \"Africam\" (https://www.youtube.com/@Africamvideos), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"LIVE: Zebra Migration at Meno a Kwena | Botswana Wildlife Safari Cam\". Coordinates: OpenStreetMap, \"Moreomaoto, Central District, Botswana\" (nearest mapped place, approximate).",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:44 UTC: published by \"Africam\" (https://www.youtube.com/@Africamvideos), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"LIVE: Zebra Migration at Meno a Kwena | Botswana Wildlife Safari Cam\". Coordinates: OpenStreetMap, \"Moreomaoto, Central District, Botswana\" (nearest mapped place, approximate). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-07-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Natural Selection gives the dry-season zebra migration as roughly April to October; other operators quote slightly different months, and it depends on the rains."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Africam on YouTube",
+        "url": "https://www.youtube.com/watch?v=RZFMYVNhd4k"
+      },
+      {
+        "title": "Natural Selection: Meno a Kwena",
+        "url": "https://naturalselection.travel/camps/meno-a-kwena/"
+      },
+      {
+        "title": "Wetu: Meno a Kwena, Boteti River",
+        "url": "https://wetu.com/Itinerary/Accommodation/4c434a4c-b682-46a5-b6a2-f378e2ade604?m=d"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "camelthorn-boteti-river-waterhole",
@@ -12131,11 +12817,11 @@
     "category": "wildlife",
     "youtubeVideoId": "m4cAV-_7YpY",
     "thumbnail": null,
-    "description": "Deteema Springs is a camp above natural springs in the rocky, remote north of Hwange. Unlike most of the park's waterholes, the water here does not depend on pumps.",
+    "description": "Africam and Machaba Safaris stream Deteema Springs, a small camp in the remote, rugged north of Hwange National Park, Zimbabwe. It overlooks natural springs and groundwater seeps that hold water all year, so animals, elephant herds in particular, come to drink even in the dry season. The camp opened in May 2019.",
     "whatYouCanSee": [
-      "Animals at a natural spring",
-      "Rocky hills and woodland",
-      "Birds and baboons"
+      "Animals drinking at the springs",
+      "Elephant herds, especially in the dry season",
+      "Rocky hills and woodland"
     ],
     "sourceName": "Africam",
     "sourceUrl": "https://www.youtube.com/watch?v=m4cAV-_7YpY",
@@ -12152,8 +12838,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:44 UTC: published by \"Africam\" (https://www.youtube.com/@Africamvideos), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"LIVE from Deteema Springs | Hwange National Park, Zimbabwe\". Coordinates: OpenStreetMap, \"Sinamatella Camp, Hwange, Matabeleland North Province, Zimbabwe\" (nearest mapped place, approximate).",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:44 UTC: published by \"Africam\" (https://www.youtube.com/@Africamvideos), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"LIVE from Deteema Springs | Hwange National Park, Zimbabwe\". Coordinates: OpenStreetMap, \"Sinamatella Camp, Hwange, Matabeleland North Province, Zimbabwe\" (nearest mapped place, approximate). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Africam on YouTube",
+        "url": "https://www.youtube.com/watch?v=m4cAV-_7YpY"
+      },
+      {
+        "title": "Machaba Safaris: Deteema Springs",
+        "url": "https://machabasafaris.com/en/camps-lodges/deteema-springs"
+      },
+      {
+        "title": "Expert Africa: Deteema Springs Camp",
+        "url": "https://www.expertafrica.com/zimbabwe/hwange-national-park/deteema-springs-camp/in-detail"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "hwange-linkwasha-ngamo-plains",
@@ -12884,11 +13585,11 @@
     "category": "beaches",
     "youtubeVideoId": "_ZXMjk5K0_s",
     "thumbnail": null,
-    "description": "Eagle Beach is the widest beach on Aruba and often listed among the best in the world. The Costa Linda Beach Resort hosts the camera. Sea turtles nest here from spring to early autumn.",
+    "description": "SHOWME Caribbean streams Eagle Beach from the Costa Linda Beach Resort. Eagle Beach is the widest beach on Aruba and is bordered by fofoti trees, the wind-bent trees that appear on many pictures of the island. It is also the island's most important nesting beach for sea turtles, including leatherbacks; volunteers from TurtugAruba monitor the nests.",
     "whatYouCanSee": [
-      "White sand and calm water",
-      "Beach shelters and palms",
-      "Sunsets"
+      "The wide white beach",
+      "Fofoti trees and beach shelters",
+      "Sunsets over the sea"
     ],
     "sourceName": "SHOWME Caribbean",
     "sourceUrl": "https://www.youtube.com/watch?v=_ZXMjk5K0_s",
@@ -12905,8 +13606,26 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:44 UTC: published by \"SHOWME Caribbean\" (https://www.youtube.com/@SHOWMECaribbean), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🌴 Eagle Beach | Costa Linda Beach Resort | Aruba | LIVE Cam\". Coordinates: OpenStreetMap, \"Costa Linda Beach Resort, 59, J.E. Irausquin Boulevard, Bushiri, Oranjestad West, Oranjestad, Aruba, Netherlands\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:44 UTC: published by \"SHOWME Caribbean\" (https://www.youtube.com/@SHOWMECaribbean), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🌴 Eagle Beach | Costa Linda Beach Resort | Aruba | LIVE Cam\". Coordinates: OpenStreetMap, \"Costa Linda Beach Resort, 59, J.E. Irausquin Boulevard, Bushiri, Oranjestad West, Oranjestad, Aruba, Netherlands\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-07-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Turtles nest from about March, and hatchlings emerge into the autumn. If you see a nesting turtle on the beach, keep your distance and call Aruba's 24-hour turtle hotline, +297 592-9393."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by SHOWME Caribbean on YouTube",
+        "url": "https://www.youtube.com/watch?v=_ZXMjk5K0_s"
+      },
+      {
+        "title": "Aruba Tourism Authority: how to protect our sea turtles",
+        "url": "https://www.aruba.com/us/blog/how-to-protect-our-sea-turtles-during-your-vacation"
+      },
+      {
+        "title": "Bucuti & Tara: sea turtle nesting and hatching on Eagle Beach",
+        "url": "https://bucuti.com/news/blog/sea-turtle-nesting-and-hatching-on-eagle-beach-28-1"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "bonaire-sorobon-beach-windsurfing",
@@ -13284,10 +14003,10 @@
     "category": "mountains",
     "youtubeVideoId": "75_mNQUeTS4",
     "thumbnail": null,
-    "description": "St. Eugene is a resort owned by First Nations in a former residential school, turned by the Ktunaxa Nation into a place of business and remembrance. The Rockies rise to the east.",
+    "description": "St. Eugene Golf Resort & Casino streams the front of its building near Cranbrook, British Columbia, in the Ktunaxa community of ʔaq̓am. The building was the Kootenay Indian Residential School, which closed in 1970. It reopened as a resort in 2000 and is owned by the Ktunaxa Nation. The resort says it is the only one in Canada in a former residential school. A Ktunaxa interpretive centre on the site offers tours of the former school and church.",
     "whatYouCanSee": [
-      "The front of the resort",
-      "The Rocky Mountains",
+      "The front of the resort building",
+      "The grounds around it",
       "Kootenay weather"
     ],
     "sourceName": "St. Eugene Golf Resort & Casino",
@@ -13305,8 +14024,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:45 UTC: published by \"St. Eugene Golf Resort & Casino\" (https://www.youtube.com/@st.eugenegolfresortcasino7177), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Front\". Coordinates: OpenStreetMap, \"St. Eugene Golf Resort & Casino, 7777, Mission Road, Area C (Moyie/Bull River), Regional District of East Kootenay, British Columbia, V1C 7E5, Canada\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:45 UTC: published by \"St. Eugene Golf Resort & Casino\" (https://www.youtube.com/@st.eugenegolfresortcasino7177), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Front\". Coordinates: OpenStreetMap, \"St. Eugene Golf Resort & Casino, 7777, Mission Road, Area C (Moyie/Bull River), Regional District of East Kootenay, British Columbia, V1C 7E5, Canada\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-06-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by St. Eugene Golf Resort & Casino on YouTube",
+        "url": "https://www.youtube.com/watch?v=75_mNQUeTS4"
+      },
+      {
+        "title": "St. Eugene: residential school history",
+        "url": "https://www.steugene.ca/discover/history-heritage/residential-school-history/"
+      },
+      {
+        "title": "Kootenay Indian Residential School (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kootenay_Indian_Residential_School"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "cranbrook-st-eugene-golf-course",
@@ -13649,11 +14383,11 @@
     "category": "wildlife",
     "youtubeVideoId": "7i8ARjIeM2k",
     "thumbnail": null,
-    "description": "An underwater camera about three metres deep on the shoreline of PortMiami. This art and science project has shown how much life survives on a reef inside a big city.",
+    "description": "The Coral City Camera is a 360-degree underwater camera in about 10 feet of water at the east end of PortMiami. The art and science duo Coral Morphologic runs it as a non-profit project. It shows an urban reef where corals, fish and sharks live beside a major port, and NOAA and University of Miami researchers study the same reef corals for clues about how they survive.",
     "whatYouCanSee": [
       "Reef fish and sharks",
-      "Manatees and rays at times",
-      "Living corals"
+      "Corals on the urban reef",
+      "Ship wakes and changing water clarity"
     ],
     "sourceName": "Coral Morphologic",
     "sourceUrl": "https://www.youtube.com/watch?v=7i8ARjIeM2k",
@@ -13670,8 +14404,27 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:45 UTC: published by \"Coral Morphologic\" (https://www.youtube.com/@CoralMorphologic), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Coral City Camera | Live Underwater Coral Reef Cam 24/7: Miami Ocean Wildlife Livestream\". Coordinates: OpenStreetMap, \"Dodge Island, HMS Bounty, Miami, Miami-Dade County, Florida, United States\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:45 UTC: published by \"Coral Morphologic\" (https://www.youtube.com/@CoralMorphologic), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Coral City Camera | Live Underwater Coral Reef Cam 24/7: Miami Ocean Wildlife Livestream\". Coordinates: OpenStreetMap, \"Dodge Island, HMS Bounty, Miami, Miami-Dade County, Florida, United States\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Coral Morphologic on YouTube",
+        "url": "https://www.youtube.com/watch?v=7i8ARjIeM2k"
+      },
+      {
+        "title": "Lowe Art Museum: Coral Morphologic exhibition",
+        "url": "https://www.lowe.miami.edu/exhibitions/past-exhibitions/by-year/2022/coral-morphologic/index.html"
+      },
+      {
+        "title": "NOAA AOML: Urban corals",
+        "url": "https://www.aoml.noaa.gov/urban-corals"
+      },
+      {
+        "title": "NPR: Millions watch as underwater camera documents daily life on a Miami coral reef",
+        "url": "https://www.npr.org/2025/04/14/nx-s1-5328601/coral-reef-miami-biscayne-bay-youtube"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "san-francisco-skyline-treasure-island",
@@ -14093,10 +14846,10 @@
     "category": "railways",
     "youtubeVideoId": "UCG1aXVO8H8",
     "thumbnail": null,
-    "description": "Duoliang is often called the most beautiful station in Taiwan. Passenger trains stopped serving it in 2006, but trains still run past its red railings with the Pacific below.",
+    "description": "Taitung County's tourism department streams Duoliang, a former station on the South-link Line in Taimali township, built on a hillside between two tunnels above the Pacific. It no longer serves passengers, but trains still run through, and its viewing deck over the sea and mountains has made it one of Taitung's best-known sights. Railway fans often call it the most beautiful station in Taiwan.",
     "whatYouCanSee": [
-      "Trains on the South Link Line",
-      "The red platform railings",
+      "Trains on the South-link Line",
+      "The station platform and railings",
       "The Pacific Ocean"
     ],
     "sourceName": "Taitung County Government tourism (official)",
@@ -14114,8 +14867,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:45 UTC: published by \"Amazing Taitung 台東就醬玩\" (https://www.youtube.com/@taitungamazing7249), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【4K】台東多良車站即時影像 Taitung Duoliang Station Live Camera\". Coordinates: OpenStreetMap, \"多良火車站遺址, 多良產業道路, Xiaduoliang, Duoliang Village, Taimali, Taitung County, 963, Taiwan\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:45 UTC: published by \"Amazing Taitung 台東就醬玩\" (https://www.youtube.com/@taitungamazing7249), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【4K】台東多良車站即時影像 Taitung Duoliang Station Live Camera\". Coordinates: OpenStreetMap, \"多良火車站遺址, 多良產業道路, Xiaduoliang, Duoliang Village, Taimali, Taitung County, 963, Taiwan\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-06-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Taitung County Government tourism (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=UCG1aXVO8H8"
+      },
+      {
+        "title": "Taiwan Tourism Administration: Duoliang Station (PDF)",
+        "url": "https://www.taiwan.net.tw/att/travelCenter/3732.pdf"
+      },
+      {
+        "title": "Duoliang Station (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Duoliang_Station"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "taoyuan-airport-south-runway",
@@ -14608,11 +15376,11 @@
     "category": "nature",
     "youtubeVideoId": "_LRkfObNP_U",
     "thumbnail": null,
-    "description": "A grassy clearing at Wenshan Farm, a former tea research station in the hills south of Taipei run by the New Taipei City Farmers' Association. People use the stream as a calm background.",
+    "description": "The New Taipei City Farmers' Association streams the large lawn at Wenshan Farm in Quchi village, Xindian, on the road from Xindian towards Wulai. The leisure farm teaches visitors how Wenshan Baozhong tea is made, hosts a regional Baozhong tea-making competition, and describes itself as the largest butterfly habitat in Taipei and New Taipei. The owner presents the stream as a calm window for working or resting.",
     "whatYouCanSee": [
-      "The meadow and trees",
-      "Birds and squirrels",
-      "Mist and rain in the hills"
+      "The lawn and the trees around it",
+      "Birds and passing wildlife",
+      "Mist, rain and light changing on the hills"
     ],
     "sourceName": "New Taipei City Farmers' Association",
     "sourceUrl": "https://www.youtube.com/watch?v=_LRkfObNP_U",
@@ -14629,8 +15397,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:46 UTC: published by \"新北市農會文山農場\" (https://www.youtube.com/@%E6%96%B0%E5%8C%97%E5%B8%82%E8%BE%B2%E6%9C%83%E6%96%87%E5%B1%B1%E8%BE%B2%E5%A0%B4), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"[自然景窗] 文山農場大草皮 - 24小時4K即時影像Live stream\". Coordinates: OpenStreetMap, \"文山農場, Xindian District, Quchi, New Taipei, Taiwan\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:46 UTC: published by \"新北市農會文山農場\" (https://www.youtube.com/@%E6%96%B0%E5%8C%97%E5%B8%82%E8%BE%B2%E6%9C%83%E6%96%87%E5%B1%B1%E8%BE%B2%E5%A0%B4), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"[自然景窗] 文山農場大草皮 - 24小時4K即時影像Live stream\". Coordinates: OpenStreetMap, \"文山農場, Xindian District, Quchi, New Taipei, Taiwan\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-09-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by New Taipei City Farmers' Association on YouTube",
+        "url": "https://www.youtube.com/watch?v=_LRkfObNP_U"
+      },
+      {
+        "title": "Taiwan Leisure Farms Development Association: Wenshan Farm",
+        "url": "https://www.taiwanfarm.org.tw/zh-EN/Front/Farm/Detail/142"
+      },
+      {
+        "title": "New Taipei City Travel: Wen Sun Farm",
+        "url": "https://newtaipei.travel/en/attractions/detail/403675"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "busan-haeundae-beach",
@@ -15006,11 +15789,11 @@
     "category": "beaches",
     "youtubeVideoId": "rVC9i3Jsfzw",
     "thumbnail": null,
-    "description": "Ponta Negra is the main beach of Natal, ending at the Morro do Careca, a 107-metre dune between strips of forest. Natal gets around 300 days of sunshine a year.",
+    "description": "Live Cam Natal streams Ponta Negra, the main beach of Natal in Rio Grande do Norte. At its southern end rises the Morro do Careca, a dune about 120 metres high whose bare sand face is framed by Atlantic forest. It was once used for sandboarding, but climbing it is now banned to stop erosion and protect the forest.",
     "whatYouCanSee": [
       "Ponta Negra Beach",
       "The Morro do Careca dune",
-      "Surfers and beach stalls"
+      "Surfers, swimmers and beach life"
     ],
     "sourceName": "Live Cam Natal",
     "sourceUrl": "https://www.youtube.com/watch?v=rVC9i3Jsfzw",
@@ -15027,8 +15810,26 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:46 UTC: published by \"Live Cam Natal\" (https://www.youtube.com/@LiveCamNatal), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live Cam Natal\". Coordinates: OpenStreetMap, \"Ponta Negra, Zona Sul, Natal, Rio Grande do Norte, Northeast Region, Brazil\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:46 UTC: published by \"Live Cam Natal\" (https://www.youtube.com/@LiveCamNatal), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live Cam Natal\". Coordinates: OpenStreetMap, \"Ponta Negra, Zona Sul, Natal, Rio Grande do Norte, Northeast Region, Brazil\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-06-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "You can no longer climb the Morro do Careca; it can be seen from the beach or from boat trips along the shore."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Live Cam Natal on YouTube",
+        "url": "https://www.youtube.com/watch?v=rVC9i3Jsfzw"
+      },
+      {
+        "title": "Lonely Planet: Morro da Careca",
+        "url": "https://www.lonelyplanet.com/points-of-interest/morro-da-careca/1529419"
+      },
+      {
+        "title": "Morro do Careca (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Morro_do_Careca"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "cabo-frio-praia-do-forte",
@@ -15837,11 +16638,11 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "AUWLHXqzhRA",
     "thumbnail": null,
-    "description": "See Jackson Hole streams the Jackson Hole Rodeo arena in the town of Jackson. In summer the weekly rodeo fills it with bronc and bull riders; out of season it shows the empty grounds and mountains.",
+    "description": "See Jackson Hole streams the rodeo arena at the Teton County Fairgrounds on Snow King Avenue in Jackson, Wyoming. The Jackson Hole Rodeo runs on Wednesday and Saturday evenings from Memorial Day to Labor Day, rain or shine. Outside the season the camera shows the empty arena and the weather in town.",
     "whatYouCanSee": [
-      "Rodeo arena",
-      "Snow King Mountain",
-      "Summer rodeo nights"
+      "The rodeo arena",
+      "Summer rodeo nights",
+      "The fairgrounds and town weather"
     ],
     "sourceName": "See Jackson Hole (SeeJH)",
     "sourceUrl": "https://www.youtube.com/watch?v=AUWLHXqzhRA",
@@ -15858,8 +16659,26 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:41 UTC: published by \"See Jackson Hole\" (http://www.youtube.com/@Seejh), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Jackson Hole Rodeo - SeeJH.ai\". Location from the owner's title and description. Coordinates: approximate, the centre of Jackson (OpenStreetMap); the landmark \"Teton County Fairgrounds, Jackson, Wyoming\" could not be geocoded.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:41 UTC: published by \"See Jackson Hole\" (http://www.youtube.com/@Seejh), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Jackson Hole Rodeo - SeeJH.ai\". Location from the owner's title and description. Coordinates: approximate, the centre of Jackson (OpenStreetMap); the landmark \"Teton County Fairgrounds, Jackson, Wyoming\" could not be geocoded. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-07-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Recent listings give an 8 pm start, with extra nights in high summer; check the rodeo's own schedule before you go."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by See Jackson Hole (SeeJH) on YouTube",
+        "url": "https://www.youtube.com/watch?v=AUWLHXqzhRA"
+      },
+      {
+        "title": "Jackson Hole Chamber of Commerce: rodeos",
+        "url": "https://www.jacksonholechamber.com/events/rodeos/"
+      },
+      {
+        "title": "Visit Jackson Hole: Jackson Hole Rodeo",
+        "url": "https://visitjacksonhole.com/activities/rodeo"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "south-fork-snake-river-palisades-creek",
@@ -17421,7 +18240,7 @@
     "countryCode": "US",
     "citySlug": "bretton-woods",
     "category": "railways",
-    "youtubeVideoId": "DKpD6rCgU_I",
+    "youtubeVideoId": "Bf9P31HpR7g",
     "thumbnail": null,
     "description": "The Mount Washington Cog Railway streams its own camera at Marshfield Base Station, about 2,700 feet up near Bretton Woods, New Hampshire, where its trains begin the climb. The railway opened in 1869 as the world's first mountain-climbing cog railway. From late October to early May trains do not go to the summit: they run to Waumbek Station at 4,000 feet, a round trip of about an hour.",
     "whatYouCanSee": [
@@ -17430,22 +18249,22 @@
       "Mount Washington slopes"
     ],
     "sourceName": "Mount Washington Cog Railway (official)",
-    "sourceUrl": "https://www.youtube.com/watch?v=DKpD6rCgU_I",
+    "sourceUrl": "https://www.youtube.com/watch?v=Bf9P31HpR7g",
     "channelId": "UC9diDJiKGl6K0TuugYZxNkQ",
     "embeddingPermission": "allowed",
     "verificationStatus": "verified",
     "locationVerified": true,
-    "availabilityStatus": "offline",
-    "lastChecked": "2026-12-28",
+    "availabilityStatus": "live",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-12-21T05:44:02-08:00",
-    "liveStartDate": "2026-12-21T13:45:09+00:00",
+    "liveStartDate": "2026-12-28T13:31:29+00:00",
     "latitude": 44.273,
     "longitude": -71.3371,
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-24 (UTC): xzL54wCZmI0 was no longer live; the same channel (UC9diDJiKGl6K0TuugYZxNkQ) is streaming the same view as DKpD6rCgU_I (\"Mount Washington Cog Railway Live Webcam\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-16 03:45 UTC: published by \"Mount Washington Cog Railway\" (http://www.youtube.com/@MountWashingtonCogRailway), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Mount Washington Cog Railway Live Webcam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Mount Washington Cog Railway, Jewell Trail, Marshfield Station, Thompson and Meserve's Purchase, Coös County, New Hampshire, 03589, United States\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
-    "statusChangedAt": "2026-12-28",
+    "notes": "Stream replaced 2026-12-29 after manual review: DKpD6rCgU_I was offline; the same channel (UC9diDJiKGl6K0TuugYZxNkQ) is live and embeddable as Bf9P31HpR7g; the owner description says the camera is at the Base Station. Stream replaced 2026-12-24 (UTC): xzL54wCZmI0 was no longer live; the same channel (UC9diDJiKGl6K0TuugYZxNkQ) is streaming the same view as DKpD6rCgU_I (\"Mount Washington Cog Railway Live Webcam\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-16 03:45 UTC: published by \"Mount Washington Cog Railway\" (http://www.youtube.com/@MountWashingtonCogRailway), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Mount Washington Cog Railway Live Webcam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Mount Washington Cog Railway, Jewell Trail, Marshfield Station, Thompson and Meserve's Purchase, Coös County, New Hampshire, 03589, United States\". Text rewritten 2026-12-28 from the owner's stream description and the listed sources (batch-01-2026-12-28.json).",
+    "statusChangedAt": "2026-12-29",
     "contentUpdatedAt": "2026-12-28",
     "viewingTips": [
       "The railway's stream description gives the winter timetable: biodiesel trips to Waumbek Station from 10:15 am, with the last train at 2:00 pm (US Eastern Time). Watch in that window to see trains leave the Base Station.",
@@ -17454,7 +18273,7 @@
     "sources": [
       {
         "title": "Stream description by Mount Washington Cog Railway (official) on YouTube",
-        "url": "https://www.youtube.com/watch?v=DKpD6rCgU_I"
+        "url": "https://www.youtube.com/watch?v=Bf9P31HpR7g"
       },
       {
         "title": "Mount Washington Cog Railway: the Cog in winter",
@@ -17465,7 +18284,8 @@
         "url": "https://www.asme.org/about-asme/engineering-history/landmarks/18-mount-washington-cog-railway"
       }
     ],
-    "editorialReviewedAt": "2026-12-28"
+    "editorialReviewedAt": "2026-12-28",
+    "streamTitle": "Mount Washington Cog Railway Live Webcam"
   },
   {
     "id": "valdez-city-cameras",
@@ -23398,7 +24218,7 @@
     "countryCode": "JP",
     "citySlug": "hashima",
     "category": "traffic",
-    "youtubeVideoId": "Go207h7sYu8",
+    "youtubeVideoId": "1oaTPUpHrn4",
     "thumbnail": null,
     "description": "Chukyo TV streams the Meishin Expressway near the Gifu-Hashima interchange, without sound. The Meishin, opened in the 1960s as Japan's first expressway, runs about 190 km from Komaki near Nagoya to Kobe, and the stretch through Gifu Prefecture is a key route between Nagoya and Kyoto-Osaka, often congested at holidays. Hashima city is also served by Gifu-Hashima Station on the Tokaido Shinkansen.",
     "whatYouCanSee": [
@@ -23408,23 +24228,24 @@
       "Weather"
     ],
     "sourceName": "Chukyo TV News (official)",
-    "sourceUrl": "https://www.youtube.com/watch?v=Go207h7sYu8",
+    "sourceUrl": "https://www.youtube.com/watch?v=1oaTPUpHrn4",
     "channelId": "UCxiRdfyH0FtFCRZTRfRsdsA",
     "embeddingPermission": "allowed",
     "verificationStatus": "verified",
     "locationVerified": true,
-    "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "availabilityStatus": "live",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-11-01T18:10:50-08:00",
-    "liveStartDate": "2026-11-02T02:11:32+00:00",
+    "liveStartDate": "2026-12-21T02:00:01+00:00",
     "latitude": 35.3195,
     "longitude": 136.7027,
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 04:22 UTC: published by \"中京テレビNEWS\" (http://www.youtube.com/@CHUKYOTV_NEWS), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【ライブ配信】名神高速・岐阜羽島IC付近　#ライブカメラ  #高速道路　#交通情報\". Location from the owner's title and description. Coordinates: approximate, the centre of Hashima (OpenStreetMap); the landmark \"岐阜羽島インターチェンジ\" could not be geocoded. Content rewritten 2026-12-19 from the owner's stream description and Wikipedia.",
+    "notes": "Stream replaced 2026-12-29 after manual review: Go207h7sYu8 was offline; the same channel (UCxiRdfyH0FtFCRZTRfRsdsA) is live and embeddable as 1oaTPUpHrn4; the owner title and description name the Meishin Expressway near Gifu-Hashima IC. Checked 2026-12-16 04:22 UTC: published by \"中京テレビNEWS\" (http://www.youtube.com/@CHUKYOTV_NEWS), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【ライブ配信】名神高速・岐阜羽島IC付近　#ライブカメラ  #高速道路　#交通情報\". Location from the owner's title and description. Coordinates: approximate, the centre of Hashima (OpenStreetMap); the landmark \"岐阜羽島インターチェンジ\" could not be geocoded. Content rewritten 2026-12-19 from the owner's stream description and Wikipedia.",
     "contentUpdatedAt": "2026-12-21",
-    "statusChangedAt": "2026-12-24"
+    "statusChangedAt": "2026-12-29",
+    "streamTitle": "【ライブ配信】名神高速・岐阜羽島IC付近　#ライブカメラ  #高速道路　#交通情報"
   },
   {
     "id": "kyoto-station-hachijo-taxi",
@@ -25398,11 +26219,11 @@
     "category": "city-views",
     "youtubeVideoId": "PfBPe5Jfzxo",
     "thumbnail": null,
-    "description": "A live stream from the walled town of Bevagna in the Umbrian valley, published by Umbria Webcam. The owner gives only the town name, so the exact view point is not stated.",
+    "description": "Umbria Webcam streams Bevagna, a walled town in the Umbrian valley that was the Roman town of Mevania. Its medieval street plan largely follows the Roman one, and the circuit of medieval walls survives with its towers and gates. The owner names only the town, so the exact view point is not stated. Bevagna is one of the 'Borghi più belli d'Italia'.",
     "whatYouCanSee": [
-      "Bevagna old town",
+      "Bevagna's old town",
       "Street life",
-      "Weather in the valley"
+      "Weather over the valley"
     ],
     "sourceName": "Umbria Webcam",
     "sourceUrl": "https://www.youtube.com/watch?v=PfBPe5Jfzxo",
@@ -25419,8 +26240,30 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 08:21 UTC: published by \"Umbria Webcam\" (http://www.youtube.com/@UmbriaWebcam), live, embedding allowed, available in 249 countries; the owner's description is empty, so the location comes from the title only. Owner's title: \"Bevagna Live Stream\". Location from the owner's title and description. Coordinates: approximate, the centre of Bevagna (OpenStreetMap); the camera's exact position is not published.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 08:21 UTC: published by \"Umbria Webcam\" (http://www.youtube.com/@UmbriaWebcam), live, embedding allowed, available in 249 countries; the owner's description is empty, so the location comes from the title only. Owner's title: \"Bevagna Live Stream\". Location from the owner's title and description. Coordinates: approximate, the centre of Bevagna (OpenStreetMap); the camera's exact position is not published. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "In June the town holds the Mercato delle Gaite, a medieval festival in which its quarters compete."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Umbria Webcam on YouTube",
+        "url": "https://www.youtube.com/watch?v=PfBPe5Jfzxo"
+      },
+      {
+        "title": "Umbria Tourism: Bevagna",
+        "url": "https://umbriatourism.it/bevagna"
+      },
+      {
+        "title": "Italia.it: Bevagna",
+        "url": "https://italia.it/en/umbria/bevagna"
+      },
+      {
+        "title": "Bevagna (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bevagna"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "orvieto-piazza-del-duomo",

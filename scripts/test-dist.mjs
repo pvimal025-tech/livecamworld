@@ -14,6 +14,8 @@ const ADS_CFG = {
   verification: ADS_SRC.match(/verification:\s*'(meta|script)'/)?.[1] ?? 'meta',
 };
 if (!ADS_SRC) throw new Error('test-dist: could not read ADS from src/config.ts');
+const CAMS = new Map(JSON.parse(readFileSync(new URL('../src/data/cameras.json', import.meta.url), 'utf8')).map((c) => [c.id, c]));
+const HUMAN_REVIEW = new Set(Object.keys(JSON.parse(readFileSync(new URL('../docs/cameras/human-review.json', import.meta.url), 'utf8')).cameras ?? {}));
 const WRONG_HOST = /(?:https?:)?\/\/www\.globelivecams\.com/;
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const files = walk(DIST);
@@ -99,6 +101,18 @@ for (const f of html) {
     adEligibleCount++;
     if (!url.startsWith('/camera/')) p(f, 'ad-eligible page that is not a camera page');
     else if (!s.includes('data-camera-sources')) p(f, 'ad-eligible camera page without a Sources section');
+    else {
+      // Independent of src/lib/ads.ts: the data behind an ad-eligible page must meet the project standard.
+      const cam = CAMS.get(url.split('/')[2]);
+      if (!cam) p(f, 'ad-eligible camera page with no camera record');
+      else {
+        if (cam.availabilityStatus !== 'live') p(f, 'ad-eligible camera page whose stream is not live');
+        if (!cam.locationVerified) p(f, 'ad-eligible camera page without a verified location');
+        if (HUMAN_REVIEW.has(cam.id)) p(f, 'ad-eligible camera page with an open human-review blocker');
+        const hosts = new Set((cam.sources ?? []).map((x) => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return ''; } }).filter((h) => h && !/youtube\.com$|youtu\.be$/.test(h)));
+        if (hosts.size < 2) p(f, 'ad-eligible camera page with fewer than two non-YouTube sources');
+      }
+    }
     if (/<meta name="robots" content="noindex/.test(s)) p(f, 'ad-eligible noindex page');
   }
   if ((adLib || adUnits.length) && !adEligible && !(ADS_CFG.verification === 'script' && url === '/')) p(f, 'ad code on a page that is not ad-eligible');
