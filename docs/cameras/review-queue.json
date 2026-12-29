@@ -6,7 +6,7 @@
     "sourceUrl": "https://www.youtube.com/watch?v=onXhMdHEx54",
     "problem": "offline",
     "since": "2026-12-19",
-    "lastSeen": "2026-12-24",
+    "lastSeen": "2026-12-29",
     "action": "wait and re-check"
   },
   {
@@ -26,7 +26,7 @@
     "sourceUrl": "https://www.youtube.com/watch?v=eS9qhrWtKTw",
     "problem": "offline",
     "since": "2026-12-19",
-    "lastSeen": "2026-12-24",
+    "lastSeen": "2026-12-29",
     "action": "wait and re-check"
   },
   {
@@ -37,11 +37,25 @@
     "problem": "offline",
     "suggestion": {
       "youtubeVideoId": "foCW5DciEEA",
-      "title": "Zephyr Beach Club 🔴 Lamai Beach, Koh Samui, Thailand | Live Webcam"
+      "title": "Zephyr Beach Club 🔴 Lamai Beach, Koh Samui, Thailand | Live Webcam",
+      "decision": "review",
+      "reasons": [
+        "title differs: \"Zephyr Beach Club 🔴 Lamai Beach, Koh Samui, Thailand | Live Webcam\" vs recorded \"The Deck Beach Club 🔴 Bang Rak beach - Koh Samui Live cam\""
+      ],
+      "evidence": {
+        "previousVideoId": "zxZYi0t_-Y0",
+        "candidateVideoId": "foCW5DciEEA",
+        "candidateTitle": "Zephyr Beach Club 🔴 Lamai Beach, Koh Samui, Thailand | Live Webcam",
+        "recordedTitle": "The Deck Beach Club 🔴 Bang Rak beach - Koh Samui Live cam",
+        "candidateChannelId": "UC_cmEauzsnJ4trDXLiIug1Q",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-29T02:24:51.151Z"
+      }
     },
     "since": "2026-12-19",
-    "lastSeen": "2026-12-24",
-    "action": "check the suggested stream and replace the video id"
+    "lastSeen": "2026-12-29",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
   },
   {
     "id": "oarai-aqua-world-shark-tank",
@@ -49,9 +63,29 @@
     "countryCode": "JP",
     "sourceUrl": "https://www.youtube.com/watch?v=Cc20AfZA6G8",
     "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "7nbrqBgrFw8",
+      "title": "【ライブ】12/29 昼ニュースまとめ 最新情報を厳選してお届け ANN/テレ朝【LIVE】",
+      "decision": "review",
+      "reasons": [
+        "title differs: \"【ライブ】12/29 昼ニュースまとめ 最新情報を厳選してお届け ANN/テレ朝【LIVE】\" vs recorded \"【お腹で共食い!?】“最強”だけが生まれるシロワニの静かな泳ぎ｜サメ好きの”聖地”から24時間ライブ配信！アクアワールド茨城県大洗水族館  24/7 Live Shark Cam【ANN/テレ朝】\"",
+        "conflicting location: the candidate names \"Asahi\", not this camera's place",
+        "no location evidence: the candidate never names \"Oarai\""
+      ],
+      "evidence": {
+        "previousVideoId": "Cc20AfZA6G8",
+        "candidateVideoId": "7nbrqBgrFw8",
+        "candidateTitle": "【ライブ】12/29 昼ニュースまとめ 最新情報を厳選してお届け ANN/テレ朝【LIVE】",
+        "recordedTitle": "【お腹で共食い!?】“最強”だけが生まれるシロワニの静かな泳ぎ｜サメ好きの”聖地”から24時間ライブ配信！アクアワールド茨城県大洗水族館  24/7 Live Shark Cam【ANN/テレ朝】",
+        "candidateChannelId": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-29T02:25:01.663Z"
+      }
+    },
     "since": "2026-12-19",
-    "lastSeen": "2026-12-24",
-    "action": "wait and re-check"
+    "lastSeen": "2026-12-29",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
   },
   {
     "id": "brodarica-sibenik",
@@ -59,9 +93,28 @@
     "countryCode": "HR",
     "sourceUrl": "https://www.youtube.com/watch?v=qBiI9EpD8SA",
     "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "SAMyD_kCw-0",
+      "title": "Multistream, Croatia-Live panorama view",
+      "decision": "review",
+      "reasons": [
+        "title differs: \"Multistream, Croatia-Live panorama view\" vs recorded \"Brodarica, Croatia - Live panorama view\"",
+        "no location evidence: the candidate never names \"Brodarica\""
+      ],
+      "evidence": {
+        "previousVideoId": "qBiI9EpD8SA",
+        "candidateVideoId": "SAMyD_kCw-0",
+        "candidateTitle": "Multistream, Croatia-Live panorama view",
+        "recordedTitle": "Brodarica, Croatia - Live panorama view",
+        "candidateChannelId": "UC78C9zrxD8sWgQiGgi8VCrQ",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-29T02:24:56.596Z"
+      }
+    },
     "since": "2026-12-24",
-    "lastSeen": "2026-12-24",
-    "action": "wait and re-check"
+    "lastSeen": "2026-12-29",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
   },
   {
     "id": "downtown-laramie",
@@ -69,8 +122,9 @@
     "countryCode": "US",
     "sourceUrl": "https://www.youtube.com/watch?v=gicEyI_T8Hk",
     "problem": "video removed or private",
+    "detail": "private video",
     "since": "2026-12-24",
-    "lastSeen": "2026-12-24",
+    "lastSeen": "2026-12-29",
     "action": "wait and re-check"
   },
   {
@@ -99,9 +153,28 @@
     "countryCode": "JP",
     "sourceUrl": "https://www.youtube.com/watch?v=J3zIOmIrSzM",
     "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "ZFhzy9-sy3U",
+      "title": "「LIVECAMERA 」草津温泉・温泉門観光バス専用駐車場",
+      "decision": "review",
+      "reasons": [
+        "title differs: \"「LIVECAMERA 」草津温泉・温泉門観光バス専用駐車場\" vs recorded \"「LIVECAMERA」草津運動茶屋公園 道の駅\"",
+        "no location evidence: the candidate never names \"Kusatsu\""
+      ],
+      "evidence": {
+        "previousVideoId": "J3zIOmIrSzM",
+        "candidateVideoId": "ZFhzy9-sy3U",
+        "candidateTitle": "「LIVECAMERA 」草津温泉・温泉門観光バス専用駐車場",
+        "recordedTitle": "「LIVECAMERA」草津運動茶屋公園 道の駅",
+        "candidateChannelId": "UCbn5eHDjwmPC2K9RG8P0i_A",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-29T02:25:08.643Z"
+      }
+    },
     "since": "2026-12-24",
-    "lastSeen": "2026-12-24",
-    "action": "wait and re-check"
+    "lastSeen": "2026-12-29",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
   },
   {
     "id": "matsumoto-castle-honmaru-garden",
@@ -109,8 +182,9 @@
     "countryCode": "JP",
     "sourceUrl": "https://www.youtube.com/watch?v=TGMd8CLDJbU",
     "problem": "video removed or private",
+    "detail": "private video",
     "since": "2026-12-24",
-    "lastSeen": "2026-12-24",
+    "lastSeen": "2026-12-29",
     "action": "wait and re-check"
   },
   {
@@ -129,9 +203,29 @@
     "countryCode": "JP",
     "sourceUrl": "https://www.youtube.com/watch?v=EVfHcT0jWPY",
     "problem": "video removed or private",
+    "detail": "private video",
+    "suggestion": {
+      "youtubeVideoId": "W9dkNkecgIM",
+      "title": "【高市政権2026】自民党歴史的大勝、野党再編、重要法案の成立…国内政治と外交はどう動いた？日本政治を振り返る ──政治ニュースライブ（日テレNEWS LIVE）",
+      "decision": "review",
+      "reasons": [
+        "title differs: \"【高市政権2026】自民党歴史的大勝、野党再編、重要法案の成立…国内政治と外交はどう動いた？日本政治を振り返る ──政治ニュースライブ（日テレNEWS LIVE）\" vs recorded \"【ライブカメラ】那覇空港 ──Naha Airport　IATA: OKA , ICAO: ROAH（日テレNEWS LIVE）\"",
+        "no location evidence: the candidate never names \"Naha\""
+      ],
+      "evidence": {
+        "previousVideoId": "EVfHcT0jWPY",
+        "candidateVideoId": "W9dkNkecgIM",
+        "candidateTitle": "【高市政権2026】自民党歴史的大勝、野党再編、重要法案の成立…国内政治と外交はどう動いた？日本政治を振り返る ──政治ニュースライブ（日テレNEWS LIVE）",
+        "recordedTitle": "【ライブカメラ】那覇空港 ──Naha Airport　IATA: OKA , ICAO: ROAH（日テレNEWS LIVE）",
+        "candidateChannelId": "UCuTAXTexrhetbOe3zgskJBQ",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-29T02:25:05.252Z"
+      }
+    },
     "since": "2026-12-24",
-    "lastSeen": "2026-12-24",
-    "action": "wait and re-check"
+    "lastSeen": "2026-12-29",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
   },
   {
     "id": "weston-super-mare-revo-kitchen",
@@ -165,7 +259,7 @@
     "problem": "video removed or private",
     "detail": "private video",
     "since": "2026-12-28",
-    "lastSeen": "2026-12-28",
+    "lastSeen": "2026-12-29",
     "action": "wait and re-check"
   },
   {

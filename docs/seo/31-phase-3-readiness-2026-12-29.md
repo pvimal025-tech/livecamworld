@@ -79,11 +79,13 @@ Branch: `feature/adsense-seo-quality-recovery`. Baseline: `f3a17b6`.
 | Needs content: reviewed, but sourced only by the owner or one non-authoritative site | (in needs-content) | 20 | 87 |
 | Needs content: not yet reviewed | (in needs-content) | 611 | 546 |
 | Needs content, total | 626 | 631 | 633 |
-| Requires source or permission verification (noindex) | 24 | 24 | 24 |
+| Requires source or permission verification (see correction below) | 24 | 24 | 24 |
 | Unavailable (offline) | 11 | 10 | 10 |
 | Removed | 1 | 2 | 2 |
 | Human review | 6 | 6 | 4 |
 | Repetitive text | 6 | 6 | 6 |
+
+**Correction (Phase 4, 2026-12-29).** This table first labelled the 24 "requires verification" cameras as noindex. That was wrong. 23 of them are indexable: 21 because their position or publisher is not verified but they have an AI-assisted editorial review with sources (the indexing rule is `listed && (verified || editorial review)`, `src/lib/indexing.ts`), and 2 that are verified but cannot be embedded. Only 1 is noindex. None of them is eligible for ads. See `docs/seo/32-phase-4-original-value-recovery.md`, §4.
 
 The Phase 2 "verified-useful" count used a looser rule: reviewed, with two or more sources of any kind, the owner's page included. The new evidence rules (section 5) are stricter about where sources come from. Pages reviewed in this phase move from "not yet reviewed" to "reviewed" inside needs-content when Wikipedia is their only outside source.
 

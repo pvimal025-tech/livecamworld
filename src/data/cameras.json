@@ -37,11 +37,11 @@
     "category": "city-views",
     "youtubeVideoId": "3nyPER2kzqk",
     "thumbnail": null,
-    "description": "This live stream from EarthCam looks over the Temple Bar quarter in the centre of Dublin. The camera is mounted on top of the Temple Bar Pharmacy, giving a view over one of the city's busiest areas for pubs, live music and visitors, from quiet mornings to crowded evenings.",
+    "description": "EarthCam's camera sits on top of the Temple Bar Pharmacy and looks over the Temple Bar quarter in central Dublin. The area lies on the south bank of the River Liffey, bounded by the river to the north, Dame Street to the south, Westmoreland Street to the east and Fishamble Street to the west. Dublin promotes it as the city's cultural quarter, and it is the centre of the city-centre nightlife, which is why the view changes so much through the day: quiet streets in the morning, and visitors and pub-goers filling them in the evening. The Temple Bar pub itself, a protected building from about 1840 at the corner of Temple Lane South, gives the area its best-known name.",
     "whatYouCanSee": [
       "Streets of the Temple Bar quarter",
-      "Visitors and nightlife in central Dublin",
-      "Daylight and weather over the city centre"
+      "Evening crowds and nightlife in central Dublin",
+      "Dublin weather over the city centre"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=3nyPER2kzqk",
@@ -57,9 +57,24 @@
     "addedDate": "2026-12-07",
     "featured": true,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description places the camera on top of the Temple Bar Pharmacy, Dublin. Coordinates are approximate (Temple Bar).",
+    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description places the camera on top of the Temple Bar Pharmacy, Dublin. Coordinates are approximate (Temple Bar). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=3nyPER2kzqk"
+      },
+      {
+        "title": "Temple Bar, Dublin (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Temple_Bar,_Dublin"
+      },
+      {
+        "title": "The Temple Bar (public house) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/The_Temple_Bar_(public_house)"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "new-orleans-bourbon-street-earthcam",
@@ -70,11 +85,11 @@
     "category": "city-views",
     "youtubeVideoId": "xqdukYhcGEU",
     "thumbnail": null,
-    "description": "This EarthCam live stream looks down on Bourbon Street in the French Quarter of New Orleans, from a camera hosted by the Cats Meow karaoke bar. It is at its busiest during Mardi Gras, but the street's music, crowds and neon make it worth watching on any night of the year.",
+    "description": "EarthCam and its affiliate, the Cats Meow karaoke bar, stream this view of Bourbon Street in the French Quarter of New Orleans. The street runs twelve blocks from Canal Street to Esplanade Avenue and is lined with bars and restaurants; it receives millions of visitors a year, and visitor numbers recovered over the decade after Hurricane Katrina in 2005. The owner calls the stream a must during Mardi Gras but worth watching the rest of the year too; the street is best known for its nightlife, so evenings are the time to look in.",
     "whatYouCanSee": [
       "Bourbon Street in the French Quarter",
-      "Crowds and street life, especially at night",
-      "Mardi Gras celebrations in season"
+      "Evening crowds outside the bars",
+      "Mardi Gras crowds in season"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=xqdukYhcGEU",
@@ -90,9 +105,20 @@
     "addedDate": "2026-12-07",
     "featured": true,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description names affiliate Cats Meow Karaoke Bar (Bourbon Street, French Quarter) as the host. Coordinates are approximate (Bourbon St at St Peter St).",
+    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description names affiliate Cats Meow Karaoke Bar (Bourbon Street, French Quarter) as the host. Coordinates are approximate (Bourbon St at St Peter St). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-24"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=xqdukYhcGEU"
+      },
+      {
+        "title": "Bourbon Street (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bourbon_Street"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "los-angeles-skid-row-cam-1",
@@ -132,11 +158,11 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "zMCea32gpmg",
     "thumbnail": null,
-    "description": "EarthCam's 4K live stream watches the famous Abbey Road zebra crossing in St John's Wood, London, from just outside Abbey Road Studios. The crossing appeared on the cover of The Beatles' 1969 album Abbey Road, and fans still stop traffic every day to recreate the photo.",
+    "description": "EarthCam's 4K camera, just outside Abbey Road Studios in St John's Wood, watches the zebra crossing that appeared on the cover of The Beatles' album Abbey Road, released in September 1969. Abbey Road itself is an ordinary through road, part of the B507 near Lord's Cricket Ground, so the crossing is used by everyday traffic as well as fans. At a zebra crossing pedestrians normally have priority, and what makes this stream entertaining is the result: cars waiting while small groups line up in single file to recreate the album photo, often several times. The owner says thousands try to replicate the picture.",
     "whatYouCanSee": [
       "The Abbey Road zebra crossing",
       "Visitors recreating the Beatles album cover",
-      "Traffic on Abbey Road outside Abbey Road Studios"
+      "Traffic on Abbey Road waiting at the crossing"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=zMCea32gpmg",
@@ -152,9 +178,24 @@
     "addedDate": "2026-12-07",
     "featured": true,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description places the camera just outside Abbey Road Studios, overlooking the zebra crossing. Coordinates are those of the crossing.",
+    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description places the camera just outside Abbey Road Studios, overlooking the zebra crossing. Coordinates are those of the crossing. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=zMCea32gpmg"
+      },
+      {
+        "title": "Abbey Road, London (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Abbey_Road,_London"
+      },
+      {
+        "title": "Zebra crossing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Zebra_crossing"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "las-vegas-fremont-street-camera-2",
@@ -166,12 +207,12 @@
     "category": "city-views",
     "youtubeVideoId": "uaIhqF1hz0I",
     "thumbnail": null,
-    "description": "A 24/7 live view of the Fremont Street Experience in downtown Las Vegas, streamed from the upstairs window of LV Tattoo at 25 Fremont Street. The camera faces the 1st Street stage and the Circa resort, so you can catch live bands, street performers and the crowds under the LED canopy day and night.",
+    "description": "Justin Clouse streams this second Fremont Street camera 24 hours a day from the upstairs of LV Tattoo at 25 Fremont Street, directly across from the 1st Street stage and the Circa resort. The Fremont Street Experience covers the westernmost five blocks of Fremont Street, once known as Glitter Gulch, under a barrel-vault canopy 90 ft (27 m) high and about 1,375 ft (419 m) long. Free concerts are held on three stages, so this camera is the one to open to see who is playing at 1st Street. Each canopy show starts by switching off the lights of every building under it, including the casinos, which makes for a striking moment on camera.",
     "whatYouCanSee": [
-      "The Fremont Street Experience pedestrian mall",
       "The 1st Street stage and live performances",
       "The Circa resort",
-      "Crowds and street performers under the LED canopy"
+      "Crowds under the Fremont Street canopy",
+      "The canopy light shows at night"
     ],
     "sourceName": "Justin Clouse (FremontCam)",
     "sourceUrl": "https://www.youtube.com/watch?v=uaIhqF1hz0I",
@@ -187,9 +228,24 @@
     "addedDate": "2026-12-07",
     "featured": true,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by Justin Clouse (@JustinClouse, fremontcam.com), embeddable, live. The owner's description places the camera at LV Tattoo, 25 Fremont Street, facing the 1st Street stage and Circa. Coordinates are approximate (Fremont St at 1st St).",
+    "notes": "Checked 2026-12-07: published by Justin Clouse (@JustinClouse, fremontcam.com), embeddable, live. The owner's description places the camera at LV Tattoo, 25 Fremont Street, facing the 1st Street stage and Circa. Coordinates are approximate (Fremont St at 1st St). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "channelId": "UCXY7E6QRZ1o3n3zHCSr2kEg",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Justin Clouse (FremontCam) on YouTube",
+        "url": "https://www.youtube.com/watch?v=uaIhqF1hz0I"
+      },
+      {
+        "title": "Fremont Street Experience (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fremont_Street_Experience"
+      },
+      {
+        "title": "Fremont Street (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fremont_Street"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "los-angeles-venice-beach-north-boardwalk",
@@ -229,10 +285,10 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "ZxCeWQ3Lcig",
     "thumbnail": null,
-    "description": "EarthCam's 4K camera looks north over Times Square from inside One Times Square, the building famous for the New Year's Eve Ball Drop. The view takes in the giant digital billboards, the crowds on the pedestrian plazas and the traffic of Broadway and Seventh Avenue, around the clock.",
+    "description": "EarthCam's 4K camera is inside One Times Square, the building known worldwide for the New Year's Eve Ball Drop, and looks north along Times Square. From there the plaza runs up towards Duffy Square, the northern triangle between 45th and 47th Streets, where the TKTS booth sells reduced-price theatre tickets. The owner notes the building has been undergoing a major transformation. The view is lit at any hour by the square's billboards; for the same scene from the opposite angle, open the Times Square Crossroads camera.",
     "whatYouCanSee": [
       "Times Square looking north from One Times Square",
-      "The giant digital billboards and screens",
+      "The giant digital billboards",
       "Crowds on the pedestrian plazas",
       "Traffic on Broadway and Seventh Avenue"
     ],
@@ -250,9 +306,24 @@
     "addedDate": "2026-12-07",
     "featured": true,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description places the camera inside One Times Square, looking north. Coordinates are those of One Times Square.",
+    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description places the camera inside One Times Square, looking north. Coordinates are those of One Times Square. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=ZxCeWQ3Lcig"
+      },
+      {
+        "title": "Duffy Square (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Duffy_Square"
+      },
+      {
+        "title": "Times Square (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Times_Square"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "new-york-times-square-crossroads-earthcam",
@@ -262,11 +333,11 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "KHy_n-EMWY8",
     "thumbnail": null,
-    "description": "This high-definition EarthCam stream overlooks the crossroads at the heart of Times Square, where Broadway meets Seventh Avenue. It is the spot where crowds gather for celebrations and big news moments, and the view of massive digital billboards and nonstop traffic makes it one of the busiest scenes in New York, day and night.",
+    "description": "This high-definition EarthCam stream overlooks the crossroads of Times Square, where Broadway, Seventh Avenue and 42nd Street meet in Midtown Manhattan. Together with Duffy Square, Times Square forms a bowtie-shaped plaza five blocks long, between 42nd and 47th Streets, and about 330,000 people pass through it every day. It is the hub of the Theater District, and its digital billboards keep it lit around the clock, so the view is never dark. The owner describes it as the place where crowds gather for celebrations and breaking news; compare it with the Times Square North 4K camera, which looks the other way along the same plaza.",
     "whatYouCanSee": [
-      "The Times Square crossroads at Broadway and Seventh Avenue",
-      "Massive digital billboards and city lights",
-      "Crowds and traffic day and night"
+      "The junction of Broadway, Seventh Avenue and 42nd Street",
+      "The digital billboards of Times Square",
+      "Crowds and traffic, day and night"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=KHy_n-EMWY8",
@@ -282,9 +353,20 @@
     "addedDate": "2026-12-07",
     "featured": true,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description says it overlooks the Times Square crossroads but does not name the building. Coordinates are approximate (centre of Times Square).",
+    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description says it overlooks the Times Square crossroads but does not name the building. Coordinates are approximate (centre of Times Square). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=KHy_n-EMWY8"
+      },
+      {
+        "title": "Times Square (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Times_Square"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "new-york-herald-square-earthcam",
@@ -294,12 +376,11 @@
     "category": "city-views",
     "youtubeVideoId": "hWcg3CuCEYA",
     "thumbnail": null,
-    "description": "EarthCam's live view of Herald Square in midtown Manhattan, where Broadway, Sixth Avenue and 34th Street meet. The square is home to Macy's flagship store, the start of the Thanksgiving Day Parade, and takes its name from the New York Herald newspaper, once published here. Today its pedestrian plazas fill with shoppers, seating and food stalls.",
+    "description": "EarthCam streams Herald Square in Midtown Manhattan, the bowtie-shaped intersection of Broadway, Sixth Avenue and 34th Street. Its northern half is Herald Square and its southern half Greeley Square; the name comes from the New York Herald, which was published here from 1830 to 1966. Macy's Herald Square, on West 34th Street, opened in 1902 and, with about 2.2 million square feet of floor space, is the largest department store in the United States; it is a National Historic Landmark.",
     "whatYouCanSee": [
       "The intersection of Broadway, Sixth Avenue and 34th Street",
       "The area around Macy's flagship store",
-      "Shoppers and pedestrian plazas",
-      "Midtown Manhattan traffic"
+      "Shoppers, pedestrians and Midtown traffic"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=hWcg3CuCEYA",
@@ -315,9 +396,24 @@
     "addedDate": "2026-12-07",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description places the view at Herald Square (Broadway, Sixth Avenue and 34th Street). Coordinates are approximate (centre of Herald Square).",
+    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description places the view at Herald Square (Broadway, Sixth Avenue and 34th Street). Coordinates are approximate (centre of Herald Square). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=hWcg3CuCEYA"
+      },
+      {
+        "title": "Herald Square (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Herald_Square"
+      },
+      {
+        "title": "Macy's Herald Square (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Macy%27s_Herald_Square"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "niagara-falls-horseshoe-falls-earthcam",
@@ -329,12 +425,11 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "qx7gry390YA",
     "thumbnail": null,
-    "description": "This EarthCam stream, hosted by the Fallsview Casino Resort in Niagara Falls, Ontario, looks out over the Horseshoe Falls. Watch the mist rise from the falls, the boats carrying visitors into the basin below and the changing light and seasons over one of the world's most famous waterfalls.",
+    "description": "EarthCam streams the Horseshoe Falls with the support of the Fallsview Casino Resort in Niagara Falls, Ontario. Horseshoe Falls, also called the Canadian Falls, is the largest of Niagara's three waterfalls and lies between Table Rock in Ontario and Terrapin Point on Goat Island in New York. About half of the river is diverted for hydropower (75% at night and in winter), and around 90% of what remains goes over the Horseshoe; so the falls carry more water during daytime tourist hours than at night. The owner invites you to wave at the crowds on the Hornblower cruise boats in the basin below.",
     "whatYouCanSee": [
       "The Horseshoe Falls",
-      "Hornblower cruise boats in the Niagara River basin",
-      "Mist and spray over the falls",
-      "Weather and seasons over the Niagara River"
+      "Hornblower cruise boats in the basin",
+      "Mist and spray above the falls"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=qx7gry390YA",
@@ -350,9 +445,24 @@
     "addedDate": "2026-12-07",
     "featured": true,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description says the camera is provided by Fallsview Casino Resort (Niagara Falls, Ontario) and views the Horseshoe Falls. Coordinates are approximate (Fallsview Casino Resort).",
+    "notes": "Checked 2026-12-07: published by EarthCam's official YouTube channel (@earthcam), embeddable, live. The channel's description says the camera is provided by Fallsview Casino Resort (Niagara Falls, Ontario) and views the Horseshoe Falls. Coordinates are approximate (Fallsview Casino Resort). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "channelId": "UC6qrG3W8SMK0jior2olka3g",
-    "contentUpdatedAt": "2026-12-24"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=qx7gry390YA"
+      },
+      {
+        "title": "Horseshoe Falls (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Horseshoe_Falls"
+      },
+      {
+        "title": "Niagara Falls (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Niagara_Falls"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "paris-sacre-coeur-montmartre",
@@ -393,11 +503,11 @@
     "category": "city-views",
     "youtubeVideoId": "a6k2evUSFOU",
     "thumbnail": null,
-    "description": "A live panorama looking south over the trees of Berlin's Tiergarten park to the city's southern skyline. In the foreground runs the Straße des 17. Juni, the broad avenue that leads to the Brandenburg Gate, with the railway bridge at Tiergarten S-Bahn station crossing it.",
+    "description": "Günther Kohlbecker's BerlinWebcam1 looks south over the trees of the Tiergarten to Berlin's southern skyline. In the foreground is the Straße des 17. Juni, with the railway bridge at Tiergarten S-Bahn station crossing it. The street, named after the East German uprising of 17 June 1953, continues Unter den Linden westwards through the park, from the Brandenburg Gate past the Soviet War Memorial and the Victory Column to the Charlottenburg Gate. The Tiergarten covers 210 hectares; only Tempelhofer Feld and Munich's Englischer Garten are larger among Germany's urban parks.",
     "whatYouCanSee": [
-      "The Tiergarten park",
-      "Straße des 17. Juni",
+      "The Straße des 17. Juni",
       "The railway bridge at Tiergarten S-Bahn station",
+      "The trees of the Tiergarten",
       "Berlin's southern skyline"
     ],
     "sourceName": "Günther Kohlbecker (BerlinWebcam)",
@@ -414,9 +524,24 @@
     "addedDate": "2026-12-07",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by Günther Kohlbecker (@gKohlbecker), embeddable, live. Owner's description: view south over the Tiergarten to Straße des 17. Juni and the bridge at S-Bahnhof Tiergarten. Coordinates are approximate (S-Bahnhof Tiergarten). A second camera exists: l6Hf0ymcwVQ.",
+    "notes": "Checked 2026-12-07: published by Günther Kohlbecker (@gKohlbecker), embeddable, live. Owner's description: view south over the Tiergarten to Straße des 17. Juni and the bridge at S-Bahnhof Tiergarten. Coordinates are approximate (S-Bahnhof Tiergarten). A second camera exists: l6Hf0ymcwVQ. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "channelId": "UCpR-vq358IEHwt-FgPsEBpA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Günther Kohlbecker (BerlinWebcam) on YouTube",
+        "url": "https://www.youtube.com/watch?v=a6k2evUSFOU"
+      },
+      {
+        "title": "Straße des 17. Juni (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Stra%C3%9Fe_des_17._Juni"
+      },
+      {
+        "title": "Tiergarten (park) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Tiergarten_(park)"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "venice-rialto-bridge-palazzo-bembo",
@@ -688,7 +813,7 @@
     "verificationStatus": "verified",
     "locationVerified": true,
     "availabilityStatus": "offline",
-    "lastChecked": "2026-12-28",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-10-24T21:22:19-07:00",
     "liveStartDate": "2026-10-25T04:25:50+00:00",
     "latitude": 35.6595,
@@ -1053,7 +1178,7 @@
     "verificationStatus": "verified",
     "locationVerified": true,
     "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-10-11T20:20:16-07:00",
     "liveStartDate": "2026-10-12T03:37:47+00:00",
     "latitude": -8.244,
@@ -1477,11 +1602,11 @@
     "listed": true,
     "category": "tourist-attractions",
     "youtubeVideoId": "jc3NRsILvr4",
-    "description": "A live view of the cruiser Aurora, the Russian warship moored on the Bolshaya Nevka in St. Petersburg as a museum ship. Built in the city in the 1890s, she survived the Battle of Tsushima and is famous for the blank shot that signalled the 1917 October Revolution.",
+    "description": "Mobotix Webcams Russia streams the cruiser Aurora, a Russian protected cruiser preserved as a museum ship in Saint Petersburg. She was one of three Pallada-class cruisers built in the city for service in the Pacific; she survived the Battle of Tsushima in the Russo-Japanese War, was interned under US protection in the Philippines and returned to the Baltic Fleet. She is best known for October 1917, when she reportedly fired the shot that signalled the attack on the Winter Palace. The same owner runs a drawbridge camera, which the description says shows the bridge rising at 01:10 Moscow time, and a pavement camera.",
     "whatYouCanSee": [
       "The cruiser Aurora at her mooring",
-      "The Petrogradskaya embankment",
-      "The Bolshaya Nevka river"
+      "The riverside around the ship",
+      "Saint Petersburg weather and light"
     ],
     "sourceName": "Mobotix Webcams Russia",
     "sourceUrl": "https://www.youtube.com/watch?v=jc3NRsILvr4",
@@ -1489,9 +1614,20 @@
     "liveStartDate": "2026-02-28T16:13:10+00:00",
     "latitude": 59.9554,
     "longitude": 30.3378,
-    "notes": "Checked 2026-12-07: published by Mobotix Webcams Russia Live (@LiveKamera), embeddable, live. Title and description name the cruiser Aurora (крейсер Аврора). Coordinates are approximate (Aurora's mooring on Petrogradskaya embankment).",
+    "notes": "Checked 2026-12-07: published by Mobotix Webcams Russia Live (@LiveKamera), embeddable, live. Title and description name the cruiser Aurora (крейсер Аврора). Coordinates are approximate (Aurora's mooring on Petrogradskaya embankment). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "channelId": "UCyn1RFit8ur8OHy-I26bPLw",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Mobotix Webcams Russia on YouTube",
+        "url": "https://www.youtube.com/watch?v=jc3NRsILvr4"
+      },
+      {
+        "title": "Russian cruiser Aurora (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Russian_cruiser_Aurora"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "namibia-namib-desert-waterhole-namibiacam",
@@ -1587,11 +1723,12 @@
     "category": "city-views",
     "youtubeVideoId": "_k-5U7IeK8g",
     "thumbnail": null,
-    "description": "A 4K live view of Tokyo Bay from the Tokyo Views channel, looking across the water to the Rainbow Bridge and the city skyline. The bridge links central Tokyo with the Odaiba waterfront and is lit up after dark. The stream plays a soft lofi and jazz soundtrack.",
+    "description": "The Tokyo Views channel streams Tokyo Bay in 4K, with the Rainbow Bridge and the city skyline across the water and a soft lofi and jazz soundtrack. The bridge is a suspension bridge across northern Tokyo Bay between Shibaura Pier and the Odaiba waterfront, with road, rail and pedestrian traffic on two decks; its official name is the Tokyo Port Bridge, and the English name was chosen by public vote. The owner points out the bridge's night illuminations, ferries passing Odaiba, and, on rare clear days, Mount Tsukuba in the distance. The live chat has game commands run by a chat bot.",
     "whatYouCanSee": [
-      "Tokyo Bay",
-      "The Rainbow Bridge, lit up at night",
-      "The Tokyo skyline"
+      "The Rainbow Bridge, lit at night",
+      "Ferries on Tokyo Bay",
+      "The Tokyo skyline",
+      "Mount Tsukuba on rare clear days"
     ],
     "sourceName": "Tokyo Views LIVE",
     "sourceUrl": "https://www.youtube.com/watch?v=_k-5U7IeK8g",
@@ -1607,9 +1744,20 @@
     "addedDate": "2026-12-07",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by Tokyo Views LIVE (@Tokyo_Views), embeddable, live. Title and description name Tokyo Bay and the Rainbow Bridge; the camera position itself is not given. Coordinates are approximate (Rainbow Bridge). Stream has lofi/jazz background music.",
+    "notes": "Checked 2026-12-07: published by Tokyo Views LIVE (@Tokyo_Views), embeddable, live. Title and description name Tokyo Bay and the Rainbow Bridge; the camera position itself is not given. Coordinates are approximate (Rainbow Bridge). Stream has lofi/jazz background music. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "channelId": "UCaaSp7JYkACHR-Sr-p3OHeQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Tokyo Views LIVE on YouTube",
+        "url": "https://www.youtube.com/watch?v=_k-5U7IeK8g"
+      },
+      {
+        "title": "Rainbow Bridge (Tokyo) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Rainbow_Bridge_(Tokyo)"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "new-york-brooklyn-bridge-earthcam",
@@ -2227,12 +2375,11 @@
     "category": "airports",
     "youtubeVideoId": "EiUyBIcG4fQ",
     "thumbnail": null,
-    "description": "EarthCam and Pro Auto stream this close-up runway view at Chicago Midway International Airport (MDW), on the city's Southwest Side about 12 miles (19 km) from the Loop. Midway is Chicago's second airport after O'Hare and is busy with short and medium-haul domestic flights, so there is usually something moving: aircraft lining up, touching down or climbing away towards new destinations. The CTA Orange Line ends at Midway station, which links the airport with downtown Chicago.",
+    "description": "EarthCam and Pro Auto stream a close view of a runway at Chicago Midway International Airport (MDW), on the city's Southwest Side about 12 miles (19 km) from the Loop. Midway opened in 1927 and was Chicago's main airport until O'Hare was expanded in the late 1950s; it is named after the Battle of Midway. It is still the second-busiest airport in the Chicago area, with about 22 million passengers in 2023. Southwest Airlines has a base here and carries more than 90% of Midway's passengers, so most of the aircraft you see landing and taking off are likely to wear its colours. Because the camera is close to the runway, it suits watching individual landings rather than an overview of the whole airfield.",
     "whatYouCanSee": [
-      "A Midway Airport runway seen up close",
+      "A Midway runway seen up close",
       "Landings and take-offs",
-      "Aircraft taxiing to and from the runway",
-      "Chicago daylight, dusk and runway lights at night"
+      "Southwest Airlines aircraft, which carry most of Midway's passengers"
     ],
     "sourceName": "EarthCam",
     "sourceUrl": "https://www.youtube.com/watch?v=EiUyBIcG4fQ",
@@ -2248,9 +2395,24 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. Video description names Midway Airport, Chicago. Coordinates are approximate (the airport). Content rewritten 2026-12-19 from the owner's stream description and Wikipedia.",
-    "contentUpdatedAt": "2026-12-21",
-    "channelId": "UC6qrG3W8SMK0jior2olka3g"
+    "notes": "Checked 2026-12-11: published by EarthCam on YouTube, embeddable, live. Video description names Midway Airport, Chicago. Coordinates are approximate (the airport). Content rewritten 2026-12-19 from the owner's stream description and Wikipedia. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "channelId": "UC6qrG3W8SMK0jior2olka3g",
+    "sources": [
+      {
+        "title": "Stream description by EarthCam on YouTube",
+        "url": "https://www.youtube.com/watch?v=EiUyBIcG4fQ"
+      },
+      {
+        "title": "Midway International Airport (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Midway_International_Airport"
+      },
+      {
+        "title": "O'Hare International Airport (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/O%27Hare_International_Airport"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "madison-indiana-downtown-earthcam",
@@ -2577,12 +2739,12 @@
     "category": "city-views",
     "youtubeVideoId": "SZmbvyfbPbg",
     "thumbnail": null,
-    "description": "Vision-Environnement's camera watches the Hôtel de Ville, Brest's town hall, on Place de la Liberté in the heart of the city. Brest is a major port at the western tip of Brittany with about 140,000 inhabitants, and a long naval history: the French Navy's academy was founded here in 1752 and the city remains an important naval base. Much of the centre was rebuilt after the Second World War, which explains the broad squares and straight avenues around the town hall.",
+    "description": "Vision-Environnement points this camera at the Hôtel de Ville, Brest's city hall, which stands on Place de la Liberté. Brest is a port city in Finistère, at the western edge of mainland France, and the second-largest French military port after Toulon; it had 142,346 inhabitants in 2023. The owner's description traces the city's maritime identity back to the naval academy founded here in 1752 and notes that about 25,000 local jobs are still linked to the sea, from defence and ship repair to fishing and leisure boating. On the camera you see the civic heart of that city rather than its harbour: the town hall front, the square and the traffic and people crossing it.",
     "whatYouCanSee": [
-      "Brest town hall (Hôtel de Ville)",
+      "The front of Brest's Hôtel de Ville",
       "Place de la Liberté",
-      "City-centre streets and traffic",
-      "Breton weather over the city"
+      "Traffic and pedestrians in the city centre",
+      "Atlantic weather over western Brittany"
     ],
     "sourceName": "Vision-Environnement",
     "sourceUrl": "https://www.youtube.com/watch?v=SZmbvyfbPbg",
@@ -2598,9 +2760,24 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by 🔴 Vision-Environnement - Webcams LIVE on YouTube, embeddable, live. Title: Webcam Brest - Hôtel de Ville. Coordinates are approximate (Place de la Liberté). Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21",
-    "channelId": "UCfkbmwi67lrETUqnOmf-Hqw"
+    "notes": "Checked 2026-12-11: published by 🔴 Vision-Environnement - Webcams LIVE on YouTube, embeddable, live. Title: Webcam Brest - Hôtel de Ville. Coordinates are approximate (Place de la Liberté). Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "channelId": "UCfkbmwi67lrETUqnOmf-Hqw",
+    "sources": [
+      {
+        "title": "Stream description by Vision-Environnement on YouTube",
+        "url": "https://www.youtube.com/watch?v=SZmbvyfbPbg"
+      },
+      {
+        "title": "Hôtel de Ville, Brest (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/H%C3%B4tel_de_Ville,_Brest"
+      },
+      {
+        "title": "Brest, France (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Brest,_France"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-kabukicho-ichibangai",
@@ -2882,11 +3059,11 @@
     "category": "city-views",
     "youtubeVideoId": "Zhmmh7l6KEw",
     "thumbnail": null,
-    "description": "See Shinjuku from the point of view of its giant 3D cat. This camera is on the Cross Shinjuku building, home of the curved screen where the cat appears, and looks down on the square and scramble crossing at the east exit of Shinjuku Station.",
+    "description": "Cross Space, which runs the Cross Shinjuku Vision screen, streams this 4K view from a camera on the Cross Shinjuku building: the viewpoint of the giant 3D cat that appears on the building's screen. It looks down on the east exit square, the east exit scramble crossing and Shinjuku Station. The station served an average of 3.59 million people a day in 2018 and is registered by Guinness World Records as the world's busiest, so the crossing is rarely empty. The owner warns that the stream can stop unexpectedly because of equipment problems, and moderates the chat strictly.",
     "whatYouCanSee": [
       "Shinjuku Station east exit square",
       "The east exit scramble crossing",
-      "Shinjuku Station buildings"
+      "Shinjuku Station and its crowds"
     ],
     "sourceName": "Cross Shinjuku Vision (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=Zhmmh7l6KEw",
@@ -2902,9 +3079,24 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 【公式】クロス新宿ビジョン on YouTube, embeddable, live. Owner states the camera is installed on the Cross Shinjuku building. Coordinates are those of the building.",
+    "notes": "Checked 2026-12-14: published by 【公式】クロス新宿ビジョン on YouTube, embeddable, live. Owner states the camera is installed on the Cross Shinjuku building. Coordinates are those of the building. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "channelId": "UC8cnCaq-MquhsebMer9A9rQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Cross Shinjuku Vision (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=Zhmmh7l6KEw"
+      },
+      {
+        "title": "Shinjuku Station (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Shinjuku_Station"
+      },
+      {
+        "title": "Shinjuku (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Shinjuku"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-shiodome-skyline-kyodo",
@@ -4861,7 +5053,7 @@
     "verificationStatus": "verified",
     "locationVerified": true,
     "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-11-23T15:51:09-08:00",
     "liveStartDate": "2026-11-23T23:59:04+00:00",
     "latitude": 36.2387,
@@ -14982,11 +15174,11 @@
     "category": "harbors",
     "youtubeVideoId": "DhkGXCgqWjg",
     "thumbnail": null,
-    "description": "This 24/7 camera looks from Canada Place across Burrard Inlet to North Vancouver and the North Shore Mountains. The owner describes Vancouver's working harbour: cargo ships, tankers, tugs, seaplanes and the SeaBus ferry, with Stanley Park and Coal Harbour also in view. The seaplanes of Harbour Air and others take off right in front of the downtown waterfront.",
+    "description": "Vancouver City Views streams the harbour 24 hours a day from Canada Place, across Burrard Inlet to North Vancouver and the North Shore Mountains. The owner describes a working port: bulk carriers loading at the grain and sulphur terminals, tankers, tugs and fireboats, floatplanes, the SeaBus ferry and cruise ships, with Stanley Park and Coal Harbour also in view. Behind the harbour, the North Shore Mountains form the city's backdrop; their steep southern slopes set the limit of the North Shore towns, where houses end abruptly at forest.",
     "whatYouCanSee": [
-      "The SeaBus ferry",
-      "Seaplanes taking off",
-      "Tankers, cargo ships and tugs",
+      "Burrard Inlet from Canada Place",
+      "Cargo ships, tankers and tugs",
+      "Floatplanes and the SeaBus",
       "The North Shore Mountains"
     ],
     "sourceName": "Vancouver City Views",
@@ -15004,8 +15196,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:45 UTC: published by \"Vancouver City Views\" (https://www.youtube.com/@VancouverCityViews), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Vancouver Harbour LIVE Cam 🔴 Cruise Ships, Cargo Ships & North Shore Mountains | Port of Vancouver\". Coordinates: OpenStreetMap, \"Canada Place, Financial District, Downtown, Vancouver, Metro Vancouver Regional District, British Columbia, V6C 3L6, Canada\". Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:45 UTC: published by \"Vancouver City Views\" (https://www.youtube.com/@VancouverCityViews), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Vancouver Harbour LIVE Cam 🔴 Cruise Ships, Cargo Ships & North Shore Mountains | Port of Vancouver\". Coordinates: OpenStreetMap, \"Canada Place, Financial District, Downtown, Vancouver, Metro Vancouver Regional District, British Columbia, V6C 3L6, Canada\". Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Vancouver City Views on YouTube",
+        "url": "https://www.youtube.com/watch?v=DhkGXCgqWjg"
+      },
+      {
+        "title": "North Shore Mountains (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/North_Shore_Mountains"
+      },
+      {
+        "title": "North Shore (Greater Vancouver) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/North_Shore_(Greater_Vancouver)"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "vancouver-skyline-north-vancouver",
@@ -16175,12 +16382,11 @@
     "category": "beaches",
     "youtubeVideoId": "uCXgNUJO9e8",
     "thumbnail": null,
-    "description": "The Water Resources Agency monitors the Golden Coast in Tainan's South District with this 4K camera, watching the groynes and how sand moves along the beach, for disaster response. The beach faces the Taiwan Strait to the west, so it is a popular place to watch the sunset, and in the evening the promenade fills with visitors.",
+    "description": "Taiwan's Water Resources Agency monitors the Golden Coast in Tainan's South District with this 4K camera, which, as the owner explains, shows the coastal groynes and the movement of sand on the beach in real time for disaster response. The owner links the Central Weather Administration forecast for the district and gives the camera's coordinates. Watched over days, the view shows how waves reshape the sand around the groynes; during storms it shows the surf the station was set up to monitor.",
     "whatYouCanSee": [
-      "Sand and breakwaters",
-      "Taiwan Strait sunsets",
-      "Waves and tides",
-      "Evening visitors"
+      "The Golden Coast beach",
+      "Coastal groynes",
+      "Waves and moving sand"
     ],
     "sourceName": "Water Resources Agency, Taiwan (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=uCXgNUJO9e8",
@@ -16197,8 +16403,15 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:46 UTC: published by \"水利署水利防災組\" (https://www.youtube.com/@fhy00), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"黃金海岸，台南市南區(4K UHD)\". Coordinates: published by the Water Resources Agency in the stream description. Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:46 UTC: published by \"水利署水利防災組\" (https://www.youtube.com/@fhy00), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"黃金海岸，台南市南區(4K UHD)\". Coordinates: published by the Water Resources Agency in the stream description. Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Water Resources Agency, Taiwan (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=uCXgNUJO9e8"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "meinong-bridge-kaohsiung",
@@ -16208,12 +16421,11 @@
     "category": "nature",
     "youtubeVideoId": "QBgn5a3k_T0",
     "thumbnail": null,
-    "description": "The Water Resources Agency streams the Meinong stream at the Meinong Bridge in Kaohsiung's Meinong District, to follow water levels for disaster response. Meinong is a Hakka town set below a ring of low mountains, known for its oil-paper umbrellas, its traditional Hakka houses and its tobacco-drying barns. Rainy-season storms can swell the stream quickly.",
+    "description": "Taiwan's Water Resources Agency runs this monitoring camera at the Meinong Bridge station in Kaohsiung's Meinong District, giving real-time images of the Meinong Stream for disaster response; the owner links the Central Weather Administration forecast for the district and gives the camera's coordinates. Meinong is a Hakka district, one of four in Kaohsiung at the centre of Hakka cultural development, and in 2012 the Tourism Bureau named it one of Taiwan's top 10 small tourist towns. The camera is most informative after heavy rain, when it shows how high the stream has risen.",
     "whatYouCanSee": [
-      "The Meinong stream",
-      "The town bridge",
-      "Rainy-season flows",
-      "Hills around Meinong"
+      "The Meinong Stream at the Meinong Bridge",
+      "Water level and flow",
+      "Weather over Meinong"
     ],
     "sourceName": "Water Resources Agency, Taiwan (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=QBgn5a3k_T0",
@@ -16230,8 +16442,19 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:46 UTC: published by \"水利署水利防災組\" (https://www.youtube.com/@fhy00), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"美濃溪 美濃橋 , 高雄市美濃區(HD)\". Coordinates: published by the Water Resources Agency in the stream description. Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:46 UTC: published by \"水利署水利防災組\" (https://www.youtube.com/@fhy00), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"美濃溪 美濃橋 , 高雄市美濃區(HD)\". Coordinates: published by the Water Resources Agency in the stream description. Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Water Resources Agency, Taiwan (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=QBgn5a3k_T0"
+      },
+      {
+        "title": "Meinong District (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Meinong_District"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "wenshan-farm-meadow",
@@ -16401,7 +16624,7 @@
     "verificationStatus": "verified",
     "locationVerified": true,
     "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-12-14T04:36:38-08:00",
     "liveStartDate": "2026-12-14T12:37:57+00:00",
     "latitude": 9.5562,
@@ -16932,7 +17155,7 @@
     "verificationStatus": "verified",
     "locationVerified": true,
     "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-08-21T21:57:24-07:00",
     "liveStartDate": "2026-08-22T10:10:28+00:00",
     "latitude": 43.6806,
@@ -18304,12 +18527,12 @@
     "category": "beaches",
     "youtubeVideoId": "rdeoEeJ00xA",
     "thumbnail": null,
-    "description": "The City of Deerfield Beach streams its main beach just south of the International Fishing Pier. The owner highlights sunrise over the Atlantic in the morning and beachgoers soaking up the sun during the day. Lifeguard towers line the sand, and the beach is a popular family beach between Boca Raton and Pompano Beach.",
+    "description": "The City of Deerfield Beach streams its beach from a camera just south of the International Fishing Pier. The owner explains that the camera pans south along the coast, and highlights sunrise over the Atlantic and daytime beach life; during sea turtle nesting season, a turtle may even be seen laying eggs on the sand. Deerfield Beach is a city of about 87,000 people in Broward County, 40 miles north of Miami, between Boca Raton to the north and Pompano Beach to the south, with the Atlantic on its eastern side.",
     "whatYouCanSee": [
-      "The main public beach",
-      "Lifeguard towers",
+      "The beach south of the International Fishing Pier",
       "Sunrise over the Atlantic",
-      "Beachgoers"
+      "Beachgoers and swimmers",
+      "Nesting sea turtles in season"
     ],
     "sourceName": "Deerfield Beach Live (City of Deerfield Beach)",
     "sourceUrl": "https://www.youtube.com/watch?v=rdeoEeJ00xA",
@@ -18326,8 +18549,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:43 UTC: published by \"Deerfield Beach Live\" (http://www.youtube.com/@DeerfieldBeachLive), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Beach Camera\". Location from the owner's title and description. Coordinates: approximate, the centre of Deerfield Beach (OpenStreetMap); the landmark \"Deerfield Beach International Fishing Pier\" could not be geocoded. Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:43 UTC: published by \"Deerfield Beach Live\" (http://www.youtube.com/@DeerfieldBeachLive), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Beach Camera\". Location from the owner's title and description. Coordinates: approximate, the centre of Deerfield Beach (OpenStreetMap); the landmark \"Deerfield Beach International Fishing Pier\" could not be geocoded. Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Deerfield Beach Live (City of Deerfield Beach) on YouTube",
+        "url": "https://www.youtube.com/watch?v=rdeoEeJ00xA"
+      },
+      {
+        "title": "Deerfield Beach, Florida (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Deerfield_Beach,_Florida"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "deerfield-beach-fishing-pier",
@@ -18938,12 +19172,11 @@
     "category": "harbors",
     "youtubeVideoId": "HfSOXLUtYmA",
     "thumbnail": null,
-    "description": "FloridaKeysTV streams Little Basin in Islamorada, which calls itself the Sportfishing Capital of the World. The owner explains that Islamorada is bordered by offshore, nearshore and backcountry fishing grounds, all a short boat ride away. Little Basin lies on the Florida Bay side of the Keys, where shallow flats are fished for bonefish, tarpon and permit.",
+    "description": "FloridaKeysTV, which links the official Florida Keys tourism site, streams Little Basin in Islamorada. The owner describes Islamorada as the 'Sportfishing Capital of the World', bordered on either side by offshore, nearshore and backcountry fishing grounds, each a short boat ride away. That makes the camera a way to see the water and the weather before a day out, and to watch boats coming and going from the basin.",
     "whatYouCanSee": [
       "Little Basin",
-      "Fishing boats",
-      "Florida Bay",
-      "Calm backcountry water"
+      "Boats in the basin",
+      "Weather and water conditions"
     ],
     "sourceName": "FloridaKeysTV (Florida Keys tourism)",
     "sourceUrl": "https://www.youtube.com/watch?v=HfSOXLUtYmA",
@@ -18960,8 +19193,15 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:45 UTC: published by \"FloridaKeysTV\" (http://www.youtube.com/@FloridaKeysTV), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Little Basin Live WebCam - Islamorada, Florida Keys\". Location from the owner's title and description. Coordinates: the centre of Islamorada (OpenStreetMap); the camera's exact position is not published. Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:45 UTC: published by \"FloridaKeysTV\" (http://www.youtube.com/@FloridaKeysTV), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Little Basin Live WebCam - Islamorada, Florida Keys\". Location from the owner's title and description. Coordinates: the centre of Islamorada (OpenStreetMap); the camera's exact position is not published. Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by FloridaKeysTV (Florida Keys tourism) on YouTube",
+        "url": "https://www.youtube.com/watch?v=HfSOXLUtYmA"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "islamorada-charter-boats",
@@ -19005,12 +19245,12 @@
     "category": "beaches",
     "youtubeVideoId": "jE4og3o_SXs",
     "thumbnail": null,
-    "description": "FloridaKeysTV streams Sombrero Beach in Marathon, in the Middle Keys. The owner explains that the city developed the beach in 2001, with covered pavilions, showers, a volleyball court and an observation pier over Sister Creek and the Atlantic. It is also a sea-turtle nesting beach, and it hosts one of the biggest fireworks displays in the Florida Keys.",
+    "description": "FloridaKeysTV streams Sombrero Beach in Marathon, a Florida Keys city of about 9,900 people. The owner explains that the city developed the beach in 2001, with covered pavilions, restrooms, fresh-water showers, a sand volleyball court and an observation pier overlooking Sister Creek and the Atlantic. It is a sea turtle nesting beach, and the owner says it hosts one of the most impressive fireworks displays in the Keys. The camera shows the beach, the water and the weather in the Middle Keys.",
     "whatYouCanSee": [
       "Sombrero Beach",
-      "Palm trees and pavilions",
-      "Atlantic water",
-      "The observation pier"
+      "The pavilions and palm trees",
+      "The Atlantic",
+      "Fireworks on display nights"
     ],
     "sourceName": "FloridaKeysTV (Florida Keys tourism)",
     "sourceUrl": "https://www.youtube.com/watch?v=jE4og3o_SXs",
@@ -19027,8 +19267,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:45 UTC: published by \"FloridaKeysTV\" (http://www.youtube.com/@FloridaKeysTV), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Sombrero Beach Live WebCam - Marathon, Florida Keys\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Sombrero Beach, Marathon, Monroe County, Florida, United States\". Content rewritten 2026-12-19 from the owner's stream description and Wikipedia.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:45 UTC: published by \"FloridaKeysTV\" (http://www.youtube.com/@FloridaKeysTV), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Sombrero Beach Live WebCam - Marathon, Florida Keys\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Sombrero Beach, Marathon, Monroe County, Florida, United States\". Content rewritten 2026-12-19 from the owner's stream description and Wikipedia. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by FloridaKeysTV (Florida Keys tourism) on YouTube",
+        "url": "https://www.youtube.com/watch?v=jE4og3o_SXs"
+      },
+      {
+        "title": "Marathon, Florida (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Marathon,_Florida"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "breckenridge-ski-area-mountain-cam",
@@ -19255,7 +19506,7 @@
     "verificationStatus": "verified",
     "locationVerified": true,
     "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2024-01-29T15:37:07-08:00",
     "liveStartDate": "2024-01-29T23:37:57+00:00",
     "latitude": 41.3123,
@@ -19610,12 +19861,11 @@
     "category": "beaches",
     "youtubeVideoId": "MAPDh0XDtZs",
     "thumbnail": null,
-    "description": "Vacation Myrtle Beach streams live beach views from the oceanfront Sea Watch Resort in the northern part of Myrtle Beach, South Carolina. The wide, gently sloping sand of the Grand Strand is ideal for walking and swimming, and the view shows the Atlantic waves, beachgoers in summer and sunrise over the ocean.",
+    "description": "Vacation Myrtle Beach streams the beach from the oceanfront Sea Watch Resort in Myrtle Beach, South Carolina. The city sits in the middle of the Grand Strand, a continuous 60-mile (97 km) stretch of beach, and with a year-round population of about 36,000 it draws more than 20 million visitors a year. That contrast is visible on the camera: a quiet beach in the off-season and a crowded one in summer. The camera faces the Atlantic to the east, so early morning is the time for sunrise over the sea.",
     "whatYouCanSee": [
-      "The wide sandy beach",
+      "The beach in front of the Sea Watch Resort",
       "Atlantic waves",
-      "Beachgoers",
-      "Sunrise over the ocean"
+      "Beachgoers, busiest in summer"
     ],
     "sourceName": "Vacation Myrtle Beach",
     "sourceUrl": "https://www.youtube.com/watch?v=MAPDh0XDtZs",
@@ -19632,8 +19882,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:46 UTC: published by \"Vacation Myrtle Beach\" (http://www.youtube.com/@VacationMB), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live Beach Views | Sea Watch Resort, Myrtle Beach\". Location from the owner's title and description. Coordinates: approximate, the centre of Myrtle Beach (OpenStreetMap); the landmark \"Sea Watch Resort, Myrtle Beach\" could not be geocoded. Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:46 UTC: published by \"Vacation Myrtle Beach\" (http://www.youtube.com/@VacationMB), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live Beach Views | Sea Watch Resort, Myrtle Beach\". Location from the owner's title and description. Coordinates: approximate, the centre of Myrtle Beach (OpenStreetMap); the landmark \"Sea Watch Resort, Myrtle Beach\" could not be geocoded. Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Vacation Myrtle Beach on YouTube",
+        "url": "https://www.youtube.com/watch?v=MAPDh0XDtZs"
+      },
+      {
+        "title": "Myrtle Beach, South Carolina (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Myrtle_Beach,_South_Carolina"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "myrtle-beach-ocean-creek",
@@ -19744,10 +20005,10 @@
     "category": "ski-resorts",
     "youtubeVideoId": "KQuMkATRbKM",
     "thumbnail": null,
-    "description": "Brundage Mountain Resort streams this camera on its Centennial Express chairlift. Brundage, opened in 1961 in the Payette National Forest eight miles north-west of McCall, Idaho, is known for reliable, deep snow. The view shows the lift, the runs and the skiers, so you can check conditions and lift traffic before heading up the mountain.",
+    "description": "Brundage Mountain Resort streams its Centennial Express chairlift. Brundage opened in November 1961 in the Payette National Forest, eight miles north-west of McCall in west-central Idaho. Its summit is at 7,803 feet, with 1,921 feet of vertical and 1,920 acres of mainly west-facing terrain served by five chairlifts and one surface lift, and the area receives 300 to 350 inches of snow a year. The camera shows the lift, the runs below it and the skiers, so you can judge lift traffic and the snow before driving up.",
     "whatYouCanSee": [
       "The Centennial Express chairlift",
-      "Ski runs",
+      "Ski runs below the lift",
       "Skiers and snowboarders",
       "Snow conditions"
     ],
@@ -19766,8 +20027,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:46 UTC: published by \"Brundage Mountain Idaho Ski Resort\" (http://www.youtube.com/@BrundageMountainResort), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Centennial Express Cam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Brundage Mountain, Adams County, Idaho, United States\". Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:46 UTC: published by \"Brundage Mountain Idaho Ski Resort\" (http://www.youtube.com/@BrundageMountainResort), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Centennial Express Cam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Brundage Mountain, Adams County, Idaho, United States\". Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Brundage Mountain Resort (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=KQuMkATRbKM"
+      },
+      {
+        "title": "Brundage Mountain (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Brundage_Mountain"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "brundage-summit",
@@ -19777,12 +20049,11 @@
     "category": "ski-resorts",
     "youtubeVideoId": "tb1p-VdL774",
     "thumbnail": null,
-    "description": "Brundage Mountain Resort streams the view from its summit above McCall in west-central Idaho. On clear days the summit looks over Payette Lake and the valley, with the Seven Devils Mountains and the edge of Hells Canyon to the west. The camera is useful for checking visibility and new snow at the top of the mountain.",
+    "description": "Brundage Mountain Resort streams the view from its summit, at 7,803 feet in the Payette National Forest above McCall, Idaho. The resort's terrain faces mostly west, overlooking New Meadows and Adams County and, beyond the Snake River, eastern Oregon. It receives 300 to 350 inches of snow a year. Open this camera to check visibility and fresh snow at the top before heading up; the Centennial Express camera shows a lift lower down.",
     "whatYouCanSee": [
-      "The summit view",
-      "Mountain ridges",
-      "Payette Lake on clear days",
-      "Weather at the top"
+      "The view from Brundage summit",
+      "Weather and visibility at the top",
+      "Fresh snow on the summit"
     ],
     "sourceName": "Brundage Mountain Resort (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=tb1p-VdL774",
@@ -19799,8 +20070,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:46 UTC: published by \"Brundage Mountain Idaho Ski Resort\" (http://www.youtube.com/@BrundageMountainResort), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Brundage Mountain Resort - Summit Cam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Brundage Mountain, Adams County, Idaho, United States\". Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:46 UTC: published by \"Brundage Mountain Idaho Ski Resort\" (http://www.youtube.com/@BrundageMountainResort), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Brundage Mountain Resort - Summit Cam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Brundage Mountain, Adams County, Idaho, United States\". Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Brundage Mountain Resort (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=tb1p-VdL774"
+      },
+      {
+        "title": "Brundage Mountain (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Brundage_Mountain"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "brundage-bear-cam",
@@ -20486,12 +20768,11 @@
     "category": "ski-resorts",
     "youtubeVideoId": "ta-4QZbfMXc",
     "thumbnail": null,
-    "description": "Solitude Mountain Resort streams Honeycomb Canyon together with the status of the Honeycomb Gate. The owner notes that the camera may be shifted to show the Buckeye Junior gate before the Black Bess gate opens. Honeycomb Canyon is Solitude's best-known advanced terrain, opened through patrol-controlled gates after storms, so the camera is watched closely on powder mornings.",
+    "description": "Solitude Mountain Resort streams Honeycomb Canyon together with the status of the Honeycomb Gate; the owner says the camera may be turned to show the Buckeye Junior gate before the Black Bess gate opens. Checking whether these gates are open is the camera's practical use. Solitude, in Big Cottonwood Canyon about thirty miles south-east of Salt Lake City, has 66 trails over 1,200 acres and 2,047 feet of vertical; its other cameras show the Powderhorn II and the Apex Express and Sunrise lift lines.",
     "whatYouCanSee": [
       "Honeycomb Canyon",
-      "The gate status",
-      "Powder snow",
-      "Advanced terrain"
+      "The Honeycomb Gate status",
+      "The Buckeye Junior gate before Black Bess opens"
     ],
     "sourceName": "Solitude Mountain Resort (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=ta-4QZbfMXc",
@@ -20508,8 +20789,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:50 UTC: published by \"Solitude Mountain Resort\" (http://www.youtube.com/@SolitudeMountain), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Honeycomb Canyon\". Location from the owner's title and description. Coordinates: the centre of Solitude (OpenStreetMap); the camera's exact position is not published. Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:50 UTC: published by \"Solitude Mountain Resort\" (http://www.youtube.com/@SolitudeMountain), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Honeycomb Canyon\". Location from the owner's title and description. Coordinates: the centre of Solitude (OpenStreetMap); the camera's exact position is not published. Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Solitude Mountain Resort (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=ta-4QZbfMXc"
+      },
+      {
+        "title": "Solitude Mountain Resort (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Solitude_Mountain_Resort"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "solitude-sunshine-bowl",
@@ -20552,12 +20844,11 @@
     "category": "ski-resorts",
     "youtubeVideoId": "yeoBog_kSzc",
     "thumbnail": null,
-    "description": "Solitude Mountain Resort streams the Powderhorn II lift line from a camera at the top of the second entrance to the Roundhouse lodge, as the owner explains. Solitude is in Big Cottonwood Canyon in Utah's Wasatch Mountains; the camera shows the lift line and the slopes, useful for judging crowds before heading over.",
+    "description": "Solitude Mountain Resort streams the Powderhorn II lift line from a camera at the top of the second entrance to the Roundhouse. Solitude lies in Big Cottonwood Canyon in Utah's Wasatch Mountains, about thirty miles south-east of Salt Lake City, with 66 trails over 1,200 acres and 2,047 feet of vertical. It is one of the smaller resorts near the city, and half of its terrain is graded beginner or intermediate, the highest share in the Salt Lake area. It was also one of the first big US resorts to use RFID lift tickets to keep lines moving; this camera lets you see how long the Powderhorn II line is before you ski over.",
     "whatYouCanSee": [
       "The Powderhorn II lift line",
-      "Mountain slopes",
-      "Skiers waiting",
-      "Snow conditions"
+      "Skiers queuing and loading",
+      "Snow and weather at the Roundhouse"
     ],
     "sourceName": "Solitude Mountain Resort (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=yeoBog_kSzc",
@@ -20574,8 +20865,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:50 UTC: published by \"Solitude Mountain Resort\" (http://www.youtube.com/@SolitudeMountain), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Powderhorn II Lift Line\". Location from the owner's title and description. Coordinates: the centre of Solitude (OpenStreetMap); the camera's exact position is not published. Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:50 UTC: published by \"Solitude Mountain Resort\" (http://www.youtube.com/@SolitudeMountain), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Powderhorn II Lift Line\". Location from the owner's title and description. Coordinates: the centre of Solitude (OpenStreetMap); the camera's exact position is not published. Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Solitude Mountain Resort (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=yeoBog_kSzc"
+      },
+      {
+        "title": "Solitude Mountain Resort (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Solitude_Mountain_Resort"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "solitude-apex-sunrise-lifts",
@@ -20585,12 +20887,11 @@
     "category": "ski-resorts",
     "youtubeVideoId": "l2X9DlRzX54",
     "thumbnail": null,
-    "description": "Solitude Mountain Resort streams the Apex Express and Sunrise lift lines from a camera on top of Last Chance Lodge, as the owner explains, so one picture shows how busy both lifts are. Solitude is in Big Cottonwood Canyon in Utah's Wasatch Mountains, about thirty miles south-east of Salt Lake City, next to the Brighton resort.",
+    "description": "Solitude Mountain Resort streams the Apex Express and Sunrise lift lines from a camera on top of Last Chance Lodge, so one picture shows how busy both lifts are. Solitude is in Big Cottonwood Canyon, about thirty miles south-east of Salt Lake City, next to Brighton; with 66 trails over 1,200 acres it is one of the smaller resorts near the city, and half its terrain is beginner or intermediate. Its other cameras show the Powderhorn II line and Honeycomb Canyon, so between them you can compare queues across the mountain.",
     "whatYouCanSee": [
       "The Apex Express lift line",
-      "The Sunrise lift",
-      "The Last Chance Lodge area",
-      "Skiers and snow"
+      "The Sunrise lift line",
+      "Skiers around Last Chance Lodge"
     ],
     "sourceName": "Solitude Mountain Resort (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=l2X9DlRzX54",
@@ -20607,8 +20908,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:50 UTC: published by \"Solitude Mountain Resort\" (http://www.youtube.com/@SolitudeMountain), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Apex Express and Sunrise Lift Lines\". Location from the owner's title and description. Coordinates: the centre of Solitude (OpenStreetMap); the camera's exact position is not published. Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:50 UTC: published by \"Solitude Mountain Resort\" (http://www.youtube.com/@SolitudeMountain), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Apex Express and Sunrise Lift Lines\". Location from the owner's title and description. Coordinates: the centre of Solitude (OpenStreetMap); the camera's exact position is not published. Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Solitude Mountain Resort (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=l2X9DlRzX54"
+      },
+      {
+        "title": "Solitude Mountain Resort (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Solitude_Mountain_Resort"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "lake-bemidji",
@@ -21714,12 +22026,12 @@
     "category": "ski-resorts",
     "youtubeVideoId": "nuCNVEHvrHQ",
     "thumbnail": null,
-    "description": "Steamboat Resort streams the view from Thunderhead Lodge at 9,080 feet, overlooking the Steamboat Gondola, the Yampa Valley and downtown Steamboat Springs, as the owner describes. The owner also points to Hazie's Restaurant and Cowboy Coffee in the lodge. Steamboat Springs, in north-west Colorado, is known as Ski Town USA for producing many Olympic skiers.",
+    "description": "Steamboat Resort streams the view from Thunderhead Lodge at 9,080 feet, looking over the Steamboat Gondola, the Yampa Valley and downtown Steamboat Springs; the owner also points to Hazie's Restaurant and Cowboy Coffee in the lodge. The resort is on Mount Werner in the Park Range of the Routt National Forest in north-west Colorado. It opened on 12 January 1963 as Storm Mountain and now has 297 named trails over 2,965 acres, 44% of them rated advanced. From this height the camera shows both the mountain weather and the valley floor below, a useful way to see whether cloud sits on the mountain or in the valley.",
     "whatYouCanSee": [
-      "Thunderhead Lodge",
       "The Steamboat Gondola",
       "The Yampa Valley",
-      "Downtown Steamboat Springs"
+      "Downtown Steamboat Springs",
+      "Weather at Thunderhead Lodge"
     ],
     "sourceName": "Steamboat Resort (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=nuCNVEHvrHQ",
@@ -21736,8 +22048,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:51 UTC: published by \"Steamboat Resort\" (http://www.youtube.com/@SteamboatResort), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Thunderhead Lodge Cam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Steamboat Ski Resort, Little Kit Lane, Routt County, Colorado, 80477, United States\". Content rewritten 2026-12-19 from the owner's stream description and Wikipedia.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:51 UTC: published by \"Steamboat Resort\" (http://www.youtube.com/@SteamboatResort), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Thunderhead Lodge Cam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Steamboat Ski Resort, Little Kit Lane, Routt County, Colorado, 80477, United States\". Content rewritten 2026-12-19 from the owner's stream description and Wikipedia. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Steamboat Resort (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=nuCNVEHvrHQ"
+      },
+      {
+        "title": "Steamboat Ski Resort (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Steamboat_Ski_Resort"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "steamboat-champagne-powder-snow-cam",
@@ -21880,12 +22203,11 @@
     "category": "ski-resorts",
     "youtubeVideoId": "oKKj_upaoCI",
     "thumbnail": null,
-    "description": "Steamboat Resort streams its main gondola, which the owner describes as a scenic ride to Thunderhead Lodge at 9,080 feet, with good access to runs including Heavenly Daze, Spur Run, Vagabond, Rudi's Run and Why Not. The camera shows the gondola cabins moving up and down Mount Werner above Steamboat Springs, Colorado, and the base area below.",
+    "description": "Steamboat Resort streams its gondola, which the owner describes as a scenic ride to Thunderhead Lodge at 9,080 feet with good access to runs including Heavenly Daze, Spur Run, Vagabond, Rudi's Run and Why Not. The resort is on Mount Werner in the Routt National Forest above Steamboat Springs in north-west Colorado, opened in 1963 as Storm Mountain and has 297 named trails. Night skiing on some trails began in the 2013–14 season. Pair this camera with the Thunderhead Lodge camera, which looks back down from the top.",
     "whatYouCanSee": [
-      "The Steamboat Gondola",
-      "Gondola cabins",
-      "The base area",
-      "Mountain weather"
+      "The Steamboat Gondola and its cabins",
+      "Slopes of Mount Werner",
+      "Weather on the lower mountain"
     ],
     "sourceName": "Steamboat Resort (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=oKKj_upaoCI",
@@ -21902,8 +22224,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:51 UTC: published by \"Steamboat Resort\" (http://www.youtube.com/@SteamboatResort), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Steamboat Gondola Cam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Steamboat Ski Resort, Little Kit Lane, Routt County, Colorado, 80477, United States\". Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 03:51 UTC: published by \"Steamboat Resort\" (http://www.youtube.com/@SteamboatResort), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Steamboat Gondola Cam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Steamboat Ski Resort, Little Kit Lane, Routt County, Colorado, 80477, United States\". Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Steamboat Resort (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=oKKj_upaoCI"
+      },
+      {
+        "title": "Steamboat Ski Resort (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Steamboat_Ski_Resort"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "steamboat-square",
@@ -22091,7 +22424,7 @@
     "verificationStatus": "verified",
     "locationVerified": true,
     "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-12-14T16:26:14-08:00",
     "liveStartDate": "2026-12-15T03:14:02+00:00",
     "latitude": 36.3333,
@@ -22524,7 +22857,7 @@
     "verificationStatus": "verified",
     "locationVerified": true,
     "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-12-11T20:02:52-08:00",
     "liveStartDate": "2026-12-12T04:03:51+00:00",
     "latitude": 26.1967,
@@ -22938,12 +23271,11 @@
     "category": "airports",
     "youtubeVideoId": "G7djnZQ-OPc",
     "thumbnail": null,
-    "description": "This second Asahi Shimbun camera at its hangar at Haneda Airport (Tokyo International Airport) shows aircraft taking off and landing. The newspaper keeps aircraft at the airport for news coverage. Haneda, on Tokyo Bay, is Tokyo's main domestic airport and also serves many international routes; at night the taxiway and runway lights make the view especially striking.",
+    "description": "The Asahi Shimbun streams Haneda Airport from a fixed camera at its hangar, the second of its cameras there, showing aircraft taking off and landing. The newspaper warns that the stream may pause for equipment maintenance or line problems. Haneda, officially Tokyo International Airport, is the busier of Greater Tokyo's two airports and the main domestic base of both Japan Airlines and All Nippon Airways, so aircraft of both, and of smaller airlines such as Skymark and StarFlyer, appear here. The Asahi's aviation department posts on its own account, which the owner links.",
     "whatYouCanSee": [
-      "Haneda taxiways",
-      "Aircraft",
-      "Airport lights at night",
-      "Take-offs and landings"
+      "Take-offs and landings at Haneda",
+      "Japan Airlines and ANA aircraft",
+      "The airfield from the Asahi hangar"
     ],
     "sourceName": "Asahi Shimbun LIVE",
     "sourceUrl": "https://www.youtube.com/watch?v=G7djnZQ-OPc",
@@ -22960,8 +23292,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 04:20 UTC: published by \"朝日新聞LIVE\" (http://www.youtube.com/@LIVE-hr9eo), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【LIVE】東京国際空港（羽田空港）ライブカメラ＠朝日新聞社格納庫　第２\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"東京国際空港, 羽田空港, 大田区, 東京都, 144-0041, 日本\". Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 04:20 UTC: published by \"朝日新聞LIVE\" (http://www.youtube.com/@LIVE-hr9eo), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【LIVE】東京国際空港（羽田空港）ライブカメラ＠朝日新聞社格納庫　第２\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"東京国際空港, 羽田空港, 大田区, 東京都, 144-0041, 日本\". Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Asahi Shimbun LIVE on YouTube",
+        "url": "https://www.youtube.com/watch?v=G7djnZQ-OPc"
+      },
+      {
+        "title": "Haneda Airport (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Haneda_Airport"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "haneda-asahi-hangar-runways-a-b",
@@ -23336,12 +23679,11 @@
     "category": "mountains",
     "youtubeVideoId": "-NwotwVN-ZQ",
     "thumbnail": null,
-    "description": "Marunuma Kogen streams its Tree Adventure, an aerial adventure course in the forest, at the mountain resort in Katashina, Gunma Prefecture. The camera system is managed by the security company Simux, according to the owner. Outside the summer season, the view simply shows the forest and the weather, from autumn colours to snow.",
+    "description": "MARUNUMA, the official channel of Marunuma Kogen resort in Katashina, Gunma, streams the area of its Tree Adventure. The owner notes that the camera system is managed by the security company Simux, and links the resort's official site and social accounts. The channel's tags place the resort with Mount Nikko-Shirane and the Nikko-Shirane ropeway, which the same owner streams on other cameras. This view is useful mainly for seeing the weather and ground conditions at the resort; for the mountain itself, open the Marunuma Kogen camera with Nikko-Shirane behind it.",
     "whatYouCanSee": [
-      "The forest course",
-      "Trees",
-      "Seasonal colours",
-      "Snow in winter"
+      "The Tree Adventure area at Marunuma Kogen",
+      "Forest around the course",
+      "Weather and snow at the resort"
     ],
     "sourceName": "Marunuma Kogen (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=-NwotwVN-ZQ",
@@ -23358,8 +23700,15 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 04:20 UTC: published by \"MARUNUMA\" (http://www.youtube.com/@marunumakogen), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【ライブ配信】丸沼高原　ツリーアドベンチャー\". Location from the owner's title and description. Coordinates: approximate, the centre of Katashina (OpenStreetMap); the landmark \"丸沼高原\" could not be geocoded. Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 04:20 UTC: published by \"MARUNUMA\" (http://www.youtube.com/@marunumakogen), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【ライブ配信】丸沼高原　ツリーアドベンチャー\". Location from the owner's title and description. Coordinates: approximate, the centre of Katashina (OpenStreetMap); the landmark \"丸沼高原\" could not be geocoded. Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Marunuma Kogen (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=-NwotwVN-ZQ"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "marunuma-kogen-violet-course",
@@ -23622,7 +23971,7 @@
     "verificationStatus": "verified",
     "locationVerified": true,
     "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2025-12-07T18:55:43-08:00",
     "liveStartDate": "2025-12-08T02:59:16+00:00",
     "latitude": 36.6207,
@@ -23675,12 +24024,11 @@
     "category": "ski-resorts",
     "youtubeVideoId": "hN8mxz3-1pg",
     "thumbnail": null,
-    "description": "Kusatsu Town streams the Tenguyama summit area of Kusatsu Onsen Ski Resort, above the hot spring town in Gunma Prefecture. The ski area spreads across the lower slopes of the Kusatsu-Shirane volcano. The camera shows the upper runs, skiers and the weather at the top, where wind and snow can be stronger than in town.",
+    "description": "Kusatsu Town's official channel streams the Tenguyama summit area of Kusatsu Onsen Ski Resort in Gunma Prefecture. Kusatsu is a town of about 6,000 people and one of the most famous hot spring resorts in Japan. The summit camera shows the upper runs, the skiers and the weather at the top, and is the one to open to judge visibility on the slopes; the town streams its hot spring areas on other cameras.",
     "whatYouCanSee": [
-      "The summit area",
-      "Ski runs",
-      "Mountain weather",
-      "Snow conditions"
+      "The Tenguyama summit area",
+      "Upper ski runs and skiers",
+      "Weather at the top of the ski area"
     ],
     "sourceName": "Kusatsu Town (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=hN8mxz3-1pg",
@@ -23697,8 +24045,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 04:21 UTC: published by \"草津町公式YouTubeチャンネル\" (http://www.youtube.com/@kusatsumachi), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"「LIVE CAMERA」草津温泉スキー場　天狗山山頂エリア\". Location from the owner's title and description. Coordinates: the centre of Kusatsu (OpenStreetMap); the camera's exact position is not published. Content rewritten 2026-12-19 from the owner's stream description and Wikipedia.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 04:21 UTC: published by \"草津町公式YouTubeチャンネル\" (http://www.youtube.com/@kusatsumachi), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"「LIVE CAMERA」草津温泉スキー場　天狗山山頂エリア\". Location from the owner's title and description. Coordinates: the centre of Kusatsu (OpenStreetMap); the camera's exact position is not published. Content rewritten 2026-12-19 from the owner's stream description and Wikipedia. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Kusatsu Town (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=hN8mxz3-1pg"
+      },
+      {
+        "title": "Kusatsu, Gunma (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kusatsu,_Gunma"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "kusatsu-ura-kusatsu-gensen-hiroba",
@@ -23708,12 +24067,11 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "ybOa_LRzp_I",
     "thumbnail": null,
-    "description": "Kusatsu Town streams the Gensen Hiroba (hot spring source square) in the Ura-Kusatsu Jizo area of Kusatsu Onsen, Gunma Prefecture. Ura-Kusatsu, the quieter back streets near the Jizo spring north of the Yubatake, has a small square where hot spring water flows. The camera shows visitors strolling through, the steam rising and the snow in winter.",
+    "description": "Kusatsu Town's official channel streams the Gensen Hiroba, the hot spring source square at Ura-Kusatsu Jizo in Kusatsu Onsen, Gunma. Kusatsu's water comes from nearby Mount Kusatsu-Shirane, and because the town's baths draw on different sources, the water ranges from cloudy to clear. There are 13 public baths, small bathhouses free to residents and visitors and run by the townspeople. The springs became widely known after the German doctor Erwin von Bälz, who taught at Tokyo University, recommended them. The camera shows the square and the visitors walking through it.",
     "whatYouCanSee": [
-      "The hot spring square",
-      "The Jizo area",
-      "Steam and hot water",
-      "Visitors"
+      "The Gensen Hiroba hot spring square",
+      "The Ura-Kusatsu Jizo area",
+      "Visitors in the square"
     ],
     "sourceName": "Kusatsu Town (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=ybOa_LRzp_I",
@@ -23730,8 +24088,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 04:21 UTC: published by \"草津町公式YouTubeチャンネル\" (http://www.youtube.com/@kusatsumachi), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"「LIVECAMERA」裏草津地蔵 源泉広場\". Location from the owner's title and description. Coordinates: the centre of Kusatsu (OpenStreetMap); the camera's exact position is not published. Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 04:21 UTC: published by \"草津町公式YouTubeチャンネル\" (http://www.youtube.com/@kusatsumachi), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"「LIVECAMERA」裏草津地蔵 源泉広場\". Location from the owner's title and description. Coordinates: the centre of Kusatsu (OpenStreetMap); the camera's exact position is not published. Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Kusatsu Town (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=ybOa_LRzp_I"
+      },
+      {
+        "title": "Kusatsu Onsen (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kusatsu_Onsen"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "kusatsu-shiranesan-fixed-camera",
@@ -24106,12 +24475,11 @@
     "category": "beaches",
     "youtubeVideoId": "xPgeZzojY5o",
     "thumbnail": null,
-    "description": "FlyingSuika streams Katase Higashihama beach in Fujisawa, Kanagawa Prefecture, in 4K. The beach lies just east of the bridge to Enoshima island and is one of the busiest beaches on the Shonan coast, popular with surfers year-round and with beach houses in summer. Fujisawa, a city of around 440,000 people, has long been a seaside resort for Tokyo.",
+    "description": "FlyingSuika streams Katase Higashihama beach in Fujisawa, Kanagawa, around the clock in 4K at 15 frames per second, with a delay of about 30 seconds. The beach faces Enoshima, a small island about 4 km round at the mouth of the Katase River, linked to Katase by a 389-metre bridge; the island and this coast have some of the closest sandy beaches to Tokyo and Yokohama. The owner runs three more Enoshima cameras, including a zoom on the summer surf area at Shonan Port and a camera on Koshigoe beach, and links sunrise times and the Fujisawa tourism events page.",
     "whatYouCanSee": [
-      "Katase beach",
-      "Surfers",
-      "Enoshima",
-      "Waves"
+      "Katase Higashihama beach",
+      "Enoshima island and its bridge",
+      "Waves and beachgoers"
     ],
     "sourceName": "FlyingSuika (HviewCam)",
     "sourceUrl": "https://www.youtube.com/watch?v=xPgeZzojY5o",
@@ -24128,8 +24496,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 04:24 UTC: published by \"FlyingSuika\" (http://www.youtube.com/@FlyingSuika), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【🔴江の島ライブカメラ1】🌴片瀬海岸東浜 ：Enoshima LiveCamera 24Hours🎥by HviewCam\". Location from the owner's title and description. Coordinates: approximate, the centre of Fujisawa (OpenStreetMap); the landmark \"片瀬東浜海水浴場\" could not be geocoded. Content rewritten 2026-12-19 from the owner's stream description and Wikipedia.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 04:24 UTC: published by \"FlyingSuika\" (http://www.youtube.com/@FlyingSuika), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【🔴江の島ライブカメラ1】🌴片瀬海岸東浜 ：Enoshima LiveCamera 24Hours🎥by HviewCam\". Location from the owner's title and description. Coordinates: approximate, the centre of Fujisawa (OpenStreetMap); the landmark \"片瀬東浜海水浴場\" could not be geocoded. Content rewritten 2026-12-19 from the owner's stream description and Wikipedia. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by FlyingSuika (HviewCam) on YouTube",
+        "url": "https://www.youtube.com/watch?v=xPgeZzojY5o"
+      },
+      {
+        "title": "Enoshima (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Enoshima"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "mount-fuji-from-hayama",
@@ -24572,12 +24951,11 @@
     "category": "mountains",
     "youtubeVideoId": "_6nLps25Kws",
     "thumbnail": null,
-    "description": "Fujiyama NAVI streams Mount Fuji from Fujiyama Tower, an observation deck about 55 metres high near Fuji-Q Highland in Fujiyoshida, Yamanashi Prefecture. The owner invites viewers to enjoy how Fuji changes with the seasons and the time of day. Fuji-Q Highland is an amusement park at the foot of the mountain, famous for its record-breaking roller coasters.",
+    "description": "Fujiyama NAVI streams Mount Fuji from Fujiyama Tower, an observation deck about 55 metres high near Fuji-Q Highland in Fujiyoshida, Yamanashi. The owner invites you to watch how the mountain changes with the seasons and the time of day; snow cover, cloud and the colour of the light make each visit different. Fuji-Q Highland, open since 1968 at the foot of the mountain, is known for its roller coasters; its former Do-Dodonpa once held the record for the fastest acceleration of any coaster. The owner runs other Fuji cameras from different viewpoints, linked from the stream.",
     "whatYouCanSee": [
-      "Mount Fuji",
-      "Fuji-Q Highland",
-      "The sky",
-      "Snow on the summit"
+      "Mount Fuji from the Fujiyama Tower deck",
+      "Fuji-Q Highland in the foreground",
+      "Snow and cloud on the summit"
     ],
     "sourceName": "Fujiyama NAVI (Fuji Kyuko group)",
     "sourceUrl": "https://www.youtube.com/watch?v=_6nLps25Kws",
@@ -24594,8 +24972,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 04:21 UTC: published by \"フジヤマNAVI\" (http://www.youtube.com/@fujiyamanavi), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"FUJIYAMAタワーライブカメラ／Live stream of Mt.Fuji from \"FUJIYAMA TOWER\" , Fuji-Q Highland\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"富士急ハイランド, 国道137号, 富士吉田市, 南都留郡, 山梨県, 401-0392, 日本\". Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 04:21 UTC: published by \"フジヤマNAVI\" (http://www.youtube.com/@fujiyamanavi), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"FUJIYAMAタワーライブカメラ／Live stream of Mt.Fuji from \"FUJIYAMA TOWER\" , Fuji-Q Highland\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"富士急ハイランド, 国道137号, 富士吉田市, 南都留郡, 山梨県, 401-0392, 日本\". Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Fujiyama NAVI (Fuji Kyuko group) on YouTube",
+        "url": "https://www.youtube.com/watch?v=_6nLps25Kws"
+      },
+      {
+        "title": "Fuji-Q Highland (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fuji-Q_Highland"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "fuji-motosuko-resort-shibazakura",
@@ -25836,12 +26225,12 @@
     "category": "city-views",
     "youtubeVideoId": "aVAO2wSUsPo",
     "thumbnail": null,
-    "description": "F.S.T. NET streams the busy crossing on Nagahori-dori in Shinsaibashi, Osaka, from the north side of a building near Ebisubashi. The owner describes a busy area of shoppers and tourists with heavy traffic and a large signalised junction, and a high-sensitivity camera that stays clear at night. Shinsaibashi is Osaka's main shopping district, leading south to Dotonbori.",
+    "description": "F.S.T. NET streams the junction on Nagahori-dori in Shinsaibashi, Osaka, from a camera on the north side of a building near Ebisubashi. The owner describes a busy area of shoppers and tourists, with heavy traffic at a large signalised crossing, and uses a high-sensitivity camera so the picture stays clear at night. Shinsaibashi is Osaka's main shopping area, centred on the covered Shinsaibashi-suji street, with Amerika-mura, the city's youth-culture district, to the west of Mido-suji. The owner also streams Kobe's Nankinmachi Chinatown.",
     "whatYouCanSee": [
-      "Nagahori-dori",
-      "Shinsaibashi shoppers",
-      "Traffic",
-      "Night lights"
+      "The Nagahori-dori crossing",
+      "Shoppers and tourists",
+      "Traffic at the junction",
+      "The area at night"
     ],
     "sourceName": "F.S.T. NET Osaka",
     "sourceUrl": "https://www.youtube.com/watch?v=aVAO2wSUsPo",
@@ -25858,8 +26247,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 04:23 UTC: published by \"F.S.T. NET 大阪\" (http://www.youtube.com/@FSTNET-ro9cc), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"大阪ライブカメラ　【LIVE】大阪・心斎橋　（長堀通り交差）新橋交差点　F.S.T.NET提供　高感度・高画質ライブカメラ\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"心斎橋, 長堀通, 南船場四丁目, 中央区, 大阪市, 大阪府, 550-0014, 日本\". Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 04:23 UTC: published by \"F.S.T. NET 大阪\" (http://www.youtube.com/@FSTNET-ro9cc), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"大阪ライブカメラ　【LIVE】大阪・心斎橋　（長堀通り交差）新橋交差点　F.S.T.NET提供　高感度・高画質ライブカメラ\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"心斎橋, 長堀通, 南船場四丁目, 中央区, 大阪市, 大阪府, 550-0014, 日本\". Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by F.S.T. NET Osaka on YouTube",
+        "url": "https://www.youtube.com/watch?v=aVAO2wSUsPo"
+      },
+      {
+        "title": "Shinsaibashi (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Shinsaibashi"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "itami-airport-ktv",
@@ -25884,7 +26284,7 @@
     "verificationStatus": "verified",
     "locationVerified": true,
     "availabilityStatus": "offline",
-    "lastChecked": "2026-12-24",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-11-17T20:01:35-08:00",
     "liveStartDate": "2026-11-18T04:04:09+00:00",
     "latitude": 34.784,
@@ -26324,12 +26724,11 @@
     "category": "city-views",
     "youtubeVideoId": "3behx6F6A_U",
     "thumbnail": null,
-    "description": "Shibuya Television streams Center Gai from its ABC-MART Vision street screen, halfway along the street. The company explains that it looks down on the small square where McDonald's, ABC-MART and karaoke venues cluster. Center Gai, which starts at the Scramble Crossing, is Shibuya's best-known pedestrian street and a centre of youth culture, busy late into the night.",
+    "description": "Shibuya Television streams Center Gai from an official camera on its ABC-MART Vision street screen, looking down on the small square halfway along the street where McDonald's, ABC-MART and karaoke venues cluster. Center Gai is a narrow street in Udagawachō, popular with young people for its brand stores, fast food and nightclubs; it was built as a road over culverts on the Udagawa River, and its name signals that it is the 'centre' of Shibuya. Shibuya Television runs 13 large street screens in Shibuya, starting with the Scramble Crossing.",
     "whatYouCanSee": [
-      "Center Gai",
-      "Shops and signs",
-      "Night crowds",
-      "The small square"
+      "The square in the middle of Center Gai",
+      "Shop fronts including ABC-MART and McDonald's",
+      "Crowds in the street"
     ],
     "sourceName": "Shibuya Television (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=3behx6F6A_U",
@@ -26346,8 +26745,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 04:23 UTC: published by \"Shibuya Television\" (http://www.youtube.com/@shibuyatelevision), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【LIVE】渋谷ライブカメラ センター街・ABC-MART前｜Shibuya Center Gai\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"渋谷センター街, 宇田川町, 渋谷区, 東京都, 150-0042, 日本\". Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 04:23 UTC: published by \"Shibuya Television\" (http://www.youtube.com/@shibuyatelevision), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【LIVE】渋谷ライブカメラ センター街・ABC-MART前｜Shibuya Center Gai\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"渋谷センター街, 宇田川町, 渋谷区, 東京都, 150-0042, 日本\". Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Shibuya Television (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=3behx6F6A_U"
+      },
+      {
+        "title": "Center Gai (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Center_Gai"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "shibuya-bunkamura-dori-near-crossing",
@@ -26424,12 +26834,11 @@
     "category": "city-views",
     "youtubeVideoId": "u7kCTaCX_J4",
     "thumbnail": null,
-    "description": "TBS NEWS DIG streams the area in front of Shinjuku Station in Tokyo. The broadcaster notes that during irregular maintenance the screen may briefly turn black or green. Shinjuku Station is the busiest railway station in the world by passenger numbers, served by JR, private railways and subways, and the streets around it are crowded day and night.",
+    "description": "TBS NEWS DIG streams the area in front of Shinjuku Station; the broadcaster warns that during occasional maintenance the screen may briefly turn black or green. Shinjuku Station is the main hub between central Tokyo and western Tokyo, straddling the Shinjuku and Shibuya wards, and with 3.59 million users a day in 2018 it is registered by Guinness World Records as the world's busiest station. The broadcaster tags the stream for weather, so it is a quick way to see whether it is raining in central Tokyo.",
     "whatYouCanSee": [
-      "The Shinjuku Station area",
-      "Crowds",
-      "Traffic",
-      "Weather"
+      "The area in front of Shinjuku Station",
+      "Crowds and traffic",
+      "Tokyo weather"
     ],
     "sourceName": "TBS NEWS DIG",
     "sourceUrl": "https://www.youtube.com/watch?v=u7kCTaCX_J4",
@@ -26446,8 +26855,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 04:23 UTC: published by \"TBS NEWS DIG Powered by JNN\" (http://www.youtube.com/@tbsnewsdig), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【ライブ】新宿駅前のライブカメラ 現在の様子は？ Shinjuku, Tokyo JAPAN | TBS NEWS DIG\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"新宿駅;A10出入口, 西新宿一丁目, 西新宿, 新宿区, 東京都, 160-0023, 日本\". Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 04:23 UTC: published by \"TBS NEWS DIG Powered by JNN\" (http://www.youtube.com/@tbsnewsdig), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【ライブ】新宿駅前のライブカメラ 現在の様子は？ Shinjuku, Tokyo JAPAN | TBS NEWS DIG\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"新宿駅;A10出入口, 西新宿一丁目, 西新宿, 新宿区, 東京都, 160-0023, 日本\". Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by TBS NEWS DIG on YouTube",
+        "url": "https://www.youtube.com/watch?v=u7kCTaCX_J4"
+      },
+      {
+        "title": "Shinjuku Station (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Shinjuku_Station"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "haneda-terminal-1-tbs",
@@ -26458,12 +26878,11 @@
     "category": "airports",
     "youtubeVideoId": "2f9NOSw-FqM",
     "thumbnail": null,
-    "description": "TBS NEWS DIG streams Terminal 1 of Haneda Airport (Tokyo International Airport). Terminal 1 is used mainly by Japan Airlines (JAL) and Skymark for domestic flights, so the view shows JAL aircraft at the gates, taxiing and taking off. Haneda lies on reclaimed land on Tokyo Bay and handles more passengers than any other airport in Japan.",
+    "description": "TBS NEWS DIG streams Terminal 1 of Haneda Airport, officially Tokyo International Airport, in Ōta, 15 km south of Tokyo Station. Haneda is the busier of Greater Tokyo's two airports, and Terminal 1 is the primary domestic base of Japan Airlines, so most aircraft on this camera are JAL's. The broadcaster's tags show the camera is used in its typhoon and heavy-rain coverage, which makes it a quick way to see the weather at the airport. Haneda covers 1,522 hectares; the same channel streams other parts of the airport.",
     "whatYouCanSee": [
-      "Terminal 1",
-      "JAL aircraft",
-      "The runway",
-      "Tokyo Bay"
+      "Haneda Airport Terminal 1",
+      "Japan Airlines aircraft",
+      "Weather at the airport"
     ],
     "sourceName": "TBS NEWS DIG",
     "sourceUrl": "https://www.youtube.com/watch?v=2f9NOSw-FqM",
@@ -26480,8 +26899,19 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 04:23 UTC: published by \"TBS NEWS DIG Powered by JNN\" (http://www.youtube.com/@tbsnewsdig), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【ライブ】羽田空港 第1ターミナルのライブカメラ 現在の様子は？Haneda Airport's Terminal 1| TBS NEWS DIG\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"羽田空港第1ターミナル, 東京湾岸道路, 羽田空港, 大田区, 東京都, 144-0041, 日本\". Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 04:23 UTC: published by \"TBS NEWS DIG Powered by JNN\" (http://www.youtube.com/@tbsnewsdig), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【ライブ】羽田空港 第1ターミナルのライブカメラ 現在の様子は？Haneda Airport's Terminal 1| TBS NEWS DIG\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"羽田空港第1ターミナル, 東京湾岸道路, 羽田空港, 大田区, 東京都, 144-0041, 日本\". Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-16-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by TBS NEWS DIG on YouTube",
+        "url": "https://www.youtube.com/watch?v=2f9NOSw-FqM"
+      },
+      {
+        "title": "Haneda Airport (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Haneda_Airport"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "palermo-teatro-massimo",
@@ -27191,12 +27621,12 @@
     "category": "sacred-sites",
     "youtubeVideoId": "y7QcpQwxHrA",
     "thumbnail": null,
-    "description": "Umbria Webcam streams Piazza del Duomo in Orvieto, facing the Gothic cathedral. Orvieto Cathedral, begun in 1290, is famous for its striped stone walls and a facade of gold mosaics, sculptures and rose window, and inside, for Luca Signorelli's frescoes of the Last Judgement. Orvieto stands on a flat-topped cliff of volcanic tuff in south-western Umbria.",
+    "description": "Umbria Webcam streams Piazza del Duomo in Orvieto, facing the city's cathedral. Orvieto Cathedral is a large 14th-century church dedicated to the Assumption, built on the orders of Pope Urban IV to house the Corporal of Bolsena: the altar cloth from a miracle said to have happened in nearby Bolsena in 1263, now kept in the cathedral's Chapel of the Corporal. The town stands on the flat top of a butte of volcanic tuff, above near-vertical cliffs, in south-western Umbria. The owner states that duplication and distribution of the video are strictly prohibited without permission; it is shown here only through YouTube's own player.",
     "whatYouCanSee": [
-      "The cathedral facade",
+      "The facade of Orvieto Cathedral",
       "Piazza del Duomo",
-      "Visitors",
-      "Light on the mosaics"
+      "Visitors in the square",
+      "Changing light on the cathedral front"
     ],
     "sourceName": "Umbria Webcam",
     "sourceUrl": "https://www.youtube.com/watch?v=y7QcpQwxHrA",
@@ -27213,8 +27643,23 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 08:21 UTC: published by \"Umbria Webcam\" (http://www.youtube.com/@UmbriaWebcam), live, embedding allowed, available in 249 countries; the owner's description says duplication and distribution of the video are prohibited without permission; only the owner's official YouTube embed is shown, with attribution and a link to YouTube, and the stream is not copied or re-hosted. Owner's title: \"🔴Orvieto Live Webcam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Piazza del Duomo, Quartiere Serancia, Case Maggi, Orvieto Scalo, Orvieto, Terni, Umbria, 05018, Italia\". Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-16 08:21 UTC: published by \"Umbria Webcam\" (http://www.youtube.com/@UmbriaWebcam), live, embedding allowed, available in 249 countries; the owner's description says duplication and distribution of the video are prohibited without permission; only the owner's official YouTube embed is shown, with attribution and a link to YouTube, and the stream is not copied or re-hosted. Owner's title: \"🔴Orvieto Live Webcam\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"Piazza del Duomo, Quartiere Serancia, Case Maggi, Orvieto Scalo, Orvieto, Terni, Umbria, 05018, Italia\". Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Umbria Webcam on YouTube",
+        "url": "https://www.youtube.com/watch?v=y7QcpQwxHrA"
+      },
+      {
+        "title": "Orvieto Cathedral (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Orvieto_Cathedral"
+      },
+      {
+        "title": "Orvieto (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Orvieto"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "lido-di-camaiore-apuan-alps",
@@ -28031,12 +28476,12 @@
     "category": "airports",
     "youtubeVideoId": "zmL4KL7x5GU",
     "thumbnail": null,
-    "description": "Camview NZ streams Wellington Airport from its main 4K wide-angle camera, which, as the owner explains, covers the entire airport and shows all arrivals and departures; it is one of two Camview cameras at the airport. Wellington's short runway sits on a narrow isthmus between two bays, and the city's strong winds make landings famously challenging.",
+    "description": "Camview NZ streams Wellington International Airport (WLG) from its primary 4K camera, a wide-angle view of the entire airport, so every take-off and landing is in shot; the owner also mentions Wellington sunrises. Its second camera tracks individual aircraft automatically, using their ADS-B transponder messages. The airport lies in Rongotai, 5.5 km south-east of the centre of New Zealand's capital; in the year to March 2024 it handled 5.4 million passengers, the third-busiest in the country after Auckland and Christchurch, and it is a hub for Air New Zealand and Sounds Air.",
     "whatYouCanSee": [
-      "The whole runway",
-      "Arrivals and departures",
-      "Wellington weather",
-      "Aircraft in strong wind"
+      "The whole of Wellington Airport",
+      "Every take-off and landing",
+      "Air New Zealand and Sounds Air aircraft",
+      "Sunrise over Wellington"
     ],
     "sourceName": "Camview NZ",
     "sourceUrl": "https://www.youtube.com/watch?v=zmL4KL7x5GU",
@@ -28053,8 +28498,19 @@
     "addedDate": "2026-12-17",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-17 04:06 UTC: published by \"Camview NZ\" (http://www.youtube.com/@camviewnz), live, embedding allowed, available in 249 countries; no reuse ban in the description. Owner's title: \"Camview: Wellington Airport Webcam Live Stream (Primary 4K)\". Found through the owner's other streams already listed here. Coordinates: OpenStreetMap, \"Wellington Airport, Cobham Dr to Rongotai Cycleway, Rongotai, Wellington, Wellington City, Wellington, 6022, New Zealand / Aotearoa\". Content rewritten 2026-12-19 from the owner's stream description.",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-17 04:06 UTC: published by \"Camview NZ\" (http://www.youtube.com/@camviewnz), live, embedding allowed, available in 249 countries; no reuse ban in the description. Owner's title: \"Camview: Wellington Airport Webcam Live Stream (Primary 4K)\". Found through the owner's other streams already listed here. Coordinates: OpenStreetMap, \"Wellington Airport, Cobham Dr to Rongotai Cycleway, Rongotai, Wellington, Wellington City, Wellington, 6022, New Zealand / Aotearoa\". Content rewritten 2026-12-19 from the owner's stream description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Camview NZ on YouTube",
+        "url": "https://www.youtube.com/watch?v=zmL4KL7x5GU"
+      },
+      {
+        "title": "Wellington Airport (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Wellington_Airport"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "whistler-golf-club-9th-hole",
@@ -28409,12 +28865,12 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "Mf_qId_7mlM",
     "thumbnail": null,
-    "description": "A live view of the Mackinac Bridge from the Riviera Motel in Mackinaw City, on the southern side of the Straits of Mackinac. The five-mile suspension bridge, opened in 1957, links Michigan's Lower and Upper Peninsulas. Watch traffic and freighters in the straits, the bridge lights after dark and, in a hard winter, ice across the water.",
+    "description": "The Riviera Motel in Mackinaw City streams the Mackinac Bridge from the southern end of the crossing. The suspension bridge, opened in 1957, links Michigan's Lower and Upper Peninsulas across the Straits of Mackinac, which join Lake Michigan and Lake Huron; at 26,372 ft (about 5 miles) long, it is the longest suspension bridge between anchorages in the Western Hemisphere. It carries Interstate 75 from Mackinaw City to St. Ignace and is run as a toll bridge by the Mackinac Bridge Authority. Ships pass through the straits under the bridge, and the owner also runs a separate freighter camera on its website.",
     "whatYouCanSee": [
       "The Mackinac Bridge across the Straits of Mackinac",
-      "Freighters and other boats in the straits",
-      "The bridge lights at night",
-      "Ice and snow on the straits in winter"
+      "Traffic on Interstate 75 over the bridge",
+      "Ships passing through the straits",
+      "The bridge lights after dark"
     ],
     "sourceName": "Riviera Motel of Mackinaw City",
     "sourceUrl": "https://www.youtube.com/watch?v=Mf_qId_7mlM",
@@ -28429,11 +28885,26 @@
     "addedDate": "2026-12-25",
     "featured": false,
     "listed": true,
-    "notes": "Added 2026-12-25 (feature/high-engagement-cameras). Checked 2026-12-25 about 10:37 UTC: published by Riviera Motel of Mackinaw City (@RivieraMotelMackinawCity, UCfNWUHvOsckqB-h6OMZBUMg), live now (isLiveNow true, broadcast running since 2026-02-12), embeddable (oEmbed 200, playableInEmbed true), playable in all regions, not members-only or age-restricted. Owner's title: \"🔴LIVE🔴 Mackinac Bridge Camera from the Riviera Motel in Mackinaw City\". Camera position stated by the owner: the Riviera Motel in Mackinaw City; coordinates of the motel (OSM tourism/motel). The YouTube preview image is a custom graphic, so the frame was not compared. No reuse restriction in the description.",
+    "notes": "Added 2026-12-25 (feature/high-engagement-cameras). Checked 2026-12-25 about 10:37 UTC: published by Riviera Motel of Mackinaw City (@RivieraMotelMackinawCity, UCfNWUHvOsckqB-h6OMZBUMg), live now (isLiveNow true, broadcast running since 2026-02-12), embeddable (oEmbed 200, playableInEmbed true), playable in all regions, not members-only or age-restricted. Owner's title: \"🔴LIVE🔴 Mackinac Bridge Camera from the Riviera Motel in Mackinaw City\". Camera position stated by the owner: the Riviera Motel in Mackinaw City; coordinates of the motel (OSM tourism/motel). The YouTube preview image is a custom graphic, so the frame was not compared. No reuse restriction in the description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "liveStartDate": "2026-02-12T23:41:56+00:00",
     "channelId": "UCfNWUHvOsckqB-h6OMZBUMg",
     "streamTitle": "🔴LIVE🔴 Mackinac Bridge Camera from the Riviera Motel in Mackinaw City",
-    "contentUpdatedAt": "2026-12-25"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Riviera Motel of Mackinaw City on YouTube",
+        "url": "https://www.youtube.com/watch?v=Mf_qId_7mlM"
+      },
+      {
+        "title": "Mackinac Bridge (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mackinac_Bridge"
+      },
+      {
+        "title": "Mackinac Bridge Authority (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mackinac_Bridge_Authority"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "hms-warrior-portsmouth-harbour",
@@ -28545,12 +29016,11 @@
     "category": "airports",
     "youtubeVideoId": "H3W5vZbp0Yc",
     "thumbnail": null,
-    "description": "Adelaide Airport's official webcam watches Runway 23, one of the airport's busiest runways, for departures and arrivals. Domestic and international airliners and regional aircraft take off and land in front of the camera, and a weather overlay shows the current temperature. Sunsets and the runway lights after dark make the evening a good time to watch.",
+    "description": "Adelaide Airport Limited, the airport's operator, streams this official view of Runway 23, which it describes as one of the airport's busiest. The airport lies about 6 km west of Adelaide's city centre and handled more than 9.1 million passengers in FY26, making it Australia's fifth-busiest; it is a hub for Virgin Australia, a focus city for Qantas and a base for Jetstar; expect to see their aircraft regularly. The owner highlights departures, arrivals, changing weather and sunset, and suggests the stream for tracking a flight or planning a journey.",
     "whatYouCanSee": [
       "Departures and arrivals on Runway 23",
-      "Domestic and international airliners and regional aircraft",
-      "Runway and approach lights after dark",
-      "A live weather overlay"
+      "Aircraft of Virgin Australia, Qantas and Jetstar, which are based here",
+      "Sunset over the runway"
     ],
     "sourceName": "Adelaide Airport (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=H3W5vZbp0Yc",
@@ -28565,11 +29035,22 @@
     "addedDate": "2026-12-25",
     "featured": false,
     "listed": true,
-    "notes": "Added 2026-12-25 (feature/high-engagement-cameras). Checked 2026-12-25 about 10:37 UTC: published by Adelaide Airport Limited (@AdelaideAirportADL, UC2CJ8N0oqrg_qnDoe99ktWQ), live now (isLiveNow true, broadcast running since 2026-10-13), embeddable (oEmbed 200, playableInEmbed true), playable in all regions, not members-only or age-restricted. Owner's title: \"Adelaide Airport Webcam: Runway 23\". Official airport channel. Coordinates: Adelaide Airport (OSM boundary centroid), approximate for a camera on the airfield. Frame at check time showed the runway at night with a 21 °C overlay, matching Adelaide local time. No reuse restriction in the description.",
+    "notes": "Added 2026-12-25 (feature/high-engagement-cameras). Checked 2026-12-25 about 10:37 UTC: published by Adelaide Airport Limited (@AdelaideAirportADL, UC2CJ8N0oqrg_qnDoe99ktWQ), live now (isLiveNow true, broadcast running since 2026-10-13), embeddable (oEmbed 200, playableInEmbed true), playable in all regions, not members-only or age-restricted. Owner's title: \"Adelaide Airport Webcam: Runway 23\". Official airport channel. Coordinates: Adelaide Airport (OSM boundary centroid), approximate for a camera on the airfield. Frame at check time showed the runway at night with a 21 °C overlay, matching Adelaide local time. No reuse restriction in the description. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-15-2026-12-29.json).",
     "liveStartDate": "2026-10-13T23:01:04+00:00",
     "channelId": "UC2CJ8N0oqrg_qnDoe99ktWQ",
     "streamTitle": "Adelaide Airport Webcam: Runway 23",
-    "contentUpdatedAt": "2026-12-25"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Adelaide Airport (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=H3W5vZbp0Yc"
+      },
+      {
+        "title": "Adelaide Airport (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Adelaide_Airport"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "nanai-road-patong",

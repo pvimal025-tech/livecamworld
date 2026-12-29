@@ -2,10 +2,10 @@
   "updated": "2026-12-29",
   "note": "Cameras that cannot be reviewed honestly from public sources alone. Each needs a person to resolve the blocker before its text is marked reviewed. scripts/classify-inventory.mjs reads this file.",
   "cameras": {
-    "venice-grand-canal-ca-angeli": "No independent source found for the Ca' Angeli building or its exact position on the Grand Canal; only the owner's hotel site.",
-    "werl-hilbeck-squirrel-box": "The owner's stream has no description; species, location of the box and season cannot be confirmed from public sources.",
-    "nordfjord-red-deer": "The owner's stream has no description; the farm and its location cannot be confirmed from public sources.",
-    "silvaplana-nira-alpina-engadine": "The owner's stream has no description; the camera's direction and view cannot be confirmed."
+    "venice-grand-canal-ca-angeli": "No independent source found for the Ca' Angeli building or its exact position on the Grand Canal; only the owner's hotel site. Rechecked 2026-12-29 (Phase 4): stream live, still no owner description or independent source; kept in the queue rather than writing text that cannot be supported.",
+    "werl-hilbeck-squirrel-box": "The owner's stream has no description; species, location of the box and season cannot be confirmed from public sources. Rechecked 2026-12-29 (Phase 4): stream live, still no owner description or independent source; kept in the queue rather than writing text that cannot be supported.",
+    "nordfjord-red-deer": "The owner's stream has no description; the farm and its location cannot be confirmed from public sources. Rechecked 2026-12-29 (Phase 4): stream live, still no owner description or independent source; kept in the queue rather than writing text that cannot be supported.",
+    "silvaplana-nira-alpina-engadine": "The owner's stream has no description; the camera's direction and view cannot be confirmed. Rechecked 2026-12-29 (Phase 4): stream live, still no owner description or independent source; kept in the queue rather than writing text that cannot be supported."
   },
   "resolved": {
     "berneray-east-beach": "2026-12-29: the same channel is live again (ww9O8IgEE-k); text reviewed in batch 12.",

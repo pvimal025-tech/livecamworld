@@ -1,0 +1,116 @@
+{
+  "reviewedAt": "2026-12-29",
+  "method": "AI-assisted research, not a person's on-site check and not human editorial review. Written from the owner's YouTube stream description (read 2026-12-29) and the Wikipedia introductions listed per camera (read 2026-12-29 through the public Wikipedia API). Every fact comes from one of those; three cameras (Marunuma Tree Adventure, Islamorada Little Basin, Tainan Golden Coast) rest on the owner's description only and stay in the needs-content queue for that reason. Claims in the earlier text that no source read here supported were removed: Brundage's 'reliable, deep snow' wording (replaced by the sourced snowfall figure), the view of Payette Lake, the Seven Devils and Hells Canyon from Brundage summit, Steamboat's 'Ski Town USA' Olympians, Meinong's oil-paper umbrellas, Hakka houses and tobacco barns, Kusatsu ski area on the Shirane volcano slopes and summit wind, Ura-Kusatsu's position north of the Yubatake and its steam and snow, Little Basin's bonefish, tarpon and permit flats, Golden Coast's sunsets and evening promenade, Honeycomb Canyon as Solitude's best-known advanced terrain with patrol-controlled gates, Haneda's reclaimed land and Skymark at Terminal 1, the Asahi aircraft for news coverage, Shinsaibashi 'leading south to Dotonbori', Katase's surfers and beach houses and Fujisawa's population, and Harbour Air.",
+  "cameras": {
+    "marunuma-kogen-tree-adventure": {
+      "description": "MARUNUMA, the official channel of Marunuma Kogen resort in Katashina, Gunma, streams the area of its Tree Adventure. The owner notes that the camera system is managed by the security company Simux, and links the resort's official site and social accounts. The channel's tags place the resort with Mount Nikko-Shirane and the Nikko-Shirane ropeway, which the same owner streams on other cameras. This view is useful mainly for seeing the weather and ground conditions at the resort; for the mountain itself, open the Marunuma Kogen camera with Nikko-Shirane behind it.",
+      "whatYouCanSee": ["The Tree Adventure area at Marunuma Kogen", "Forest around the course", "Weather and snow at the resort"]
+    },
+    "solitude-powderhorn-ii-lift": {
+      "description": "Solitude Mountain Resort streams the Powderhorn II lift line from a camera at the top of the second entrance to the Roundhouse. Solitude lies in Big Cottonwood Canyon in Utah's Wasatch Mountains, about thirty miles south-east of Salt Lake City, with 66 trails over 1,200 acres and 2,047 feet of vertical. It is one of the smaller resorts near the city, and half of its terrain is graded beginner or intermediate, the highest share in the Salt Lake area. It was also one of the first big US resorts to use RFID lift tickets to keep lines moving; this camera lets you see how long the Powderhorn II line is before you ski over.",
+      "whatYouCanSee": ["The Powderhorn II lift line", "Skiers queuing and loading", "Snow and weather at the Roundhouse"],
+      "sources": [{ "title": "Solitude Mountain Resort (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Solitude_Mountain_Resort" }]
+    },
+    "deerfield-beach-beach-cam": {
+      "description": "The City of Deerfield Beach streams its beach from a camera just south of the International Fishing Pier. The owner explains that the camera pans south along the coast, and highlights sunrise over the Atlantic and daytime beach life; during sea turtle nesting season, a turtle may even be seen laying eggs on the sand. Deerfield Beach is a city of about 87,000 people in Broward County, 40 miles north of Miami, between Boca Raton to the north and Pompano Beach to the south, with the Atlantic on its eastern side.",
+      "whatYouCanSee": ["The beach south of the International Fishing Pier", "Sunrise over the Atlantic", "Beachgoers and swimmers", "Nesting sea turtles in season"],
+      "sources": [{ "title": "Deerfield Beach, Florida (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Deerfield_Beach,_Florida" }]
+    },
+    "steamboat-thunderhead-lodge": {
+      "description": "Steamboat Resort streams the view from Thunderhead Lodge at 9,080 feet, looking over the Steamboat Gondola, the Yampa Valley and downtown Steamboat Springs; the owner also points to Hazie's Restaurant and Cowboy Coffee in the lodge. The resort is on Mount Werner in the Park Range of the Routt National Forest in north-west Colorado. It opened on 12 January 1963 as Storm Mountain and now has 297 named trails over 2,965 acres, 44% of them rated advanced. From this height the camera shows both the mountain weather and the valley floor below, a useful way to see whether cloud sits on the mountain or in the valley.",
+      "whatYouCanSee": ["The Steamboat Gondola", "The Yampa Valley", "Downtown Steamboat Springs", "Weather at Thunderhead Lodge"],
+      "sources": [{ "title": "Steamboat Ski Resort (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Steamboat_Ski_Resort" }]
+    },
+    "brundage-centennial-express": {
+      "description": "Brundage Mountain Resort streams its Centennial Express chairlift. Brundage opened in November 1961 in the Payette National Forest, eight miles north-west of McCall in west-central Idaho. Its summit is at 7,803 feet, with 1,921 feet of vertical and 1,920 acres of mainly west-facing terrain served by five chairlifts and one surface lift, and the area receives 300 to 350 inches of snow a year. The camera shows the lift, the runs below it and the skiers, so you can judge lift traffic and the snow before driving up.",
+      "whatYouCanSee": ["The Centennial Express chairlift", "Ski runs below the lift", "Skiers and snowboarders", "Snow conditions"],
+      "sources": [{ "title": "Brundage Mountain (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Brundage_Mountain" }]
+    },
+    "meinong-bridge-kaohsiung": {
+      "description": "Taiwan's Water Resources Agency runs this monitoring camera at the Meinong Bridge station in Kaohsiung's Meinong District, giving real-time images of the Meinong Stream for disaster response; the owner links the Central Weather Administration forecast for the district and gives the camera's coordinates. Meinong is a Hakka district, one of four in Kaohsiung at the centre of Hakka cultural development, and in 2012 the Tourism Bureau named it one of Taiwan's top 10 small tourist towns. The camera is most informative after heavy rain, when it shows how high the stream has risen.",
+      "whatYouCanSee": ["The Meinong Stream at the Meinong Bridge", "Water level and flow", "Weather over Meinong"],
+      "sources": [{ "title": "Meinong District (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Meinong_District" }]
+    },
+    "kusatsu-ski-tenguyama-summit": {
+      "description": "Kusatsu Town's official channel streams the Tenguyama summit area of Kusatsu Onsen Ski Resort in Gunma Prefecture. Kusatsu is a town of about 6,000 people and one of the most famous hot spring resorts in Japan. The summit camera shows the upper runs, the skiers and the weather at the top, and is the one to open to judge visibility on the slopes; the town streams its hot spring areas on other cameras.",
+      "whatYouCanSee": ["The Tenguyama summit area", "Upper ski runs and skiers", "Weather at the top of the ski area"],
+      "sources": [{ "title": "Kusatsu, Gunma (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kusatsu,_Gunma" }]
+    },
+    "brundage-summit": {
+      "description": "Brundage Mountain Resort streams the view from its summit, at 7,803 feet in the Payette National Forest above McCall, Idaho. The resort's terrain faces mostly west, overlooking New Meadows and Adams County and, beyond the Snake River, eastern Oregon. It receives 300 to 350 inches of snow a year. Open this camera to check visibility and fresh snow at the top before heading up; the Centennial Express camera shows a lift lower down.",
+      "whatYouCanSee": ["The view from Brundage summit", "Weather and visibility at the top", "Fresh snow on the summit"],
+      "sources": [{ "title": "Brundage Mountain (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Brundage_Mountain" }]
+    },
+    "kusatsu-ura-kusatsu-gensen-hiroba": {
+      "description": "Kusatsu Town's official channel streams the Gensen Hiroba, the hot spring source square at Ura-Kusatsu Jizo in Kusatsu Onsen, Gunma. Kusatsu's water comes from nearby Mount Kusatsu-Shirane, and because the town's baths draw on different sources, the water ranges from cloudy to clear. There are 13 public baths, small bathhouses free to residents and visitors and run by the townspeople. The springs became widely known after the German doctor Erwin von Bälz, who taught at Tokyo University, recommended them. The camera shows the square and the visitors walking through it.",
+      "whatYouCanSee": ["The Gensen Hiroba hot spring square", "The Ura-Kusatsu Jizo area", "Visitors in the square"],
+      "sources": [{ "title": "Kusatsu Onsen (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kusatsu_Onsen" }]
+    },
+    "solitude-apex-sunrise-lifts": {
+      "description": "Solitude Mountain Resort streams the Apex Express and Sunrise lift lines from a camera on top of Last Chance Lodge, so one picture shows how busy both lifts are. Solitude is in Big Cottonwood Canyon, about thirty miles south-east of Salt Lake City, next to Brighton; with 66 trails over 1,200 acres it is one of the smaller resorts near the city, and half its terrain is beginner or intermediate. Its other cameras show the Powderhorn II line and Honeycomb Canyon, so between them you can compare queues across the mountain.",
+      "whatYouCanSee": ["The Apex Express lift line", "The Sunrise lift line", "Skiers around Last Chance Lodge"],
+      "sources": [{ "title": "Solitude Mountain Resort (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Solitude_Mountain_Resort" }]
+    },
+    "islamorada-little-basin": {
+      "description": "FloridaKeysTV, which links the official Florida Keys tourism site, streams Little Basin in Islamorada. The owner describes Islamorada as the 'Sportfishing Capital of the World', bordered on either side by offshore, nearshore and backcountry fishing grounds, each a short boat ride away. That makes the camera a way to see the water and the weather before a day out, and to watch boats coming and going from the basin.",
+      "whatYouCanSee": ["Little Basin", "Boats in the basin", "Weather and water conditions"]
+    },
+    "tainan-golden-coast": {
+      "description": "Taiwan's Water Resources Agency monitors the Golden Coast in Tainan's South District with this 4K camera, which, as the owner explains, shows the coastal groynes and the movement of sand on the beach in real time for disaster response. The owner links the Central Weather Administration forecast for the district and gives the camera's coordinates. Watched over days, the view shows how waves reshape the sand around the groynes; during storms it shows the surf the station was set up to monitor.",
+      "whatYouCanSee": ["The Golden Coast beach", "Coastal groynes", "Waves and moving sand"]
+    },
+    "haneda-terminal-1-tbs": {
+      "description": "TBS NEWS DIG streams Terminal 1 of Haneda Airport, officially Tokyo International Airport, in Ōta, 15 km south of Tokyo Station. Haneda is the busier of Greater Tokyo's two airports, and Terminal 1 is the primary domestic base of Japan Airlines, so most aircraft on this camera are JAL's. The broadcaster's tags show the camera is used in its typhoon and heavy-rain coverage, which makes it a quick way to see the weather at the airport. Haneda covers 1,522 hectares; the same channel streams other parts of the airport.",
+      "whatYouCanSee": ["Haneda Airport Terminal 1", "Japan Airlines aircraft", "Weather at the airport"],
+      "sources": [{ "title": "Haneda Airport (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Haneda_Airport" }]
+    },
+    "shibuya-center-gai": {
+      "description": "Shibuya Television streams Center Gai from an official camera on its ABC-MART Vision street screen, looking down on the small square halfway along the street where McDonald's, ABC-MART and karaoke venues cluster. Center Gai is a narrow street in Udagawachō, popular with young people for its brand stores, fast food and nightclubs; it was built as a road over culverts on the Udagawa River, and its name signals that it is the 'centre' of Shibuya. Shibuya Television runs 13 large street screens in Shibuya, starting with the Scramble Crossing.",
+      "whatYouCanSee": ["The square in the middle of Center Gai", "Shop fronts including ABC-MART and McDonald's", "Crowds in the street"],
+      "sources": [{ "title": "Center Gai (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Center_Gai" }]
+    },
+    "haneda-asahi-hangar-camera-2": {
+      "description": "The Asahi Shimbun streams Haneda Airport from a fixed camera at its hangar, the second of its cameras there, showing aircraft taking off and landing. The newspaper warns that the stream may pause for equipment maintenance or line problems. Haneda, officially Tokyo International Airport, is the busier of Greater Tokyo's two airports and the main domestic base of both Japan Airlines and All Nippon Airways, so aircraft of both, and of smaller airlines such as Skymark and StarFlyer, appear here. The Asahi's aviation department posts on its own account, which the owner links.",
+      "whatYouCanSee": ["Take-offs and landings at Haneda", "Japan Airlines and ANA aircraft", "The airfield from the Asahi hangar"],
+      "sources": [{ "title": "Haneda Airport (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Haneda_Airport" }]
+    },
+    "osaka-shinsaibashi-nagahori-dori": {
+      "description": "F.S.T. NET streams the junction on Nagahori-dori in Shinsaibashi, Osaka, from a camera on the north side of a building near Ebisubashi. The owner describes a busy area of shoppers and tourists, with heavy traffic at a large signalised crossing, and uses a high-sensitivity camera so the picture stays clear at night. Shinsaibashi is Osaka's main shopping area, centred on the covered Shinsaibashi-suji street, with Amerika-mura, the city's youth-culture district, to the west of Mido-suji. The owner also streams Kobe's Nankinmachi Chinatown.",
+      "whatYouCanSee": ["The Nagahori-dori crossing", "Shoppers and tourists", "Traffic at the junction", "The area at night"],
+      "sources": [{ "title": "Shinsaibashi (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Shinsaibashi" }]
+    },
+    "solitude-honeycomb-canyon": {
+      "description": "Solitude Mountain Resort streams Honeycomb Canyon together with the status of the Honeycomb Gate; the owner says the camera may be turned to show the Buckeye Junior gate before the Black Bess gate opens. Checking whether these gates are open is the camera's practical use. Solitude, in Big Cottonwood Canyon about thirty miles south-east of Salt Lake City, has 66 trails over 1,200 acres and 2,047 feet of vertical; its other cameras show the Powderhorn II and the Apex Express and Sunrise lift lines.",
+      "whatYouCanSee": ["Honeycomb Canyon", "The Honeycomb Gate status", "The Buckeye Junior gate before Black Bess opens"],
+      "sources": [{ "title": "Solitude Mountain Resort (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Solitude_Mountain_Resort" }]
+    },
+    "steamboat-gondola": {
+      "description": "Steamboat Resort streams its gondola, which the owner describes as a scenic ride to Thunderhead Lodge at 9,080 feet with good access to runs including Heavenly Daze, Spur Run, Vagabond, Rudi's Run and Why Not. The resort is on Mount Werner in the Routt National Forest above Steamboat Springs in north-west Colorado, opened in 1963 as Storm Mountain and has 297 named trails. Night skiing on some trails began in the 2013–14 season. Pair this camera with the Thunderhead Lodge camera, which looks back down from the top.",
+      "whatYouCanSee": ["The Steamboat Gondola and its cabins", "Slopes of Mount Werner", "Weather on the lower mountain"],
+      "sources": [{ "title": "Steamboat Ski Resort (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Steamboat_Ski_Resort" }]
+    },
+    "shinjuku-station-front-tbs": {
+      "description": "TBS NEWS DIG streams the area in front of Shinjuku Station; the broadcaster warns that during occasional maintenance the screen may briefly turn black or green. Shinjuku Station is the main hub between central Tokyo and western Tokyo, straddling the Shinjuku and Shibuya wards, and with 3.59 million users a day in 2018 it is registered by Guinness World Records as the world's busiest station. The broadcaster tags the stream for weather, so it is a quick way to see whether it is raining in central Tokyo.",
+      "whatYouCanSee": ["The area in front of Shinjuku Station", "Crowds and traffic", "Tokyo weather"],
+      "sources": [{ "title": "Shinjuku Station (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Shinjuku_Station" }]
+    },
+    "katase-higashihama-beach": {
+      "description": "FlyingSuika streams Katase Higashihama beach in Fujisawa, Kanagawa, around the clock in 4K at 15 frames per second, with a delay of about 30 seconds. The beach faces Enoshima, a small island about 4 km round at the mouth of the Katase River, linked to Katase by a 389-metre bridge; the island and this coast have some of the closest sandy beaches to Tokyo and Yokohama. The owner runs three more Enoshima cameras, including a zoom on the summer surf area at Shonan Port and a camera on Koshigoe beach, and links sunrise times and the Fujisawa tourism events page.",
+      "whatYouCanSee": ["Katase Higashihama beach", "Enoshima island and its bridge", "Waves and beachgoers"],
+      "sources": [{ "title": "Enoshima (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Enoshima" }]
+    },
+    "vancouver-harbour-north-shore": {
+      "description": "Vancouver City Views streams the harbour 24 hours a day from Canada Place, across Burrard Inlet to North Vancouver and the North Shore Mountains. The owner describes a working port: bulk carriers loading at the grain and sulphur terminals, tankers, tugs and fireboats, floatplanes, the SeaBus ferry and cruise ships, with Stanley Park and Coal Harbour also in view. Behind the harbour, the North Shore Mountains form the city's backdrop; their steep southern slopes set the limit of the North Shore towns, where houses end abruptly at forest.",
+      "whatYouCanSee": ["Burrard Inlet from Canada Place", "Cargo ships, tankers and tugs", "Floatplanes and the SeaBus", "The North Shore Mountains"],
+      "sources": [
+        { "title": "North Shore Mountains (Wikipedia)", "url": "https://en.wikipedia.org/wiki/North_Shore_Mountains" },
+        { "title": "North Shore (Greater Vancouver) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/North_Shore_(Greater_Vancouver)" }
+      ]
+    },
+    "sombrero-beach-marathon": {
+      "description": "FloridaKeysTV streams Sombrero Beach in Marathon, a Florida Keys city of about 9,900 people. The owner explains that the city developed the beach in 2001, with covered pavilions, restrooms, fresh-water showers, a sand volleyball court and an observation pier overlooking Sister Creek and the Atlantic. It is a sea turtle nesting beach, and the owner says it hosts one of the most impressive fireworks displays in the Keys. The camera shows the beach, the water and the weather in the Middle Keys.",
+      "whatYouCanSee": ["Sombrero Beach", "The pavilions and palm trees", "The Atlantic", "Fireworks on display nights"],
+      "sources": [{ "title": "Marathon, Florida (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Marathon,_Florida" }]
+    }
+  }
+}

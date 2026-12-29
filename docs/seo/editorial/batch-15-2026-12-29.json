@@ -1,0 +1,158 @@
+{
+  "reviewedAt": "2026-12-29",
+  "method": "AI-assisted research, not a person's on-site check and not human editorial review. Written from the owner's YouTube stream description (read 2026-12-29) and the Wikipedia introductions listed per camera (read 2026-12-29 through the public Wikipedia API). Every fact comes from one of those. Priority: the nine unreviewed cameras with Search Console impressions in the 2026-12-21 and 2026-12-24 exports, then the shortest descriptions. Claims in the earlier text that no source read here supported were removed: Brest's post-war rebuilding, the CTA Orange Line at Midway, the Aurora's 1890s build date, 'blank shot', mooring river and embankment, Myrtle Beach's 'gently sloping' sand and swimming advice, Herald Square's food stalls and parade start, Orvieto's 1290 start date, striped walls, mosaics and Signorelli frescoes, Wellington's isthmus and winds, and winter ice on the Straits of Mackinac.",
+  "cameras": {
+    "brest-hotel-de-ville": {
+      "description": "Vision-Environnement points this camera at the Hôtel de Ville, Brest's city hall, which stands on Place de la Liberté. Brest is a port city in Finistère, at the western edge of mainland France, and the second-largest French military port after Toulon; it had 142,346 inhabitants in 2023. The owner's description traces the city's maritime identity back to the naval academy founded here in 1752 and notes that about 25,000 local jobs are still linked to the sea, from defence and ship repair to fishing and leisure boating. On the camera you see the civic heart of that city rather than its harbour: the town hall front, the square and the traffic and people crossing it.",
+      "whatYouCanSee": ["The front of Brest's Hôtel de Ville", "Place de la Liberté", "Traffic and pedestrians in the city centre", "Atlantic weather over western Brittany"],
+      "sources": [
+        { "title": "Hôtel de Ville, Brest (Wikipedia)", "url": "https://en.wikipedia.org/wiki/H%C3%B4tel_de_Ville,_Brest" },
+        { "title": "Brest, France (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Brest,_France" }
+      ]
+    },
+    "chicago-midway-airport-earthcam": {
+      "description": "EarthCam and Pro Auto stream a close view of a runway at Chicago Midway International Airport (MDW), on the city's Southwest Side about 12 miles (19 km) from the Loop. Midway opened in 1927 and was Chicago's main airport until O'Hare was expanded in the late 1950s; it is named after the Battle of Midway. It is still the second-busiest airport in the Chicago area, with about 22 million passengers in 2023. Southwest Airlines has a base here and carries more than 90% of Midway's passengers, so most of the aircraft you see landing and taking off are likely to wear its colours. Because the camera is close to the runway, it suits watching individual landings rather than an overview of the whole airfield.",
+      "whatYouCanSee": ["A Midway runway seen up close", "Landings and take-offs", "Southwest Airlines aircraft, which carry most of Midway's passengers"],
+      "sources": [
+        { "title": "Midway International Airport (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Midway_International_Airport" },
+        { "title": "O'Hare International Airport (Wikipedia)", "url": "https://en.wikipedia.org/wiki/O%27Hare_International_Airport" }
+      ]
+    },
+    "dublin-temple-bar-earthcam": {
+      "description": "EarthCam's camera sits on top of the Temple Bar Pharmacy and looks over the Temple Bar quarter in central Dublin. The area lies on the south bank of the River Liffey, bounded by the river to the north, Dame Street to the south, Westmoreland Street to the east and Fishamble Street to the west. Dublin promotes it as the city's cultural quarter, and it is the centre of the city-centre nightlife, which is why the view changes so much through the day: quiet streets in the morning, and visitors and pub-goers filling them in the evening. The Temple Bar pub itself, a protected building from about 1840 at the corner of Temple Lane South, gives the area its best-known name.",
+      "whatYouCanSee": ["Streets of the Temple Bar quarter", "Evening crowds and nightlife in central Dublin", "Dublin weather over the city centre"],
+      "sources": [
+        { "title": "Temple Bar, Dublin (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Temple_Bar,_Dublin" },
+        { "title": "The Temple Bar (public house) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/The_Temple_Bar_(public_house)" }
+      ]
+    },
+    "london-abbey-road-crossing-earthcam": {
+      "description": "EarthCam's 4K camera, just outside Abbey Road Studios in St John's Wood, watches the zebra crossing that appeared on the cover of The Beatles' album Abbey Road, released in September 1969. Abbey Road itself is an ordinary through road, part of the B507 near Lord's Cricket Ground, so the crossing is used by everyday traffic as well as fans. At a zebra crossing pedestrians normally have priority, and what makes this stream entertaining is the result: cars waiting while small groups line up in single file to recreate the album photo, often several times. The owner says thousands try to replicate the picture.",
+      "whatYouCanSee": ["The Abbey Road zebra crossing", "Visitors recreating the Beatles album cover", "Traffic on Abbey Road waiting at the crossing"],
+      "sources": [
+        { "title": "Abbey Road, London (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Abbey_Road,_London" },
+        { "title": "Zebra crossing (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Zebra_crossing" }
+      ]
+    },
+    "new-orleans-bourbon-street-earthcam": {
+      "description": "EarthCam and its affiliate, the Cats Meow karaoke bar, stream this view of Bourbon Street in the French Quarter of New Orleans. The street runs twelve blocks from Canal Street to Esplanade Avenue and is lined with bars and restaurants; it receives millions of visitors a year, and visitor numbers recovered over the decade after Hurricane Katrina in 2005. The owner calls the stream a must during Mardi Gras but worth watching the rest of the year too; the street is best known for its nightlife, so evenings are the time to look in.",
+      "whatYouCanSee": ["Bourbon Street in the French Quarter", "Evening crowds outside the bars", "Mardi Gras crowds in season"],
+      "sources": [
+        { "title": "Bourbon Street (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Bourbon_Street" }
+      ]
+    },
+    "new-york-times-square-crossroads-earthcam": {
+      "description": "This high-definition EarthCam stream overlooks the crossroads of Times Square, where Broadway, Seventh Avenue and 42nd Street meet in Midtown Manhattan. Together with Duffy Square, Times Square forms a bowtie-shaped plaza five blocks long, between 42nd and 47th Streets, and about 330,000 people pass through it every day. It is the hub of the Theater District, and its digital billboards keep it lit around the clock, so the view is never dark. The owner describes it as the place where crowds gather for celebrations and breaking news; compare it with the Times Square North 4K camera, which looks the other way along the same plaza.",
+      "whatYouCanSee": ["The junction of Broadway, Seventh Avenue and 42nd Street", "The digital billboards of Times Square", "Crowds and traffic, day and night"],
+      "sources": [
+        { "title": "Times Square (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Times_Square" }
+      ]
+    },
+    "new-york-times-square-north-4k-earthcam": {
+      "description": "EarthCam's 4K camera is inside One Times Square, the building known worldwide for the New Year's Eve Ball Drop, and looks north along Times Square. From there the plaza runs up towards Duffy Square, the northern triangle between 45th and 47th Streets, where the TKTS booth sells reduced-price theatre tickets. The owner notes the building has been undergoing a major transformation. The view is lit at any hour by the square's billboards; for the same scene from the opposite angle, open the Times Square Crossroads camera.",
+      "whatYouCanSee": ["Times Square looking north from One Times Square", "The giant digital billboards", "Crowds on the pedestrian plazas", "Traffic on Broadway and Seventh Avenue"],
+      "sources": [
+        { "title": "Duffy Square (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Duffy_Square" },
+        { "title": "Times Square (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Times_Square" }
+      ]
+    },
+    "st-petersburg-cruiser-aurora": {
+      "description": "Mobotix Webcams Russia streams the cruiser Aurora, a Russian protected cruiser preserved as a museum ship in Saint Petersburg. She was one of three Pallada-class cruisers built in the city for service in the Pacific; she survived the Battle of Tsushima in the Russo-Japanese War, was interned under US protection in the Philippines and returned to the Baltic Fleet. She is best known for October 1917, when she reportedly fired the shot that signalled the attack on the Winter Palace. The same owner runs a drawbridge camera, which the description says shows the bridge rising at 01:10 Moscow time, and a pavement camera.",
+      "whatYouCanSee": ["The cruiser Aurora at her mooring", "The riverside around the ship", "Saint Petersburg weather and light"],
+      "sources": [
+        { "title": "Russian cruiser Aurora (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Russian_cruiser_Aurora" }
+      ]
+    },
+    "tokyo-bay-rainbow-bridge-tokyo-views": {
+      "description": "The Tokyo Views channel streams Tokyo Bay in 4K, with the Rainbow Bridge and the city skyline across the water and a soft lofi and jazz soundtrack. The bridge is a suspension bridge across northern Tokyo Bay between Shibaura Pier and the Odaiba waterfront, with road, rail and pedestrian traffic on two decks; its official name is the Tokyo Port Bridge, and the English name was chosen by public vote. The owner points out the bridge's night illuminations, ferries passing Odaiba, and, on rare clear days, Mount Tsukuba in the distance. The live chat has game commands run by a chat bot.",
+      "whatYouCanSee": ["The Rainbow Bridge, lit at night", "Ferries on Tokyo Bay", "The Tokyo skyline", "Mount Tsukuba on rare clear days"],
+      "sources": [
+        { "title": "Rainbow Bridge (Tokyo) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Rainbow_Bridge_(Tokyo)" }
+      ]
+    },
+    "berlin-tiergarten-strasse-des-17-juni": {
+      "description": "Günther Kohlbecker's BerlinWebcam1 looks south over the trees of the Tiergarten to Berlin's southern skyline. In the foreground is the Straße des 17. Juni, with the railway bridge at Tiergarten S-Bahn station crossing it. The street, named after the East German uprising of 17 June 1953, continues Unter den Linden westwards through the park, from the Brandenburg Gate past the Soviet War Memorial and the Victory Column to the Charlottenburg Gate. The Tiergarten covers 210 hectares; only Tempelhofer Feld and Munich's Englischer Garten are larger among Germany's urban parks.",
+      "whatYouCanSee": ["The Straße des 17. Juni", "The railway bridge at Tiergarten S-Bahn station", "The trees of the Tiergarten", "Berlin's southern skyline"],
+      "sources": [
+        { "title": "Straße des 17. Juni (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Stra%C3%9Fe_des_17._Juni" },
+        { "title": "Tiergarten (park) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Tiergarten_(park)" }
+      ]
+    },
+    "tokyo-shinjuku-station-east-exit-cross-vision": {
+      "description": "Cross Space, which runs the Cross Shinjuku Vision screen, streams this 4K view from a camera on the Cross Shinjuku building: the viewpoint of the giant 3D cat that appears on the building's screen. It looks down on the east exit square, the east exit scramble crossing and Shinjuku Station. The station served an average of 3.59 million people a day in 2018 and is registered by Guinness World Records as the world's busiest, so the crossing is rarely empty. The owner warns that the stream can stop unexpectedly because of equipment problems, and moderates the chat strictly.",
+      "whatYouCanSee": ["Shinjuku Station east exit square", "The east exit scramble crossing", "Shinjuku Station and its crowds"],
+      "sources": [
+        { "title": "Shinjuku Station (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Shinjuku_Station" },
+        { "title": "Shinjuku (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Shinjuku" }
+      ]
+    },
+    "niagara-falls-horseshoe-falls-earthcam": {
+      "description": "EarthCam streams the Horseshoe Falls with the support of the Fallsview Casino Resort in Niagara Falls, Ontario. Horseshoe Falls, also called the Canadian Falls, is the largest of Niagara's three waterfalls and lies between Table Rock in Ontario and Terrapin Point on Goat Island in New York. About half of the river is diverted for hydropower (75% at night and in winter), and around 90% of what remains goes over the Horseshoe; so the falls carry more water during daytime tourist hours than at night. The owner invites you to wave at the crowds on the Hornblower cruise boats in the basin below.",
+      "whatYouCanSee": ["The Horseshoe Falls", "Hornblower cruise boats in the basin", "Mist and spray above the falls"],
+      "sources": [
+        { "title": "Horseshoe Falls (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Horseshoe_Falls" },
+        { "title": "Niagara Falls (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Niagara_Falls" }
+      ]
+    },
+    "myrtle-beach-sea-watch": {
+      "description": "Vacation Myrtle Beach streams the beach from the oceanfront Sea Watch Resort in Myrtle Beach, South Carolina. The city sits in the middle of the Grand Strand, a continuous 60-mile (97 km) stretch of beach, and with a year-round population of about 36,000 it draws more than 20 million visitors a year. That contrast is visible on the camera: a quiet beach in the off-season and a crowded one in summer. The camera faces the Atlantic to the east, so early morning is the time for sunrise over the sea.",
+      "whatYouCanSee": ["The beach in front of the Sea Watch Resort", "Atlantic waves", "Beachgoers, busiest in summer"],
+      "sources": [
+        { "title": "Myrtle Beach, South Carolina (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Myrtle_Beach,_South_Carolina" }
+      ]
+    },
+    "las-vegas-fremont-street-camera-2": {
+      "description": "Justin Clouse streams this second Fremont Street camera 24 hours a day from the upstairs of LV Tattoo at 25 Fremont Street, directly across from the 1st Street stage and the Circa resort. The Fremont Street Experience covers the westernmost five blocks of Fremont Street, once known as Glitter Gulch, under a barrel-vault canopy 90 ft (27 m) high and about 1,375 ft (419 m) long. Free concerts are held on three stages, so this camera is the one to open to see who is playing at 1st Street. Each canopy show starts by switching off the lights of every building under it, including the casinos, which makes for a striking moment on camera.",
+      "whatYouCanSee": ["The 1st Street stage and live performances", "The Circa resort", "Crowds under the Fremont Street canopy", "The canopy light shows at night"],
+      "sources": [
+        { "title": "Fremont Street Experience (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Fremont_Street_Experience" },
+        { "title": "Fremont Street (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Fremont_Street" }
+      ]
+    },
+    "new-york-herald-square-earthcam": {
+      "description": "EarthCam streams Herald Square in Midtown Manhattan, the bowtie-shaped intersection of Broadway, Sixth Avenue and 34th Street. Its northern half is Herald Square and its southern half Greeley Square; the name comes from the New York Herald, which was published here from 1830 to 1966. Macy's Herald Square, on West 34th Street, opened in 1902 and, with about 2.2 million square feet of floor space, is the largest department store in the United States; it is a National Historic Landmark.",
+      "whatYouCanSee": ["The intersection of Broadway, Sixth Avenue and 34th Street", "The area around Macy's flagship store", "Shoppers, pedestrians and Midtown traffic"],
+      "sources": [
+        { "title": "Herald Square (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Herald_Square" },
+        { "title": "Macy's Herald Square (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Macy%27s_Herald_Square" }
+      ]
+    },
+    "mackinac-bridge": {
+      "description": "The Riviera Motel in Mackinaw City streams the Mackinac Bridge from the southern end of the crossing. The suspension bridge, opened in 1957, links Michigan's Lower and Upper Peninsulas across the Straits of Mackinac, which join Lake Michigan and Lake Huron; at 26,372 ft (about 5 miles) long, it is the longest suspension bridge between anchorages in the Western Hemisphere. It carries Interstate 75 from Mackinaw City to St. Ignace and is run as a toll bridge by the Mackinac Bridge Authority. Ships pass through the straits under the bridge, and the owner also runs a separate freighter camera on its website.",
+      "whatYouCanSee": ["The Mackinac Bridge across the Straits of Mackinac", "Traffic on Interstate 75 over the bridge", "Ships passing through the straits", "The bridge lights after dark"],
+      "sources": [
+        { "title": "Mackinac Bridge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mackinac_Bridge" },
+        { "title": "Mackinac Bridge Authority (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mackinac_Bridge_Authority" }
+      ]
+    },
+    "orvieto-piazza-del-duomo": {
+      "description": "Umbria Webcam streams Piazza del Duomo in Orvieto, facing the city's cathedral. Orvieto Cathedral is a large 14th-century church dedicated to the Assumption, built on the orders of Pope Urban IV to house the Corporal of Bolsena: the altar cloth from a miracle said to have happened in nearby Bolsena in 1263, now kept in the cathedral's Chapel of the Corporal. The town stands on the flat top of a butte of volcanic tuff, above near-vertical cliffs, in south-western Umbria. The owner states that duplication and distribution of the video are strictly prohibited without permission; it is shown here only through YouTube's own player.",
+      "whatYouCanSee": ["The facade of Orvieto Cathedral", "Piazza del Duomo", "Visitors in the square", "Changing light on the cathedral front"],
+      "sources": [
+        { "title": "Orvieto Cathedral (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Orvieto_Cathedral" },
+        { "title": "Orvieto (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Orvieto" }
+      ]
+    },
+    "mount-fuji-from-fujiyama-tower": {
+      "description": "Fujiyama NAVI streams Mount Fuji from Fujiyama Tower, an observation deck about 55 metres high near Fuji-Q Highland in Fujiyoshida, Yamanashi. The owner invites you to watch how the mountain changes with the seasons and the time of day; snow cover, cloud and the colour of the light make each visit different. Fuji-Q Highland, open since 1968 at the foot of the mountain, is known for its roller coasters; its former Do-Dodonpa once held the record for the fastest acceleration of any coaster. The owner runs other Fuji cameras from different viewpoints, linked from the stream.",
+      "whatYouCanSee": ["Mount Fuji from the Fujiyama Tower deck", "Fuji-Q Highland in the foreground", "Snow and cloud on the summit"],
+      "sources": [
+        { "title": "Fuji-Q Highland (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Fuji-Q_Highland" }
+      ]
+    },
+    "adelaide-airport-runway-23": {
+      "description": "Adelaide Airport Limited, the airport's operator, streams this official view of Runway 23, which it describes as one of the airport's busiest. The airport lies about 6 km west of Adelaide's city centre and handled more than 9.1 million passengers in FY26, making it Australia's fifth-busiest; it is a hub for Virgin Australia, a focus city for Qantas and a base for Jetstar; expect to see their aircraft regularly. The owner highlights departures, arrivals, changing weather and sunset, and suggests the stream for tracking a flight or planning a journey.",
+      "whatYouCanSee": ["Departures and arrivals on Runway 23", "Aircraft of Virgin Australia, Qantas and Jetstar, which are based here", "Sunset over the runway"],
+      "sources": [
+        { "title": "Adelaide Airport (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Adelaide_Airport" }
+      ]
+    },
+    "wellington-airport-primary": {
+      "description": "Camview NZ streams Wellington International Airport (WLG) from its primary 4K camera, a wide-angle view of the entire airport, so every take-off and landing is in shot; the owner also mentions Wellington sunrises. Its second camera tracks individual aircraft automatically, using their ADS-B transponder messages. The airport lies in Rongotai, 5.5 km south-east of the centre of New Zealand's capital; in the year to March 2024 it handled 5.4 million passengers, the third-busiest in the country after Auckland and Christchurch, and it is a hub for Air New Zealand and Sounds Air.",
+      "whatYouCanSee": ["The whole of Wellington Airport", "Every take-off and landing", "Air New Zealand and Sounds Air aircraft", "Sunrise over Wellington"],
+      "sources": [
+        { "title": "Wellington Airport (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Wellington_Airport" }
+      ]
+    }
+  }
+}
