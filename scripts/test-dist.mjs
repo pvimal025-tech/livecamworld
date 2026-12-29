@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cameraSearchEligible } from '../src/lib/indexing.ts';
+import { contentIssues, repetitiveText, sourceEvidence } from '../src/lib/quality.ts';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const SITE = 'https://globelivecams.com';
 // The AdSense settings, read from the source so the test follows the config (src/config.ts → ADS).
@@ -16,6 +17,7 @@ const ADS_CFG = {
 if (!ADS_SRC) throw new Error('test-dist: could not read ADS from src/config.ts');
 const CAMS = new Map(JSON.parse(readFileSync(new URL('../src/data/cameras.json', import.meta.url), 'utf8')).map((c) => [c.id, c]));
 const HUMAN_REVIEW = new Set(Object.keys(JSON.parse(readFileSync(new URL('../docs/cameras/human-review.json', import.meta.url), 'utf8')).cameras ?? {}));
+const QUALITY_CTX = { humanReview: HUMAN_REVIEW, repetitive: repetitiveText([...CAMS.values()]) };
 const WRONG_HOST = /(?:https?:)?\/\/www\.globelivecams\.com/;
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const files = walk(DIST);
@@ -106,11 +108,12 @@ for (const f of html) {
       const cam = CAMS.get(url.split('/')[2]);
       if (!cam) p(f, 'ad-eligible camera page with no camera record');
       else {
-        if (cam.availabilityStatus !== 'live') p(f, 'ad-eligible camera page whose stream is not live');
+        if (cam.availabilityStatus !== 'live' || cam.embeddingPermission !== 'allowed') p(f, 'ad-eligible camera page whose stream is not live and embeddable');
         if (!cam.locationVerified) p(f, 'ad-eligible camera page without a verified location');
         if (HUMAN_REVIEW.has(cam.id)) p(f, 'ad-eligible camera page with an open human-review blocker');
-        const hosts = new Set((cam.sources ?? []).map((x) => { try { return new URL(x.url).hostname.replace(/^www\./, ''); } catch { return ''; } }).filter((h) => h && !/youtube\.com$|youtu\.be$/.test(h)));
-        if (hosts.size < 2) p(f, 'ad-eligible camera page with fewer than two non-YouTube sources');
+        if (!['independent', 'authoritative-primary'].includes(sourceEvidence(cam))) p(f, 'ad-eligible camera page sourced only by the stream owner or one non-authoritative site');
+        const issues = contentIssues(cam, QUALITY_CTX);
+        if (issues.length) p(f, `ad-eligible camera page with quality issues: ${issues.join('; ')}`);
       }
     }
     if (/<meta name="robots" content="noindex/.test(s)) p(f, 'ad-eligible noindex page');
@@ -209,6 +212,29 @@ for (const name of ['../vercel.json', '../public/vercel.json']) {
   const www = rules.find((r) => hostOf(r) === `www.${new URL(SITE).host}`);
   if (!www || www.statusCode !== 301 || www.source !== '/(.*)' || www.destination !== `${SITE}/$1`) problems.push(`${name}: missing the 301 from www to ${SITE}`);
   if (rules.some((r) => hostOf(r) === new URL(SITE).host)) problems.push(`${name}: redirects the canonical host, which can loop`);
+}
+// Removed cameras with a redirectTo: one 301 hop to a listed, live camera, the same on Cloudflare (_redirects) and on
+// both Vercel configs; no chains (target is not itself redirected) and no page or sitemap entry left at the old URL.
+{
+  const moved = [...CAMS.values()].filter((c) => c.redirectTo);
+  const cf = existsSync(join(DIST, '_redirects')) ? readFileSync(join(DIST, '_redirects'), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/)) : [];
+  const sources = new Set(cf.map((r) => r[0]));
+  for (const r of cf) {
+    if (r[2] !== '301') problems.push(`_redirects: ${r[0]} is not a 301`);
+    if (sources.has(r[1]) || sources.has(r[1].replace(/\/$/, ''))) problems.push(`_redirects: ${r[0]} points at another redirect (chain)`);
+    if (!existsSync(join(DIST, r[1], 'index.html'))) problems.push(`_redirects: ${r[0]} points at ${r[1]}, which has no page`);
+  }
+  const vercels = ['../vercel.json', '../public/vercel.json'].map((n) => [n, JSON.parse(readFileSync(new URL(n, import.meta.url), 'utf8')).redirects ?? []]);
+  for (const c of moved) {
+    const from = `/camera/${c.id}/`, to = `/camera/${c.redirectTo}/`;
+    const t = CAMS.get(c.redirectTo);
+    if (c.listed) problems.push(`${c.id}: has redirectTo but is still listed`);
+    if (!t?.listed || t.redirectTo) problems.push(`${c.id}: redirect target ${c.redirectTo} is not a listed camera`);
+    for (const f of [from, from.slice(0, -1)]) if (!cf.some((r) => r[0] === f && r[1] === to && r[2] === '301')) problems.push(`_redirects: missing ${f} → ${to} 301`);
+    for (const [n, rules] of vercels) for (const f of [from, from.slice(0, -1)]) if (!rules.some((r) => r.source === f && r.destination === to && r.statusCode === 301)) problems.push(`${n}: missing ${f} → ${to} 301`);
+    if (existsSync(join(DIST, 'camera', c.id, 'index.html'))) problems.push(`${c.id}: removed camera still has a page`);
+  }
+  for (const r of cf) if (!moved.some((c) => r[0].startsWith(`/camera/${c.id}`))) problems.push(`_redirects: ${r[0]} has no matching redirectTo in cameras.json`);
 }
 const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
 if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) problems.push('robots.txt missing sitemap line');

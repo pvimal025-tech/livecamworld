@@ -4,7 +4,8 @@
  */
 import { ADS } from '../config';
 import type { Camera } from './data';
-import { isPageIndexable, isVerified, canEmbed, isAvailable, checkedWithin } from './data';
+import { isPageIndexable, isVerified, canEmbed, isAvailable, checkedWithin, cameras as allCameras } from './data';
+import { contentIssues, repetitiveText, type QualityContext } from './quality';
 import humanReviewRaw from '../../docs/cameras/human-review.json';
 
 /**
@@ -28,33 +29,25 @@ export const needsAdScript = (pageEligible: boolean, isHomepage = false) =>
   /^ca-pub-\d{10,20}$/.test(ADS.client) && pageEligible &&
   ((adsLive && (ADS.mode === 'auto' || anySlot)) || (ADS.verification === 'script' && isHomepage));
 
-const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
-const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
-const isYouTube = (h: string) => /(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(h);
-/** Distinct non-YouTube websites among a camera's sources: the evidence that its text was researched beyond the stream. */
-export const independentSourceHosts = (c: Camera) =>
-  new Set((c.sources ?? []).map((s) => host(s.url)).filter((h) => h && !isYouTube(h))).size;
-/** Cameras with an open blocker that a person must resolve (docs/cameras/human-review.json). */
-const humanReview = new Set(Object.keys((humanReviewRaw as { cameras?: Record<string, string> }).cameras ?? {}));
+/** Shared quality context: open human-review blockers and repetitive-text pairs, computed once per build. */
+const qualityContext: QualityContext = {
+  humanReview: new Set(Object.keys((humanReviewRaw as { cameras?: Record<string, string> }).cameras ?? {})),
+  repetitive: repetitiveText(allCameras),
+};
+export const cameraContentIssues = (c: Camera) => contentIssues(c, qualityContext);
 
 /**
- * Project standard (not a Google threshold; Google publishes none): a camera page carries ads only when every signal of
- * standalone value holds at once. No single flag, source or word count is enough on its own.
- *  - Availability and permission: indexable, verified, the owner allows embedding, live at a check in the last 7 days
- *    (no ads next to a dead or blocked player).
- *  - Accuracy: the camera's own location was verified (not only the city), and no open human-review blocker.
- *  - Source integrity: editorially reviewed (editorialReviewedAt) and sourced from at least two distinct websites other
- *    than YouTube, so the text is researched and not a copy of the owner's stream description (Google Publisher Policies:
- *    replicated content; YouTube API Services Developer Policies III.G.1.d).
- *  - Visitor usefulness and completeness: at least three specific things to look for and at least one viewing tip.
- *  - A word floor as a guard against near-empty pages, not as a quality measure.
+ * Project standard (not a Google threshold; Google publishes none): a camera page carries ads only when
+ *  - the stream is usable: indexable, verified, the owner allows embedding, live at a check in the last 7 days (no ads
+ *    next to a dead or blocked player); and
+ *  - the page has standalone editorial value by the evidence criteria in src/lib/quality.ts: reviewed, position
+ *    verified, no human-review blocker, sourced beyond the stream owner (two independent sites or one authoritative
+ *    primary source), names something specific to see, not a copy of a sibling page, not near-empty
+ *    (Google Publisher Policies: replicated content; YouTube API Services Developer Policies III.G.1.d).
  */
 export const cameraAdEligible = (c: Camera) =>
   isPageIndexable(c) && isVerified(c) && canEmbed(c) && isAvailable(c) && checkedWithin(c, 7) &&
-  c.locationVerified && !humanReview.has(c.id) &&
-  !!c.editorialReviewedAt && independentSourceHosts(c) >= 2 &&
-  c.whatYouCanSee.length >= 3 && (c.viewingTips?.length ?? 0) >= 1 &&
-  words(`${c.description} ${c.whatYouCanSee.join(' ')} ${(c.viewingTips ?? []).join(' ')}`) >= ADS.minCameraWords;
+  cameraContentIssues(c).length === 0;
 
 /**
  * Country, city and category pages are lists of links to camera pages: navigation screens in the sense of Google's

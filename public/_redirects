@@ -1,0 +1,4 @@
+# Permanent redirects for removed camera pages (Cloudflare Workers static assets). Keep in step with vercel.json
+# and the redirectTo field in src/data/cameras.json; scripts/test-dist.mjs checks all three. One hop, no chains.
+/camera/weston-super-mare-revo-kitchen/ /camera/weston-super-mare-grand-pier-south/ 301
+/camera/weston-super-mare-revo-kitchen /camera/weston-super-mare-grand-pier-south/ 301

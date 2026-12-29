@@ -57,9 +57,11 @@ Accepted candidates are applied only with `--accept-safe-replacements` (off by d
 | Problem | What to do |
 | --- | --- |
 | Suggested stream, decision "review" | Compare the view (live frame vs old thumbnail) and the description. Same view: replace `youtubeVideoId` and `sourceUrl`, keep the camera ID. Different view: leave it; consider adding it as a new camera. Unsure: leave it in the queue. |
-| Offline for more than two weeks | Look for a same-view replacement, or set `listed` to `false` |
+| Offline (the stream ended; the video still exists) | Keep the page with its offline notice and live alternatives for up to 14 days from the first offline check (`docs/cameras/review-queue.json` → `since`). Check the owner's channel for a same-view stream. After 14 days with none: remove (below). |
+| Private | Treat like offline: owners often make a stream private while repairing a camera. 14-day rule as above. |
+| Deleted (oEmbed 404, the video no longer exists) | Permanent: remove at once, without waiting 14 days, once the owner's channel has been checked for a same-view stream. |
+| Removing a camera | Set `listed: false`. If another listed, live camera serves substantially the same visitor intent (same place and view direction, ideally the same operator), set `redirectTo` to its id and add the 301 to `public/_redirects` (Cloudflare) and to both `vercel.json` files, with and without the trailing slash. `scripts/test-dist.mjs` checks that all three agree, that the target is listed and not itself redirected (no chain), and that no page or sitemap entry is left. Otherwise leave no `redirectTo`: the URL answers 404 with the site's 404 page. Example: `weston-super-mare-revo-kitchen` (video deleted) → `weston-super-mare-grand-pier-south` (same operator, same beach looking south, 600 m away). |
 | Embedding disabled by the owner | Keep the page if it still helps visitors (verified place, link to YouTube, nearby embeddable cameras); it is left out of the video sitemap and VideoObject automatically. Never work around the restriction. |
-| Deleted or private | Look for a same-view replacement; otherwise set `listed` to `false` |
 | Duplicate | Keep the listing with the better description |
 
 ## Settings (environment variables, no secrets in the project)

@@ -133,8 +133,7 @@ export const ADS = {
     cameraBelowPlayer: true,
     cameraSidebar: true,
   } as Record<string, boolean>,
-  /** A camera page carries ads only if its own description and "what you can see" list have at least this many words. */
-  minCameraWords: 90,
+  // Camera-page ad eligibility is no longer a word count: see the evidence criteria in src/lib/quality.ts.
   /** A city page carries ads only if it lists at least this many cameras. */
   minCityCameras: 3,
 };

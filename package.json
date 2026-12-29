@@ -8,6 +8,8 @@
     "dev": "astro dev",
     "validate:data": "node scripts/validate-data.mjs",
     "verify:youtube": "node scripts/verify-youtube.mjs",
+    "gsc:priority": "node scripts/gsc-priority.mjs",
+    "classify:inventory": "node scripts/classify-inventory.mjs",
     "build": "node scripts/validate-data.mjs && node scripts/test-indexing.mjs && node scripts/test-camera-check.mjs && astro build && node scripts/test-dist.mjs && node scripts/test-routes.mjs && node scripts/check-sitemaps.mjs && node scripts/test-seo-editorial.mjs",
     "preview": "astro preview",
     "test:dist": "node scripts/test-dist.mjs",

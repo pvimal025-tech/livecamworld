@@ -6352,10 +6352,11 @@
     "longitude": -2.9824,
     "addedDate": "2026-12-14",
     "featured": false,
-    "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Weston-Super-Mare Beach Live @ Revo Kitchen\". Coordinates: OpenStreetMap, \"Revo, Marine Parade, Whitecross Village, Uphill, Weston-super-Mare, North Somerset, England, BS23 1BE, United Kingdom\". Stream replaced 2026-12-19 (UTC): vzKmDNWKEOI ended; the same channel restarted it as 4uxd4SFnLKU (same title and place).",
-    "statusChangedAt": "2026-12-24",
-    "contentUpdatedAt": "2026-12-21"
+    "listed": false,
+    "notes": "Removed 2026-12-29 with owner approval: the video 4uxd4SFnLKU was deleted on YouTube (oEmbed 404) and Beach Life Cams has no Revo Kitchen stream; 301 to weston-super-mare-grand-pier-south (same operator, same beach looking south, about 600 m north, live). Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Weston-Super-Mare Beach Live @ Revo Kitchen\". Coordinates: OpenStreetMap, \"Revo, Marine Parade, Whitecross Village, Uphill, Weston-super-Mare, North Somerset, England, BS23 1BE, United Kingdom\". Stream replaced 2026-12-19 (UTC): vzKmDNWKEOI ended; the same channel restarted it as 4uxd4SFnLKU (same title and place).",
+    "statusChangedAt": "2026-12-29",
+    "contentUpdatedAt": "2026-12-21",
+    "redirectTo": "weston-super-mare-grand-pier-south"
   },
   {
     "id": "bournemouth-boscombe-beach-urban-reef",

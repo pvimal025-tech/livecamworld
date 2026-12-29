@@ -7,6 +7,16 @@
       "has": [{ "type": "host", "value": "www.globelivecams.com" }],
       "destination": "https://globelivecams.com/$1",
       "statusCode": 301
+    },
+    {
+      "source": "/camera/weston-super-mare-revo-kitchen/",
+      "destination": "/camera/weston-super-mare-grand-pier-south/",
+      "statusCode": 301
+    },
+    {
+      "source": "/camera/weston-super-mare-revo-kitchen",
+      "destination": "/camera/weston-super-mare-grand-pier-south/",
+      "statusCode": 301
     }
   ],
   "headers": [
