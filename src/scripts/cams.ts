@@ -7,7 +7,37 @@ export interface CamRow {
   a: string; c: string | null; v: 0 | 1; e: 0 | 1; z: string | null; la?: number; lo?: number;
   /** Other names to search by (source name, original name, aliases), when they differ from n. */
   s?: string;
+  /** The date the stream's status last changed at a check (our own check history), when recorded. */
+  sc?: string;
 }
+
+// Recently viewed camera pages, newest first. Kept in this browser only.
+export const RECENT_KEY = 'glc-recent';
+export const readRecent = (): string[] => {
+  try { const v = JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []; } catch { return []; }
+};
+export const noteRecent = (id: string) => {
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...readRecent().filter((x) => x !== id)].slice(0, 12))); } catch { /* private mode */ }
+};
+export const clearRecent = () => { try { localStorage.removeItem(RECENT_KEY); } catch { /* private mode */ } };
+
+/** Next time the calculated sun crosses the horizon (-0.833 degrees) within 36 hours, scanning in 2-minute steps. */
+export function nextSunEvent(lat: number, lon: number, now = new Date()): { kind: 'sunrise' | 'sunset'; at: Date } | null {
+  const step = 120_000; let prev = sunHeight(lat, lon, now) + 0.833;
+  for (let t = now.getTime() + step; t < now.getTime() + 36 * 3600_000; t += step) {
+    const h = sunHeight(lat, lon, new Date(t)) + 0.833;
+    if (prev <= 0 && h > 0) return { kind: 'sunrise', at: new Date(t) };
+    if (prev > 0 && h <= 0) return { kind: 'sunset', at: new Date(t) };
+    prev = h;
+  }
+  return null; // polar day or night
+}
+/** Great-circle distance in km. */
+export const distanceKm = (aLat: number, aLon: number, bLat: number, bLon: number) => {
+  const r = Math.PI / 180, dLat = (bLat - aLat) * r, dLon = (bLon - aLon) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * r) * Math.cos(bLat * r) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+};
 
 let pending: Promise<CamRow[]> | null = null;
 /** All listed cameras, fetched once per page. */

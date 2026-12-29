@@ -1,0 +1,97 @@
+{
+  "reviewedAt": "2026-12-29",
+  "method": "AI-assisted research, not a person's on-site check. Written from the owner's YouTube stream description (read 2026-12-29) and the Wikipedia articles listed per camera (introductions read 2026-12-29 through the public Wikipedia API). Every fact comes from one of those. Earlier claims that no source supported were removed: Levi's 'Front Slopes' and September colours, Kabukicho's red arch, the months of aurora season in Tromsø, Leutershausen egg-laying dates, the Overcombe road name, and 'few flights' at Obihiro. Viewing tips are given only where the owner states them.",
+  "cameras": {
+    "tokyo-nishi-azabu-roppongi": {
+      "description": "This camera looks from Nishi-Azabu towards Roppongi, as its owner, the video company Eizo Consul (映像コンサルドットコム), describes it. Nishi-Azabu is a district of Minato Ward that was part of the former Azabu Ward. Roppongi borders it to the north-east, so the view faces roughly that way, over a mainly residential part of central Tokyo. The wider Azabu area is one of the city's most expensive residential districts, and many foreign embassies are located there.",
+      "whatYouCanSee": ["The Roppongi high-rises to the north-east", "Nishi-Azabu rooftops", "The change from day to evening lights"],
+      "viewingTips": ["The owner notes that the stream can stop while the camera is being adjusted."],
+      "sources": [
+        { "title": "Nishi-Azabu (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Nishi-Azabu" },
+        { "title": "Azabu (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Azabu" }
+      ]
+    },
+    "levi-adventure-park": {
+      "description": "Levi Ski Resort streams its adventure park on Levi fell in Finnish Lapland. In summer and autumn, the resort says, the fell becomes an activity area with the adventure park, scenic cabin lifts, a summer sled run and the Levi Bike Park trails. Levi is Finland's largest ski resort, in the village of Sirkka in Kittilä municipality, about 170 km north of the Arctic Circle. The top of the fell is 531 m above sea level, and in winter it has 43 slopes, 17 of them floodlit.",
+      "whatYouCanSee": ["The Levi adventure park", "Summer and autumn activity on the fell", "The same slopes under snow in winter"],
+      "viewingTips": ["The resort sells adventure park tickets through its online shop, linked from the stream description."],
+      "sources": [
+        { "title": "Levi, Finland (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Levi,_Finland" },
+        { "title": "Kittilä (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kittil%C3%A4" }
+      ]
+    },
+    "obihiro-tokachi-obihiro-airport": {
+      "description": "The local newspaper Tokachi Mainichi Shimbun streams Tokachi-Obihiro Airport (IATA code OBO) in eastern Hokkaido. The airport is officially Obihiro Airport and is about 25 km south of Obihiro Station. Obihiro, a city of about 159,000 people, is the centre of the Tokachi area. Japan named it a 'model environmental city' in 2008. The newspaper runs live cameras at other places in Tokachi too.",
+      "whatYouCanSee": ["Tokachi-Obihiro Airport", "Arriving and departing aircraft", "The open Tokachi sky and weather"],
+      "viewingTips": ["The owner warns that network congestion can interrupt the stream."],
+      "sources": [
+        { "title": "Tokachi–Obihiro Airport (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Tokachi%E2%80%93Obihiro_Airport" },
+        { "title": "Obihiro (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Obihiro" }
+      ]
+    },
+    "fukuoka-hakata-station-asahi": {
+      "description": "The Asahi Shimbun streams the square in front of Hakata Station from its Fukuoka bureau. Hakata is the largest and busiest railway terminal in Kyushu. Travellers arriving by rail from Honshu enter Kyushu here, and the San'yō Shinkansen from Osaka ends at this station. Its main building was demolished and replaced by a larger station building in 2011, as part of the Kyushu Shinkansen extension to Kagoshima. Hakata Ward also contains many of the city's main government, commercial and entertainment buildings.",
+      "whatYouCanSee": ["The front of Hakata Station", "Buses, taxis and commuters on the station square", "Fukuoka weather and night lights"],
+      "viewingTips": ["The newspaper notes that maintenance or connection problems can pause the stream."],
+      "sources": [
+        { "title": "Hakata Station (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hakata_Station" },
+        { "title": "Hakata-ku (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hakata-ku" }
+      ]
+    },
+    "tokyo-kabukicho-ichibangai": {
+      "description": "Kabukicho Live Channel streams Kabukicho Ichibangai around the clock, with the sound of the street. Ichibangai is a street in Shinjuku's Kabukicho, an entertainment district known as the 'Sleepless Town'. The district is full of bars, restaurants, cinemas and nightclubs, and the tiny bars of Golden Gai are part of it. It is named after a kabuki theatre planned in the late 1940s that was never built. Shinjuku and Seibu-Shinjuku stations are close by.",
+      "whatYouCanSee": ["Kabukicho Ichibangai street", "Neon signs and late-night crowds", "Street sounds of Shinjuku"],
+      "viewingTips": ["The owner streams the opposite direction of the same street on a second channel, Kabukicho Live Channel 2."],
+      "sources": [
+        { "title": "Kabukichō (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kabukich%C5%8D" }
+      ]
+    },
+    "albissola-marina-rio-basci-beach": {
+      "description": "This camera stands on the beach at the mouth of the Rio Basci in Albissola Marina. The owner explains that it belongs to a monitoring project for the stream: it lets people check the water level during heavy rain, weather alerts and storm surges, when a sandbar at the mouth can block the flow into the sea. To the right is the entrance to the Port of Savona and its breakwater, with ferries and cargo ships. The town is about 4 km north-east of Savona and 35 km west of Genoa on the Ligurian coast.",
+      "whatYouCanSee": ["The mouth of the Rio Basci and its sandbar", "The beach and the state of the sea", "Ferries and cargo ships at the entrance to Savona port"],
+      "sources": [
+        { "title": "Albissola Marina (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Albissola_Marina" }
+      ]
+    },
+    "kirchzarten-stork-nest": {
+      "description": "regiowebcam streams a white stork nest in Kirchzarten, a municipality east of Freiburg in the Breisgau-Hochschwarzwald district of Baden-Württemberg. In 2026 the owner reported three young storks from the nest, named Mars, Saturn and Jupiter. They were fitted with transmitters for a scientific study whose data appear in the Animal Tracker app. By 17 August 2026 Saturn had reached Africa. The owner posts dated updates on the birds in the stream description.",
+      "whatYouCanSee": ["The Kirchzarten stork nest", "Adult storks and chicks in the breeding season", "The Black Forest valley around the nest"],
+      "viewingTips": ["The stream description carries the owner's latest news on the nest and on where the tagged young storks are."],
+      "sources": [
+        { "title": "Kirchzarten (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kirchzarten" }
+      ]
+    },
+    "leutershausen-stork-nests": {
+      "description": "The local heritage society, the Heimatverein Leutershausen, streams a stork nest on the town library. The building is the old fire station, and the nest sits on its hose tower. The society names both adult storks and gives their birth years. It also posts news about the camera, such as the latest lens cleaning, in the stream description. Leutershausen is a small town on the river Altmühl in Middle Franconia, Bavaria, about 12 km west of Ansbach.",
+      "whatYouCanSee": ["The nest on the old fire-station hose tower", "Adult storks and their young in season", "Leutershausen rooftops"],
+      "viewingTips": ["Nest 1 streams from midnight to 13:00 and from 14:00 to 23:59, German time, according to the society."],
+      "sources": [
+        { "title": "Leutershausen (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Leutershausen" }
+      ]
+    },
+    "tromso-northern-lights-arctic-campers": {
+      "description": "Arctic Campers, a campervan rental firm in Tromsø, streams the sky above the city for anyone hoping to see the northern lights. The firm adds a panel to the picture. It shows the aurora forecast for the next 24 hours in three-hour blocks, Norwegian time, with the expected strength (the Kp index) and the chance that cloud allows a sighting. Tromsø is on the island of Tromsøya, linked to the mainland by the Tromsø Bridge and a tunnel. It has the largest number of old wooden houses in Northern Norway, the oldest from 1789.",
+      "whatYouCanSee": ["The night sky over Tromsø", "Northern lights when the sky is clear and active", "The forecast panel: activity, visibility and cloud"],
+      "viewingTips": ["Read the panel on the right: the taller and greener a bar, the better the chance of seeing the aurora in that three-hour block."],
+      "sources": [
+        { "title": "Tromsø (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Troms%C3%B8" }
+      ]
+    },
+    "weymouth-beach-cactus-tearooms": {
+      "description": "Beach Life Cams streams the southern part of Weymouth's main beach, towards the Pavilion, in 4K from the Cactus Tearooms. The owner calls this the main tourist hotspot and says it is also the designated dog-walking area. Opposite are the Alexandra Gardens amusements, and the sand sculpture building and the Weymouth Wheel, new in 2025, are in view. Weymouth Beach is a gently curving arc of sand. The bay is sheltered by Chesil Beach and the Isle of Portland, about halfway along the Jurassic Coast.",
+      "whatYouCanSee": ["The Pavilion end of Weymouth beach", "The Weymouth Wheel and the sand sculpture building", "Dog walkers on the designated part of the beach"],
+      "sources": [
+        { "title": "Weymouth Bay (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Weymouth_Bay" },
+        { "title": "Weymouth, Dorset (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Weymouth,_Dorset" }
+      ]
+    },
+    "weymouth-overcombe-cafe-oasis": {
+      "description": "This is Beach Life Cams' second view of Overcombe beach, from Cafe Oasis on the seafront. The owner says local windsurfers, kitesurfers and wing foilers use it to check conditions. Overcombe is a coastal area of Preston, on cliffs about 2 miles (3 km) north-east of Weymouth, near the small River Jordan. The painter John Constable spent his honeymoon there.",
+      "whatYouCanSee": ["Overcombe beach below Cafe Oasis", "Windsurfers, kitesurfers and wing foilers", "Wind, waves and tide in Weymouth Bay"],
+      "sources": [
+        { "title": "Overcombe (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Overcombe" },
+        { "title": "River Jordan, Dorset (Wikipedia)", "url": "https://en.wikipedia.org/wiki/River_Jordan,_Dorset" }
+      ]
+    }
+  }
+}

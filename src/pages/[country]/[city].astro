@@ -4,6 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CameraCard from '../../components/CameraCard.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { ADS } from '../../config';
+import { listingAdEligible } from '../../lib/ads';
 import FAQ from '../../components/FAQ.astro';
 import type { City, Country } from '../../lib/data';
 import { citiesWithCameras, camerasInCity, countryByCode, cityIndexable, verifiedCount, listingStatusSummary, countryUrl, cityUrl, cities, camerasInCountry, categoryBySlug, categoryUrl, countryInSentence, lastUpdated, formatDate, distanceKm, continentBySlug, continentHasPage, continentUrl, stateHubFor, stateUrl, isFujiView, fujiHubUrl } from '../../lib/data';
@@ -21,8 +22,8 @@ const { city, country } = Astro.props as { city: City; country: Country };
 const list = camerasInCity(country.code, city.slug);
 const verified = verifiedCount(list);
 const indexable = cityIndexable(country.code, city.slug);
-// Ads only on indexable city pages with enough cameras to be a real listing (see ADS in src/config.ts).
-const adEligible = indexable && verified > 0 && list.length >= ADS.minCityCameras;
+// Listing pages are navigation screens: no ads (src/lib/ads.ts, listingAdEligible).
+const adEligible = listingAdEligible();
 const path = cityUrl(city);
 const shape = countrySilhouette(country.isoNumeric, 240, { lon: city.longitude, lat: city.latitude });
 const otherInCountry = camerasInCountry(country.code).filter((c) => c.citySlug !== city.slug).slice(0, 4);
@@ -91,7 +92,7 @@ const ld = collectionLd({ path, name: `${city.name} live cameras`, description: 
       <p class="mb-5 text-sm text-slate-700">{fujiHere === list.length ? 'These cameras show' : `${fujiHere} of these cameras show`} Mount Fuji. Compare them with views from other towns on the <a href={fujiHubUrl()} class="font-semibold">Mount Fuji live webcams</a> page.</p>
     )}
     <h2 class="section-title mb-6">Live cameras in {city.name}</h2>
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map((c, i) => <CameraCard camera={c} eager={i < 4} />)}</div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map((c, i) => <CameraCard camera={c} eager={i < 4} priority={i === 0} />)}</div>
     <AdSlot position="city" eligible={adEligible} />
     {otherInCountry.length > 0 && (
       <section class="mt-12"><h2 class="section-title mb-6">Elsewhere in {country.name}</h2>

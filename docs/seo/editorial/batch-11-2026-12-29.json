@@ -1,0 +1,107 @@
+{
+  "reviewedAt": "2026-12-29",
+  "method": "AI-assisted research, not a person's on-site check. Written from the owner's YouTube stream description (read 2026-12-29) and the Wikipedia articles listed per camera (introductions read 2026-12-29 through the public Wikipedia API). Every fact comes from one of those. Earlier claims that no source supported were removed: Portobello Road 'a few minutes' walk north', the Ardgour hills, the Full Moon Party remark, 'one of the West's best-known trout rivers' and 'fly-fishing lodge', 'the liveliest side streets', and 'trains every few moments until after midnight'.",
+  "cameras": {
+    "london-notting-hill-gate-station": {
+      "description": "This camera streams video and sound from outside Notting Hill Gate Underground station in west London. The station is on the street of the same name, which takes its name from the toll gates that once stood there. It is served by the Central, Circle and District lines. On the Central line it lies between Holland Park and Queensway, and on the Circle and District lines between High Street Kensington and Bayswater. It is on the boundary of fare zones 1 and 2.",
+      "whatYouCanSee": ["The pavement outside Notting Hill Gate station", "Red buses and taxis on Notting Hill Gate", "Street sound from west London"],
+      "viewingTips": ["The owner suggests checking the queue at the Yo-Chi shop before going."],
+      "sources": [
+        { "title": "Notting Hill Gate tube station (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Notting_Hill_Gate_tube_station" },
+        { "title": "Notting Hill Gate (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Notting_Hill_Gate" }
+      ]
+    },
+    "tokyo-shinjuku-5-chome-crossing-teikei": {
+      "description": "The security company Teikei streams the Shinjuku 5-chome crossing in 4K from the roof of its head office. The owner's tags name Yasukuni-dori, Meiji-dori and Kabukicho, the roads and district around the crossing. Shinjuku is one of Tokyo's 23 special wards. Since the Second World War it has grown into a business centre that rivals Marunouchi. It contains Shinjuku Station, the busiest railway station in the world, and the Tokyo Metropolitan Government Building.",
+      "whatYouCanSee": ["The Shinjuku 5-chome crossing", "Traffic on Yasukuni-dori and Meiji-dori", "Rooftops towards Kabukicho"],
+      "viewingTips": ["Teikei says it occasionally pauses the stream for maintenance."],
+      "sources": [
+        { "title": "Shinjuku (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Shinjuku" }
+      ]
+    },
+    "fort-william-loch-linnhe": {
+      "description": "Scotventure streams Loch Linnhe and the West End car park in Fort William. Loch Linnhe is a sea loch in the west of the Scottish Highlands, about 35 km long. It opens into the Firth of Lorne at its south-western end. It follows the line of the Great Glen Fault and is the only sea loch along it. Above the Corran narrows, the upper loch is known in Gaelic as An Linne Dhubh, the black pool. The name Linnhe itself comes from the Gaelic linne, a pool.",
+      "whatYouCanSee": ["Loch Linnhe", "The West End car park in Fort William", "Highland weather over the water"],
+      "sources": [
+        { "title": "Loch Linnhe (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Loch_Linnhe" }
+      ]
+    },
+    "sapporo-tanukikoji-8-chome": {
+      "description": "A local-life publisher, Hokkaido Kurashi no Yomimono, streams this crossing at the western end of Tanukikoji Shopping Street, near the boundary of blocks 8 and 9. The owner points out that snow depth, road conditions and snow clearing can all be seen, even in the middle of the night. It also explains the street's history. Tanukikoji dates from the early Meiji era, the 1870s, but only blocks 1 to 7 have the famous arcade roof. Block 8 has never been covered, though its street lamps carry plaques reading 'Tanukikoji 8-chome Shopping Street'.",
+      "whatYouCanSee": ["The Tanukikoji 8-chome crossing", "Snow depth, snow clearing and road conditions", "The uncovered western end of Tanukikoji"],
+      "sources": [
+        { "title": "Chūō-ku, Sapporo (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ch%C5%AB%C5%8D-ku,_Sapporo" }
+      ]
+    },
+    "hiroshima-station-shinkansen": {
+      "description": "The broadcaster RCC streams Hiroshima Station from the roof of the Toyoko Inn Hiroshima Station Stadium-mae, in Nishi-Kaniya, Minami Ward. The owner says trains can be seen entering and leaving both the Shinkansen and the conventional-line platforms, along with the Atago level crossing. Hiroshima Station is run by JR West and is the terminus of several lines, and every San'yō Shinkansen train stops there.",
+      "whatYouCanSee": ["Shinkansen at the Hiroshima Station platforms", "Conventional JR trains", "The Atago level crossing"],
+      "viewingTips": ["The stream runs 24 hours, but RCC notes that it can stop for equipment maintenance."],
+      "sources": [
+        { "title": "Hiroshima Station (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hiroshima_Station" }
+      ]
+    },
+    "koh-phangan-house-of-sanskara": {
+      "description": "Teleport.camera streams the beach at the House of Sanskara on Koh Phangan in 4K, with stereo sound of the sea. Ko Pha-ngan is an island in the Gulf of Thailand, in Surat Thani Province. It lies between the larger Ko Samui to the south and the smaller Ko Tao to the north, and its main town is Thong Sala. Much of the island has been protected since 2018 as Than Sadet–Ko Pha-ngan National Park. The park is named after the waterfall that King Rama V first visited in 1888 and returned to many times.",
+      "whatYouCanSee": ["The beach in front of the House of Sanskara", "The Gulf of Thailand", "Live sound of the waves"],
+      "sources": [
+        { "title": "Ko Pha-ngan (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ko_Pha-ngan" },
+        { "title": "Than Sadet–Ko Pha-ngan National Park (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Than_Sadet%E2%80%93Ko_Pha-ngan_National_Park" }
+      ]
+    },
+    "south-fork-snake-river-palisades-creek": {
+      "description": "See Jackson Hole streams the South Fork of the Snake River from The Lodge at Palisades Creek, in the Swan Valley of eastern Idaho. Swan Valley is a small city of about 225 people in Bonneville County, part of the Idaho Falls area. The Snake River rises in Yellowstone National Park and runs about 1,740 km across southern Idaho to join the Columbia, as its largest tributary.",
+      "whatYouCanSee": ["The South Fork of the Snake River", "The riverbank at The Lodge at Palisades Creek", "Eastern Idaho weather"],
+      "sources": [
+        { "title": "Snake River (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Snake_River" },
+        { "title": "Swan Valley, Idaho (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Swan_Valley,_Idaho" }
+      ]
+    },
+    "bangkok-sukhumvit-soi-11-el-gaucho": {
+      "description": "The Real Samui Webcam streams Soi 11 off Sukhumvit Road in 4K, from a camera hosted by the El Gaucho steakhouse. Sukhumvit Road, also called Highway 3, is one of Thailand's four main highways and a major road through Bangkok. It runs along the coast from Bangkok to the Cambodian border at Trat. It opened in 1936 and is named after Phra Bisal Sukhumvit, a former head of the Department of Highways. The numbered side streets, or sois, branch off it.",
+      "whatYouCanSee": ["Sukhumvit Soi 11", "Hotels, bars and restaurants on the soi", "Evening street life and traffic"],
+      "viewingTips": ["The same owner streams El Gaucho's Soi 19 branch in Bangkok and its Fisherman's Village branch on Koh Samui."],
+      "sources": [
+        { "title": "Sukhumvit Road (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sukhumvit_Road" }
+      ]
+    },
+    "tokyo-seibu-shinjuku-station-square": {
+      "description": "Info Shinjuku channel streams the crossing at the PePe square in front of Seibu-Shinjuku Station, by the Yunika Vision screens, 24 hours a day with sound. Seibu-Shinjuku is the Tokyo terminus of the 47.5 km Seibu Shinjuku Line, which runs to Hon-Kawagoe in Saitama Prefecture. The station is part of the Shinjuku Prince Hotel and Seibu Shinjuku PePe complex, with its platforms on the second floor. It is about 420 m on foot from the main Shinjuku Station.",
+      "whatYouCanSee": ["The crossing in front of Seibu-Shinjuku Station", "The Yunika Vision screens", "Crowds heading to and from Kabukicho"],
+      "sources": [
+        { "title": "Seibu-Shinjuku Station (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Seibu-Shinjuku_Station" },
+        { "title": "Seibu Shinjuku Line (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Seibu_Shinjuku_Line" }
+      ]
+    },
+    "tokyo-akihabara-chuo-dori-onoden": {
+      "description": "Onoden streams Chuo-dori in 4K from its shop building in Akihabara, looking towards JR Akihabara Station. As the owner explains, Ueno is to the left and Kanda and Tokyo to the right. The viaduct at the top left carries the JR Sobu Line. The area around the station is known as Akihabara Electric Town. Its name is a shortening of Akibagahara, after Akiba, the fire-controlling deity of a shrine built after a fire destroyed the area in 1869.",
+      "whatYouCanSee": ["Chuo-dori in Akihabara Electric Town", "The JR Sobu Line viaduct", "Shoppers and shop signs"],
+      "viewingTips": ["Traffic on the left of the picture is heading towards Ueno; on the right, towards Kanda and Tokyo."],
+      "sources": [
+        { "title": "Akihabara (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Akihabara" }
+      ]
+    },
+    "singapore-downtown-telok-ayer": {
+      "description": "SingReef streams downtown Singapore around the clock. The owner names the landmarks in view: Capital Tower, Frasers Tower, the Singtel Comcentre, and Telok Ayer Park and Street. Telok Ayer Street is in Chinatown and links Church Street to Cecil Street, and Telok Ayer MRT station is where it meets Cross Street. The towers beyond are part of the city's Central Business District.",
+      "whatYouCanSee": ["Capital Tower", "Frasers Tower", "Telok Ayer Park and Telok Ayer Street", "The Singtel Comcentre"],
+      "sources": [
+        { "title": "Telok Ayer Street (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Telok_Ayer_Street" }
+      ]
+    },
+    "tokyo-shinjuku-jr-railway-omoide-yokocho": {
+      "description": "This railway camera watches the JR lines beside Omoide Yokocho in West Shinjuku. Omoide Yokocho, often called Memory Lane, is Tokyo's best-known yokocho: a narrow side street of small bars and eateries, about 130 m long and roughly 2 m wide. Many such streets grew up around railway stations and post-war markets. The owner's title places the camera on the JR lines beside it.",
+      "whatYouCanSee": ["JR trains beside Shinjuku Station", "The edge of Omoide Yokocho", "West Shinjuku buildings and lights"],
+      "sources": [
+        { "title": "Memory Lane (West Shinjuku) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Memory_Lane_(West_Shinjuku)" },
+        { "title": "Yokochō (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Yokoch%C5%8D" }
+      ]
+    },
+    "tokyo-shiodome-skyline-kyodo": {
+      "description": "Kyodo News streams this 4K view from Shiodome across Shimbashi and Toranomon to Azabudai and Tokyo Tower, as its description says. Shiodome, next to Shimbashi and Ginza near Tokyo Bay, was once a railway terminal. It is now one of Tokyo's most modern districts. The skyscrapers of its Sio-Site hold the head offices of companies such as All Nippon Airways, Dentsu, Fujitsu, Nippon TV and SoftBank.",
+      "whatYouCanSee": ["Tokyo Tower", "The Azabudai towers", "Shimbashi and Toranomon"],
+      "sources": [
+        { "title": "Shiodome (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Shiodome" }
+      ]
+    }
+  }
+}

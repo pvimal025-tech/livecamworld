@@ -57,9 +57,11 @@ Accepted candidates are applied only with `--accept-safe-replacements` (off by d
 | Problem | What to do |
 | --- | --- |
 | Suggested stream, decision "review" | Compare the view (live frame vs old thumbnail) and the description. Same view: replace `youtubeVideoId` and `sourceUrl`, keep the camera ID. Different view: leave it; consider adding it as a new camera. Unsure: leave it in the queue. |
-| Offline for more than two weeks | Look for a same-view replacement, or set `listed` to `false` |
+| Offline (the stream ended; the video still exists) | Keep the page with its offline notice and live alternatives for up to 14 days from the first offline check (`docs/cameras/review-queue.json` → `since`). Check the owner's channel for a same-view stream. After 14 days with none: remove (below). |
+| Private | Treat like offline: owners often make a stream private while repairing a camera. 14-day rule as above. |
+| Deleted (oEmbed 404, the video no longer exists) | Permanent: remove at once, without waiting 14 days, once the owner's channel has been checked for a same-view stream. |
+| Removing a camera | Set `listed: false`. If another listed, live camera serves substantially the same visitor intent (same place and view direction, ideally the same operator), set `redirectTo` to its id and add the 301 to `public/_redirects` (Cloudflare) and to both `vercel.json` files, with and without the trailing slash. `scripts/test-dist.mjs` checks that all three agree, that the target is listed and not itself redirected (no chain), and that no page or sitemap entry is left. Otherwise leave no `redirectTo`: the URL answers 404 with the site's 404 page. Example: `weston-super-mare-revo-kitchen` (video deleted) → `weston-super-mare-grand-pier-south` (same operator, same beach looking south, 600 m away). |
 | Embedding disabled by the owner | Keep the page if it still helps visitors (verified place, link to YouTube, nearby embeddable cameras); it is left out of the video sitemap and VideoObject automatically. Never work around the restriction. |
-| Deleted or private | Look for a same-view replacement; otherwise set `listed` to `false` |
 | Duplicate | Keep the listing with the better description |
 
 ## Settings (environment variables, no secrets in the project)
@@ -88,8 +90,53 @@ This is a **second** key for the checker only. Never reuse the site's browser ke
 
 Quota: a full check uses about 16 of the 10,000 free units a day. **APIs & Services → Quotas** shows usage.
 
+### Daily check on GitHub Actions (`.github/workflows/check-cameras.yml`)
+
+The scheduled runs of 2026-12-26 and 2026-12-27 failed at "Check streams, validate and build" with
+`Add the YOUTUBE_API_KEY secret first.`: the repository secret was never added, so no camera was checked and no pull
+request was opened. To repair it (owner only; nothing in the project holds the key):
+
+1. Create a **new** key used only for this workflow, as in steps 1–4 above (never the site's public browser key).
+   - **API restrictions → Restrict key → YouTube Data API v3 only.** The key can then call nothing else.
+   - **Application restrictions: None.** GitHub's runners have changing IP addresses, so an IP restriction would break
+     the check; the API restriction above is what limits the key.
+   - Optional, free and recommended: **APIs & Services → YouTube Data API v3 → Quotas** and lower *Queries per day*
+     to about 1,000 units. A full check uses about 16, so a leaked key could not burn the whole 10,000-unit quota.
+   - The key only reads public video data. It gives no access to the YouTube channel, Google account or billing.
+2. GitHub → repository → **Settings → Secrets and variables → Actions → New repository secret**: name
+   `YOUTUBE_API_KEY`, value the key. GitHub encrypts it, masks it in logs and does not pass it to workflows run from
+   forks' pull requests. Never paste it into an issue, commit, chat or a workflow file.
+   (Stricter option: create an *Environment* named `camera-check` limited to the `main` branch, put the secret there
+   instead, and add `environment: camera-check` to the job, so only runs on `main` can read it.)
+3. **Settings → Actions → General → Workflow permissions**: least privilege is enough here.
+   - Leave the default on *Read repository contents and packages permissions*. The workflow file itself asks for only
+     `contents: write` (to push its `camera-check/*` branch) and `pull-requests: write` (to open the PR), and that
+     `permissions:` block applies to this workflow alone.
+   - Tick **Allow GitHub Actions to create and approve pull requests**. GitHub requires it for `gh pr create` with the
+     built-in token. The workflow never approves or merges its own pull request, and `main` should keep requiring a
+     person to merge.
+4. **Actions → Check cameras → Run workflow** (on `main`) to test at once instead of waiting for 04:17 UTC.
+5. Expected result: a `camera-check/<date>` branch and a pull request "Camera check <date>" when any camera changed,
+   or "No data change." in the log. Review the diff and `docs/cameras/review-queue.json`, then merge.
+
+The workflow file is read from `main` for scheduled runs, so changes to it on a feature branch take effect only after
+they are merged. If the key is revoked or the daily quota (10,000 units) is ever exceeded, no camera is changed: a
+refused, rate-limited or unclear check keeps each camera's last result and date (header of `scripts/verify-youtube.mjs`).
+
 ## Resources and cost
 
 - Keyless mode: two public requests per camera (oEmbed + watch page) plus a pause. A 3-camera run took 6 s, so a full run of 764 cameras is roughly 25–40 minutes. No cost.
 - API mode: about 16 calls, a few seconds, within the free quota.
 - Build: about 2–3 minutes locally; Vercel builds are within the current plan. No paid services are used.
+
+## Human editorial review (Phase 4)
+
+1. Run `npm run review:build`. The default is a representative sample (2 per editorial batch). Use `--ids a,b` or `--all` for other sets.
+2. Open `review/index.html` locally. It is not deployed. Tick each supported claim, watch the stream, and choose a decision and a moderation verdict.
+3. Export, then run `npm run review:apply -- review-decisions-YYYY-MM-DD.json`. The script:
+   - records an approval with unticked claims as "corrections";
+   - logs corrections and rejections in `docs/cameras/human-review-log.json`.
+4. Fix corrections through a new editorial batch, then review again.
+5. If more than 20% of reviewed cameras need corrections or are rejected, review the rest of the affected batches in full before approving more.
+
+Only `approved` with moderation `cleared` (and owner terms with no restriction) counts towards ads.

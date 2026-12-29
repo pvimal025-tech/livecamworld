@@ -20,6 +20,13 @@ export interface Camera {
   thumbnail: string | null;
   description: string;
   whatYouCanSee: string[];
+  /**
+   * Camera-specific viewing advice written from the sources below (operator's stream text, official site, schedules).
+   * Shown instead of the category's generic advice. Never invented: each tip must be supported by a listed source.
+   */
+  viewingTips?: string[];
+  /** References used for this camera's editorial text, shown on the page under "Sources". */
+  sources?: { title: string; url: string }[];
   sourceName: string;
   sourceUrl: string;
   /** YouTube channel of the owner, saved by the stream check so that a restarted stream can be found again. */
@@ -39,6 +46,10 @@ export interface Camera {
   contentUpdatedAt?: string | null;
   /** Editorial review of an existing source-attributed listing; NOT location verification. */
   editorialReviewedAt?: string | null;
+  /** A person's decision on this page (scripts/apply-human-review.mjs). AI-assisted batches never set it. */
+  humanReview?: import('./quality').HumanReview | null;
+  /** Removed camera: the id of the camera its URL 301-redirects to. */
+  redirectTo?: string;
   /** Last time the stream check changed availability or embedding (YYYY-MM-DD). Set by verify-youtube. Optional. */
   statusChangedAt?: string | null;
   /** The owner's stream title at the last live check (set by verify-youtube); evidence for matching a restarted stream. */
@@ -285,6 +296,53 @@ export const cardImage = (c: Camera) => {
 };
 export const CARD_SIZES = '(min-width: 1280px) 300px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw';
 
+/**
+ * Large preview image (camera page player, homepage hero), in YouTube's real sizes:
+ *  - phones (viewport under 768 px): sddefault, 640 px wide, whatever the screen density. The image is shown at about
+ *    360-430 CSS px, so 640 px stays sharp at up to 1.5-1.8x, and replaces a 1280 px file of up to ~430 KB;
+ *  - wider screens: `srcset`, so tablets, desktops and high-density screens still get maxresdefault (1280 px);
+ *  - `src` is hqdefault (480 px), which YouTube makes for every video: browsers without srcset, and the fallback.
+ * The 4:3 sizes (hqdefault, sddefault) carry letterbox bars that object-cover crops away in the 16:9 frame.
+ * About 6% of the videos have no maxresdefault and 3% no sddefault: YouTube then answers 404 with a 120x90 grey
+ * placeholder. PREVIEW_ONLOAD / PREVIEW_ONERROR switch to hqdefault in both cases, and hide the image if that fails too.
+ */
+export const PREVIEW_MOBILE_MEDIA = '(max-width: 767px)';
+/**
+ * Phones in portrait (viewport up to 480 px, i.e. nearly all of them) get hqdefault.jpg instead: 480 px wide, made by
+ * YouTube for every video, and 13-45 KB against 36-77 KB for sddefault.webp (4 cameras sampled 2026-12-28; hqdefault's
+ * WebP was larger than its JPEG in 3 of 4). Shown at ~360-430 CSS px behind the play button, side-by-side screenshots
+ * at 2.6x density showed no visible difference worth the extra bytes. The LCP image on a camera page, so this is the
+ * single biggest saving for mobile LCP (doc 27/28). Same rule for every phone: no device or test-specific branch.
+ */
+export const PREVIEW_SMALL_MEDIA = '(max-width: 480px)';
+/**
+ * The same two large sizes are also offered as WebP (i.ytimg.com/vi_webp/…), which YouTube publishes alongside the JPEG:
+ * same pixels, about 41% fewer bytes (sample of 41 cameras, 2026-12-28: 2.63 MB JPEG vs 1.54 MB WebP; WebP was present
+ * for every video that had the JPEG). Browsers without WebP use the JPEG <source>/<img>. hqdefault stays JPEG: its WebP
+ * is often larger.
+ */
+export const previewImage = (c: Camera) => {
+  if (c.thumbnail) return { src: c.thumbnail, srcset: undefined, small: undefined, mobile: undefined, webpSrcset: undefined, webpMobile: undefined };
+  const id = encodeURIComponent(c.youtubeVideoId);
+  const base = `https://i.ytimg.com/vi/${id}`;
+  const webp = `https://i.ytimg.com/vi_webp/${id}`;
+  return {
+    src: `${base}/hqdefault.jpg`, srcset: `${base}/sddefault.jpg 640w, ${base}/maxresdefault.jpg 1280w`, small: `${base}/hqdefault.jpg`, mobile: `${base}/sddefault.jpg`,
+    webpSrcset: `${webp}/sddefault.webp 640w, ${webp}/maxresdefault.webp 1280w`, webpMobile: `${webp}/sddefault.webp`,
+  };
+};
+// Steps down one size at a time: maxresdefault → sddefault → hqdefault → hidden (the dark frame shows), always as JPEG
+// once a step is taken. The <source> elements and srcset are dropped at the first step so the browser cannot pick the
+// missing size again.
+const PREVIEW_FALLBACK = "function(i){var s=i.currentSrc||i.src,n=/maxresdefault/.test(s)?'sddefault':/sddefault/.test(s)?'hqdefault':'';if(!n){i.style.display='none';return}if(i.parentNode.tagName==='PICTURE')i.parentNode.querySelectorAll('source').forEach(function(e){e.remove()});i.removeAttribute('srcset');i.src=s.replace('/vi_webp/','/vi/').replace(/\\/[a-z0-9]+default\\.(jpg|webp)$/,'/'+n+'.jpg')}";
+/** Inline handlers for a previewImage() <img>: a missing size (error, or YouTube's 120 px placeholder) → hqdefault. */
+export const PREVIEW_ONERROR = `(${PREVIEW_FALLBACK})(this)`;
+// YouTube answers a missing size with HTTP 404 *and* a valid 120x90 grey image, so browsers fire load, not error. The
+// img's own naturalWidth cannot tell (with srcset it is scaled by the chosen density: 81 px, 68 px...), so the file is
+// measured again in a plain Image (already cached, no new download). No < or > in these handlers: simple HTML scanners,
+// such as scripts/test-dist.mjs, read the first > as the end of the tag.
+export const PREVIEW_ONLOAD = `(function(i){var t=new Image();t.onload=function(){if(t.naturalWidth===120)(${PREVIEW_FALLBACK})(i)};t.src=i.currentSrc||i.src})(this)`;
+
 /** Great-circle distance in km. */
 export function distanceKm(a: { latitude: number; longitude: number }, b: { latitude: number; longitude: number }) {
   const r = Math.PI / 180, dLat = (b.latitude - a.latitude) * r, dLon = (b.longitude - a.longitude) * r;
@@ -348,6 +406,8 @@ export const verificationLabel = (c: Camera) =>
  */
 export { LIVE_FRESH_DAYS };
 const BUILT_AT = Date.now();
+/** The build day (UTC), YYYY-MM-DD, for date comparisons in src/lib/quality.ts. */
+export const BUILD_DAY = new Date(BUILT_AT).toISOString().slice(0, 10);
 export const checkedWithin = (c: Camera, days: number) => checkedWithinAt(c.lastChecked, days, BUILT_AT);
 export const shownStatus = (c: Camera): Camera['availabilityStatus'] => shownStatusAt(c, BUILT_AT) as Camera['availabilityStatus'];
 export const availabilityLabel = (c: Camera) =>

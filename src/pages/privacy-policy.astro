@@ -1,21 +1,21 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import { SITE, ADS } from '../config';
+import { SITE, ADS, PRIVACY } from '../config';
 import { formatDate } from '../lib/data';
 import { PRIVACY_UPDATED } from '../lib/sitemap';
 ---
 <PageLayout title="Privacy Policy" heading="Privacy Policy" updated={formatDate(PRIVACY_UPDATED)} description="How GlobeLiveCams handles your data: no accounts or sign-up, what analytics records, and when YouTube receives data about your visit.">
-  <p>This policy explains what information is processed when you visit {SITE.url.replace('https://', '')} (“GlobeLiveCams”, “we”).</p>
+  <p>This policy explains what information is processed when you visit {SITE.url.replace('https://', '')} (“GlobeLiveCams”, “we”).{PRIVACY.confirmed && PRIVACY.owner && ` The site is run by ${PRIVACY.owner}.`}</p>
   <h2>Information we collect</h2>
-  <p>GlobeLiveCams has no user accounts, comments or sign-up forms, and we do not ask you for personal information. When you email us, we receive your email address and whatever you include in the message, and we use it only to reply.</p>
-  <h2>Server logs</h2>
-  <p>Like most websites, our hosting provider automatically records technical information such as IP address, browser type, the page requested and the time of the request. These logs are used for security and to keep the site running, and are kept only as long as the host retains them.</p>
+  <p>GlobeLiveCams has no user accounts, comments or sign-up forms, and we do not ask you for personal information. When you email us, we receive your email address and whatever you include in the message, and we use it only to reply.{PRIVACY.confirmed && PRIVACY.emailRetention && ` We keep emails for up to ${PRIVACY.emailRetention} after the conversation ends and then delete them, unless you ask us to delete them sooner.`}</p>
+  <h2>Hosting and server logs</h2>
+  <p>The site is a set of static pages served by Cloudflare. Vercel is kept as a fallback host and serves the site only if we switch to it. Whichever is serving the site processes technical information for every request, such as IP address, browser type, the page requested and the time of the request, to deliver the page, protect the site from abuse and keep it running. We have no server or database of our own and do not store these logs ourselves. See the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a> and <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel</a> privacy policies for how long they keep them.</p>
   <h2>Cookies</h2>
   <p>GlobeLiveCams itself does not set cookies. If you are asked for consent, your choice is saved in your browser's local storage (as "glc-consent") so we do not ask again; it never leaves your device, and the Cookie settings link at the bottom of every page lets you change it.{!ADS.enabled && !SITE.analytics.ga4 && !SITE.analytics.gtm && ' We do not currently use analytics or advertising cookies.'}</p>
   {(SITE.analytics.ga4 || SITE.analytics.gtm) && (
     <>
       <h2>Analytics</h2>
-      <p>We use Google Analytics{SITE.analytics.gtm && ', loaded through Google Tag Manager,'} to count visits and see which pages are useful. It records information such as the pages you view, the cameras, links and filters you click, the words you type into our search, your approximate location (country or city, from your IP address), your device and browser. We do not send Google your name or email address. In the European Economic Area, the UK and Switzerland, analytics cookies are only set after you agree; elsewhere they are set when the page loads. You can block them in your browser settings or with Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">opt-out add-on</a>. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</p>
+      <p>We use Google Analytics{SITE.analytics.gtm && ', loaded through Google Tag Manager,'} to count visits and see which pages are useful. It records information such as the pages you view, the cameras, links and filters you click, the words you type into our search, your approximate location (country or city, from your IP address), your device and browser. We do not send Google your name or email address.{PRIVACY.confirmed && PRIVACY.analyticsRetention && ` Google Analytics keeps this user-level and event-level data for ${PRIVACY.analyticsRetention}; after that only aggregated reports remain.`} In the European Economic Area, the UK and Switzerland, analytics cookies are only set after you agree; elsewhere they are set when the page loads. You can block them in your browser settings or with Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">opt-out add-on</a>. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</p>
     </>
   )}
   <h2>YouTube videos and preview images</h2>
@@ -25,13 +25,14 @@ import { PRIVACY_UPDATED } from '../lib/sitemap';
   {(ADS.enabled || /^ca-pub-\d{10,20}$/.test(ADS.client)) && (
     <>
       <h2>Advertising</h2>
+      {!ADS.enabled && <p>We do not show ads at the moment. {ADS.verification === 'script' ? "While Google reviews this site for its AdSense programme, Google's AdSense code is loaded on our homepage so that Google can confirm we own the site; no ad units are placed." : "To show Google that we own this site, our pages carry a verification tag with our AdSense publisher ID, and our ads.txt file names Google as an authorised seller. No AdSense code runs and no ad units are placed."} Until ads are switched on, our consent settings refuse advertising storage for every visitor, and in the European Economic Area, the United Kingdom and Switzerland ads will not be switched on before Google's consent message is in place. The rest of this section describes how advertising will work once ads are shown.</p>}
       <p>We use Google AdSense to show ads on some pages. Ads never appear on or over a video player. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the internet. You can opt out of personalised advertising in <a href="https://adssettings.google.com" rel="noopener">Google Ad Settings</a>, and read <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</p>
-      <p>If you are in the European Economic Area, the United Kingdom or Switzerland, Google's consent message (a Google-certified consent management platform) asks for your choice before any advertising cookies are used or personalised ads are shown, and you can change that choice at any time from the Privacy and cookie settings link it provides. Without consent you may see limited or non-personalised ads. Elsewhere, you can change your choice with the Cookie settings link at the bottom of every page.</p>
+      <p>If you are in the European Economic Area, the United Kingdom or Switzerland, Google's consent message (a Google-certified consent management platform){!ADS.enabled && ' will ask'}{ADS.enabled && ' asks'} for your choice before any advertising cookies are used or personalised ads are shown, and you can change that choice at any time from the Privacy and cookie settings link it provides. Without consent you may see limited or non-personalised ads. Elsewhere, you can change your choice with the Cookie settings link at the bottom of every page.</p>
       <p>Our <a href="/ads.txt">ads.txt</a> file lists the advertising sellers authorised to sell ads on this site.</p>
     </>
   )}
   <h2>Local time and daylight</h2>
-  <p>Local time, sunrise and sunset on camera pages are calculated in your browser from the camera's time zone and position. No request is sent anywhere for them.</p>
+  <p>Local time, sunrise and sunset, and whether it is currently light or dark at a camera, are calculated in your browser from the camera's time zone and position. No request is sent anywhere for them.</p>
   <h2>Sharing buttons</h2>
   <p>The share buttons are plain links. Nothing is sent to social networks unless you click one.</p>
   <h2>Your rights</h2>

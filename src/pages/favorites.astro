@@ -29,12 +29,20 @@ import { Heart, Zap, Compass } from '@lucide/astro';
         <a href="/world-map/" class="btn-light">Open the world map</a>
       </div>
     </div>
+    <section class="mt-14" aria-labelledby="recent-h" data-recent-section hidden>
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="recent-h" class="section-title">Recently viewed</h2>
+        <div class="flex gap-2"><a href="/compare/" data-recent-compare class="btn-light px-3 py-2">Compare these</a><button type="button" class="btn-light px-3 py-2" data-recent-clear>Clear history</button></div>
+      </div>
+      <p class="mb-4 text-sm text-slate-600">The last camera pages you opened, kept in this browser only.</p>
+      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" data-recent-list></ul>
+    </section>
     <noscript><p class="mt-6 text-slate-700">Favorites are saved by your browser and need JavaScript to show.</p></noscript>
   </div>
 </BaseLayout>
 
 <script>
-  import { loadCams, readLikes, writeLikes, liveNow, liveBadgeHtml, cameraUrl, esc, type CamRow } from '../scripts/cams';
+  import { loadCams, readLikes, writeLikes, readRecent, clearRecent, liveNow, liveBadgeHtml, cameraUrl, esc, type CamRow } from '../scripts/cams';
   const list = document.querySelector<HTMLElement>('[data-fav-list]')!;
   const status = document.querySelector<HTMLElement>('[data-fav-status]')!;
   const empty = document.querySelector<HTMLElement>('[data-fav-empty]')!;
@@ -76,6 +84,18 @@ import { Heart, Zap, Compass } from '@lucide/astro';
   });
   window.addEventListener('storage', (e) => { if (e.key === 'glc-likes' && byId.size) render(); });
 
-  loadCams().then((cams) => { byId = new Map(cams.map((c) => [c.id, c])); render(); })
+  const recentSection = document.querySelector<HTMLElement>('[data-recent-section]')!;
+  const renderRecent = () => {
+    const ids = readRecent().filter((id) => byId.has(id));
+    recentSection.hidden = ids.length === 0;
+    document.querySelector<HTMLElement>('[data-recent-list]')!.innerHTML = ids.map((id) => {
+      const c = byId.get(id)!;
+      return `<li><a href="${cameraUrl(c.id)}" class="card card-hover flex items-center gap-3 p-3 no-underline"><img src="${esc(c.t)}" alt="" width="96" height="54" loading="lazy" decoding="async" class="h-[54px] w-24 shrink-0 rounded-lg object-cover" onerror="this.style.visibility='hidden'"><span class="min-w-0"><span class="block truncate font-semibold text-navy-900">${esc(c.n)}</span><span class="block truncate text-xs text-slate-500">${esc(c.f)} ${esc(c.p)}</span></span></a></li>`;
+    }).join('');
+    document.querySelector<HTMLAnchorElement>('[data-recent-compare]')!.href = `/compare/?c=${ids.slice(0, 4).join(',')}`;
+  };
+  document.querySelector('[data-recent-clear]')!.addEventListener('click', () => { clearRecent(); renderRecent(); });
+
+  loadCams().then((cams) => { byId = new Map(cams.map((c) => [c.id, c])); render(); renderRecent(); })
     .catch(() => { status.textContent = 'Your saved cameras could not be loaded. Please try again.'; });
 </script>

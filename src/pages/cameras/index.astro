@@ -115,7 +115,7 @@ const itemList = collectionLd({ path: '/cameras/', name: 'Explore live cameras',
     <h2 class="sr-only">Cameras</h2>
     <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-grid>
       {first.map((c, i) => (
-        <div data-item data-added={c.addedDate} data-name={cameraDisplayName(c).toLowerCase()} data-l={shownStatus(c) === 'live' ? 0 : 1}><CameraCard camera={c} eager={i < 4} /></div>
+        <div data-item data-added={c.addedDate} data-name={cameraDisplayName(c).toLowerCase()} data-l={shownStatus(c) === 'live' ? 0 : 1}><CameraCard camera={c} eager={i < 4} priority={i === 0} /></div>
       ))}
     </div>
     <div class="mt-8 text-center"><button type="button" data-more hidden class="btn-light">Show more cameras</button></div>

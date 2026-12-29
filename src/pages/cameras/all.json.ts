@@ -18,6 +18,7 @@ export const GET: APIRoute = () => {
       id: c.id, n: cameraDisplayName(c), p: [city?.name, country?.name].filter(Boolean).join(', '), f: country?.flag ?? '', co: country?.name ?? '',
       cc: c.countryCode, t: cardImage(c).src, y: c.youtubeVideoId, ca: c.category, a: shownStatus(c), c: c.lastChecked ?? null,
       v: isVerified(c) ? 1 : 0, e: canEmbed(c) ? 1 : 0, z: cameraTimeZone(c),
+      ...(c.statusChangedAt ? { sc: c.statusChangedAt } : {}),
       ...(hasVerifiedLocation(c) ? { la: +c.latitude!.toFixed(3), lo: +c.longitude!.toFixed(3) } : {}),
     };
   });

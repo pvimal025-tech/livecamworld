@@ -94,11 +94,17 @@ export const ADS = {
   /** Publisher id, e.g. 'ca-pub-1234567890123456'. Empty = no verification tag, ads.txt says no partners yet. */
   client: 'ca-pub-9313716944053216',
   /**
-   * How the site proves ownership to AdSense: 'meta' (tag in <head>) or 'script' (Google's code snippet). The meta tag
-   * is on every page either way; 'script' adds the snippet the owner was given (2026-12-20) on eligible pages, with no
-   * ad units. Keep Auto ads OFF in the AdSense dashboard, or Google could place ads through this script after approval.
+   * How the site proves ownership to AdSense, separate from serving ads. Google supports three methods: the
+   * `google-adsense-account` meta tag, the ads.txt line, or the AdSense code snippet
+   * (support.google.com/adsense/answer/12169212). The meta tag and ads.txt are on the site whatever this says.
+   *  - 'meta' (default since 2026-12-28): no AdSense JavaScript at all while `enabled` is false. The script made 6
+   *    requests to Google's ad servers and about 60 ms of main-thread work on every eligible page while showing nothing
+   *    (doc 28).
+   *  - 'script': only if AdSense insists on its code snippet. While ads are off the snippet then loads on the homepage
+   *    only, with no ad units. Keep Auto ads OFF in the AdSense dashboard.
+   * Once `enabled` is true, the script loads on eligible pages for serving ads, whatever this says.
    */
-  verification: 'script' as 'meta' | 'script',
+  verification: 'meta' as 'meta' | 'script',
   /**
    * 'manual': ads only in the placements below (recommended: you decide where ads go, never near a player).
    * 'auto': Google's Auto ads decide (configure formats in AdSense; keep overlays and vignettes off). The manual
@@ -127,8 +133,23 @@ export const ADS = {
     cameraBelowPlayer: true,
     cameraSidebar: true,
   } as Record<string, boolean>,
-  /** A camera page carries ads only if its own description and "what you can see" list have at least this many words. */
-  minCameraWords: 90,
+  // Camera-page ad eligibility is no longer a word count: see the evidence criteria in src/lib/quality.ts.
   /** A city page carries ads only if it lists at least this many cameras. */
   minCityCameras: 3,
+};
+
+/**
+ * Privacy policy facts that only the owner can confirm. Nothing here is published until `confirmed` is true, so the
+ * policy never states a retention period that has not actually been set (doc 29).
+ *  - analyticsRetention: must match Google Analytics → Admin → Data collection and modification → Data retention.
+ *  - emailRetention: how long contact emails are kept after the conversation ends.
+ *  - owner: the person or business responsible for the site, exactly as it should appear. Empty = not shown.
+ */
+export const PRIVACY = {
+  // Owner to fill in from the real settings; no value is assumed. Each sentence is published only when `confirmed` is
+  // true and its own value is set.
+  confirmed: false,
+  analyticsRetention: '',
+  emailRetention: '',
+  owner: '',
 };

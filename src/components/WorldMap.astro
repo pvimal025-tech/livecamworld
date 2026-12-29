@@ -197,7 +197,8 @@ const plural = (n: number) => `${n} camera${n === 1 ? '' : 's'}`;
   .wm-dot { r: calc(var(--u) * 4.5px); fill: #e94c50; stroke: #fff; stroke-width: 1.6px; vector-effect: non-scaling-stroke; cursor: pointer; }
   .wm-c .wm-dot { r: calc(var(--u) * 5.3px); stroke-width: 1.8px; }
   .wm-ring { r: calc(var(--u) * 8.5px); fill: rgb(233 76 80 / .16); stroke: none; }
-  .wm-markers a:hover .wm-dot, .wm-sel .wm-dot { fill: #c9282d; }
+  .wm-markers > :hover .wm-dot, .wm-sel .wm-dot { fill: #c9282d; }
+  .wm-ring { cursor: pointer; }
   .wm-sel .wm-dot { r: calc(var(--u) * 6px); }
   .wm-pulse { r: calc(var(--u) * 5px); fill: rgb(233 76 80 / .25); stroke: #e94c50; stroke-width: 1.5px; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: wm-pulse 2.6s ease-out infinite; pointer-events: none; }
   @keyframes wm-pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(3.2); opacity: 0; } }
@@ -244,7 +245,13 @@ const plural = (n: number) => `${n} camera${n === 1 ? '' : 's'}`;
   const loadDetails = () => (loading ??= fetch('/map-cameras.json').then((r) => r.json()).then((d: Detail[]) => {
     details = d;
     // Markers drawn before the ids arrived become ordinary links now.
-    document.querySelectorAll<SVGAElement>('[data-markers] a[data-i]:not([href])').forEach((a) => a.setAttribute('href', `/camera/${d[Number(a.dataset.i)][0]}/`));
+    document.querySelectorAll<SVGGElement>('[data-markers] g.wm-m[data-i]').forEach((g) => {
+      const a = document.createElementNS(NS, 'a');
+      for (const at of g.attributes) a.setAttribute(at.name, at.value);
+      a.setAttribute('href', `/camera/${d[Number(g.dataset.i)][0]}/`);
+      a.append(...g.childNodes);
+      g.replaceWith(a);
+    });
   }).catch(() => { loading = null; }));
   const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const statusOf = (s: string, d: string) =>
@@ -314,9 +321,11 @@ const plural = (n: number) => `${n} camera${n === 1 ? '' : 's'}`;
       const frag = document.createDocumentFragment();
       for (const g of groups) {
         const [x, y, ci] = data.p[g.i];
-        const a = document.createElementNS(NS, 'a');
-        // Camera ids arrive with the details file; until then a click looks them up first (see the click handler).
-        if (details) a.setAttribute('href', `/camera/${details[g.i][0]}/`);
+        // A single camera is a link once its id is known. A group only zooms in, and a camera whose id has not arrived yet
+        // is looked up on click (see the click handler); both are plain groups, so there is no link without an href.
+        const link = details && g.n.length === 1;
+        const a = document.createElementNS(NS, link ? 'a' : 'g') as SVGAElement;
+        if (link) a.setAttribute('href', `/camera/${details![g.i][0]}/`);
         a.dataset.i = String(g.i);
         a.setAttribute('tabindex', '-1');
         a.setAttribute('class', `${g.n.length > 1 ? 'wm-c' : 'wm-m'}${continent !== 'all' && data.c[ci] !== continent ? ' wm-dim' : ''}`);

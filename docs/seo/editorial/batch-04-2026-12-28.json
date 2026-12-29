@@ -1,0 +1,90 @@
+{
+  "reviewedAt": "2026-12-28",
+  "method": "Written from the owner's YouTube stream description (read 2026-12-28) and the sources listed per camera. Every fact in description, whatYouCanSee and viewingTips is taken from one of those; nothing about the view is assumed. Where sources disagreed (the Dankazura's length and tree count, Hachitama's height, the number of Kruger Shalati carriages, Odaiba beach length) the figure was left out. Philippine Eagle (no independent source for the wild nest), Weymouth, Tromso, Aruba, Leutershausen, Fort William and Silvaplana were not changed in this batch. The owner's stream page is always the first source.",
+  "cameras": {
+    "tokyo-station-marunouchi-square": {
+      "description": "The council for the Otemachi, Marunouchi and Yurakucho business district streams the plaza in front of the Marunouchi side of Tokyo Station. The red-brick station building, designed by Tatsuno Kingo and Kasai Manji, was completed in 1914. An air raid in May 1945 destroyed its two domes and part of the third floor. A restoration that began in 2007 and reopened the building in October 2012 returned it to its original three-storey form. The building has been an Important Cultural Property since 2003.",
+      "whatYouCanSee": ["The Marunouchi station plaza", "The restored red-brick station building", "Commuters and visitors crossing the square"],
+      "viewingTips": ["The Tokyo Station Hotel is inside the same building; it closed in 2006 for the restoration and reopened on 3 October 2012."],
+      "sources": [
+        { "title": "Tokyo National Research Institute for Cultural Properties: The Marunouchi Station Building of Tokyo Station Restored", "url": "https://www.tobunken.go.jp/materials/nenshi-en/1018111.html" },
+        { "title": "JR East press release: Tokyo Station Marunouchi Building restoration", "url": "https://www.jreast.co.jp/e/press/20110903/index.html" }
+      ]
+    },
+    "kamakura-wakamiya-oji-dankazura": {
+      "description": "Okiishi fm., a local channel, streams the middle section of the Dankazura, the raised path that runs down the centre of Wakamiya-oji avenue towards Tsurugaoka Hachimangu shrine. Minamoto no Yoritomo had the path built in 1182. A restoration completed in 2016 replanted its cherry trees, repaired the stonework and replaced the stone lanterns. The stream plays background music around the clock and is presented like an FM radio programme.",
+      "whatYouCanSee": ["The Dankazura path and its cherry trees", "Traffic on Wakamiya-oji avenue", "Visitors walking to the shrine"],
+      "viewingTips": [
+        "The channel describes the stream as a way to check crowds, cherry blossom progress, the weather and traffic on Wakamiya-oji before you visit.",
+        "The cherry trees usually bloom from late March to mid-April.",
+        "The channel warns that the stream sometimes stops unexpectedly while it works on its equipment."
+      ],
+      "sources": [
+        { "title": "Japan Tourism Agency multilingual commentary: Dankazura", "url": "https://www.mlit.go.jp/tagengo-db/en/R2-01211.html" },
+        { "title": "Japankuru: Kamakura cherry blossoms on Wakamiya-oji and the Dankazura", "url": "https://www.japankuru.com/en/aaa/e3629.html" }
+      ]
+    },
+    "yasugi-adachi-museum-of-art-garden": {
+      "description": "The Adachi Museum of Art in Yasugi, Shimane, streams its main garden, the dry landscape garden. Each year the US journal Sukiya Living asks experts to choose the 50 best Japanese gardens from about 1,000 candidates, and the museum's gardens have been ranked first every year since the ranking began in 2003. The garden of the Katsura Imperial Villa in Kyoto has been runner-up year after year.",
+      "whatYouCanSee": ["The dry landscape garden", "Clipped pines, rocks and raked gravel", "Seasonal changes, from snow to autumn colour"],
+      "viewingTips": ["The museum pauses the stream from time to time for maintenance."],
+      "sources": [
+        { "title": "Nippon.com: Japanese Garden at Adachi Museum of Art Ranked Top for Twentieth Consecutive Year", "url": "https://www.nippon.com/en/japan-data/h01535/" },
+        { "title": "Nippon.com: Adachi Museum of Art garden ranking (2020)", "url": "https://www.nippon.com/en/japan-data/h00949/" }
+      ]
+    },
+    "tarumizu-sakurajima-volcano-kyodo": {
+      "description": "Kyodo News streams Sakurajima in 4K from Tarumizu, across the volcano from Kagoshima city. Sakurajima was an island until its 1914 eruption, the largest in Japan in the twentieth century, when lava flows filled the strait and joined it to the Osumi Peninsula, on which Tarumizu stands.",
+      "whatYouCanSee": ["Sakurajima from the Osumi Peninsula side", "Ash plumes when the volcano is active", "Kagoshima Bay"],
+      "viewingTips": ["Sakurajima erupts often. If you plan to visit, check the Japan Meteorological Agency's volcanic warning level for it first."],
+      "sources": [
+        { "title": "Kagoshima City: Sakurajima eruption history", "url": "https://www.city.kagoshima.lg.jp/kikikanri/leadingcity/history.html" },
+        { "title": "Todde et al., Bulletin of Volcanology (2017): the 1914 Taisho eruption of Sakurajima", "url": "https://flore.unifi.it/bitstream/2158/1095306/1/s00445-017-1154-4.pdf" },
+        { "title": "Japan Meteorological Agency: Sakurajima", "url": "https://www.data.jma.go.jp/vois/data/filing/souran_eng/volcanoes/090_sakurajima.pdf" }
+      ]
+    },
+    "tokyo-odaiba-marine-park-en-daiba": {
+      "description": "EN DAIBA, a channel named after Odaiba, streams a full view of Odaiba Marine Park on Tokyo Bay. The park's man-made sandy beach faces the Fuji TV headquarters, whose silver sphere is the Hachitama observation deck, lit up at night. The camera also takes in the DECKS Tokyo Beach and Aqua City Odaiba shopping centres and the Hilton Tokyo Odaiba and Grand Nikko Tokyo Daiba hotels.",
+      "whatYouCanSee": ["Odaiba beach and Tokyo Bay", "The Fuji TV building and its sphere", "Yakatabune boats and aircraft lights at night"],
+      "viewingTips": ["After dark, look for the lantern-lit yakatabune boats on the bay and aircraft using Haneda Airport crossing the sky."],
+      "sources": [
+        { "title": "Tokyo Odaiba official guide: Fuji Television headquarters building", "url": "https://www.tokyo-odaiba.net/en/genre/フジテレビ本社ビル" },
+        { "title": "Japan National Tourism Organization: Odaiba Marine Park", "url": "https://www.japan.travel/spot/1642" }
+      ]
+    },
+    "swanage-bay-beach": {
+      "description": "Beach Life Cams streams Swanage Bay on the Isle of Purbeck in Dorset. The camera is sponsored by the Swanage Bay Sauna at the water's edge and looks across the main beach to Ballard Down, the chalk headland north of the bay. At the down's seaward tip stands Old Harry, a chalk sea stack at Handfast Point that marks the eastern end of the Jurassic Coast World Heritage Site.",
+      "whatYouCanSee": ["The sands of Swanage Bay", "Ballard Down and the way to Old Harry Rocks", "Swimmers and the beach sauna"],
+      "viewingTips": ["If you plan the walk over Ballard Down to Old Harry, the British Geological Survey warns that the weather on the down can change quickly and that the chalk cliffs are sheer, so keep to the path."],
+      "sources": [
+        { "title": "British Geological Survey: Ballard Down, Dorset", "url": "https://www.bgs.ac.uk/discovering-geology/maps-and-resources/office-geology/ballard-down/" },
+        { "title": "South West Coast Path: Studland to Swanage walk", "url": "https://www.southwestcoastpath.org.uk/walksdb/424/printable/" }
+      ]
+    },
+    "skukuza-kruger-shalati": {
+      "description": "Africam streams wildlife from Kruger Shalati, a hotel made from railway carriages standing on the old Selati railway bridge over the Sabie River at Skukuza, in Kruger National Park. Work on the Selati line began in 1892; it reached the southern bank of the Sabie in 1902, and its last steam trains stopped in 1973. From 1923, South African Railways tours stopped overnight on the bridge so that passengers could watch wildlife.",
+      "whatYouCanSee": ["The Sabie River below the bridge", "Animals coming to the river", "The riverbank bush around Skukuza"],
+      "sources": [
+        { "title": "SANParks: Selati train station and locomotive engine", "url": "https://www.sanparks.org/parks/kruger/explore/heritage/selati-train-station-and-locomotive-engine" },
+        { "title": "Lonely Planet: Kruger Shalati, the train on the bridge", "url": "https://www.lonelyplanet.com/articles/kruger-shalati-train-bridge" }
+      ]
+    },
+    "ol-pejeta-porini-rhino-camp": {
+      "description": "Africam streams a waterhole at Porini Rhino Camp in Ol Pejeta Conservancy, Kenya, where animals come to drink by day and night. Ol Pejeta is the largest black rhino sanctuary in East Africa. It is also home to Najin and Fatu, a mother and daughter who are the last two northern white rhinos; they came from Dvur Kralove Zoo in the Czech Republic in December 2009.",
+      "whatYouCanSee": ["The camp waterhole", "Animals coming to drink", "Night visitors"],
+      "sources": [
+        { "title": "Ol Pejeta Conservancy: Rhinos", "url": "https://www.olpejetaconservancy.org/wildlife/rhinos/" },
+        { "title": "Ol Pejeta Conservancy: Najin and Fatu", "url": "https://donate.olpejetaconservancy.org/adopt/najin-and-fatu/" }
+      ]
+    },
+    "alishan-fenqihu": {
+      "description": "The Alishan National Scenic Area administration streams Fenqihu, a mountain village in Zhuqi, Chiayi County. Its station on the Alishan Forest Railway opened in 1912 and stands at 1,403 metres. Trains leaving Chiayi in the morning reached it around midday, so it became the line's lunch stop, and Fenqihu boxed lunches became famous. Houses climb the slopes that surround the village on three sides, and its old street of about 500 metres sells local produce.",
+      "whatYouCanSee": ["The hillside village", "Mist and cloud on the mountains", "The area around the railway station"],
+      "sources": [
+        { "title": "Alishan Forest Railway and Cultural Heritage Office: Fenqihu station", "url": "https://afrch.forest.gov.tw/EN/0000091" },
+        { "title": "Forestry and Nature Conservation Agency: Fenqihu locomotive shed history", "url": "https://fenqihulocoshedglory.forest.gov.tw/story/f-%E8%BB%8A%E5%BA%AB%E5%A4%96%E9%A2%A8%E9%87%87/f3?lang=en" },
+        { "title": "Fenqihu railway station (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Fenqihu_railway_station" }
+      ]
+    }
+  }
+}

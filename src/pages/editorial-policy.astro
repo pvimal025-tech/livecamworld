@@ -1,0 +1,45 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config';
+import { cameras, isVerified } from '../lib/data';
+const listed = cameras.filter((c) => c.listed !== false);
+const reviewed = listed.filter((c) => c.editorialReviewedAt).length;
+const verified = listed.filter(isVerified).length;
+const mail = SITE.contactEmail ? `mailto:${SITE.contactEmail}?subject=${encodeURIComponent('[GlobeLiveCams] Correction')}` : '/contact/';
+---
+<PageLayout title="Editorial Policy, Sources and Attribution" heading="Editorial policy, sources and attribution" updated="29 December 2026" description="How GlobeLiveCams chooses, checks, describes and credits public webcams, how we handle unsuitable streams, and how to report a mistake.">
+  <p>GlobeLiveCams is a directory of public live webcams. The video belongs to the people and organisations who run each camera. What we add is the selection, the location, the checks and the written information on each page. This page explains how we do that, and where we have not done it yet.</p>
+
+  <h2>Where the video comes from</h2>
+  <ul>
+    <li>Every camera plays through YouTube's own embedded player, with YouTube's branding and controls. We do not download, record, proxy or re-upload any stream.</li>
+    <li>We list a stream only if its owner allows embedding on YouTube and its description does not forbid reuse. Owners can switch embedding off at any time, and the camera then stops playing here.</li>
+    <li>Each camera page names the stream's owner and links to the original stream. Preview images are the ones YouTube provides for the video.</li>
+    <li>Being listed here does not mean the owner endorses GlobeLiveCams, and we do not claim any partnership with camera operators.</li>
+  </ul>
+
+  <h2>How a camera is checked</h2>
+  <ul>
+    <li><strong>Stream check.</strong> A script asks YouTube whether each stream is live, ended, private or removed, and whether embedding is allowed. The date of the last check is shown on every camera page. A stream that answers with an error is shown as status unknown, never as live.</li>
+    <li><strong>Location.</strong> A camera is placed on the map only when its location has been confirmed from the owner's title or description, or from another source. Otherwise it is listed without a map marker.</li>
+    <li><strong>Replacements.</strong> When a stream ends and the same channel starts a new one with the same title for the same place, the new stream can replace the old one automatically. Anything less certain goes to a review queue for a person to decide.</li>
+  </ul>
+  <p>Of {listed.length} listed cameras, {verified} are verified at their last check.</p>
+
+  <h2>How camera descriptions are written</h2>
+  <ul>
+    <li>Descriptions are written for each camera, not filled in from a template. They are based on the owner's stream description and, where it exists, independent sources such as tourism offices, heritage bodies or official sites.</li>
+    <li>Pages that have been through this review list their sources under "Sources". So far {reviewed} cameras have been reviewed this way. The rest still carry a shorter description and are being worked through.</li>
+    <li>When sources disagree about a date, a figure or opening hours, we leave the detail out rather than pick one.</li>
+    <li>We do not describe weather, crowds or events that we have not seen, and we do not publish invented viewer numbers, ratings or reviews.</li>
+  </ul>
+
+  <h2>What we do not list</h2>
+  <p>We do not list streams that are adult, that show private spaces such as homes or changing areas, that appear to film people in a way they could not expect, or that focus on people in vulnerable situations. We have removed streams for this reason. If you think a listed camera falls into any of these groups, please tell us. We will review it and remove it where appropriate.</p>
+
+  <h2>Advertising and editorial independence</h2>
+  <p>The site shows no ads at present. If ads are switched on, they will appear only on camera pages that have passed the review above and whose stream was live at a recent check. They will never appear on lists, search, error pages or pages for unavailable cameras. Advertising does not decide which cameras we list.</p>
+
+  <h2>Corrections and removals</h2>
+  <p>Every camera page has a "Report a problem" link. You can also <a href={mail}>email a correction</a>. Camera owners can ask for a listing to be changed or removed; see the <a href="/copyright-removal/">copyright and removal policy</a>. More about the project is on the <a href="/about/">about page</a>.</p>
+</PageLayout>

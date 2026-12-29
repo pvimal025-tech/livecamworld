@@ -1,0 +1,128 @@
+{
+  "reviewedAt": "2026-12-29",
+  "method": "AI-assisted research, not a person's on-site check. Written from the owner's YouTube stream description (read 2026-12-29) and the Wikipedia articles listed per camera (introductions read 2026-12-29 through the public Wikipedia API). Every fact comes from one of those. Earlier claims that no source read here supported were removed, among them: summer hikers on the Nikko-Shirane ropeway, Ishigaki's ferry terminal, the species at the Namib waterhole, night animals in Pretoria, Gostiny Dvor's century, the Azusa River and winter road closure at Kamikochi, the Royal Palace and National Monument on Dam Square, the Asok area for Soi 19, and the Brooklyn Bridge's 'Gothic-arched towers'.",
+  "cameras": {
+    "katashina-marunuma-kogen-nikko-shirane": {
+      "description": "MARUNUMA, the official channel of Marunuma Kogen ski resort in Katashina, Gunma, streams the resort with Mount Nikko-Shirane behind it. The owner's title calls Nikko-Shirane the highest peak north of the Kanto region. The mountain is a stratovolcano in Nikkō National Park, 2,578 m high, and no higher mountain stands to its north or east. Its summit, Okushirane, is a lava dome, and it is one of the 100 Famous Mountains of Japan. The owner's tags also name the Nikko-Shirane ropeway.",
+      "whatYouCanSee": ["Mount Nikko-Shirane", "The Marunuma Kogen slopes", "Snow and cloud on the mountain"],
+      "sources": [
+        { "title": "Mount Nikkō-Shirane (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mount_Nikk%C5%8D-Shirane" }
+      ]
+    },
+    "ishigaki-730-crossing": {
+      "description": "Ishigaki Island Live Camera streams the 730 crossing in the centre of Ishigaki, around the clock. The owner says the new camera gives a clear picture at night too. The crossing's name, 730 (nana-san-maru), recalls 30 July 1978, when Okinawa Prefecture switched back from driving on the right to driving on the left. The owner also links Ishigaki City's disaster map, so residents can check their evacuation buildings.",
+      "whatYouCanSee": ["The 730 crossing", "Cars, scooters and pedestrians", "Ishigaki weather by day and night"],
+      "viewingTips": ["The stream can be rewound up to 12 hours with the YouTube timeline, so you can see the daytime scene at night."],
+      "sources": [
+        { "title": "730 (transport) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/730_(transport)" }
+      ]
+    },
+    "seoul-han-river-banpo-bridge": {
+      "description": "Daily Seoul Hangang Live Cam has streamed the Han River and Banpo Bridge in 4K since 2020, with jazz and lo-fi music. Banpo is a double-decked road bridge in central Seoul, built above the pedestrian Jamsu Bridge. From April to October its Moonlight Rainbow Fountain runs daily with light shows, and the bridge holds the Guinness record for the longest fountain bridge. The owner reports that the fountain has stopped for the winter and should restart next April.",
+      "whatYouCanSee": ["The Han River", "Banpo Bridge and Jamsu Bridge below it", "The Moonlight Rainbow Fountain from April to October"],
+      "viewingTips": ["The feed runs 30 to 60 seconds behind real time and can be rewound up to 12 hours."],
+      "sources": [
+        { "title": "Banpo Bridge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Banpo_Bridge" },
+        { "title": "Hangang Park (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hangang_Park" }
+      ]
+    },
+    "philadelphia-liberty-bell-independence-hall-earthcam": {
+      "description": "EarthCam and the National Park Service stream the Liberty Bell from inside the Liberty Bell Center, with Independence Hall in the background. The bell was cast in 1752 for the Pennsylvania State House, now Independence Hall, and once hung in its steeple. It was first called the Liberty Bell by abolitionists, who used it as a symbol. Despite its famous crack, it remains an icon of American independence. Today it stands across the street from the building it was made for.",
+      "whatYouCanSee": ["The Liberty Bell and its crack", "Independence Hall in the background", "Visitors at the Liberty Bell Center"],
+      "sources": [
+        { "title": "Liberty Bell (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Liberty_Bell" }
+      ]
+    },
+    "new-york-brooklyn-bridge-earthcam": {
+      "description": "EarthCam streams the Brooklyn Bridge, which spans the East River between Manhattan and Brooklyn. It opened on 24 May 1883 as the first fixed crossing of the East River. With a main span of 486 m, it was then the longest suspension bridge in the world, and it is a National Historic Landmark. Brooklyn Bridge Park runs along the Brooklyn shore beneath it.",
+      "whatYouCanSee": ["The Brooklyn Bridge and its towers", "The East River", "The Lower Manhattan and Brooklyn waterfronts"],
+      "sources": [
+        { "title": "Brooklyn Bridge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge" },
+        { "title": "Brooklyn Bridge Park (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge_Park" }
+      ]
+    },
+    "namibia-namib-desert-waterhole-namibiacam": {
+      "description": "NamibiaCam, run by the Gondwana Collection, streams a remote waterhole in its Namib Park, next to the vast Namib-Naukluft Park. The owner describes red dunes meeting open plains, with wild animals free to roam. The Namib is a coastal desert that, by its widest definition, runs for more than 2,000 km along the Atlantic coasts of Angola, Namibia and north-western South Africa.",
+      "whatYouCanSee": ["The waterhole in the Namib", "Desert animals coming to drink", "Red dunes and open plains"],
+      "sources": [
+        { "title": "Namib (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Namib" }
+      ]
+    },
+    "pretoria-garden-bird-feeder-birdwatchinghq": {
+      "description": "Bird Watching HQ streams a feeder in a suburban garden near Pretoria, 24 hours a day. The camera is about 6 m up in the trees, at an elevation of about 1,400 m (4,600 ft). The owner's title names hoopoes and hornbills among the visitors. The same garden has a separate wildlife camera. Pretoria is South Africa's executive capital. It straddles the Apies River and spreads west into the foothills of the Magaliesberg.",
+      "whatYouCanSee": ["The garden bird feeder", "Hoopoes, hornbills and other South African birds", "The trees of a Pretoria garden"],
+      "sources": [
+        { "title": "Pretoria (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pretoria" }
+      ]
+    },
+    "auckland-viaduct-harbour": {
+      "description": "Auckland Viaduct View streams Viaduct Harbour and the Auckland Harbour Bridge in 4K, 24 hours a day. The owner says the sun rises behind the bridge and the ferries start around six. On Friday and Saturday nights, the bridge's light show reflects across the basin. Viaduct Harbour, once called Viaduct Basin, was a commercial harbour on the edge of the city centre. It was redeveloped with apartments, offices and restaurants, and was the centre of activity for the 2000 America's Cup.",
+      "whatYouCanSee": ["Viaduct Harbour", "The Auckland Harbour Bridge", "Ferries and yachts", "The bridge light show on Friday and Saturday nights"],
+      "sources": [
+        { "title": "Viaduct Harbour (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Viaduct_Harbour" }
+      ]
+    },
+    "st-petersburg-nevsky-prospekt-gostiny-dvor": {
+      "description": "Mobotix Webcams Russia streams Nevsky Prospekt at Gostiny Dvor in Full HD, watching people come up from the metro. Great Gostiny Dvor, on the corner of Nevsky Prospekt and Sadovaya Street, is the city's oldest shopping centre and one of the first shopping arcades in the world. Its outer walls run for more than a kilometre. Gostiny Dvor metro station is beside it.",
+      "whatYouCanSee": ["Nevsky Prospekt", "The Great Gostiny Dvor arcade", "Passengers coming up from the metro"],
+      "sources": [
+        { "title": "Great Gostiny Dvor (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Great_Gostiny_Dvor" },
+        { "title": "Gostiny Dvor (disambiguation) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Gostiny_Dvor_(disambiguation)" }
+      ]
+    },
+    "shihoro-town-centre": {
+      "description": "The Jagaimon Project of Shihoro town streams the town centre and the eastern sky from a fixed camera, without sound. The owner suggests it for checking the weather, snow cover, sunrise and morning glow before a drive. The building facing the camera is the Shihoro bus waiting room. The owner notes that the camera recorded a clock tower collapsing on 15 October 2021. Shihoro is a town of about 5,600 people in the Tokachi area of Hokkaido.",
+      "whatYouCanSee": ["Shihoro town centre", "The Shihoro bus waiting room", "Snow, sunrise and the eastern sky"],
+      "sources": [
+        { "title": "Shihoro (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Shihoro" }
+      ]
+    },
+    "scrub-island-resort-earthcam": {
+      "description": "EarthCam and Scrub Island Resort, Spa & Marina stream Scrub Island in the British Virgin Islands. The island lies about 1.5 miles off Tortola, the largest island of the territory. The owner describes three beaches shelving into the Caribbean, sheltered coves and nature trails. Scrub Island belongs to the Lesser Antilles, a chain of young volcanic and coral islands.",
+      "whatYouCanSee": ["Scrub Island and its coves", "The Caribbean Sea", "The resort marina"],
+      "sources": [
+        { "title": "Scrub Island (British Virgin Islands) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Scrub_Island_(British_Virgin_Islands)" },
+        { "title": "British Virgin Islands (Wikipedia)", "url": "https://en.wikipedia.org/wiki/British_Virgin_Islands" }
+      ]
+    },
+    "venice-rialto-bridge-palazzo-bembo": {
+      "description": "I Love You Venice streams the Rialto Bridge and the Grand Canal in 4K from Palazzo Bembo on the canal bank. The Rialto is the oldest of the four bridges across the Grand Canal. It links the San Marco and San Polo districts and has been rebuilt several times since the first pontoon bridge of 1173. The present bridge is a single stone span. The Rialto area beside it was for centuries the financial and commercial heart of Venice and is still known for its markets.",
+      "whatYouCanSee": ["The Rialto Bridge", "Boat traffic on the Grand Canal", "Palaces along the canal"],
+      "sources": [
+        { "title": "Rialto Bridge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Rialto_Bridge" },
+        { "title": "Rialto (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Rialto" }
+      ]
+    },
+    "yokosuka-kurihama-panorama": {
+      "description": "kimopy has streamed this long view over Kurihama, on the east of the Miura Peninsula in Yokosuka, around the clock since May 2020. The owner explains the scene. The hill at the back is Kurihama Flower World, the centre looks towards Keikyu Kurihama Station, and on the right are Keikyu's Kurihama depot and a level crossing. The woods on the left lead to the site of Nuta Castle from the Heian period. In clear weather the Boso Peninsula appears far left, and at night the lights in the sky are aircraft landing at Haneda. Kurihama is where Commodore Perry landed in July 1853 for the first talks on opening Japan.",
+      "whatYouCanSee": ["Kurihama Flower World on the hill", "Keikyu trains and the Kurihama depot", "Aircraft lights heading for Haneda at night"],
+      "viewingTips": ["Look far left on clear days for the Boso Peninsula across the bay."],
+      "sources": [
+        { "title": "Kurihama, Yokosuka (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kurihama,_Yokosuka" }
+      ]
+    },
+    "matsumoto-kamikochi-kappa-bridge": {
+      "description": "The Gosenjaku Hotel Kamikochi streams the Kappa Bridge with the Hotaka range behind it, 24 hours a day. Kamikochi is a remote highland valley in the Hida Mountains, in western Nagano Prefecture. It is kept in its natural state within Chūbu-Sangaku National Park and is designated both a Special Natural Monument and a Special Place of Scenic Beauty.",
+      "whatYouCanSee": ["The Kappa Bridge", "The Hotaka range", "The Kamikochi valley through the seasons"],
+      "viewingTips": ["The hotel says the stream address can change; its website and YouTube channel always list the current one."],
+      "sources": [
+        { "title": "Kamikōchi (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kamik%C5%8Dchi" }
+      ]
+    },
+    "amsterdam-dam-square": {
+      "description": "Now4Rent streams Dam Square with a 4K pan-tilt-zoom camera, so the view changes as the camera moves. The Dam is the town square at the historic heart of Amsterdam. Its notable buildings and frequent events make it one of the best-known and most important places in the city and in the Netherlands. On 7 May 1945, during the liberation, German soldiers fired into a crowd celebrating there and killed more than 30 people.",
+      "whatYouCanSee": ["Dam Square", "Its surrounding historic buildings", "Trams, cyclists and visitors"],
+      "sources": [
+        { "title": "Dam Square (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Dam_Square" },
+        { "title": "1945 Dam Square shooting (Wikipedia)", "url": "https://en.wikipedia.org/wiki/1945_Dam_Square_shooting" }
+      ]
+    },
+    "bangkok-sukhumvit-soi-19-el-gaucho": {
+      "description": "The Real Samui Webcam streams Soi 19 off Sukhumvit Road in 4K from El Gaucho's Soi 19 branch. The same owner also streams the chain's Soi 11 branch in Bangkok and its Fisherman's Village branch on Koh Samui. El Gaucho is an Argentine-themed steakhouse chain founded in 2011, with branches in Europe and Asia. Sukhumvit Road, the start of Thailand's Highway 3, is one of Bangkok's main roads.",
+      "whatYouCanSee": ["Sukhumvit Soi 19", "Taxis, tuk-tuks and motorbikes", "Restaurants and pedestrians on the soi"],
+      "sources": [
+        { "title": "Sukhumvit Road (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sukhumvit_Road" }
+      ]
+    }
+  }
+}

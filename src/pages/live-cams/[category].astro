@@ -1,4 +1,5 @@
 ---
+import { listingAdEligible } from '../../lib/ads';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CameraCard from '../../components/CameraCard.astro';
@@ -63,7 +64,7 @@ const faq = [
 ];
 const ld = collectionLd({ path, name: category.title, description, items: cameraItems(list) });
 ---
-<BaseLayout title={title} description={description} noindex={!indexable} ads={indexable && verified >= CATEGORY_MIN_INDEXABLE} jsonLd={ld}>
+<BaseLayout title={title} description={description} noindex={!indexable} ads={listingAdEligible()} jsonLd={ld}>
   <section class="bg-navy-900 text-white">
     <div class="container-x py-12 sm:py-16">
       <Breadcrumbs dark items={[{ name: 'live webcams by type', href: '/live-cams/' }, { name: category.title, href: path }]} />
@@ -87,7 +88,7 @@ const ld = collectionLd({ path, name: category.title, description, items: camera
     </p>
     <p class="mb-5 text-sm text-slate-600"><strong>Stream availability:</strong> {listingStatusSummary(list)}</p>
     <h2 class="section-title mb-6">All {lower}</h2>
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map((c, i) => <CameraCard camera={c} eager={i < 4} />)}</div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map((c, i) => <CameraCard camera={c} eager={i < 4} priority={i === 0} />)}</div>
     {!indexable && verified > 0 && (
       <p class="mt-6 text-sm text-slate-500">This list is still growing. It will be offered to search engines once at least {CATEGORY_MIN_INDEXABLE} of its listings are eligible for indexing.</p>
     )}

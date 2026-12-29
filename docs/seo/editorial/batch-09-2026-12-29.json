@@ -1,0 +1,48 @@
+{
+  "reviewedAt": "2026-12-29",
+  "method": "Written from the owner's YouTube stream description (read 2026-12-28) and the sources listed per camera. Every fact comes from one of those. Disputed details were left out: Sendai Castle's founding year (1600, 1601 or 1602), the Grand Pier's rebuild cost and the exact reopening date, wading-bird counts at Dawlish Warren. Wenshan Farm's earlier text called it a 'former tea research station'; no source supports that, so it was removed.",
+  "cameras": {
+    "sendai-castle-site": {
+      "description": "Discover SENDAI streams the site of Sendai Castle, also called Aoba Castle, on Mount Aoba west of the city centre. Date Masamune, first lord of the Sendai domain and founder of the city, began it at the start of the 17th century, and it was his clan's seat through the Edo period. No castle buildings survive, only stone walls and foundations. The ruins are a National Historic Site, and the inner compound is now a park overlooked by the statue of Masamune on horseback.",
+      "whatYouCanSee": ["The Sendai Castle site on Mount Aoba", "Visitors at the Honmaru", "Sendai weather"],
+      "viewingTips": ["The Sendai City Museum is about ten minutes' walk below the site, and the Honmaru Kaikan on site has a small castle museum."],
+      "sources": [
+        { "title": "Nippon.com: Sendai, home of warlord Date Masamune and Aoba Castle", "url": "https://nippon.com/en/guide-to-japan/gu900153" },
+        { "title": "Japan Tourism Agency multilingual commentary: Aoba Castle Honmaru Kaikan", "url": "https://www.mlit.go.jp/tagengo-db/common/001550811.docx" },
+        { "title": "Visit Miyagi: Aoba Castle and Honmaru Museum", "url": "https://visitmiyagi.com/contents/aoba-castle-and-honmaru-museum" }
+      ]
+    },
+    "dawlish-warren-brunel-holiday-park": {
+      "description": "Coast Cams streams Dawlish Warren from Brunel Holiday Park, with Discover Dawlish as sponsor. The Warren is a sand spit across the mouth of the Exe Estuary. On one side is a family resort beach; on the other, a National Nature Reserve where thousands of wading birds roost at high tide while the estuary's mudflats are covered. Erosion of the spit is an ongoing concern.",
+      "whatYouCanSee": ["The Dawlish Warren resort area", "The sky and weather over the Exe estuary", "Holidaymakers in season"],
+      "sources": [
+        { "title": "Dawlish Warren National Nature Reserve (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Dawlish_Warren_National_Nature_Reserve" },
+        { "title": "Visit Devon: The Exe Estuary, a wildlife wonderland", "url": "https://www.visitdevon.co.uk/east-devon/explore-east-devon/nature-wildlife/discover-east-devons-nature-reserves/the-exe-estuary-a-wildlife-wonderland/" }
+      ]
+    },
+    "weston-super-mare-grand-pier-south": {
+      "description": "Beach Life Cams streams Weston-super-Mare beach looking south from the entrance building of the Grand Pier. The pier opened on 11 June 1904. A fire on 28 July 2008 destroyed its pavilion, and the rebuilt pier reopened in October 2010. The view runs along the sands towards the Tropicana and the headland of Brean Down.",
+      "whatYouCanSee": ["Weston beach at high and low tide", "The Tropicana", "Brean Down on the horizon"],
+      "sources": [
+        { "title": "Historic England list entry: Grand Pier, Weston-super-Mare", "url": "https://historicengland.org.uk/listing/the-list/list-entry/1137759" },
+        { "title": "Grand Pier, Weston-super-Mare (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Grand_Pier,_Weston-super-Mare" }
+      ]
+    },
+    "seaton-beach-devon": {
+      "description": "Beach Life Cams streams Seaton's seafront from the Spot On Kiosk. Seaton faces Lyme Bay between Beer and Axmouth on the Jurassic Coast World Heritage Site. Its mostly shingle beach runs for about a mile. To the west, white chalk cliffs reach to Beer Head, brought to the surface by the Seaton Fault at Seaton Hole; to the east, red Triassic sandstone runs towards the mouth of the Axe.",
+      "whatYouCanSee": ["Seaton's shingle beach", "The white cliffs towards Beer Head", "Lyme Bay"],
+      "sources": [
+        { "title": "Seaton Town Council: Heart of the Jurassic Coast", "url": "https://seaton.gov.uk/jurassic-coast" },
+        { "title": "Seaton, Devon (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Seaton,_Devon" }
+      ]
+    },
+    "wenshan-farm-meadow": {
+      "description": "The New Taipei City Farmers' Association streams the large lawn at Wenshan Farm in Quchi village, Xindian, on the road from Xindian towards Wulai. The leisure farm teaches visitors how Wenshan Baozhong tea is made, hosts a regional Baozhong tea-making competition, and describes itself as the largest butterfly habitat in Taipei and New Taipei. The owner presents the stream as a calm window for working or resting.",
+      "whatYouCanSee": ["The lawn and the trees around it", "Birds and passing wildlife", "Mist, rain and light changing on the hills"],
+      "sources": [
+        { "title": "Taiwan Leisure Farms Development Association: Wenshan Farm", "url": "https://www.taiwanfarm.org.tw/zh-EN/Front/Farm/Detail/142" },
+        { "title": "New Taipei City Travel: Wen Sun Farm", "url": "https://newtaipei.travel/en/attractions/detail/403675" }
+      ]
+    }
+  }
+}

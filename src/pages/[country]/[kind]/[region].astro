@@ -88,7 +88,7 @@ const faq = [
     </p>
 
     <h2 class="section-title mb-6">Cameras in {name}</h2>
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{shown.map((c, i) => <CameraCard camera={c} eager={i < 4} />)}</div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{shown.map((c, i) => <CameraCard camera={c} eager={i < 4} priority={i === 0} />)}</div>
     {shown.length < list.length && <p class="mt-6 text-slate-600">These are {shown.length} of the {list.length} cameras in {name}. The rest are on the city pages below.</p>}
 
     <section class="mt-14" aria-labelledby="sc-h">

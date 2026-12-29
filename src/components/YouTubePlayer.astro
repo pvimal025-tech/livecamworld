@@ -5,9 +5,12 @@
  * With SITE.loadPlayerOnClick off, the player itself is in the page instead.
  * With SITE.autoStartPlayer on, the player starts by itself (muted, as browsers require) as soon as the page opens,
  * except for visitors in Europe who have not accepted the consent bar: they keep the play button.
+ * Offline at the last check: never auto-started. YouTube would only show its own error screen, whose layout inside the
+ * iframe counted as a layout shift (CLS 0.06-0.11 in Lighthouse traces, doc 32) and cost player start-up time. The
+ * visitor can still press play to see whether the stream is back.
  */
 import type { Camera } from '../lib/data';
-import { thumbnailFor, canEmbed, cameraHeading, cameraDisplayName } from '../lib/data';
+import { thumbnailFor, canEmbed, cameraHeading, cameraDisplayName, previewImage, PREVIEW_MOBILE_MEDIA, PREVIEW_SMALL_MEDIA, PREVIEW_ONERROR, PREVIEW_ONLOAD } from '../lib/data';
 import { SITE } from '../config';
 import { ExternalLink } from '@lucide/astro';
 interface Props { camera: Camera }
@@ -15,15 +18,25 @@ const { camera } = Astro.props;
 const embed = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(camera.youtubeVideoId)}?rel=0&modestbranding=1&playsinline=1`;
 const embedSrc = `${embed}&autoplay=1`;
 const allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+// Preview image: 640 px on phones, srcset on wider screens (measured player width: 864 px from 1280 px wide, the main
+// column beside the 320 px sidebar from 1024 px, the container below that).
+const preview = previewImage(camera);
+const PLAYER_SIZES = '(min-width: 1280px) 864px, (min-width: 1024px) calc(100vw - 416px), calc(100vw - 48px)';
 ---
 {canEmbed(camera) && !SITE.loadPlayerOnClick ? (
   <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-950 shadow-xl ring-1 ring-navy-900/10">
     <iframe src={embed} title={cameraDisplayName(camera)} allow={allow} referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="absolute inset-0 h-full w-full"></iframe>
   </div>
 ) : canEmbed(camera) ? (
-  <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-950 shadow-xl ring-1 ring-navy-900/10" data-yt-player data-src={embedSrc} data-auto-src={SITE.autoStartPlayer ? `${embedSrc}&mute=1` : undefined} data-title={cameraDisplayName(camera)}>
-    <img src={thumbnailFor(camera).replace('hqdefault', 'maxresdefault')} onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}else{this.style.display='none'}"
-      alt={`${cameraHeading(camera)}: preview image from the stream`} class="absolute inset-0 h-full w-full object-cover opacity-90" width="1280" height="720" fetchpriority="high" decoding="async" />
+  <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-950 shadow-xl ring-1 ring-navy-900/10" data-yt-player data-src={embedSrc} data-auto-src={SITE.autoStartPlayer && camera.availabilityStatus === 'live' ? `${embedSrc}&mute=1` : undefined} data-title={cameraDisplayName(camera)}>
+    <picture>
+      {preview.small && <source media={PREVIEW_SMALL_MEDIA} srcset={preview.small} width="480" height="360" />}
+      {preview.webpMobile && <source media={PREVIEW_MOBILE_MEDIA} type="image/webp" srcset={preview.webpMobile} width="640" height="480" />}
+      {preview.mobile && <source media={PREVIEW_MOBILE_MEDIA} srcset={preview.mobile} width="640" height="480" />}
+      {preview.webpSrcset && <source type="image/webp" srcset={preview.webpSrcset} sizes={PLAYER_SIZES} width="1280" height="720" />}
+      <img src={preview.src} srcset={preview.srcset} sizes={preview.srcset ? PLAYER_SIZES : undefined} onerror={PREVIEW_ONERROR} onload={PREVIEW_ONLOAD}
+        alt={`${cameraHeading(camera)}: preview image from the stream`} class="absolute inset-0 h-full w-full object-cover opacity-90" width="1280" height="720" fetchpriority="high" decoding="async" />
+    </picture>
     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/60 to-navy-950/10"></div>
     <button type="button" class="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-white" aria-label={`Play ${cameraDisplayName(camera)}. Loads the player from YouTube`}>
       <span class="flex h-20 w-20 items-center justify-center rounded-full bg-brand-600 shadow-2xl ring-8 ring-white/15 transition-transform group-hover:scale-110 group-focus-visible:scale-110">
@@ -44,23 +57,81 @@ const allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyrosc
 )}
 <script>
   import { mayAutoplay } from '../scripts/consent';
+  const YT_ORIGIN = 'https://www.youtube-nocookie.com';
+  // Layout stability within YouTube's rules (Required Minimum Functionality, reviewed 2026-12-28, docs/seo/27-*).
+  // While YouTube's player *loads*, it collapses its own <video> element to 0x0 and restores it (measured on 2026-12-28:
+  // collapse ~170 ms before the frame's load event, restore ~40 ms after it, right after onReady; playback starts
+  // ~800 ms later). Visitors saw that as a flicker (CLS 0.27 mobile, 0.37 desktop). So the frame is kept
+  // visibility:hidden only while it loads, when nothing plays, and is shown:
+  //   - 300 ms after the player reports "unstarted" (-1), which it does after onReady, before playback begins
+  //     (600 ms after onReady if that report does not come);
+  //   - at once if the player reports buffering, playing, paused, cued or an error (nothing plays hidden);
+  //   - 300 ms after the frame's load event if no message arrives; 10 s after insertion if the frame never loads.
+  // Nothing covers the player once shown (the preview stays *behind* it), its size never changes, and an automatic start
+  // happens only while more than half of the player is on screen (RMF: autoplay only when the player is visible).
+  const SHOW_AFTER_READY_MS = 600;
+  const SHOW_AFTER_UNSTARTED_MS = 300;
+  const SHOW_AFTER_LOAD_MS = 300;
+  const SHOW_IF_NO_LOAD_MS = 10000;
   const load = (box: HTMLElement, src: string, focus: boolean) => {
     if (box.querySelector('iframe')) return;
     const f = document.createElement('iframe');
-    f.src = src;
+    f.src = `${src}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
     f.title = box.dataset.title || 'YouTube video player';
     f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.allowFullscreen = true;
-    f.className = 'absolute inset-0 h-full w-full';
-    // The preview image stays underneath until the player paints, so there is no black flash or layout shift.
+    f.className = 'invisible absolute inset-0 h-full w-full';
     box.querySelector('button')?.remove();
     box.querySelector('.bg-gradient-to-t')?.remove();
-    box.append(f);
-    if (focus) f.focus();
+    const status = document.createElement('p');
+    status.className = 'absolute bottom-3 left-3 rounded-full bg-navy-950/70 px-3 py-1 text-xs font-medium text-white';
+    status.setAttribute('role', 'status');
+    status.textContent = 'Loading the player from YouTubeâ€¦';
+    box.append(status, f);
+    let shown = false;
+    let timer = 0;
+    const show = () => {
+      if (shown) return;
+      shown = true;
+      clearTimeout(timer);
+      window.removeEventListener('message', onMessage);
+      f.classList.remove('invisible');
+      status.remove();
+      if (focus) f.focus();
+    };
+    const showSoon = (ms: number) => { clearTimeout(timer); timer = window.setTimeout(show, ms); };
+    const onMessage = (e: MessageEvent) => {
+      if (e.source !== f.contentWindow || e.origin !== YT_ORIGIN || typeof e.data !== 'string') return;
+      let d: { event?: string; info?: unknown };
+      try { d = JSON.parse(e.data); } catch { return; }
+      if (d.event === 'onError') return show(); // YouTube's own error message must be visible
+      if (d.event === 'onReady') return showSoon(SHOW_AFTER_READY_MS);
+      const state = d.event === 'onStateChange' ? d.info : d.event === 'infoDelivery' ? (d.info as { playerState?: number } | null)?.playerState : undefined;
+      // -1 (unstarted): the restore follows within ~150 ms; playback began 580-840 ms after it in every measured run.
+      if (state === -1) return showSoon(SHOW_AFTER_UNSTARTED_MS);
+      // 1 playing, 2 paused, 3 buffering, 5 cued: playback has started or the player waits for the visitor.
+      if (state === 1 || state === 2 || state === 3 || state === 5) show();
+    };
+    window.addEventListener('message', onMessage);
+    timer = window.setTimeout(show, SHOW_IF_NO_LOAD_MS);
+    f.addEventListener('load', () => {
+      // Ask the player to report its state (the same handshake YouTube's iframe API uses).
+      f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), YT_ORIGIN);
+      f.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onStateChange'], id: 1, channel: 'widget' }), YT_ORIGIN);
+      showSoon(SHOW_AFTER_LOAD_MS);
+    }, { once: true });
   };
   const boxes = [...document.querySelectorAll<HTMLElement>('[data-yt-player]')];
-  const autoStart = () => boxes.forEach((b) => b.dataset.autoSrc && load(b, b.dataset.autoSrc, false));
+  // Automatic start only while more than half of the player is on screen; if the visitor has scrolled away, it waits.
+  const whenVisible = (b: HTMLElement, fn: () => void) => {
+    if (!('IntersectionObserver' in window)) return fn();
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((x) => x.intersectionRatio > 0.5)) { io.disconnect(); fn(); }
+    }, { threshold: [0.51] });
+    io.observe(b);
+  };
+  const autoStart = () => boxes.forEach((b) => b.dataset.autoSrc && whenVisible(b, () => load(b, b.dataset.autoSrc!, false)));
   boxes.forEach((box) => box.querySelector('button')?.addEventListener('click', () => load(box, box.dataset.src!, true)));
   // The YouTube player is about 1 MB of scripts: start it once the page itself has loaded, so text and links come first.
   const whenLoaded = (fn: () => void) => (document.readyState === 'complete' ? fn() : window.addEventListener('load', fn, { once: true }));

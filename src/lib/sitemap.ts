@@ -16,7 +16,7 @@ import { LOCALE_CODES } from '../i18n/locales';
 import { localeCountries, localeCountryUrl, localeHome } from '../i18n/routes';
 
 const POLICY_UPDATED = '2026-12-07';
-export const PRIVACY_UPDATED = '2026-12-23';
+export const PRIVACY_UPDATED = '2026-12-28';
 
 export interface Entry { loc: string; lastmod?: string | null; video?: Camera }
 
@@ -26,7 +26,7 @@ const groups: Record<string, Entry[]> = {
     { loc: '/', lastmod: all }, { loc: '/cameras/', lastmod: all }, { loc: '/countries/', lastmod: all }, { loc: '/cities/', lastmod: all },
     { loc: '/live-cams/', lastmod: all }, { loc: '/world-map/', lastmod: all }, { loc: '/daylight-now/', lastmod: all }, { loc: '/statistics/', lastmod: all },
     { loc: '/about/' }, { loc: '/contact/' }, { loc: '/faq/' },
-    { loc: '/privacy-policy/', lastmod: PRIVACY_UPDATED }, { loc: '/terms/', lastmod: POLICY_UPDATED }, { loc: '/copyright-removal/', lastmod: POLICY_UPDATED },
+    { loc: '/privacy-policy/', lastmod: PRIVACY_UPDATED }, { loc: '/terms/', lastmod: POLICY_UPDATED }, { loc: '/copyright-removal/', lastmod: POLICY_UPDATED }, { loc: '/editorial-policy/', lastmod: '2026-12-29' },
     { loc: '/sitemap/', lastmod: all },
     { loc: '/guides/', lastmod: '2026-12-21' }, ...guides.map(g => ({loc: '/guides/' + g.slug + '/', lastmod: g.updated})),
   ],

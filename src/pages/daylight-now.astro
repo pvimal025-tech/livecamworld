@@ -39,6 +39,17 @@ const faq = [
         );
       })}
     </ul>
+    <section class="mt-14" aria-labelledby="sun-h">
+      <h2 id="sun-h" class="section-title mb-2">Cameras at sunrise or sunset now</h2>
+      <p class="mb-2 max-w-3xl text-sm text-slate-600">Cameras with a verified position where the calculated sun is within 6 degrees of the horizon at this moment, and that were live at our latest check. This is the sun's position worked out from coordinates, not what the camera shows: cloud, fog or a camera facing away from the sun can hide it.</p>
+      <div class="mb-4 flex flex-wrap gap-2" role="group" aria-label="Show">
+        <button type="button" class="btn-light px-3 py-2" data-phase="all" aria-pressed="true">Both</button>
+        <button type="button" class="btn-light px-3 py-2" data-phase="sunrise" aria-pressed="false">Sunrise</button>
+        <button type="button" class="btn-light px-3 py-2" data-phase="sunset" aria-pressed="false">Sunset</button>
+      </div>
+      <p class="mb-4 text-sm text-slate-600" role="status" data-cam-sun-status>Turn on JavaScript to see cameras at sunrise or sunset.</p>
+      <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" data-cam-sun></ul>
+    </section>
     <section class="mt-14" aria-labelledby="dl-h">
       <h2 id="dl-h" class="section-title mb-6">Choosing when to watch</h2>
       <FAQ items={faq} />
@@ -84,4 +95,20 @@ const faq = [
   };
   update();
   setInterval(update, 60000);
+</script>
+<script>
+  import { loadCams, horizonPhase, liveNow, cameraUrl, esc, localTime, type CamRow } from '../scripts/cams';
+  const ul = document.querySelector<HTMLElement>('[data-cam-sun]')!;
+  const st = document.querySelector<HTMLElement>('[data-cam-sun-status]')!;
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-phase]')];
+  let cams: CamRow[] = []; let phase = 'all';
+  const paint = () => {
+    const now = new Date();
+    const hits = cams.filter((c) => c.la != null && liveNow(c)).map((c) => ({ c, p: horizonPhase(c.la!, c.lo!, now) })).filter((x) => x.p && (phase === 'all' || x.p === phase));
+    ul.innerHTML = hits.slice(0, 30).map(({ c, p }) => `<li><a href="${cameraUrl(c.id)}" class="card card-hover flex items-center gap-3 p-3 no-underline"><img src="${esc(c.t)}" alt="" width="96" height="54" loading="lazy" decoding="async" class="h-[54px] w-24 shrink-0 rounded-lg object-cover" onerror="this.style.visibility='hidden'"><span class="min-w-0"><span class="block truncate font-semibold text-navy-900">${esc(c.n)}</span><span class="block truncate text-xs text-slate-500">${esc(c.f)} ${esc(c.p)} · ${esc(localTime(c.z, now))}</span><span class="chip mt-1 ${p === 'sunrise' ? 'bg-amber-100 text-amber-900' : 'bg-orange-100 text-orange-900'}">${p === 'sunrise' ? 'Sunrise' : 'Sunset'} (calculated)</span></span></a></li>`).join('');
+    st.textContent = hits.length ? `${hits.length} camera${hits.length === 1 ? '' : 's'} ${phase === 'all' ? 'at sunrise or sunset' : `at ${phase}`} now${hits.length > 30 ? ', first 30 shown' : ''}.` : `No live camera with a verified position is at ${phase === 'all' ? 'sunrise or sunset' : phase} right now. Try again in a few minutes.`;
+  };
+  btns.forEach((b) => b.addEventListener('click', () => { phase = b.dataset.phase!; btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); paint(); }));
+  const start = () => loadCams().then((c) => { cams = c; paint(); setInterval(paint, 60000); }).catch(() => { st.textContent = 'The camera list could not be loaded.'; });
+  'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 500);
 </script>

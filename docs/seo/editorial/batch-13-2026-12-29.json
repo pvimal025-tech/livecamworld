@@ -1,0 +1,97 @@
+{
+  "reviewedAt": "2026-12-29",
+  "method": "AI-assisted research, not a person's on-site check. Written from the owner's YouTube stream description (read 2026-12-29) and the Wikipedia articles listed per camera (introductions read 2026-12-29 through the public Wikipedia API). Every fact comes from one of those. Removed as unsupported or out of date: the 2026 Sendai Christmas Market dates (the market has ended), Hakodate's 'sea on both sides', the Sapporo Snow Festival, Port d'Armor, 'one of the few places to drink' at The Hide, lions at night, the former name of Nagoya's tower, and the Katsura River name (the source names the Ōi River).",
+  "cameras": {
+    "palma-mallorca-golf-son-muntaner-earthcam": {
+      "description": "EarthCam streams Golf Son Muntaner, a golf course just outside Palma, the capital of Mallorca. EarthCam notes that golfers here can see 'Na Capitana', the oldest olive tree on the island. The course has hosted the Mallorca Golf Open on the European Tour, in 2021 and 2022. Since 2023 it has hosted the Mallorca Ladies Open on the Ladies European Tour.",
+      "whatYouCanSee": ["The Son Muntaner fairways", "Mediterranean trees and countryside near Palma", "Golfers on the course"],
+      "sources": [
+        { "title": "Mallorca Ladies Open (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mallorca_Ladies_Open" }
+      ]
+    },
+    "london-barking-railcam": {
+      "description": "Railcam UK streams the line south of Barking in East London, about three quarters of a mile from Barking station on the Tilbury Loop. Busy freight traffic passes the camera 24 hours a day. There are also London Overground trains every ten minutes to and from Barking Riverside, and c2c trains from Fenchurch Street to Grays. Barking station is on the London, Tilbury and Southend line, about 12 km from Fenchurch Street. Barking Riverside, the end of the Overground's Suffragette line, opened in July 2022 to serve a regeneration area.",
+      "whatYouCanSee": ["Freight trains at all hours", "London Overground trains to Barking Riverside", "c2c trains between Fenchurch Street and Grays"],
+      "sources": [
+        { "title": "Barking station (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Barking_station" },
+        { "title": "Barking Riverside railway station (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Barking_Riverside_railway_station" }
+      ]
+    },
+    "sendai-station-khb": {
+      "description": "The broadcaster khb Higashi Nippon streams the front of Sendai Station, with its raised pedestrian decks. The camera moves now and then, and the owner's tags name the S-PAL and JR Sendai East Gate buildings, Sendai PARCO and Yodobashi Camera around the station. Sendai Station is a stop for every Tohoku, Hokkaido and Akita Shinkansen train. Sendai, the capital of Miyagi Prefecture, is the largest city in the Tōhoku region. It is known as the City of Trees for the zelkovas lining its main streets.",
+      "whatYouCanSee": ["The front of Sendai Station", "The pedestrian decks", "Buses, commuters and city weather"],
+      "viewingTips": ["The owner notes that the picture may switch or stop during maintenance or emergencies."],
+      "sources": [
+        { "title": "Sendai Station (Miyagi) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sendai_Station_(Miyagi)" },
+        { "title": "Sendai (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sendai" }
+      ]
+    },
+    "kyoto-arashiyama-togetsukyo-bridge": {
+      "description": "The Kyoto City Tourism Association streams the northern end of the Togetsukyo Bridge in Saga-Arashiyama. It is one of 13 cameras the association runs so that visitors can see how crowded a sight is and avoid the busiest times. Arashiyama is a district on the western outskirts of Kyoto. The name also refers to the mountain across the Ōi River that forms its backdrop. The area is a nationally designated historic site and place of scenic beauty.",
+      "whatYouCanSee": ["The north end of the Togetsukyo Bridge", "How busy Arashiyama is right now", "The Arashiyama hills across the river"],
+      "viewingTips": ["The association's 'comfort map' on its site rates crowding at Kyoto sights. The stream is not recorded, and any outage usually ends within a few hours."],
+      "sources": [
+        { "title": "Arashiyama (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Arashiyama" }
+      ]
+    },
+    "hwange-the-hide-waterhole": {
+      "description": "Africam streams the waterhole at The Hide, a camp on a private concession on the eastern boundary of Hwange National Park in Zimbabwe. The owner says a resident hippo called Moto Moto visits daily, along with many other animals. Hwange, formerly the Wankie Game Reserve, is Zimbabwe's largest protected area, at about 14,600 km². It was founded in 1928 and lies in the north-west, between Bulawayo and Victoria Falls. It is home to more than 100 mammal and 400 bird species.",
+      "whatYouCanSee": ["The waterhole at The Hide", "Moto Moto, the resident hippo", "Elephants and antelope coming to drink"],
+      "sources": [
+        { "title": "Hwange National Park (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hwange_National_Park" }
+      ]
+    },
+    "philadelphia-benjamin-franklin-parkway-earthcam": {
+      "description": "EarthCam and The Franklin Institute stream the Benjamin Franklin Parkway in Philadelphia, with Logan Square and the Philadelphia Museum of Art. The owner mentions the museum's famous Rocky Steps. The mile-long boulevard cuts diagonally across the street grid of Center City, from City Hall around Logan Circle to the museum, and often hosts marathons and parades. The museum's main building was completed in 1928 on Fairmount hill, and its collections hold more than 240,000 objects.",
+      "whatYouCanSee": ["The Benjamin Franklin Parkway", "Logan Square", "The Philadelphia Museum of Art and its steps"],
+      "sources": [
+        { "title": "Benjamin Franklin Parkway (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Benjamin_Franklin_Parkway" },
+        { "title": "Philadelphia Museum of Art (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Philadelphia_Museum_of_Art" }
+      ]
+    },
+    "saint-quay-portrieux-port-armor": {
+      "description": "Vision-Environnement streams the harbour of Saint-Quay-Portrieux, a seaside resort on the Goëlo coast in the Côtes-d'Armor department of Brittany. The owner says its harbour is one of the most important in northern Brittany for both fishing and pleasure boats. It is made up of three separate ports. The oldest is a drying harbour, used mainly by small fishing boats, where boats rest on the seabed at low tide.",
+      "whatYouCanSee": ["The Saint-Quay-Portrieux harbour", "Fishing and pleasure boats", "The tide rising and falling"],
+      "sources": [
+        { "title": "Saint-Quay-Portrieux (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Saint-Quay-Portrieux" }
+      ]
+    },
+    "hakodate-mount-hakodate-ropeway": {
+      "description": "This 24-hour stream comes from a camera on the summit of Mount Hakodate, 334 m high, operated by Hakodate Mount Ropeway and broadcast through the FM Iruka channel. By day it shows the city, the sea and the seasons, and at night the city lights. Mount Hakodate is a dormant volcano known for its view over the bay and the city. The Michelin Green Guide gives the view three stars and ranks it with those of Naples and Hong Kong. The summit can be reached on foot, by bike or by the ropeway.",
+      "whatYouCanSee": ["Hakodate city from the summit", "The bay and harbour", "The night view of the city lights"],
+      "viewingTips": ["The operator warns that summit weather can hide the view entirely."],
+      "sources": [
+        { "title": "Mount Hakodate (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mount_Hakodate" },
+        { "title": "Hakodate (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hakodate" }
+      ]
+    },
+    "nagoya-hisaya-odori-park": {
+      "description": "Trinity, a camera shop, streams the north side of Hisaya Odori Park from the Chubu Electric Power MIRAI TOWER. The camera is hosted by THE TOWER LOUNGE CASHIME, a rentable space on the tower's third floor. The park is in Sakae, in Nagoya's Naka Ward. Sakae is named after its central crossing and stations and, with the area around Nagoya Station, is one of the city's two main commercial districts.",
+      "whatYouCanSee": ["The north side of Hisaya Odori Park", "Visitors and events in the park", "The Sakae streets around it"],
+      "sources": [
+        { "title": "Hisaya Ōdori Park (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Hisaya_%C5%8Cdori_Park" },
+        { "title": "Sakae, Nagoya (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sakae,_Nagoya" }
+      ]
+    },
+    "sabinillas-beach-costa-del-sol": {
+      "description": "This beach camera stands on the front line of Playa de Sabinillas, in San Luis de Sabinillas in the municipality of Manilva, Málaga. The owner describes it as an Andalusian fishing town on the quiet western Costa del Sol, about 15 minutes from Estepona. The camera sits next to the chiringuitos, the beach bars, and the seafront. An on-screen panel shows the live weather, sea temperature, wind, UV index and sunrise and sunset times.",
+      "whatYouCanSee": ["Playa de Sabinillas and the Mediterranean", "The seafront and its chiringuitos", "The live weather and sea temperature panel"],
+      "viewingTips": ["Check the on-screen panel for wind and UV before heading to the beach."]
+    },
+    "south-africa-nkorho-bush-lodge-africam": {
+      "description": "Africam streams the waterhole at Nkorho Bush Lodge, around the clock, in the Sabi Sand Game Reserve. Sabi Sand is a group of private reserves in the Lowveld of Mpumalanga that shares an unfenced border with Kruger National Park. It is named after the Sabie River on its southern boundary and the Sand River that runs through it, and covers about 650 km². The owner says elephants, leopards and lions are among the visitors to the waterhole.",
+      "whatYouCanSee": ["The Nkorho Bush Lodge waterhole", "Elephants, leopards and lions", "Antelope and birdlife"],
+      "sources": [
+        { "title": "Sabi Sand Game Reserve (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sabi_Sand_Game_Reserve" }
+      ]
+    },
+    "sapporo-odori-park-asahi": {
+      "description": "The Asahi Shimbun streams the Odori Park and Sapporo TV Tower area from its Hokkaido office in the Sapporo Sosei Square tower. Odori, 'large street', runs east to west through the heart of Sapporo for about 1.5 km and divides the city into north and south. It was first planned as the main street before becoming a park.",
+      "whatYouCanSee": ["Odori Park", "The Sapporo TV Tower", "City weather and snow"],
+      "viewingTips": ["The newspaper notes that maintenance or connection problems can pause the stream."],
+      "sources": [
+        { "title": "Odori Park (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Odori_Park" }
+      ]
+    }
+  }
+}

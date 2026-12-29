@@ -15,12 +15,12 @@ const listedCountries = countriesWithCameras().filter((c) => countryIndexable(c.
 const cols = [
   { title: 'Explore', links: [
     { href: '/cameras/', label: 'All cameras' }, { href: '/countries/', label: 'Countries' }, { href: '/cities/', label: 'Cities' }, { href: '/live-cams/', label: 'live webcams by type' },
-    { href: '/world-map/', label: 'World map' }, { href: '/daylight-now/', label: 'Where it is daytime now' }, { href: '/statistics/', label: 'Directory statistics' }, { href: '/guides/', label: 'Viewing guides' }, { href: '/search/', label: 'Search' } ] },
+    { href: '/world-map/', label: 'World map' }, { href: '/daylight-now/', label: 'Where it is daytime now' }, { href: '/compare/', label: 'Compare cameras' }, { href: '/statistics/', label: 'Directory statistics' }, { href: '/guides/', label: 'Viewing guides' }, { href: '/search/', label: 'Search' } ] },
   { title: 'GlobeLiveCams', links: [
     { href: '/about/', label: 'About us' }, { href: '/contact/', label: 'Contact us' }, { href: '/faq/', label: 'FAQ' }, { href: '/sitemap/', label: 'Sitemap' } ] },
   { title: 'Legal', links: [
     { href: '/privacy-policy/', label: 'Privacy Policy' }, { href: '/terms/', label: 'Terms and Conditions' },
-    { href: '/copyright-removal/', label: 'Copyright and Removal Policy' } ] },
+    { href: '/editorial-policy/', label: 'Editorial Policy and Sources' }, { href: '/copyright-removal/', label: 'Copyright and Removal Policy' } ] },
 ];
 // Translated pages: translated labels for the main sections; policy pages are English and say so with hreflang.
 const shownCols = L ? [
@@ -57,7 +57,7 @@ const shownCols = L ? [
   </div>
   <div class="border-t border-white/10">
     <div class="container-x flex flex-col gap-2 py-5 text-xs text-white/55 sm:flex-row sm:justify-between">
-      <p>© {year} {SITE.name}. Camera streams belong to their respective owners. Flag images: <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener nofollow">Twemoji</a>, CC-BY 4.0.</p>
+      <p>© {year} {SITE.name}. Camera streams belong to their respective owners. Flag images: <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener nofollow" class="text-white/80 underline hover:text-white">Twemoji</a>, CC-BY 4.0.</p>
       <p><button type="button" data-consent-open class="cursor-pointer text-white/60 underline hover:text-white">{L?.consent.settings ?? 'Cookie settings'}</button></p>
       {!L && <p>Continents: {continentsWithPages().map((c, i) => <>{i > 0 && ' · '}<a href={continentUrl(c.slug)} class="text-white/60 no-underline hover:text-white hover:underline">{c.name}</a></>)}</p>}
     </div>

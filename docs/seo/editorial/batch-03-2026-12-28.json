@@ -1,0 +1,354 @@
+{
+  "reviewedAt": "2026-12-28",
+  "method": "Written from the owner's YouTube stream description (read 2026-12-28) and the sources listed per camera. Every fact in description, whatYouCanSee and viewingTips is taken from one of those; nothing about the view is assumed. Where sources disagreed (for example Sendai Castle's founding year, Shinkyo's crossing fee, Siddhivinayak's opening hours or Shibuya's people-per-light figure) the disputed detail was left out or the camera was skipped. The owner's stream page is always the first source.",
+  "cameras": {
+    "venice-scalzi-bridge": {
+      "description": "This camera at the U-Visionary hotel looks at the Ponte degli Scalzi, the stone bridge by Venice's Santa Lucia railway station that links Cannaregio and Santa Croce. Eugenio Miozzi designed it, and it was finished in 1934. A single arch of Istrian stone spans about 40 metres. It replaced an iron bridge from the Austrian period and takes its name from the nearby Scalzi church. It is one of only four bridges over the Grand Canal.",
+      "sources": [
+        {
+          "title": "Ponte degli Scalzi (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ponte_degli_Scalzi"
+        },
+        {
+          "title": "Structurae: Scalzi Bridge",
+          "url": "https://structurae.net/en/structures/scalzi-bridge"
+        }
+      ]
+    },
+    "roscoff-lighthouse": {
+      "description": "Vision-Environnement streams the lighthouse at Roscoff in Brittany, beside the old harbour. The 24-metre tower was built in 1934 to replace a red lantern from 1884 that stood at the end of the mole. A port has stood on this site since the 15th century, after the English destroyed the first one in the 14th. Fishing, trade and pleasure boats still share the old harbour.",
+      "whatYouCanSee": [
+        "Roscoff lighthouse",
+        "The old harbour",
+        "The sea towards the Île de Batz"
+      ],
+      "viewingTips": [
+        "Ferries to the Île de Batz leave from Roscoff; the crossing takes about 15 minutes. The Roscoff tourist office publishes the current timetable."
+      ],
+      "sources": [
+        {
+          "title": "Brittany heritage inventory: Roscoff lighthouse (French, PDF)",
+          "url": "https://relecture.patrimoine.bzh/dossier/pdf/cd754055-365d-4415-8049-be7d83dc1de5/phare-de-roscoff-etablissement-de-signalisation-maritime-n-604000.pdf"
+        },
+        {
+          "title": "Brittany heritage inventory: the old port of Roscoff (French, PDF)",
+          "url": "https://relecture.patrimoine.bzh/dossier/pdf/410df8b1-b2b2-4b9f-96cc-afdd70b27288/le-port-de-roscoff-dit-le-vieux-port-roscoff.pdf"
+        },
+        {
+          "title": "Roscoff tourist office: Île de Batz guide (PDF)",
+          "url": "https://www.roscoff-tourisme.com/uploads/2025/04/plan_guide_batz_2025.pdf"
+        }
+      ]
+    },
+    "kyoto-philosophers-path": {
+      "description": "The Kyoto City Tourism Association streams the Philosopher's Path, a footpath beside a cherry-lined canal between Ginkaku-ji and the Nanzen-ji area in Kyoto's Higashiyama district. Like the association's other cameras, it shows crowds in real time so visitors can choose a quieter time. The path is named after the Kyoto University philosopher Nishida Kitaro (1870–1945), who is said to have walked here in thought.",
+      "viewingTips": [
+        "The canal is lined with cherry trees, so the path looks most different in blossom season. The association's Kyoto comfort map (ja.kyoto.travel/comfort) forecasts how crowded the area will be."
+      ],
+      "sources": [
+        {
+          "title": "Kyoto City official travel guide: Nishida Kitaro's contemplative route",
+          "url": "https://kyoto.travel/en/travel-inspiration/the-philosophers-path-nishida-kitaros-contemplative-route/"
+        },
+        {
+          "title": "Japan National Tourism Organization: Philosopher's Path",
+          "url": "https://www.japan.travel/en/spot/1162/"
+        }
+      ]
+    },
+    "nikko-shinkyo-bridge": {
+      "description": "Futarasan Shrine, which owns the bridge, runs this camera on the Shinkyo, the vermilion Sacred Bridge over the Daiya River at the entrance to Nikko's shrines and temples. The bridge belongs to the Shrines and Temples of Nikko, a UNESCO World Heritage Site since 1999, together with Toshogu Shrine and Rinno-ji temple. Visitors can walk on it for a fee during opening hours.",
+      "viewingTips": [
+        "The shrine sets the opening hours and the fee for walking on the bridge, and they change through the year, so check with the shrine before you go."
+      ],
+      "sources": [
+        {
+          "title": "Japan Tourism Agency multilingual commentary: Shinkyo, Sacred Bridge",
+          "url": "https://www.mlit.go.jp/tagengo-db/common/001544354.docx"
+        },
+        {
+          "title": "UNESCO World Heritage Centre: Shrines and Temples of Nikko",
+          "url": "https://whc.unesco.org/en/list/913/"
+        }
+      ]
+    },
+    "nagano-zenkoji-temple": {
+      "description": "Local cable broadcaster INC Nagano has two cameras on the Sanmon gate of Zenko-ji. One faces the main hall and the other looks down the Nakamise approach, and the stream switches between them. The main hall was rebuilt in 1707 and designated a National Treasure in 1953. Its T-shaped roof is in the shumoku-zukuri style, and it houses a hidden Buddha that is never shown.",
+      "viewingTips": [
+        "INC suggests watching the quiet of early morning, the evening light, and the temple in rain or snow.",
+        "INC says the stream may stop at short notice and will then restart under a new link. We update the camera when we find it."
+      ],
+      "sources": [
+        {
+          "title": "GO NAGANO (Nagano Prefecture official tourism): Zenkoji Temple travel guide",
+          "url": "https://www.go-nagano.net/en/trip-idea/zenkoji-temple-travel-guide"
+        }
+      ]
+    },
+    "tokyo-asakusa-sensoji-hozomon-gate": {
+      "description": "Asakusa Nakaya, a shop selling festival goods, streams the Hozomon from its rooftop. It is the inner gate of Senso-ji, the temple at the end of Asakusa's Nakamise shopping street. The original gate was destroyed in the air raids of 1945. The present concrete gate was completed in 1964 with a donation from Yonetaro Otani. A storeroom for the temple's treasures was built inside it, which gave it the name Hozomon, \"treasure house gate\".",
+      "viewingTips": [
+        "The shop describes the stream as a way to follow the changing skies of the seasons and the bustle around the temple.",
+        "The Kaminarimon, the outer gate with the giant lantern, is at the other end of Nakamise. It was rebuilt in 1960."
+      ],
+      "sources": [
+        {
+          "title": "Senso-ji (official site)",
+          "url": "https://senso-ji.jp/english/"
+        },
+        {
+          "title": "LIVE JAPAN: Hozomon Gate",
+          "url": "https://livejapan.com/en/in-tokyo/in-pref-tokyo/in-asakusa/spot-lj0001935"
+        }
+      ]
+    },
+    "tokyo-shibuya-scramble-crossing-fnn": {
+      "description": "This is the FNN news network's own camera on the Shibuya Scramble Crossing in front of Shibuya Station's Hachiko exit. Here all the traffic lights turn red for cars at once and pedestrians cross in every direction, including diagonally. A 2014 survey by the Shibuya Redevelopment Association estimated about 260,000 pedestrians a day on weekdays and 390,000 on weekends and holidays.",
+      "viewingTips": [
+        "Weekends and holidays bring the biggest crowds, according to the 2014 survey figures.",
+        "Several broadcasters stream this crossing from different angles; this is FNN's view."
+      ],
+      "sources": [
+        {
+          "title": "Shibuya Crossing (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Shibuya_Crossing"
+        }
+      ]
+    },
+    "osaka-dotonbori-mbs": {
+      "description": "Osaka broadcaster MBS streams Dotonbori, the canal-side entertainment district known for its giant signs. The sixth version of the famous Glico sign had been up for about 12 years, and work to replace it began on 1 December 2026. A large construction curtain now asks \"Where did the runner go?\" MBS reports that the seventh Glico sign is due to be unveiled in spring 2027.",
+      "whatYouCanSee": [
+        "Dotonbori and its signs",
+        "The Glico sign site under construction",
+        "Crowds along the canal"
+      ],
+      "viewingTips": [
+        "MBS says designs from public art workshops in five places across Japan will appear on a second construction curtain in February 2027.",
+        "Watch in spring 2027 for the unveiling of the new Glico sign."
+      ],
+      "sources": []
+    },
+    "london-tower-bridge-harpy-houseboat": {
+      "description": "Beach Life Cams streams this view from The Harpy, a houseboat moored about 400 metres downstream of Tower Bridge. It looks upriver past the old wharves to the bridge, with the City of London behind. Tower Bridge still lifts its roadway for river traffic. In 1894, its first year, the bascules were raised 6,194 times. Today it is around 800 times a year.",
+      "viewingTips": [
+        "Tower Bridge publishes the upcoming lift times on its website. Watch then to see the bascules rise. Lifts can be cancelled at short notice.",
+        "Vessels need a lift only if they are more than 9 metres tall, and they must book at least 24 hours ahead, so tall ships and large sailing boats are the ones to look for."
+      ],
+      "sources": [
+        {
+          "title": "Tower Bridge (official): bridge lift times",
+          "url": "https://towerbridge.org.uk/lift-times"
+        },
+        {
+          "title": "Tower Bridge (official): why does Tower Bridge open?",
+          "url": "https://www.towerbridge.org.uk/stories/why-does-tower-bridge-open"
+        }
+      ]
+    },
+    "london-bridge-golden-hinde-thames": {
+      "description": "Beach Life Cams streams this view from the Golden Hinde, a full-size replica of Sir Francis Drake's ship. It is berthed at St Mary Overie Dock on Bankside and looks across the Thames towards London Bridge and the City. The replica was built by traditional methods in Appledore, Devon and launched in 1973. In 1979–80 it sailed around the world. It has been moored at Bankside since 1996 and is on the National Historic Ships register.",
+      "viewingTips": [
+        "The view is a good place to pick out City landmarks such as the Walkie Talkie. After dark the skyline lights up.",
+        "River buses, sightseeing boats and barges pass through the view all day."
+      ],
+      "sources": [
+        {
+          "title": "Golden Hinde (official): about us",
+          "url": "https://www.goldenhinde.co.uk/about-us"
+        },
+        {
+          "title": "National Historic Ships UK: Golden Hinde",
+          "url": "https://www.nationalhistoricships.org.uk/register/2589/golden-hinde"
+        }
+      ]
+    },
+    "nazare-praia-do-norte-big-waves": {
+      "description": "Explore.org streams Praia do Norte in Nazaré, Portugal, home to some of the largest waves in the world. The Nazaré Canyon, a deep undersea canyon, focuses Atlantic swells onto this beach. Guinness World Records lists the largest wave ever surfed as one of 26.21 metres, ridden here by Sebastian Steudtner on 29 October 2020.",
+      "viewingTips": [
+        "Explore.org gives the big-wave season as October to March. Outside it, the sea here is often calm.",
+        "The record ride was made off the lighthouse that stands on the headland above Praia do Norte."
+      ],
+      "sources": [
+        {
+          "title": "Guinness World Records: Sebastian Steudtner surfs giant wave and smashes world record",
+          "url": "https://www.guinnessworldrecords.com/news/2022/5/sebastian-steudtner-surfs-giant-wave-and-smashes-world-record-705874"
+        },
+        {
+          "title": "Praia do Norte, Nazaré (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Praia_do_Norte_(Nazar%C3%A9)"
+        }
+      ]
+    },
+    "miyajima-island-home-tv": {
+      "description": "Home TV Hiroshima, a local broadcaster, streams Miyajima, the island of Itsukushima Shrine in Hatsukaichi. The shrine and the forest of Mount Misen behind it have been a UNESCO World Heritage Site since 1996. The tide changes the scene through the day: at high water the shrine's great torii stands in the sea, and at low tide you can walk out to it across the sand.",
+      "whatYouCanSee": [
+        "Miyajima island",
+        "The Seto Inland Sea",
+        "The tide rising and falling"
+      ],
+      "viewingTips": [
+        "To see the torii surrounded by water or standing on dry sand, check the tide table published by the Miyajima Tourism Association before watching or visiting."
+      ],
+      "sources": [
+        {
+          "title": "Japan National Tourism Organization: Itsukushima Shrine",
+          "url": "https://www.japan.travel/en/spot/887/"
+        },
+        {
+          "title": "Government of Japan, Highlighting Japan (April 2023): Itsukushima Shrine",
+          "url": "https://gov-online.go.jp/eng/publicity/book/hlj/html/202304/202304_02_en.html"
+        }
+      ]
+    },
+    "sapporo-mount-moiwa-summit": {
+      "description": "The Sapporo Mount Moiwa Ropeway streams the view from its summit observation deck, 531 metres above sea level, 24 hours a day. To reach the top, visitors ride the ropeway and then a short mini cable car, the Morris Car. Sapporo's official night-view guide lists the summit for the city lights spread across the Ishikari Plain.",
+      "viewingTips": [
+        "Watch after dark for the city lights. The ropeway says the summit is where Sapporo's night view looks its best.",
+        "The ropeway notes that the picture sometimes freezes or turns grey because of an unstable line."
+      ],
+      "sources": [
+        {
+          "title": "Sapporo official tourism: Mt. Moiwa and the Sapporo Mt. Moiwa Ropeway",
+          "url": "https://www.sapporo.travel/en/spot/facility/mount_moiwayama/"
+        },
+        {
+          "title": "Sapporo official night view guide: Mt. Moiwa",
+          "url": "https://www.sapporo.travel/en/night-view-guide/spot/moiwayama/"
+        }
+      ]
+    },
+    "hakone-mount-taikan-fuji-lake-ashi": {
+      "description": "Hakone Turnpike, the company that runs the Anest Iwata Turnpike Hakone toll road, streams from its Sky Lounge on Mount Taikan. The lounge stands at about 1,015 metres at the end of the road, on the border of Hakone and Yugawara. From here Mount Fuji and Lake Ashi can be seen at the same time, with the outer rim of the Hakone caldera around them.",
+      "viewingTips": [
+        "In the right weather, the operator says, a sea of cloud can fill the valley over Lake Ashi with Mount Fuji rising behind.",
+        "The company suggests checking the weather here before setting out for Hakone. The stream may pause or lag for line problems or maintenance."
+      ],
+      "sources": [
+        {
+          "title": "Kanagawa Prefecture tourism: Taikanzan",
+          "url": "https://trip.pref.kanagawa.jp/destination/taikanzan-mountain/356"
+        },
+        {
+          "title": "Hakone Navi (Hakone Tourism Association): the best views of Mt Fuji in Hakone",
+          "url": "https://www.hakonenavi.jp/international/en/article/2514"
+        }
+      ]
+    },
+    "kobe-akashi-kaikyo-bridge-maiko-villa": {
+      "description": "The Seaside Hotel Maiko Villa Kobe streams its view of the Akashi Kaikyo Bridge across the Akashi Strait to Awaji Island. The bridge opened on 5 April 1998. Its central span is 1,991 metres, with side spans of 960 metres, and at the time it was the longest suspension bridge in the world. Its lights at night earned it the nickname \"Pearl Bridge\".",
+      "viewingTips": [
+        "The hotel recommends the view on clear days, at dusk and at night, when the bridge is lit."
+      ],
+      "sources": [
+        {
+          "title": "Institution of Civil Engineers: Akashi Kaikyo Bridge",
+          "url": "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/akashi-kaikyo-bridge"
+        },
+        {
+          "title": "Akashi Kaikyo Bridge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Akashi_Kaikyo_Bridge"
+        }
+      ]
+    },
+    "fujikawaguchiko-oishi-park-mount-fuji": {
+      "description": "Local cable station KTV (Cable TV Kawaguchiko) streams Mount Fuji across Lake Kawaguchiko from Oishi Park on the lake's north shore. Oishi Park is one of the two venues of the Kawaguchiko Herb Festival, when lavender blooms against the mountain. Yamanashi's tourism office lists the lavender season as late June to mid-July.",
+      "viewingTips": [
+        "KTV notes that the camera sometimes points somewhere other than Mount Fuji, and that after maintenance the stream restarts under a new link. We update the camera when we find it.",
+        "For the sharpest picture, KTV suggests choosing 1080p60 in YouTube's quality settings."
+      ],
+      "sources": [
+        {
+          "title": "Yamanashi tourism: Lavender at Lake Kawaguchiko",
+          "url": "https://www.yamanashi-kankou.jp/english/explore-by-area/fujisan-fujigoko/lavender-lake-kawaguchiko.html"
+        },
+        {
+          "title": "Yamanashi tourism: Flower street in Oishi Park",
+          "url": "https://www.yamanashi-kankou.jp/english/explore-by-area/fujisan-fujigoko/flower-street-in-oishi-park.html"
+        }
+      ]
+    },
+    "kansas-city-wwi-museum-earthcam": {
+      "description": "EarthCam runs this camera with the National WWI Museum and Memorial in Kansas City. It overlooks Liberty Memorial Park and the city skyline. The Liberty Memorial tower, about 217 feet tall, was dedicated on 11 November 1926. The memorial became a National Historic Landmark in 2006, and in 2014 Congress recognised it as a national memorial to the First World War.",
+      "viewingTips": [
+        "Watch on 11 November, Veterans Day, the anniversary of both the 1918 armistice and the memorial's dedication."
+      ],
+      "sources": [
+        {
+          "title": "National WWI Museum and Memorial: the story of the museum and memorial",
+          "url": "https://theworldwar.org/exhibitions/story-museum-and-memorial"
+        },
+        {
+          "title": "Military Times: 100 years on, Kansas City's Liberty Memorial still shines for veterans (November 2026)",
+          "url": "https://www.militarytimes.com/news/2026/11/11/libertys-beacon-shines-for-veterans/"
+        }
+      ]
+    },
+    "kanazawa-station-shinkansen": {
+      "description": "Hokuriku Asahi Broadcasting (HAB) streams Kanazawa Station. The Hokuriku Shinkansen station is on the left of the picture, and the JR West and IR Ishikawa Railway lines are on the right. The camera looks from the Toyama side towards the Hakusan rolling-stock centre. The glass dome on the left is the Motenashi (Hospitality) Dome. Its more than 3,000 glass panels were designed as an umbrella for travellers in Kanazawa's rain and snow.",
+      "whatYouCanSee": [
+        "Hokuriku Shinkansen trains",
+        "JR West and IR Ishikawa Railway trains",
+        "The Motenashi Dome"
+      ],
+      "viewingTips": [
+        "To catch a particular train, check JR West's train running information, which HAB links in the stream description.",
+        "Outside the east exit, under the dome, stands the wooden Tsuzumi-mon gate. Its 13.7-metre pillars are modelled on the tsuzumi drums of Noh theatre."
+      ],
+      "sources": [
+        {
+          "title": "VISIT KANAZAWA (official): Tsuzumi-mon Gate and Motenashi Dome",
+          "url": "https://visitkanazawa.jp/en/spot/detail_10050.html"
+        },
+        {
+          "title": "nippon.com: Kanazawa Station, the Hospitality Dome and Drum Gate",
+          "url": "https://www.nippon.com/en/japan-video/ct171000007/kanazawa-station-the-hospitality-dome-and-drum-gate.html"
+        }
+      ]
+    },
+    "geneva-les-corsaires-lake-geneva": {
+      "description": "Vision-Environnement streams this view from Les Corsaires, a boat-rental company on the Geneva lakefront since 1993. It shows the moorings and the end of Lake Geneva where it meets the city. Geneva's best-known landmark on this part of the lake is the Jet d'Eau, a fountain about 140 metres high, operated by the city's utility, SIG. Its exact height depends on the wind.",
+      "whatYouCanSee": [
+        "Boats on Lake Geneva",
+        "The Geneva waterfront",
+        "Weather over the lake"
+      ],
+      "viewingTips": [
+        "The City of Geneva says the Jet d'Eau may be switched off in strong wind or cold weather. SIG publishes its running and lighting hours."
+      ],
+      "sources": [
+        {
+          "title": "City of Geneva: the Jet d'Eau",
+          "url": "https://www.geneve.ch/en/jet-eau"
+        },
+        {
+          "title": "SIG (Services Industriels de Genève): the Jet d'eau, a symbol rich in history",
+          "url": "https://ww2.sig-ge.ch/en/node/94"
+        }
+      ]
+    },
+    "pointe-du-raz-brittany": {
+      "description": "Vision-Environnement streams the Pointe du Raz, a headland of cliffs and heath at the western tip of Brittany that rises to about 70 metres. Below it runs the Raz de Sein, the strait between the headland and the Île de Sein, marked by the La Vieille lighthouse. Spring-tide currents there reach about 6 knots and raise a rough sea when the wind blows against them. A joint body of local councils and the Conservatoire du littoral manages the site.",
+      "viewingTips": [
+        "The roughest water comes when wind and tide oppose each other. Storm days are when the strait lives up to its reputation.",
+        "On a clear day, look for the La Vieille lighthouse and the low line of the Île de Sein."
+      ],
+      "sources": [
+        {
+          "title": "Pointe du Raz (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pointe_du_Raz"
+        },
+        {
+          "title": "Bateaux.com: the Raz de Sein, advice for a difficult passage (French)",
+          "url": "https://www.bateaux.com/article/32097/le-raz-de-sein-les-bons-conseils-pour-ce-passage-delicat"
+        }
+      ]
+    },
+    "lucerne-city-view-hauptpost": {
+      "description": "Tele1, the regional TV station for Central Switzerland, streams Lucerne around the clock from the tower of the main post office (Hauptpost) near the station. The view looks out over the city, Lake Lucerne and the mountains around it.",
+      "viewingTips": [
+        "Radio Pilatus's website, linked in the stream description, plays the same view together with the station's radio audio."
+      ],
+      "sources": []
+    }
+  }
+}

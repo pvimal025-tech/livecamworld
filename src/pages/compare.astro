@@ -1,0 +1,171 @@
+---
+/**
+ * Compare cameras: up to four cameras side by side without loading any video player. For each camera, the local time,
+ * the sun's calculated height and the next sunrise or sunset (from its verified coordinates; not an observation of the
+ * picture), our latest check and since when its status has been unchanged, and the distance between the cameras.
+ * Sets of cameras can be saved under a name in this browser (localStorage "glc-collections") and opened on the
+ * Multi-Cam Wall. A personal tool page: noindex and out of the sitemaps.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Columns3, Zap, Bookmark } from '@lucide/astro';
+import { categories } from '../lib/data';
+const catNames = Object.fromEntries(categories.map((c) => [c.slug, c.name]));
+---
+<BaseLayout
+  title="Compare Live Webcams Side by Side"
+  description="Compare up to four live webcams side by side: local time, calculated daylight, next sunrise or sunset and our latest stream check."
+  noindex>
+  <div class="container-x py-10 sm:py-14">
+    <nav aria-label="Breadcrumb" class="text-sm text-slate-500"><ol class="flex gap-2"><li><a href="/" class="no-underline hover:underline">Home</a></li><li aria-hidden="true">/</li><li aria-current="page">Compare cameras</li></ol></nav>
+    <h1 class="mt-4 flex items-center gap-3 text-3xl font-extrabold sm:text-4xl"><Columns3 size={30} aria-hidden="true" class="text-brand-600" /> Compare cameras</h1>
+    <p class="mt-3 max-w-2xl text-slate-600">Choose up to four cameras to see side by side: local time, whether the sun is up there, when it next rises or sets, and when we last found each stream live. No video loads here, so it stays fast on a phone. Open a camera to watch it, or send the set to the Multi-Cam Wall.</p>
+
+    <div class="mt-6 max-w-xl" data-cmp-search>
+      <label for="cmp-q" class="block text-sm font-semibold text-navy-900">Add a camera</label>
+      <input id="cmp-q" type="search" autocomplete="off" placeholder="Camera, city, country or type" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" role="combobox" aria-expanded="false" aria-controls="cmp-results" aria-autocomplete="list">
+      <ul id="cmp-results" role="listbox" class="mt-1 hidden max-h-80 overflow-auto rounded-xl bg-white p-1 shadow-lg ring-1 ring-slate-200"></ul>
+    </div>
+    <p class="mt-4 text-sm text-slate-600" role="status" aria-live="polite" data-cmp-status>Loading cameras…</p>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-cmp-grid></div>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3" data-cmp-actions hidden>
+      <a href="/multi-cam/" class="btn-primary" data-cmp-wall><Zap size={16} aria-hidden="true" /> Watch these on the Multi-Cam Wall</a>
+      <form class="flex flex-wrap items-center gap-2" data-cmp-save>
+        <label for="cmp-name" class="sr-only">Collection name</label>
+        <input id="cmp-name" maxlength="40" placeholder="Name this set" class="rounded-xl border border-slate-300 px-3 py-2.5" required>
+        <button class="btn-light" type="submit"><Bookmark size={16} aria-hidden="true" /> Save set</button>
+      </form>
+    </div>
+
+    <section class="mt-12" aria-labelledby="col-h" data-col-section hidden>
+      <h2 id="col-h" class="section-title mb-4">Your saved sets</h2>
+      <p class="mb-4 text-sm text-slate-600">Saved in this browser only. No account, and nothing is sent to us.</p>
+      <ul class="flex flex-wrap gap-2" data-col-list></ul>
+    </section>
+
+    <section class="mt-12 max-w-3xl text-sm text-slate-600">
+      <h2 class="text-base font-bold text-navy-900">How these figures are worked out</h2>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        <li><strong>Daylight, sunrise and sunset</strong> are calculated in your browser from the camera's verified coordinates and the time now. They say where the sun is, not what the picture shows: cloud, fog, lighting and the camera's direction are not taken into account. Cameras whose exact position is not verified show the local time only.</li>
+        <li><strong>Last check</strong> is the latest time our automatic check found the stream live or offline. "Unchanged since" is the first check with the same status, from our own records. We do not publish uptime percentages: checks are periodic, so they cannot measure that.</li>
+        <li><strong>Distance</strong> is the straight-line distance from the first camera.</li>
+      </ul>
+    </section>
+    <noscript><p class="mt-6 text-slate-700">The comparison is worked out by your browser and needs JavaScript.</p></noscript>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ catNames }}>window.__glcCats = catNames;</script>
+<script>
+  import { loadCams, liveNow, liveBadgeHtml, cameraUrl, esc, localTime, sunHeight, nextSunEvent, distanceKm, type CamRow } from '../scripts/cams';
+  import { norm } from '../scripts/search';
+  const cats: Record<string, string> = (window as any).__glcCats ?? {};
+  const MAX = 4, COL_KEY = 'glc-collections';
+  const q = document.querySelector<HTMLInputElement>('#cmp-q')!;
+  const results = document.querySelector<HTMLElement>('#cmp-results')!;
+  const grid = document.querySelector<HTMLElement>('[data-cmp-grid]')!;
+  const status = document.querySelector<HTMLElement>('[data-cmp-status]')!;
+  const actions = document.querySelector<HTMLElement>('[data-cmp-actions]')!;
+  const wall = document.querySelector<HTMLAnchorElement>('[data-cmp-wall]')!;
+  const colSection = document.querySelector<HTMLElement>('[data-col-section]')!;
+  const colList = document.querySelector<HTMLElement>('[data-col-list]')!;
+  let all: CamRow[] = []; let byId = new Map<string, CamRow>(); let hay = new Map<string, string>();
+  let ids: string[] = (new URLSearchParams(location.search).get('c') ?? '').split(',').filter(Boolean).slice(0, MAX);
+
+  const fmtDate = (d: string) => new Date(`${d.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const fmtIn = (ms: number) => { const m = Math.round(ms / 60000); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
+  const readCols = (): { name: string; ids: string[] }[] => { try { const v = JSON.parse(localStorage.getItem(COL_KEY) ?? '[]'); return Array.isArray(v) ? v.filter((x) => x && typeof x.name === 'string' && Array.isArray(x.ids)) : []; } catch { return []; } };
+  const writeCols = (v: { name: string; ids: string[] }[]) => { try { localStorage.setItem(COL_KEY, JSON.stringify(v.slice(-30))); } catch { /* private mode */ } };
+
+  const sunCell = (c: CamRow, now: Date) => {
+    if (c.la == null || c.lo == null) return '<p class="text-xs text-slate-500">Exact position not verified: no sun calculation.</p>';
+    const h = sunHeight(c.la, c.lo, now);
+    const state = h > -0.833 ? 'Daylight' : h > -6 ? 'Twilight' : 'Night';
+    const ev = nextSunEvent(c.la, c.lo, now);
+    const evText = ev ? `${ev.kind === 'sunrise' ? 'Sunrise' : 'Sunset'} in ${fmtIn(ev.at.getTime() - now.getTime())}${c.z ? ` (${localTime(c.z, ev.at)} local)` : ''}` : (h > 0 ? 'Sun up all day (polar day)' : 'No sunrise today (polar night)');
+    return `<p><span class="chip ${state === 'Daylight' ? 'bg-amber-100 text-amber-900' : state === 'Twilight' ? 'bg-brand-100 text-brand-700' : 'bg-navy-900 text-white'}">${state}</span> <span class="text-xs text-slate-500">sun ${h.toFixed(0)}° ${h >= 0 ? 'above' : 'below'} horizon (calculated)</span></p><p class="mt-1 text-sm">${esc(evText)}</p>`;
+  };
+
+  const render = () => {
+    const now = new Date();
+    const cams = ids.map((id) => byId.get(id)).filter((c): c is CamRow => !!c);
+    ids = cams.map((c) => c.id);
+    history.replaceState(null, '', ids.length ? `?c=${ids.join(',')}` : location.pathname);
+    const first = cams[0];
+    grid.innerHTML = cams.map((c, i) => {
+      const live = liveNow(c);
+      const dist = i > 0 && first.la != null && c.la != null ? `${Math.round(distanceKm(first.la, first.lo!, c.la, c.lo!)).toLocaleString('en-GB')} km from ${esc(first.n)}` : '';
+      const since = c.sc && c.c && c.sc < c.c.slice(0, 10) ? `${c.a === 'live' ? 'Live' : 'Offline'} at every check since ${fmtDate(c.sc)}` : '';
+      return `<article class="card flex flex-col overflow-hidden">
+        <div class="cam-media"><img src="${esc(c.t)}" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.style.display='none'">${live ? liveBadgeHtml(c.c) : ''}</div>
+        <div class="flex flex-1 flex-col gap-2 p-4 text-sm">
+          <h2 class="text-base font-bold leading-snug"><a href="${cameraUrl(c.id)}">${esc(c.n)}</a></h2>
+          <p class="text-slate-600">${esc(c.f)} ${esc(c.p)}${cats[c.ca] ? ` · ${esc(cats[c.ca])}` : ''}</p>
+          <p><span class="text-slate-500">Local time</span> <strong class="tabular-nums">${esc(localTime(c.z, now) || 'unknown')}</strong></p>
+          ${sunCell(c, now)}
+          <p class="text-slate-700"><span class="text-slate-500">Last check</span> ${c.c ? `${c.a === 'live' ? 'live' : esc(c.a)} on ${fmtDate(c.c)}` : 'not yet checked'}${live ? '' : c.a === 'live' ? ' (not recent)' : ''}</p>
+          ${since ? `<p class="text-xs text-slate-500">${esc(since)}</p>` : ''}
+          ${c.e ? '' : '<p class="text-xs text-slate-500">Plays on YouTube only, at the owner\'s choice.</p>'}
+          ${dist ? `<p class="text-xs text-slate-500">${dist}</p>` : ''}
+          <div class="mt-auto flex gap-2 pt-2"><a class="btn-light px-3 py-2" href="${cameraUrl(c.id)}">Open</a><button type="button" class="btn-light px-3 py-2" data-rm="${esc(c.id)}">Remove<span class="sr-only"> ${esc(c.n)}</span></button></div>
+        </div></article>`;
+    }).join('');
+    status.textContent = cams.length ? `${cams.length} of ${MAX} cameras. ${cams.length < MAX ? 'Add another to compare.' : ''}` : 'Search above to add your first camera.';
+    const wallIds = cams.filter((c) => c.e === 1).map((c) => c.id);
+    actions.hidden = cams.length < 2;
+    wall.hidden = wallIds.length < 2; wall.href = `/multi-cam/?c=${wallIds.join(',')}`;
+    q.disabled = cams.length >= MAX;
+  };
+
+  const renderCols = () => {
+    const cols = readCols();
+    colSection.hidden = !cols.length;
+    colList.innerHTML = cols.map((c, i) => `<li class="flex items-center gap-1 rounded-full bg-white py-1 pl-3 pr-1 ring-1 ring-slate-200"><a href="?c=${c.ids.map(encodeURIComponent).join(',')}" data-open="${i}" class="text-sm font-semibold no-underline">${esc(c.name)} <span class="font-normal text-slate-500">(${c.ids.length})</span></a><button type="button" data-del="${i}" class="rounded-full p-1.5 hover:bg-slate-100" aria-label="Delete set ${esc(c.name)}">✕</button></li>`).join('');
+  };
+
+  const showResults = () => {
+    const t = norm(q.value);
+    if (!t) { results.classList.add('hidden'); q.setAttribute('aria-expanded', 'false'); return; }
+    const words = t.split(' ');
+    const m = all.filter((c) => !ids.includes(c.id) && words.every((w) => hay.get(c.id)!.includes(w))).slice(0, 8);
+    results.innerHTML = m.length ? m.map((c) => `<li role="option" tabindex="-1" data-add="${esc(c.id)}" class="cursor-pointer rounded-lg px-3 py-2 hover:bg-slate-100 focus:bg-slate-100"><span class="block font-semibold text-navy-900">${esc(c.n)}</span><span class="block text-xs text-slate-500">${esc(c.f)} ${esc(c.p)}</span></li>`).join('') : '<li class="px-3 py-2 text-sm text-slate-500">No camera matches.</li>';
+    results.classList.remove('hidden'); q.setAttribute('aria-expanded', 'true');
+  };
+  const add = (id: string) => { if (!ids.includes(id) && ids.length < MAX) ids.push(id); q.value = ''; showResults(); render(); q.focus(); };
+
+  q.addEventListener('input', showResults);
+  q.addEventListener('keydown', (e) => {
+    const opts = [...results.querySelectorAll<HTMLElement>('[data-add]')];
+    if (e.key === 'ArrowDown' && opts.length) { e.preventDefault(); opts[0].focus(); }
+    if (e.key === 'Enter' && opts.length) { e.preventDefault(); add(opts[0].dataset.add!); }
+  });
+  results.addEventListener('keydown', (e) => {
+    const el = e.target as HTMLElement; const opts = [...results.querySelectorAll<HTMLElement>('[data-add]')]; const i = opts.indexOf(el);
+    if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(i + 1, opts.length - 1)]?.focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); i <= 0 ? q.focus() : opts[i - 1].focus(); }
+    if (e.key === 'Enter') { e.preventDefault(); add(el.dataset.add!); }
+    if (e.key === 'Escape') { q.value = ''; showResults(); q.focus(); }
+  });
+  results.addEventListener('click', (e) => { const li = (e.target as HTMLElement).closest<HTMLElement>('[data-add]'); if (li) add(li.dataset.add!); });
+  grid.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-rm]'); if (b) { ids = ids.filter((x) => x !== b.dataset.rm); render(); q.focus(); } });
+  document.querySelector<HTMLFormElement>('[data-cmp-save]')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.querySelector<HTMLInputElement>('#cmp-name')!; const name = input.value.trim(); if (!name || ids.length < 2) return;
+    writeCols([...readCols().filter((c) => c.name !== name), { name, ids: [...ids] }]); input.value = ''; renderCols();
+    status.textContent = `Saved "${name}" in this browser.`;
+  });
+  colList.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement; const del = t.closest<HTMLElement>('[data-del]'); const open = t.closest<HTMLElement>('[data-open]');
+    const cols = readCols();
+    if (del) { cols.splice(Number(del.dataset.del), 1); writeCols(cols); renderCols(); }
+    else if (open) { e.preventDefault(); ids = cols[Number(open.dataset.open)].ids.slice(0, MAX); render(); }
+  });
+
+  loadCams().then((cams) => {
+    all = cams; byId = new Map(cams.map((c) => [c.id, c]));
+    hay = new Map(cams.map((c) => [c.id, norm(`${c.n} ${c.s ?? ''} ${c.p} ${c.co} ${cats[c.ca] ?? ''}`)]));
+    render(); renderCols();
+    setInterval(render, 60_000);
+  }).catch(() => { status.textContent = 'The camera list could not be loaded. Please try again.'; });
+</script>

@@ -1,0 +1,161 @@
+{
+  "reviewedAt": "2026-12-29",
+  "method": "Written from the owner's YouTube stream description (read 2026-12-28) and the sources listed per camera. Every fact in description, whatYouCanSee and viewingTips comes from one of those. Where sources disagreed (Portland breakwater completion, Coral City Camera start year and species counts, Shirahama beach length, Linlithgow society founding year, the Union Canal opening year, Mara crossing names) the detail was left out. Nishi-Azabu and the Hilbeck squirrel box were not changed: the owner's description is the only source for their view, so they are in the human review list. The owner's stream page is always the first source.",
+  "cameras": {
+    "cheddar-reservoir-watersports": {
+      "description": "Beach Life Cams streams Cheddar Reservoir in Somerset from the base of Cheddar Watersports and Bristol Corinthian Yacht Club. Bristol Water's reservoir is man-made: Sir Robert McAlpine completed it in 1937, and it was the first reservoir in Britain to allow sailing. Its open water, of more than 265 acres according to the camera's host, is also one of the county's best sites for water birds, and scarce visitors turn up regularly.",
+      "whatYouCanSee": ["Dinghies and windsurfers on the reservoir", "The open water and its shoreline", "Wind and weather over the Mendips"],
+      "viewingTips": ["Birdwatchers: Somerset Birding suggests combining the reservoir with nearby Mendip sites such as Crook Peak and Shute Shelve."],
+      "sources": [
+        { "title": "Cheddar Reservoir (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cheddar_Reservoir" },
+        { "title": "Somerset Birding: Cheddar Reservoir", "url": "https://somersetbirding.org.uk/sites/cheddar-reservoir" }
+      ]
+    },
+    "portland-harbour-otc-watersports": {
+      "description": "This camera at the OTC Watersports Centre, next to the Weymouth and Portland National Sailing Academy at Portland Marina, faces north-west over Portland Harbour. Convicts quarried the stone for the harbour's Victorian breakwaters, begun in 1849. Together with Chesil Beach, the breakwaters shelter the water from big waves and currents, which is why the academy was chosen to host the sailing events of the London 2012 Olympics.",
+      "whatYouCanSee": ["Windsurfers, wing-foilers and dinghies", "The sheltered harbour water", "Wind and weather over Portland"],
+      "sources": [
+        { "title": "Portland Harbour (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Portland_Harbour" },
+        { "title": "Weymouth and Portland National Sailing Academy (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Weymouth_and_Portland_National_Sailing_Academy" },
+        { "title": "WPNSA: About the academy", "url": "https://www.wpnsa.org.uk/about/" }
+      ]
+    },
+    "saundersfoot-royal-oak": {
+      "description": "The Royal Oak on Wogan Terrace streams the street outside, in the centre of Saundersfoot, Pembrokeshire, a few steps from the harbour and beach. The pub says it has served the village since 1837. In the 19th century it was a meeting place for the sea captains who traded from the harbour, according to the local CAMRA branch.",
+      "whatYouCanSee": ["The village centre", "People heading to the harbour and beach", "Local weather"],
+      "sources": [
+        { "title": "CAMRA: Royal Oak Inn, Saundersfoot", "url": "https://camra.org.uk/pubs/royal-oak-inn-saundersfoot-159881" },
+        { "title": "Pembrokeshire CAMRA: Royal Oak history", "url": "https://www.pembrokeshire.camra.org.uk/viewnode.php?id=22406" }
+      ]
+    },
+    "trouville-sur-mer-port": {
+      "description": "Vision-Environnement streams the fishing port of Trouville-sur-Mer on the River Touques, facing Deauville across the river. Trawlers still work from the quay along Boulevard Fernand-Moureaux, downstream of the Pont des Belges. The main building on the quay is the fish market, a neo-Norman hall built in 1935 and listed as a historic monument.",
+      "whatYouCanSee": ["Fishing boats on the Touques", "The quayside and fish market area", "The harbour as the tide changes"],
+      "viewingTips": ["Trouville and Deauville face each other across the Touques; the Pont des Belges links them on foot."],
+      "sources": [
+        { "title": "Trouville-sur-Mer tourist office: the fish market and the quays", "url": "https://en.trouvillesurmer.org/decouvrir/ambiances-de-quartiers/la-poissonnerie-et-les-quais/" },
+        { "title": "Port of Trouville-sur-Mer (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Port_of_Trouville-sur-Mer" }
+      ]
+    },
+    "angama-mara-great-rift-valley": {
+      "description": "Africam streams the Maasai Mara from Angama Mara, a lodge on the Oloololo Escarpment at the edge of the Great Rift Valley, about 300 metres above the plains. The view takes in the Mara Triangle, where the lodge's guests go on game drives. Angama is a Swahili word meaning 'suspended in mid-air'.",
+      "whatYouCanSee": ["The Mara plains from above", "Weather moving across the savannah", "Dawn and sunset over the Rift Valley"],
+      "sources": [
+        { "title": "Angama: Angama Mara", "url": "https://angama.com/angama-mara/" },
+        { "title": "Mara Triangle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mara_Triangle" }
+      ]
+    },
+    "mara-river-main-crossing": {
+      "description": "Africam streams Main Crossing, one of the busiest crossing points on the Mara River in the Maasai Mara. Each year wildebeest, zebra and antelope move between the Serengeti and the Mara, and the river crossings are the most dramatic part of that migration.",
+      "whatYouCanSee": ["The crossing point and riverbanks", "Herds gathering in migration season", "Other wildlife along the river"],
+      "viewingTips": ["Crossings in the Mara usually peak from late July to September, but timing shifts from year to year with the rains, and herds may wait on the bank for hours before crossing."],
+      "sources": [
+        { "title": "Asilia Africa: the Great Migration river crossings", "url": "https://www.asiliaafrica.com/blog/the-great-migration-river-crossings/" },
+        { "title": "Jacada Travel: guide to the Great Migration in Kenya", "url": "https://www.jacadatravel.com/africa/kenya/travel-guides/our-guide-to-the-great-migration-in-kenya/" }
+      ]
+    },
+    "hwange-deteema-springs": {
+      "description": "Africam and Machaba Safaris stream Deteema Springs, a small camp in the remote, rugged north of Hwange National Park, Zimbabwe. It overlooks natural springs and groundwater seeps that hold water all year, so animals, elephant herds in particular, come to drink even in the dry season. The camp opened in May 2019.",
+      "whatYouCanSee": ["Animals drinking at the springs", "Elephant herds, especially in the dry season", "Rocky hills and woodland"],
+      "sources": [
+        { "title": "Machaba Safaris: Deteema Springs", "url": "https://machabasafaris.com/en/camps-lodges/deteema-springs" },
+        { "title": "Expert Africa: Deteema Springs Camp", "url": "https://www.expertafrica.com/zimbabwe/hwange-national-park/deteema-springs-camp/in-detail" }
+      ]
+    },
+    "miami-coral-city-camera": {
+      "description": "The Coral City Camera is a 360-degree underwater camera in about 10 feet of water at the east end of PortMiami. The art and science duo Coral Morphologic runs it as a non-profit project. It shows an urban reef where corals, fish and sharks live beside a major port, and NOAA and University of Miami researchers study the same reef corals for clues about how they survive.",
+      "whatYouCanSee": ["Reef fish and sharks", "Corals on the urban reef", "Ship wakes and changing water clarity"],
+      "sources": [
+        { "title": "Lowe Art Museum: Coral Morphologic exhibition", "url": "https://www.lowe.miami.edu/exhibitions/past-exhibitions/by-year/2022/coral-morphologic/index.html" },
+        { "title": "NOAA AOML: Urban corals", "url": "https://www.aoml.noaa.gov/urban-corals" },
+        { "title": "NPR: Millions watch as underwater camera documents daily life on a Miami coral reef", "url": "https://www.npr.org/2025/04/14/nx-s1-5328601/coral-reef-miami-biscayne-bay-youtube" }
+      ]
+    },
+    "bevagna-live": {
+      "description": "Umbria Webcam streams Bevagna, a walled town in the Umbrian valley that was the Roman town of Mevania. Its medieval street plan largely follows the Roman one, and the circuit of medieval walls survives with its towers and gates. The owner names only the town, so the exact view point is not stated. Bevagna is one of the 'Borghi più belli d'Italia'.",
+      "whatYouCanSee": ["Bevagna's old town", "Street life", "Weather over the valley"],
+      "viewingTips": ["In June the town holds the Mercato delle Gaite, a medieval festival in which its quarters compete."],
+      "sources": [
+        { "title": "Umbria Tourism: Bevagna", "url": "https://umbriatourism.it/bevagna" },
+        { "title": "Italia.it: Bevagna", "url": "https://italia.it/en/umbria/bevagna" },
+        { "title": "Bevagna (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Bevagna" }
+      ]
+    },
+    "tamariu-cove-club-nautic-earthcam": {
+      "description": "EarthCam's camera at the Club Nàutic Tamariu looks over the cove of Tamariu, a former fishing village in the municipality of Palafrugell on the Costa Brava. The deep cove faces south-east, with a beach, restaurants and kayak hire, and its seabed is popular with divers.",
+      "whatYouCanSee": ["Tamariu cove and beach", "Swimmers and small boats", "The Mediterranean beyond the headlands"],
+      "viewingTips": ["Summer is the busiest time to watch: EarthCam recommends tuning in then for the beach life."],
+      "sources": [
+        { "title": "Costa Brava Tourist Board: Tamariu (Palafrugell)", "url": "https://costabrava.org/en/a-donde-ir/comarcas/baix-emporda/tamariu-palafrugell" },
+        { "title": "Tamariu (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Tamariu" }
+      ]
+    },
+    "tokyo-asakusa-sumida-river-skytree": {
+      "description": "Amisei, a yakatabune boat house near Kaminarimon in Asakusa, streams the Sumida River in 4K, with Tokyo Skytree on the far bank in Sumida ward. The tower's spire reaches 634 metres; it opened on 22 May 2012 as the world's tallest broadcast tower. Amisei's own boats run from Azumabashi down the river towards Odaiba.",
+      "whatYouCanSee": ["The Sumida River", "Tokyo Skytree", "River boats and bridges"],
+      "sources": [
+        { "title": "Amisei boat house", "url": "https://amisei.com/" },
+        { "title": "CTBUH Skyscraper Center: Tokyo Sky Tree", "url": "https://www.skyscrapercenter.com/building/id/9107" }
+      ]
+    },
+    "shimoda-shirahama-ohama-beach": {
+      "description": "Shimoda City's tourism section and the Shimoda tourist association stream Shirahama Ohama, the largest of Shimoda's nine beaches on the Izu Peninsula. The long Shirahama shore is split in two by Shirahama Shrine, whose vermilion torii stands on the rocks by the sea; Ohama is the southern part.",
+      "whatYouCanSee": ["Shirahama Ohama Beach", "Surfers and swimmers", "Waves and weather"],
+      "sources": [
+        { "title": "JNTO: Shirahama Beach", "url": "https://www.japan.travel/en/spot/1273/" },
+        { "title": "FUN! JAPAN: Shirahama Ohama Beach", "url": "https://www.fun-japan.jp/en/articles/10632" }
+      ]
+    },
+    "nagoya-station-trains-ctv": {
+      "description": "Chukyo TV keeps a fixed camera on the lines running into Nagoya Station, moved to the western side of the station on 11 February 2025. Tokaido Shinkansen, JR Central conventional and JR Freight trains pass through the frame. The station, topped by the JR Central Towers, is also where the Meitetsu and Kintetsu lines and the Nagoya subway meet.",
+      "whatYouCanSee": ["Tokaido Shinkansen trains", "JR Central and JR Freight trains", "The tracks west of Nagoya Station"],
+      "viewingTips": ["Chukyo TV notes that it may change the view, or pause the stream for maintenance."],
+      "sources": [
+        { "title": "Aichi Now: Nagoya Station", "url": "https://www.aichinow.pref.aichi.jp/en/omotenashiaichi/station/nagoya/" },
+        { "title": "Nagoya Station (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Nagoya_Station" }
+      ]
+    },
+    "weymouth-bandstand-saltwater-shack": {
+      "description": "Beach Life Cams streams Weymouth seafront from the Saltwater Shack, near the Pier Bandstand. The Art Deco bandstand opened on 25 May 1939 and once reached about 200 feet into the bay, seating 2,400 people. The main structure was demolished in 1986; the entrance building on the shore survives and was restored in 1999–2000.",
+      "whatYouCanSee": ["Weymouth Bay and the seafront", "The Pier Bandstand building", "Waves and boats offshore"],
+      "sources": [
+        { "title": "Dorset Council Historic Environment Record: Weymouth Pier Bandstand", "url": "https://heritage.dorsetcouncil.gov.uk/Monument/MDO29792" },
+        { "title": "Pier Bandstand, Weymouth (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pier_Bandstand,_Weymouth" }
+      ]
+    },
+    "weymouth-harbour-lifeboat-station": {
+      "description": "Beach Life Cams streams the mouth of Weymouth Harbour from Jurassic Jet Ski Tours, facing the RNLI lifeboat station on Nothe Parade. Weymouth has had a lifeboat since 1869. The station runs a Severn-class all-weather lifeboat, the largest class in the RNLI fleet, and an Atlantic 85 inshore lifeboat. The owner adds that the White Nothe cliffs are visible on a clear day.",
+      "whatYouCanSee": ["The RNLI lifeboat berth", "The harbour entrance", "Fishing boats, yachts and the lifeboats"],
+      "sources": [
+        { "title": "RNLI: Weymouth lifeboat station", "url": "https://rnli.org/find-my-nearest/lifeboat-stations/weymouth-lifeboat-station" },
+        { "title": "RNLI: Severn class lifeboat", "url": "https://rnli.org/what-we-do/lifeboats-and-stations/our-lifeboat-fleet/severn-class-lifeboat" },
+        { "title": "Weymouth Lifeboat Station (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Weymouth_Lifeboat_Station" }
+      ]
+    },
+    "west-bay-harbour-bridport": {
+      "description": "Harbour Amusements streams the harbour at West Bay, Bridport's small port on Dorset's Jurassic Coast. The harbour is man-made and has been rebuilt many times after silting and storms. The village was called Bridport Harbour until the railway arrived in 1884. Its piers and sea defences were last rebuilt in a three-year, £18 million scheme finished in 2005. The cliffs nearby were the backdrop of the TV drama Broadchurch.",
+      "whatYouCanSee": ["The inner harbour and moorings", "Small fishing and pleasure boats", "Visitors on the quay"],
+      "sources": [
+        { "title": "West Bay heritage: history", "url": "https://www.westbay.co.uk/heritage/history.php" },
+        { "title": "West Bay, Dorset (Wikipedia)", "url": "https://en.wikipedia.org/wiki/West_Bay,_Dorset" }
+      ]
+    },
+    "dawlish-blenheim-sea-wall": {
+      "description": "Coast Cams' Blenheim camera, sponsored by the Shoe Centre, looks along the sea wall at Dawlish, where the railway to Devon and Cornwall runs between the town and the sea. Storms on 4 and 5 February 2014 washed away part of the wall and about 80 metres of track, cutting the line for eight weeks. Network Rail has since built a higher, wider wall in front of the old one, starting in 2019.",
+      "whatYouCanSee": ["Trains on the sea wall", "Waves against the wall in rough weather", "Dawlish beach"],
+      "sources": [
+        { "title": "Network Rail: Ten years since Dawlish's railway washed away", "url": "https://www.networkrail.co.uk/stories/ten-years-since-dawlishs-railway-washed-away/" },
+        { "title": "Network Rail: New sea wall helping protect railway through Dawlish", "url": "https://www.networkrailmediacentre.co.uk/news/new-sea-wall-helping-protect-railway-through-dawlish-seven-years-on-from-devastating-storm" }
+      ]
+    },
+    "linlithgow-canal-basin": {
+      "description": "The Linlithgow Union Canal Society streams the canal basin on Manse Road, where it runs trip boats on the Union Canal. Its free Union Canal museum, opened in 1977, is in the former canal stable buildings. It tells the story of the building, decline and revival of Scotland's Lowland canals.",
+      "whatYouCanSee": ["Trip boats at their moorings", "The canal basin and towpath", "Scottish weather"],
+      "viewingTips": ["The society's museum and boat trips run mainly at weekends from Easter to September, with extra weekday afternoons in summer; check its website for current times."],
+      "sources": [
+        { "title": "LUCS: the society and the museum", "url": "https://www.lucs.org.uk/lucs-and-the-museum" },
+        { "title": "West Lothian Council: Linlithgow Canal Centre", "url": "https://westlothian.gov.uk/article/44459/Linlithgow-Canal-Centre" }
+      ]
+    }
+  }
+}

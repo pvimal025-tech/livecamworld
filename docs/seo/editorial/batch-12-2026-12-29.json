@@ -1,0 +1,117 @@
+{
+  "reviewedAt": "2026-12-29",
+  "method": "AI-assisted research, not a person's on-site check. Written from the owner's YouTube stream description (read 2026-12-29) and the Wikipedia articles listed per camera (introductions read 2026-12-29 through the public Wikipedia API). Every fact comes from one of those. Earlier claims that no source read here supported were removed: Kansai Airport's opening year and terminal architect, Kenroku-en's yukitsuri ropes, Sugarloaf Mountain in the Copacabana view, the buildings around the Zócalo, Berneray's population, Alum Chine's position relative to the pier.",
+  "cameras": {
+    "berneray-east-beach": {
+      "description": "This camera streams day and night from the East Beach on the Isle of Berneray in the Outer Hebrides. Berneray is a small island in the Sound of Harris, joined to North Uist by a causeway, and one of the fifteen inhabited islands of the Outer Hebrides. It covers about 10 km² and rises to 93 m at Beinn Shlèibhe. The island lies within the South Lewis, Harris and North Uist National Scenic Area and is known for its sandy beaches.",
+      "whatYouCanSee": ["East Beach on Berneray", "Winter storms and Atlantic swells", "Sunrises and rainbows over the Sound of Harris"],
+      "viewingTips": ["The clock on screen shows UK time: GMT in winter, BST in summer."],
+      "sources": [
+        { "title": "Berneray, North Uist (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Berneray,_North_Uist" }
+      ]
+    },
+    "philippine-eagle-nest-mount-mamaon": {
+      "description": "explore.org streams a wild Philippine eagle nest on Mount Mamaon on the island of Mindanao. The project brings together the Raptor Resource Project, the Philippine Eagle Foundation and the Obu Manuvu Indigenous Cultural Community of Kabamban. The nest is deep in the forest, in a large dipterocarp tree more than 40 m above the ground, and the pair typically lays a single egg every two years. The Philippine eagle is critically endangered and found only in the forests of the Philippines. By length and wing area it is the largest living eagle, and it is the country's national bird.",
+      "whatYouCanSee": ["The Philippine eagle nest high in a dipterocarp tree", "The adult eagles and, in a breeding year, their single chick", "The Mindanao forest canopy"],
+      "sources": [
+        { "title": "Philippine eagle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Philippine_eagle" }
+      ]
+    },
+    "marunuma-kogen-violet-course": {
+      "description": "MARUNUMA, the official channel of the Marunuma Kogen ski resort in Katashina, Gunma Prefecture, streams the Violet course at an altitude of 1,500 m. The owner's tags also name Mount Nikko-Shirane and its ropeway, which rise above the resort. The owner says the camera system is managed by the security company Simux. The same channel streams other views of the resort, including its Camping Valley.",
+      "whatYouCanSee": ["The Violet course at 1,500 m", "Skiers and snowboarders on the course", "Snow and weather high on the resort"]
+    },
+    "tokyo-tsukiji-minato-skyline": {
+      "description": "Tokyo Live Cam streams the site of the former Tsukiji Market and the skyline beyond, day and night. The owner names the landmarks in view: the redevelopment site, the Sumida River flowing towards Tokyo Bay, the greenery of Hamarikyu Gardens, Tokyo Tower lit at night, the Azabudai Hills Mori Tower, and Shimbashi Station with its trains and Shinkansen. Tsukiji means 'reclaimed land'; the district was built on land reclaimed from Tokyo Bay in the 18th century. Its famous market opened in 1935 and closed in 2018, when wholesale trade moved to Toyosu. The old market buildings have since been demolished.",
+      "whatYouCanSee": ["The former Tsukiji Market redevelopment site", "Hamarikyu Gardens and the Sumida River", "Tokyo Tower and the Azabudai Hills Mori Tower", "Trains and Shinkansen at Shimbashi"],
+      "sources": [
+        { "title": "Tsukiji (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Tsukiji" },
+        { "title": "Tsukiji fish market (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Tsukiji_fish_market" }
+      ]
+    },
+    "kanazawa-kenrokuen-garden": {
+      "description": "Ishikawa Prefecture's parks division streams Kenroku-en, the 'Garden of Six Attributes' in Kanazawa. The Maeda clan built it as a strolling garden during the Edo period. With Kairaku-en and Kōraku-en, it is counted among the Three Great Gardens of Japan, admired in every season and especially in winter. Its 25 acres hold winding paths, a large pond, tea houses and one of Japan's oldest fountains. It opened to the public in 1871 and has been a National Site of Special Scenic Beauty since 1985.",
+      "whatYouCanSee": ["Kenroku-en garden", "The pond, paths and pines", "The garden through the seasons, winter included"],
+      "viewingTips": ["The prefecture warns that an equipment fault may stop the stream at times, with no date yet for a full repair."],
+      "sources": [
+        { "title": "Kenroku-en (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kenroku-en" },
+        { "title": "Three Great Gardens of Japan (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Three_Great_Gardens_of_Japan" }
+      ]
+    },
+    "osaka-kansai-international-airport": {
+      "description": "Kansai TV's news channel streams Kansai International Airport, mainly Terminal 1. Known as Kankū, it is the main international airport for the Osaka area and the closest one to Osaka, Kyoto and Kobe. It stands on the artificial island of Kankūjima in the middle of Osaka Bay, 38 km south-west of Osaka Station. The first airport island alone covers about 510 hectares.",
+      "whatYouCanSee": ["Terminal 1 at Kansai Airport", "Aircraft at the gates and taxiing", "Weather over Osaka Bay"],
+      "viewingTips": ["Kansai TV notes that the picture runs a few tens of seconds behind real time and can break up when the connection is poor."],
+      "sources": [
+        { "title": "Kansai International Airport (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kansai_International_Airport" }
+      ]
+    },
+    "bournemouth-alum-chine-beach": {
+      "description": "Beach Life Cams streams Alum Chine beach in Westbourne, Bournemouth, from a camera hosted by the Alum Beach Hut restaurant on the seafront. It looks out over the sands and Poole Bay. The owner says it is a favourite spot for swimmers, paddleboarders and families, with colourful beach huts along the promenade. Alum Chine is the largest of Bournemouth's chines, the steep wooded valleys that run down to the sea. By the early 20th century a suspension bridge crossed it.",
+      "whatYouCanSee": ["Alum Chine beach and Poole Bay", "Beach huts along the promenade", "Swimmers and paddleboarders"],
+      "sources": [
+        { "title": "Alum Chine (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Alum_Chine" }
+      ]
+    },
+    "mexico-city-zocalo": {
+      "description": "Webcams de México streams a panoramic view of the Zócalo, the main square of central Mexico City, with digital zoom. Before the Spanish conquest it was the main ceremonial centre of the Aztec city of Tenochtitlan. Its formal name is Plaza de la Constitución, after the Cádiz Constitution signed in Spain in 1812, though almost everyone calls it the Zócalo. The owner asks chat users to stay polite and to keep away from politics and religion, as children may be watching.",
+      "whatYouCanSee": ["The Zócalo (Plaza de la Constitución)", "Events and crowds in the square", "Mexico City weather over the historic centre"],
+      "sources": [
+        { "title": "Zócalo (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Z%C3%B3calo" }
+      ]
+    },
+    "kusatsu-onsen-yubatake": {
+      "description": "Kusatsu Town's official channel streams the Yubatake, the hot-water field at the centre of Kusatsu Onsen, from in front of its waterfall. The town says 4,040 litres of spring water a minute rise here, flow through wooden channels and fall over the yudaki waterfall. After dark the steam is lit up, and visitors stroll in yukata. Kusatsu is a hot spring resort in Gunma Prefecture, north-west of Tokyo, with 13 public baths. Its water comes from nearby Mount Kusatsu-Shirane.",
+      "whatYouCanSee": ["The Yubatake hot-water field", "The yudaki waterfall at its end", "Lit steam and evening strollers in yukata"],
+      "sources": [
+        { "title": "Kusatsu Onsen (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kusatsu_Onsen" }
+      ]
+    },
+    "kusatsu-sainokawara-park": {
+      "description": "Kusatsu Town's official channel streams Sainokawara Park and the warm Yukawa stream. The town describes it as its most popular sight after the Yubatake, reached along a busy street of souvenir shops and restaurants. Hot water springs up all over the park and gathers into pools that flow on as a river. Long ago the place was called 'the demons' spring'. After dark the park is lit, and visitors walk through it in yukata. Kusatsu's springs are fed from Mount Kusatsu-Shirane.",
+      "whatYouCanSee": ["Hot spring pools in Sainokawara Park", "The warm Yukawa stream", "The park lit up in the evening"],
+      "sources": [
+        { "title": "Kusatsu Onsen (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kusatsu_Onsen" }
+      ]
+    },
+    "minakami-hodaigi-ski-resort-road": {
+      "description": "The Yoshinoya guesthouse in Fujiwara, Minakami, streams the road to Hodaigi Ski Resort for drivers coming from the Minakami motorway exit. The camera is just below the Shirakaba slope. The guesthouse points out what is in view. On the left is the Unkoshi family house, a National Important Cultural Property. At the back is Mount Asahi (1,945 m), in front of the Tanigawa range. The nearer peak is Amayobi-yama.",
+      "whatYouCanSee": ["The road to Hodaigi Ski Resort", "Snow depth on the marked pole", "The Unkoshi family house and Mount Asahi"],
+      "viewingTips": ["Read the snow on the small pole at the entrance: the centre of the lower white band is about 35 cm, the middle about 50 cm, the top about 65 cm and the highest point about 75 cm."]
+    },
+    "rio-de-janeiro-copacabana-posto-6": {
+      "description": "Homes in Rio streams a panorama of Copacabana beach from Posto 6, its southern end near Copacabana Fort, around the clock. Copacabana is a neighbourhood in Rio's South Zone, best known for its beach of about 4 km, one of the most famous in the world. Along the beach front stands the Copacabana Palace, a luxury hotel designed by Joseph Gire that opened in 1923.",
+      "whatYouCanSee": ["The curve of Copacabana beach from Posto 6", "The seafront of the Copacabana neighbourhood", "Beach life by day and lights at night"],
+      "sources": [
+        { "title": "Copacabana, Rio de Janeiro (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Copacabana,_Rio_de_Janeiro" },
+        { "title": "Copacabana Palace (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Copacabana_Palace" }
+      ]
+    },
+    "tokyo-kabukicho-live-channel-2": {
+      "description": "Kabukicho Live Channel II is the second camera of the Kabukicho Live Channel. It streams the opposite direction of the same street, 24 hours a day with sound, so together the two cover both ways. Kabukicho is Shinjuku's entertainment district, known as the 'Sleepless Town', full of bars, restaurants, cinemas and nightclubs. It is named after a kabuki theatre planned in the late 1940s that was never built.",
+      "whatYouCanSee": ["The street in Kabukicho, looking the other way from channel 1", "Pedestrians, taxis and delivery vans", "Lit signs after dark"],
+      "viewingTips": ["For the reverse view of the same street, open the Kabukicho Ichibangai camera."],
+      "sources": [
+        { "title": "Kabukichō (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kabukich%C5%8D" }
+      ]
+    },
+    "fujiyoshida-arakurayama-sengen-park-chureito": {
+      "description": "Fujiyoshida's official tourism channel streams from the Chureito Pagoda viewing deck in Arakurayama Sengen Park, at the top of 398 steps. From the deck the town lies below, with the symmetrical cone of Mount Fuji beyond. In spring Fuji, the five-storey pagoda and the cherry blossom line up in one famous view. The 4.3-hectare park opened in 1959 on the slopes of Mount Arakura. It has about 650 Yoshino cherry trees and a memorial tower for the war dead.",
+      "whatYouCanSee": ["Mount Fuji over Fujiyoshida", "The town below the viewing deck", "Cherry blossom in spring"],
+      "viewingTips": ["The stream can be rewound up to 12 hours; if the picture freezes, the city asks viewers to restart it by hand."],
+      "sources": [
+        { "title": "Arakurayama Sengen Park (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Arakurayama_Sengen_Park" },
+        { "title": "Fujiyoshida (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Fujiyoshida" }
+      ]
+    },
+    "fujikawaguchiko-panoramic-ropeway-mount-fuji": {
+      "description": "UTY, the Yamanashi broadcaster, streams Mount Fuji from a broadcast-quality news camera at the observation deck of the Mt. Fuji Panoramic Ropeway. The ropeway, run by Fuji Kyuko and opened in 1959, climbs Mount Tenjō from the shore of Lake Kawaguchi. From the deck there are views of the lake, the Aokigahara forest and Mount Fuji. Lake Kawaguchi is the lowest-lying of the Fuji Five Lakes, at about 800 m, and the second largest by area.",
+      "whatYouCanSee": ["Mount Fuji from the ropeway observation deck", "Lake Kawaguchi and the town below", "Weather on the mountain"],
+      "viewingTips": ["Weekdays from 16:50 to 18:53 the camera may point elsewhere for local news, and it can switch to emergency or press-conference coverage at any time.", "Set the quality to 1080p for the sharpest picture, as UTY recommends; the stream drops for about five minutes at 3 a.m. on the 3rd of each month for a camera restart."],
+      "sources": [
+        { "title": "Kawaguchiko Mt. Fuji Panoramic Ropeway (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kawaguchiko_Mt._Fuji_Panoramic_Ropeway" },
+        { "title": "Lake Kawaguchi (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lake_Kawaguchi" }
+      ]
+    }
+  }
+}

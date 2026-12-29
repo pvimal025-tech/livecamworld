@@ -288,6 +288,61 @@ for (const [path, lang] of Object.entries(langs)) {
   check(sitemap.includes('<video:title>Jasna Góra Monastery Live Webcam</video:title>') || !sitemap.includes('jasna-gora-klasztor-ojcow-paulinow/</loc><video:video>'), 'naming: video sitemap title differs from the H1');
 }
 
+// 4h3. Camera pages carry only camera-specific FAQ answers (no text repeated on every camera page) and the
+// camera's own record (operator, check date) in plain HTML. docs/seo/25-adsense-seo-quality-audit-2026-12-28.md
+{
+  for (const c of cams.filter((x) => x.listed).slice(0, 400)) {
+    const h = page(`/camera/${c.id}/`)?.h;
+    if (!h) continue;
+    check(!/Can I watch this webcam on my phone\?|Why is the picture frozen or not loading\?|webcam free\?<|Can I report a problem or ask for removal\?/.test(h), `camera FAQ ${c.id}: generic question repeated on every camera page`);
+    check(/data-stream-facts/.test(h) && h.includes('<dt class="text-slate-500">Operator</dt>'), `camera ${c.id}: operator missing from the camera details`);
+    if (c.lastChecked) check(h.includes(`<time datetime="${c.lastChecked.slice(0, 10)}">`), `camera ${c.id}: last check date missing`);
+  }
+}
+
+// 4h4. Sourced editorial text (docs/seo/26-content-cls-lcp-progress-2026-12-28.md): every camera with viewing tips shows
+// them instead of the category's generic advice, and every camera with sources lists each source link, the owner's
+// stream first. The large preview offers YouTube's WebP sizes before the JPEG ones, and the player's JPEG fallback stays.
+{
+  const withSources = cams.filter((x) => x.listed && x.sources?.length);
+  check(withSources.length > 0, 'editorial: no camera has sources (batch not applied?)');
+  for (const c of withSources) {
+    const h = page(`/camera/${c.id}/`)?.h;
+    if (!h) { check(false, `editorial ${c.id}: page missing`); continue; }
+    check(h.includes('data-camera-sources'), `editorial ${c.id}: Sources section missing`);
+    check(c.sources[0].url === c.sourceUrl, `editorial ${c.id}: the owner's stream must be the first source`);
+    for (const s of c.sources) check(h.includes(`href="${s.url.replace(/&/g, '&amp;')}"`), `editorial ${c.id}: source link missing ${s.url}`);
+    if (c.viewingTips?.length) {
+      check(h.includes('data-viewing-tips') && !h.includes('Best time to watch and what to look for'), `editorial ${c.id}: camera tips must replace the generic advice`);
+    }
+  }
+  const live = cams.find((x) => x.listed && x.embeddingPermission === 'allowed' && !x.thumbnail);
+  const h = page(`/camera/${live.id}/`)?.h ?? '';
+  const pic = h.match(/<picture>[\s\S]*?<\/picture>/)?.[0] ?? '';
+  check(/<source media="\(max-width: 767px\)" type="image\/webp" srcset="https:\/\/i\.ytimg\.com\/vi_webp\/[^"]+\/sddefault\.webp"/.test(pic), 'preview: phone WebP source missing');
+  // Small phones first (hqdefault.jpg, the lightest real size), then WebP before the larger JPEGs, and the JPEG <img> fallback.
+  check(/^<picture>\s*<source media="\(max-width: 480px\)" srcset="https:\/\/i\.ytimg\.com\/vi\/[^"]+\/hqdefault\.jpg"/.test(pic), 'preview: small-phone hqdefault.jpg source must come first');
+  check(pic.indexOf('vi_webp') < pic.indexOf('/sddefault.jpg') && /<img [^>]*src="https:\/\/i\.ytimg\.com\/vi\/[^"]+\/hqdefault\.jpg"/.test(pic), 'preview: WebP must come before the larger JPEGs, JPEG img fallback must stay');
+}
+
+// 4h5. Removed from public discovery (doc 27): no page (404), not in any sitemap, search data or internal link.
+{
+  const id = 'los-angeles-skid-row-cam-1';
+  check(cams.find((x) => x.id === id)?.listed === false, `${id}: must stay unlisted`);
+  check(!page(`/camera/${id}/`), `${id}: page must not be built`);
+  check(!sitemap.includes(id), `${id}: must not be in a sitemap`);
+  const data = readdirSync(DIST, { recursive: true }).filter((f) => /\.(json|html|txt|xml)$/.test(String(f)));
+  check(!data.some((f) => readFileSync(DIST + f, 'utf8').includes(`/camera/${id}/`)), `${id}: still linked from a built file`);
+}
+// Unverified cameras withdrawn from search in audit 26 stay reachable but noindex, and out of the sitemap.
+for (const id of ['sydney-harbour-visiontvaustralia']) {
+  const c = cams.find((x) => x.id === id);
+  if (!c?.listed) continue;
+  const h = page(`/camera/${id}/`)?.h ?? '';
+  check(/<meta name="robots" content="noindex/.test(h), `${id}: should be noindex`);
+  check(!sitemap.includes(`/camera/${id}/<`), `${id}: should not be in the sitemap`);
+}
+
 // 4i. World map (homepage and /world-map/): built from the camera data. Country counts equal the listed cameras per
 // country, country links are the canonical country pages, every point is a listed camera with a verified location, and
 // the inline points and /map-cameras.json use the same order (a marker's first member is the camera it links to).
@@ -381,6 +436,18 @@ check(!existsSync(`${DIST}camera/no-such-camera/index.html`), 'a missing camera 
 for (const c of cams.filter((x) => !x.listed)) {
   check(!existsSync(`${DIST}camera/${c.id}/index.html`), `unlisted ${c.id}: page still generated`);
   check(!sitemap.includes(`/camera/${c.id}/`), `unlisted ${c.id}: still in the sitemap`);
+}
+
+// 7. Privacy policy: retention periods and the owner's name are published only once the owner has confirmed them
+// (src/config.ts → PRIVACY.confirmed). Never a claimed setting nobody has checked.
+{
+  const cfg = readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8');
+  const confirmed = /export const PRIVACY = \{[\s\S]*?confirmed:\s*true/.test(cfg);
+  const pp = readFileSync(`${DIST}privacy-policy/index.html`, 'utf8');
+  if (!confirmed) {
+    check(!/keep emails for up to|keeps this user-level and event-level data for|The site is run by/.test(pp), 'privacy policy states retention or owner before PRIVACY.confirmed');
+  }
+  check(!/AdSense code is loaded on some pages/.test(pp), 'privacy policy still describes the old AdSense script verification');
 }
 
 if (fails.length) { console.error(fails.map((f) => `  ✗ ${f}`).join('\n')); console.error(`\nRoute tests failed: ${fails.length}`); process.exit(1); }

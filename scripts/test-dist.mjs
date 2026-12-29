@@ -4,8 +4,20 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cameraSearchEligible } from '../src/lib/indexing.ts';
+import { contentIssues, repetitiveText, sourceEvidence, usageTerms } from '../src/lib/quality.ts';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const SITE = 'https://globelivecams.com';
+// The AdSense settings, read from the source so the test follows the config (src/config.ts → ADS).
+const ADS_SRC = readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8').match(/export const ADS = \{[\s\S]*?\n\};/)?.[0] ?? '';
+const ADS_CFG = {
+  enabled: /\n\s*enabled:\s*true/.test(ADS_SRC),
+  client: ADS_SRC.match(/client:\s*'(ca-pub-\d{10,20})'/)?.[1] ?? '',
+  verification: ADS_SRC.match(/verification:\s*'(meta|script)'/)?.[1] ?? 'meta',
+};
+if (!ADS_SRC) throw new Error('test-dist: could not read ADS from src/config.ts');
+const CAMS = new Map(JSON.parse(readFileSync(new URL('../src/data/cameras.json', import.meta.url), 'utf8')).map((c) => [c.id, c]));
+const HUMAN_REVIEW = new Set(Object.keys(JSON.parse(readFileSync(new URL('../docs/cameras/human-review.json', import.meta.url), 'utf8')).cameras ?? {}));
+const QUALITY_CTX = { humanReview: HUMAN_REVIEW, repetitive: repetitiveText([...CAMS.values()]) };
 const WRONG_HOST = /(?:https?:)?\/\/www\.globelivecams\.com/;
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const files = walk(DIST);
@@ -42,6 +54,7 @@ const MAX_KB = 330; // page weight budget for HTML, before compression
 const titles = new Map(); const descs = new Map(); const noindex = new Set();
 const langs = new Map(); const alts = new Map();
 let links = 0;
+let adEligibleCount = 0;
 for (const f of html) {
   const s = readFileSync(f, 'utf8');
   const url = urlOf(f);
@@ -82,6 +95,34 @@ for (const f of html) {
   if ((adLib || adUnits.length) && /<meta name="robots" content="noindex/.test(s)) p(f, 'advertising on a noindex page');
   for (const u of adUnits) if (!/data-ad-client="ca-pub-\d{10,20}"/.test(u) || !/data-ad-slot="\d+"/.test(u)) p(f, 'ad unit without a valid client or slot id');
   if (url.startsWith('/camera/') && adUnits.length && s.indexOf('class="adsbygoogle') < s.indexOf('About this camera')) p(f, 'ad unit before the camera information');
+  // Ownership verification is separate from ads: while ads are off, no AdSense JavaScript at all with meta verification,
+  // and only on the homepage with script verification. The meta tag stays on every page that carries one.
+  // Ad eligibility (src/lib/ads.ts): only reviewed camera pages, never navigation, utility, error or noindex screens.
+  const adEligible = /<body[^>]*data-ad-eligible="1"/.test(s);
+  if (adEligible) {
+    adEligibleCount++;
+    if (!url.startsWith('/camera/')) p(f, 'ad-eligible page that is not a camera page');
+    else if (!s.includes('data-camera-sources')) p(f, 'ad-eligible camera page without a Sources section');
+    else {
+      // Independent of src/lib/ads.ts: the data behind an ad-eligible page must meet the project standard.
+      const cam = CAMS.get(url.split('/')[2]);
+      if (!cam) p(f, 'ad-eligible camera page with no camera record');
+      else {
+        if (cam.availabilityStatus !== 'live' || cam.embeddingPermission !== 'allowed') p(f, 'ad-eligible camera page whose stream is not live and embeddable');
+        if (!cam.locationVerified) p(f, 'ad-eligible camera page without a verified location');
+        if (HUMAN_REVIEW.has(cam.id)) p(f, 'ad-eligible camera page with an open human-review blocker');
+        if (!['independent', 'authoritative-primary'].includes(sourceEvidence(cam))) p(f, 'ad-eligible camera page sourced only by the stream owner or one non-authoritative site');
+        if (cam.humanReview?.decision !== 'approved' || cam.humanReview?.moderation !== 'cleared') p(f, 'ad-eligible camera page without a human approval and moderation check');
+        if (usageTerms(cam) !== 'none-found') p(f, `ad-eligible camera page whose owner terms are ${usageTerms(cam)}`);
+        const issues = contentIssues(cam, QUALITY_CTX);
+        if (issues.length) p(f, `ad-eligible camera page with quality issues: ${issues.join('; ')}`);
+      }
+    }
+    if (/<meta name="robots" content="noindex/.test(s)) p(f, 'ad-eligible noindex page');
+  }
+  if ((adLib || adUnits.length) && !adEligible && !(ADS_CFG.verification === 'script' && url === '/')) p(f, 'ad code on a page that is not ad-eligible');
+  if (!ADS_CFG.enabled && adLib && !(ADS_CFG.verification === 'script' && url === '/')) p(f, `AdSense script loaded while ads are off (verification: ${ADS_CFG.verification})`);
+  if (ADS_CFG.client && url === '/' && !s.includes(`<meta name="google-adsense-account" content="${ADS_CFG.client}"`)) p(f, 'homepage is missing the google-adsense-account verification meta tag');
   const h1 = (s.match(/<h1[\s>]/g) ?? []).length;
   if (h1 !== 1) p(f, `${h1} <h1> elements`);
   const lang = s.match(/<html lang="([^"]+)"/)?.[1];
@@ -174,6 +215,29 @@ for (const name of ['../vercel.json', '../public/vercel.json']) {
   if (!www || www.statusCode !== 301 || www.source !== '/(.*)' || www.destination !== `${SITE}/$1`) problems.push(`${name}: missing the 301 from www to ${SITE}`);
   if (rules.some((r) => hostOf(r) === new URL(SITE).host)) problems.push(`${name}: redirects the canonical host, which can loop`);
 }
+// Removed cameras with a redirectTo: one 301 hop to a listed, live camera, the same on Cloudflare (_redirects) and on
+// both Vercel configs; no chains (target is not itself redirected) and no page or sitemap entry left at the old URL.
+{
+  const moved = [...CAMS.values()].filter((c) => c.redirectTo);
+  const cf = existsSync(join(DIST, '_redirects')) ? readFileSync(join(DIST, '_redirects'), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/)) : [];
+  const sources = new Set(cf.map((r) => r[0]));
+  for (const r of cf) {
+    if (r[2] !== '301') problems.push(`_redirects: ${r[0]} is not a 301`);
+    if (sources.has(r[1]) || sources.has(r[1].replace(/\/$/, ''))) problems.push(`_redirects: ${r[0]} points at another redirect (chain)`);
+    if (!existsSync(join(DIST, r[1], 'index.html'))) problems.push(`_redirects: ${r[0]} points at ${r[1]}, which has no page`);
+  }
+  const vercels = ['../vercel.json', '../public/vercel.json'].map((n) => [n, JSON.parse(readFileSync(new URL(n, import.meta.url), 'utf8')).redirects ?? []]);
+  for (const c of moved) {
+    const from = `/camera/${c.id}/`, to = `/camera/${c.redirectTo}/`;
+    const t = CAMS.get(c.redirectTo);
+    if (c.listed) problems.push(`${c.id}: has redirectTo but is still listed`);
+    if (!t?.listed || t.redirectTo) problems.push(`${c.id}: redirect target ${c.redirectTo} is not a listed camera`);
+    for (const f of [from, from.slice(0, -1)]) if (!cf.some((r) => r[0] === f && r[1] === to && r[2] === '301')) problems.push(`_redirects: missing ${f} → ${to} 301`);
+    for (const [n, rules] of vercels) for (const f of [from, from.slice(0, -1)]) if (!rules.some((r) => r.source === f && r.destination === to && r.statusCode === 301)) problems.push(`${n}: missing ${f} → ${to} 301`);
+    if (existsSync(join(DIST, 'camera', c.id, 'index.html'))) problems.push(`${c.id}: removed camera still has a page`);
+  }
+  for (const r of cf) if (!moved.some((c) => r[0].startsWith(`/camera/${c.id}`))) problems.push(`_redirects: ${r[0]} has no matching redirectTo in cameras.json`);
+}
 const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
 if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) problems.push('robots.txt missing sitemap line');
 for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']) if (new RegExp(`User-agent: ${bot}\\s`, 'i').test(robots)) problems.push(`robots.txt has a special rule for ${bot}; search bots should use the general rule`);
@@ -201,6 +265,11 @@ if (!/User-agent: \*\nAllow: \//.test(robots)) problems.push('robots.txt does no
     for (const k of readFileSync(f, 'utf8').match(/AIza[0-9A-Za-z_-]{35}/g) ?? []) {
       if (k !== allowed) problems.push(`${relative(DIST, f)}: contains a Google API key that is not the approved browser key`);
     }
+    // Other credentials that must never reach public files (GitHub, OpenAI/Anthropic-style keys, private keys, Cloudflare tokens).
+    const text = readFileSync(f, 'utf8');
+    for (const [name, re] of [['GitHub token', /\b(ghp|gho|ghs|ghu|github_pat)_[0-9A-Za-z_]{20,}/], ['secret key', /\bsk-(ant-|proj-)?[0-9A-Za-z_-]{24,}/],
+      ['private key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/], ['YOUTUBE_API_KEY value', /YOUTUBE_API_KEY\s*[=:]\s*['"]?AIza/], ['Cloudflare API token', /CLOUDFLARE_API_TOKEN\s*[=:]\s*['"]?[0-9A-Za-z_-]{30,}/]])
+      if (re.test(text)) problems.push(`${relative(DIST, f)}: contains what looks like a ${name}`);
   }
 }
 // Every indexable page must be reachable from the homepage by ordinary links, and must have real content.
@@ -233,7 +302,7 @@ for (const need of ['404.html', 'web.config', 'vercel.json', '_headers', 'favico
   for (const { key, value } of vercelHeaders) if (!cf.includes(`${key}: ${value}`)) problems.push(`_headers: missing ${key}: ${value} (set in vercel.json)`);
 }
 
-console.log(`Checked ${html.length} pages, ${links} internal links, ${smUrls.length} sitemap URLs, ${noindex.size} noindex pages.`);
+console.log(`Checked ${html.length} pages, ${links} internal links, ${smUrls.length} sitemap URLs, ${noindex.size} noindex pages, ${adEligibleCount} ad-eligible pages (reviewed camera pages only).`);
 if (process.argv.includes('--report')) {
   const cams = JSON.parse(readFileSync(new URL('../src/data/cameras.json', import.meta.url), 'utf8')).filter((c) => c.listed);
   const count = (fn) => cams.filter(fn).length;

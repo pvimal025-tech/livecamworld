@@ -1,0 +1,92 @@
+{
+  "reviewedAt": "2026-12-29",
+  "method": "Written from the owner's YouTube stream description (read 2026-12-28) and the sources listed per camera. Every fact comes from one of those. Disputed details were left out: Haneda passenger totals, the Meno a Kwena migration months and herd size, Porthcawl lighthouse date (1860 or 1866) and the unsourced tidal-range claim, Gourette's summit height, the Jackson Hole rodeo's extra nights. The Philippine Eagle camera stays in human review: the owner calls it a wild nest on Mount Mamaon, while the independent sources found describe a captive pair; this must be resolved before review.",
+  "cameras": {
+    "tokyo-haneda-airport-terminal-2-ntv": {
+      "description": "Nippon TV's news channel streams Terminal 2 of Haneda, officially Tokyo International Airport and the busiest airport in Japan by passengers. Terminal 2 is ANA's terminal for domestic flights and also handles some of its international flights. Terminal 1 is JAL's domestic terminal, and Terminal 3 has most international flights.",
+      "whatYouCanSee": ["Aircraft at Terminal 2", "Taxiing and parked aircraft", "Weather over the airport"],
+      "viewingTips": ["Nippon TV also streams Terminal 1; switch between them to compare ANA and JAL traffic."],
+      "sources": [
+        { "title": "Tokyo Convention & Visitors Bureau (GO TOKYO): Haneda Airport", "url": "https://www.gotokyo.org/en/plan/airport-access/haneda-airport/index.html" },
+        { "title": "ANA: Tokyo International Airport (Haneda)", "url": "https://www.ana.co.jp/en/ph/travel-information/airport-and-city-info/haneda/" }
+      ]
+    },
+    "meno-a-kwena-boteti-river": {
+      "description": "Africam and Natural Selection stream the Boteti River from Meno a Kwena, a clifftop camp on tribal land on the western boundary of Makgadikgadi Pans National Park in Botswana. In the dry season the Boteti is the main water source for the zebra and wildebeest that migrate through the area, so large herds come down to drink below the camp.",
+      "whatYouCanSee": ["Zebra coming to drink in the dry season", "Elephants and other animals at the river", "The Boteti River valley"],
+      "viewingTips": ["Natural Selection gives the dry-season zebra migration as roughly April to October; other operators quote slightly different months, and it depends on the rains."],
+      "sources": [
+        { "title": "Natural Selection: Meno a Kwena", "url": "https://naturalselection.travel/camps/meno-a-kwena/" },
+        { "title": "Wetu: Meno a Kwena, Boteti River", "url": "https://wetu.com/Itinerary/Accommodation/4c434a4c-b682-46a5-b6a2-f378e2ade604?m=d" }
+      ]
+    },
+    "aruba-eagle-beach": {
+      "description": "SHOWME Caribbean streams Eagle Beach from the Costa Linda Beach Resort. Eagle Beach is the widest beach on Aruba and is bordered by fofoti trees, the wind-bent trees that appear on many pictures of the island. It is also the island's most important nesting beach for sea turtles, including leatherbacks; volunteers from TurtugAruba monitor the nests.",
+      "whatYouCanSee": ["The wide white beach", "Fofoti trees and beach shelters", "Sunsets over the sea"],
+      "viewingTips": ["Turtles nest from about March, and hatchlings emerge into the autumn. If you see a nesting turtle on the beach, keep your distance and call Aruba's 24-hour turtle hotline, +297 592-9393."],
+      "sources": [
+        { "title": "Aruba Tourism Authority: how to protect our sea turtles", "url": "https://www.aruba.com/us/blog/how-to-protect-our-sea-turtles-during-your-vacation" },
+        { "title": "Bucuti & Tara: sea turtle nesting and hatching on Eagle Beach", "url": "https://bucuti.com/news/blog/sea-turtle-nesting-and-hatching-on-eagle-beach-28-1" }
+      ]
+    },
+    "porthcawl-pier-lifeboat-station": {
+      "description": "PC1 Limited streams the view from Porthcawl's RNLI lifeboat station over the breakwater, its lighthouse and the Bristol Channel. The lighthouse at the end of the breakwater is a hexagonal cast-iron tower, one of only two surviving cast-iron lighthouses in Wales. Its lantern was rebuilt after a storm in 1911, and it was electrified only in 1997.",
+      "whatYouCanSee": ["The breakwater and lighthouse", "Surf and storm waves", "The Bristol Channel"],
+      "viewingTips": ["The owner suggests the camera for checking the surf, weather and sea state before setting off."],
+      "sources": [
+        { "title": "Cadw listed building report: lighthouse on the breakwater, Porthcawl", "url": "https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=11370" },
+        { "title": "British Listed Buildings: lighthouse on breakwater, Porthcawl harbour", "url": "https://britishlistedbuildings.co.uk/300011370-lighthouse-on-breakwater-porthcawl-harbour-porthcawl" }
+      ]
+    },
+    "gourette-ski-resort-front-de-neige": {
+      "description": "Vision-Environnement streams the foot of the slopes at Gourette, a ski resort at about 1,400 metres in the commune of Eaux-Bonnes, Pyrénées-Atlantiques. Its road continues over the Col d'Aubisque, which at 1,710 metres is closed in winter, usually from November to May.",
+      "whatYouCanSee": ["The foot of the ski slopes", "Snow cover and skiers", "The surrounding Pyrenean peaks"],
+      "sources": [
+        { "title": "Gourette (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Gourette" },
+        { "title": "Guide Béarn Pyrénées: Gourette", "url": "https://www.guide-bearn-pyrenees.com/en/tourism/entertainment/snow/ski-resorts/eaux-bonnes-138/gourette-805.html" }
+      ]
+    },
+    "fort-myers-caloosahatchee-river-earthcam": {
+      "description": "EarthCam and the Luminary Hotel stream downtown Fort Myers over the Caloosahatchee River, the Caloosa Sound Amphitheater and Centennial Park. The city-owned amphitheater, managed by the hotel, opened in 2022 and holds about 4,000 people. The 10-acre Centennial Park has a riverside walk and a sculpture of Thomas Edison, Henry Ford and Harvey Firestone.",
+      "whatYouCanSee": ["The Caloosahatchee River", "The Caloosa Sound Amphitheater", "Centennial Park and boats on the river"],
+      "sources": [
+        { "title": "WINK News: Caloosa Sound Amphitheater holds grand opening", "url": "https://www.winknews.com/2022/05/25/caloosa-sound-amphitheater-holds-grand-opening-in-downtown-fort-myers/" },
+        { "title": "Luminary Hotel: Caloosa Sound Amphitheater concert season", "url": "https://www.luminaryhotel.com/press/caloosa-sound-amphitheater-announces-fall-spring-concert-season/" }
+      ]
+    },
+    "seaside-heights-boardwalk-north-earthcam": {
+      "description": "EarthCam's camera on the roof of Midway Steakhouse, on the Seaside Heights boardwalk at Webster Avenue, looks north along the Jersey Shore towards Casino Pier. In October 2012 Hurricane Sandy's storm surge brought down part of the pier and swept its Star Jet roller coaster into the Atlantic, where it became an image of the storm. A shortened pier reopened in 2013, and a new coaster, Hydrus, was built on the beach instead of the pier.",
+      "whatYouCanSee": ["The Seaside Heights boardwalk", "The beach and the Atlantic", "Casino Pier in the distance"],
+      "sources": [
+        { "title": "Casino Pier (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Casino_Pier" },
+        { "title": "NPR: Brand new coaster replaces one tossed into the waves by Superstorm Sandy", "url": "https://www.npr.org/sections/thetwo-way/2017/05/26/530196463/brand-new-coaster-replaces-one-tossed-into-the-waves-by-superstorm-sandy" }
+      ]
+    },
+    "fujikawaguchiko-station-mount-fuji": {
+      "description": "fuji-net streams Mount Fuji from in front of Kawaguchiko Station, the terminus of the 26.6 km Fujikyuko Line from Otsuki and the main bus hub of the Fuji Five Lakes. Highway buses, local buses and the retro sightseeing buses around Lake Kawaguchi and Lake Saiko all leave from the station.",
+      "whatYouCanSee": ["Mount Fuji, cloud permitting", "The Kawaguchiko Station area", "Weather on the mountain"],
+      "viewingTips": ["Check here whether the summit is clear before taking a bus to a viewpoint; the sightseeing bus stops are directly outside the station."],
+      "sources": [
+        { "title": "Fuji Five Lakes Tourism: Kawaguchiko Station", "url": "https://www.fujisan.ne.jp/en/pages/287/" },
+        { "title": "Yamanashi Tourism: Kawaguchiko area tour retro bus", "url": "https://www.yamanashi-kankou.jp/english/explore-by-area/fujisan-fujigoko/kawaguchiko-area-tour-retro-bus.html" }
+      ]
+    },
+    "jackson-hole-rodeo": {
+      "description": "See Jackson Hole streams the rodeo arena at the Teton County Fairgrounds on Snow King Avenue in Jackson, Wyoming. The Jackson Hole Rodeo runs on Wednesday and Saturday evenings from Memorial Day to Labor Day, rain or shine. Outside the season the camera shows the empty arena and the weather in town.",
+      "whatYouCanSee": ["The rodeo arena", "Summer rodeo nights", "The fairgrounds and town weather"],
+      "viewingTips": ["Recent listings give an 8 pm start, with extra nights in high summer; check the rodeo's own schedule before you go."],
+      "sources": [
+        { "title": "Jackson Hole Chamber of Commerce: rodeos", "url": "https://www.jacksonholechamber.com/events/rodeos/" },
+        { "title": "Visit Jackson Hole: Jackson Hole Rodeo", "url": "https://visitjacksonhole.com/activities/rodeo" }
+      ]
+    },
+    "sapporo-susukino-crossing": {
+      "description": "HTB's SODANE channel streams the Susukino crossing, where Ekimae-dori meets Tsukisamu-dori at the heart of Sapporo's entertainment district, often described as the largest north of Tokyo. Its best-known landmark is the Nikka Whisky sign on the Susukino Building, whose colours change. The temperature and snow depth on screen come from Japan Meteorological Agency observations.",
+      "whatYouCanSee": ["The Susukino crossing", "The Nikka sign and neon", "Trams, taxis and snow in winter"],
+      "sources": [
+        { "title": "Sapporo Travel: Susukino night view", "url": "https://www.sapporo.travel/en/spot/nightview/susukino/" },
+        { "title": "Susukino (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Susukino" }
+      ]
+    }
+  }
+}

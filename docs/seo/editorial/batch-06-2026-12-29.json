@@ -1,0 +1,100 @@
+{
+  "reviewedAt": "2026-12-29",
+  "method": "Written from the owner's YouTube stream description (read 2026-12-28) and the sources listed per camera. Every fact comes from one of those. Where sources disagreed (the Via Garibaldi infill year, St. Eugene school opening year, the Duoliang closure date, ISKCON land dates, Caldey boat frequency) the detail was left out or kept general. Morro do Careca's height was corrected from 107 m to about 120 m, the figure the sources agree on; the unsourced '300 days of sunshine' was removed. Ca' Angeli, Nordfjord red deer, Silvaplana, Leutershausen, Levi, Hakata, Tokachi-Obihiro, Notting Hill Gate and Shinjuku 5-chome were not changed in this batch.",
+  "cameras": {
+    "venice-via-garibaldi-hotel-ca-formenta": {
+      "description": "Hotel Ca' Formenta in Castello streams the Bacino di San Marco and the island of San Giorgio Maggiore from the corner of Via Garibaldi. The street, the widest in Venice, was a canal until Napoleon's government had it filled in during the early 19th century. It was first named Via Eugenia, after the viceroy Eugène de Beauharnais, and took Garibaldi's name in 1866.",
+      "whatYouCanSee": ["San Giorgio Maggiore across the basin", "The Castello waterfront", "Vaporetti and boats on the basin"],
+      "sources": [
+        { "title": "Hotel Ca' Formenta", "url": "https://www.hotelcaformenta.it" },
+        { "title": "GPSmyCity: Via Garibaldi (Garibaldi Street), Venice", "url": "https://www.gpsmycity.com/attractions/via-garibaldi-(garibaldi-street)-12356.html" },
+        { "title": "Regione Veneto: Giardini Napoleonici", "url": "https://venetoaroundme.regione.veneto.it/en/node/128479" }
+      ]
+    },
+    "schluttsiel-wadden-sea-ferry-harbour": {
+      "description": "A private camera looks over Schlüttsiel, the small ferry harbour in North Frisia from which the WDR ferries sail to the Halligen islands of Hooge and Langeneß. The harbour was built in 1959 when the Hauke-Haien-Koog was diked. The Halligen lie in the middle of the Wadden Sea National Park, where the tide uncovers the mudflats twice a day.",
+      "whatYouCanSee": ["The ferry harbour and the Halligen ferry", "The Wadden Sea at high and low tide", "North Sea skies and sunsets"],
+      "viewingTips": ["The crossing takes roughly 1 hour 15 minutes to Hooge and 1 hour 45 minutes to Langeneß. Sailings change with the season and can be cancelled in storms or very high water, so check the WDR timetable before you travel."],
+      "sources": [
+        { "title": "Wikivoyage (de): Schlüttsiel", "url": "https://de.wikivoyage.org/wiki/Schl%C3%BCttsiel" },
+        { "title": "W.D.R. ferries: excursions to Hallig Langeneß and Hallig Hooge", "url": "https://www.faehre.de/en/excursions/detail/excursions-to-hallig-langeness-and-hallig-hooge" }
+      ]
+    },
+    "cranbrook-st-eugene-resort": {
+      "description": "St. Eugene Golf Resort & Casino streams the front of its building near Cranbrook, British Columbia, in the Ktunaxa community of ʔaq̓am. The building was the Kootenay Indian Residential School, which closed in 1970. It reopened as a resort in 2000 and is owned by the Ktunaxa Nation. The resort says it is the only one in Canada in a former residential school. A Ktunaxa interpretive centre on the site offers tours of the former school and church.",
+      "whatYouCanSee": ["The front of the resort building", "The grounds around it", "Kootenay weather"],
+      "sources": [
+        { "title": "St. Eugene: residential school history", "url": "https://www.steugene.ca/discover/history-heritage/residential-school-history/" },
+        { "title": "Kootenay Indian Residential School (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kootenay_Indian_Residential_School" }
+      ]
+    },
+    "taimali-duoliang-station": {
+      "description": "Taitung County's tourism department streams Duoliang, a former station on the South-link Line in Taimali township, built on a hillside between two tunnels above the Pacific. It no longer serves passengers, but trains still run through, and its viewing deck over the sea and mountains has made it one of Taitung's best-known sights. Railway fans often call it the most beautiful station in Taiwan.",
+      "whatYouCanSee": ["Trains on the South-link Line", "The station platform and railings", "The Pacific Ocean"],
+      "sources": [
+        { "title": "Taiwan Tourism Administration: Duoliang Station (PDF)", "url": "https://www.taiwan.net.tw/att/travelCenter/3732.pdf" },
+        { "title": "Duoliang Station (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Duoliang_Station" }
+      ]
+    },
+    "natal-ponta-negra-beach": {
+      "description": "Live Cam Natal streams Ponta Negra, the main beach of Natal in Rio Grande do Norte. At its southern end rises the Morro do Careca, a dune about 120 metres high whose bare sand face is framed by Atlantic forest. It was once used for sandboarding, but climbing it is now banned to stop erosion and protect the forest.",
+      "whatYouCanSee": ["Ponta Negra Beach", "The Morro do Careca dune", "Surfers, swimmers and beach life"],
+      "viewingTips": ["You can no longer climb the Morro do Careca; it can be seen from the beach or from boat trips along the shore."],
+      "sources": [
+        { "title": "Lonely Planet: Morro da Careca", "url": "https://www.lonelyplanet.com/points-of-interest/morro-da-careca/1529419" },
+        { "title": "Morro do Careca (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Morro_do_Careca" }
+      ]
+    },
+    "tokyo-shimbashi-trains-furukawa-sangyo": {
+      "description": "Furukawa Sangyo streams the railway at Shimbashi from its head office, under the name 'Mile Zero Shimbashi'. Japan's first railway opened in 1872 between Shimbashi and Yokohama. The Old Shimbashi Station site nearby, with its 'mile zero' marker, is a National Historic Site, and a replica of the station building opened as a museum in 2003. The company lists the trains that pass: Tokaido Shinkansen, the Tokaido, Keihin-Tohoku, Yamanote and Joban lines, Odoriko limited expresses and the Sunrise Izumo sleeper.",
+      "whatYouCanSee": ["Tokaido Shinkansen trains", "JR commuter and limited express trains", "The Shimbashi and Shiodome area"],
+      "sources": [
+        { "title": "Japan Travel: Old Shimbashi Station", "url": "https://en.japantravel.com/tokyo/old-shimbashi-station/3696" },
+        { "title": "Nippon.com: Japan's first railway line", "url": "https://nippon.com/en/japan-topics/b06911" }
+      ]
+    },
+    "kyoto-station-bus-terminal": {
+      "description": "The Kyoto City Tourism Association streams the bus terminal in front of Kyoto Station. It is one of 13 live cameras the association runs so that visitors can see how crowded places are and plan around the busiest times. It also publishes a 'comfort map' with crowd forecasts for sightseeing spots.",
+      "whatYouCanSee": ["The Kyoto Station bus terminal", "Queues at the bus stops", "City buses and travellers"],
+      "viewingTips": ["If the queues look long, the association's comfort map shows forecast crowding for the places you plan to visit."],
+      "sources": [
+        { "title": "Kyoto City Tourism Association: Kyoto Tourism Comfort Map", "url": "https://ja.kyoto.travel/comfort/" }
+      ]
+    },
+    "weymouth-harbour-george-bar": {
+      "description": "The George Bar & Grill hosts this view of the inner harbour at Weymouth and its Town Bridge. The present twin-leaf bascule bridge, the sixth crossing at this spot since 1597, was opened by the Duke of York, the future King George VI, on 4 July 1930. It is Grade II listed. It still lifts to let masted boats in and out of the inner harbour.",
+      "whatYouCanSee": ["The Town Bridge, raised and lowered", "Boats in the inner harbour", "Quayside life"],
+      "viewingTips": ["According to the harbour, the bridge is raised every two hours for boat traffic on almost every day of the year; check its published lifting times to catch it."],
+      "sources": [
+        { "title": "Weymouth Harbour: Town Bridge", "url": "https://www.weymouth-harbour.co.uk/townbridge/" },
+        { "title": "Dorset Council Historic Environment Record: Weymouth Town Bridge", "url": "https://heritage.dorsetcouncil.gov.uk/Monument/MWX338" },
+        { "title": "Weymouth Town Bridge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Weymouth_Town_Bridge" }
+      ]
+    },
+    "tenby-harbour": {
+      "description": "TenbyHarbourCam streams Tenby's harbour in Pembrokeshire, the starting point for boat trips to Caldey Island. Boats to Caldey run from Easter to October, and tickets are sold at the kiosk at the top of the harbour.",
+      "whatYouCanSee": ["Boats in the harbour", "The town rising above the quay", "The tide coming in and going out"],
+      "viewingTips": ["Caldey boats leave from the harbour at high tide and from the landing stage on Castle Beach at low tide, so the camera shows you which applies before you walk down."],
+      "sources": [
+        { "title": "Caldey Island: how to get here", "url": "https://www.caldeyislandwales.com/how-to-get-here" },
+        { "title": "Visit Wales: Tenby Harbour", "url": "https://visitwales.com/node/2938" }
+      ]
+    },
+    "lausanne-pont-bessieres": {
+      "description": "The City of Lausanne streams the Pont Bessières, the furthest upstream of the three bridges over the Flon valley. Built from 1908 to 1910, it carries the road from the Cité hill, home of the cathedral and the cantonal administration, to Rue Caroline and the eastern districts on an 80-metre metal arch. It was inaugurated on 24 October 1910. It is named after the Lausanne banker and jeweller Charles Bessières, who left 500,000 francs for it.",
+      "whatYouCanSee": ["The Pont Bessières", "The Cité hill", "Traffic and pedestrians on the bridge"],
+      "sources": [
+        { "title": "Ville de Lausanne: Pont Bessières", "url": "https://www.lausanne.ch/portrait/carte-identite/architecture-et-monuments/patrimoine-architectural/lausanne-1900/pont-bessieres.html" },
+        { "title": "Historical Dictionary of Switzerland: Charles Bessières", "url": "https://hls-dhs-dss.ch/fr/articles/030705/" }
+      ]
+    },
+    "bengaluru-iskcon-hare-krishna-hill": {
+      "description": "ISKCON Bangalore streams the daily darshan from its temple on Hare Krishna Hill in Rajajinagar. Work on the temple began in 1990 under its president, Madhu Pandit Dasa, and ended in 1997 with the installation of the deities. The temple streams the Mangala and darshan aratis and, on festival days, abhishekas of its deities.",
+      "whatYouCanSee": ["Darshan of Sri Radha Krishnachandra", "Morning and evening arati", "Abhisheka on festival days"],
+      "sources": [
+        { "title": "ISKCON Bangalore: temple history", "url": "https://www.iskconbangalore.org/temple-history/" },
+        { "title": "ISKCON Temple Bangalore (Wikipedia)", "url": "https://en.wikipedia.org/wiki/ISKCON_Temple_Bangalore" }
+      ]
+    }
+  }
+}

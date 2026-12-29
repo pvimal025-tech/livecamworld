@@ -147,12 +147,21 @@ const faq = [
       ? `It was offline when we last checked it on ${formatDate(camera.lastChecked)}. Press play to see whether it has come back.`
       : `We have not confirmed its availability yet. Press play to load the player and see the stream's current state directly from YouTube.` },
   { q: 'Who runs this camera?', a: `The stream is published on YouTube by ${camera.sourceName}. GlobeLiveCams embeds it with YouTube's standard player and does not host the video.` },
-  { q: 'Is the ' + display + ' webcam free?', a: 'Yes. The public stream is free to watch when available, without a GlobeLiveCams account or app. The video comes from the credited publisher through YouTube. If embedding is not allowed, use the source link.' },
-  { q: 'Can I watch this webcam on my phone?', a: 'Yes. Open this page in a mobile browser and press play if needed. Playback quality depends on your connection, device and the stream settings. No GlobeLiveCams app is required.' },
-  ...(verified ? [{ q: 'When is the best time to watch ' + display + '?', a: advice.time + ' Check the local time on this page and the source for availability.' }] : []),
-  { q: 'Why is the picture frozen or not loading?', a: 'The owner may have paused the camera, changed the stream link, or be having network trouble. Weather, darkness and maintenance also affect what you see. Try again later, or let us know through the contact page so we can re-check it.' },
-  { q: 'Can I report a problem or ask for removal?', a: 'Yes. Use the contact page to report a broken stream or wrong details. Stream owners can ask for removal under our Copyright and Removal Policy and we act on genuine requests promptly.' },
+  // Only questions whose answer is specific to this camera. The general ones (is it free, phones, frozen pictures,
+  // reporting and removal) were the same on every camera page; they are answered once on /faq/.
 ];
+// Camera-specific facts from our own records and YouTube's data; nothing estimated. "Broadcast started" is YouTube's
+// actual start time of the current live broadcast, shown only while the stream is live at a fresh check.
+const streamFacts = [
+  { k: 'Operator', v: camera.sourceName },
+  shownStatus(camera) === 'live' && camera.liveStartDate && { k: 'Broadcast started', v: formatDate(camera.liveStartDate.slice(0, 10)), date: camera.liveStartDate.slice(0, 10) },
+  camera.addedDate && { k: 'Listed since', v: formatDate(camera.addedDate), date: camera.addedDate },
+  camera.lastChecked && { k: 'Last checked', v: formatDate(camera.lastChecked), date: camera.lastChecked.slice(0, 10) },
+  // From our own check history: the first check at which the stream had its current status. No uptime figure: periodic
+  // checks cannot measure one.
+  camera.availabilityStatus === 'live' && camera.statusChangedAt && camera.lastChecked && camera.statusChangedAt < camera.lastChecked.slice(0, 10)
+    && { k: 'Live at every check since', v: formatDate(camera.statusChangedAt), date: camera.statusChangedAt },
+].filter(Boolean) as { k: string; v: string; date?: string }[];
 ---
 <BaseLayout title={title} description={description} geo={geo} noindex={!indexable} ads={adEligible} ogType={verified && canEmbed(camera) ? "video.other" : "website"} image={thumbnailFor(camera)} imageAlt={`${heading}${place ? `, ${place}` : ''}`} jsonLd={pageLd}>
   <section class="bg-navy-50/60" data-camera-page={camera.id} data-country={camera.countryCode} data-city={camera.citySlug ?? ''} data-category={camera.category} data-status={camera.availabilityStatus}>
@@ -175,7 +184,7 @@ const faq = [
           <PlayerActions camera={camera} url={url} />
           <p class="mt-4 text-base font-medium leading-relaxed text-navy-900">{answer}</p>
           {isOffline && (
-            <p class="mt-3 rounded-2xl bg-slate-100 p-4 text-sm text-slate-700 ring-1 ring-slate-200" data-list="offline_alternatives">This stream was offline when we last checked it on {formatDate(camera.lastChecked)}. It may come back, so press play to try it.{alternatives.length > 0 && <> Live at our last check: {alternatives.map((c, i) => <>{i > 0 && ', '}<a href={cameraUrl(c)}>{c.name}</a></>)}.</>}</p>
+            <p class="mt-3 rounded-2xl bg-slate-100 p-4 text-sm text-slate-700 ring-1 ring-slate-200" data-list="offline_alternatives">This stream was offline when we last checked it on {formatDate(camera.lastChecked)}{camera.statusChangedAt && camera.lastChecked && camera.statusChangedAt < camera.lastChecked &&<> (offline at every check since {formatDate(camera.statusChangedAt)})</>}. It may come back, so press play to try it.{alternatives.length > 0 && <> Live at our last check: {alternatives.map((c, i) => <>{i > 0 && ', '}<a href={cameraUrl(c)}>{c.name}</a></>)}.</>}</p>
           )}
           {noEmbed && !isOffline && alternatives.length > 0 && (
             <p class="mt-3 rounded-2xl bg-slate-100 p-4 text-sm text-slate-700 ring-1 ring-slate-200" data-list="embeddable_alternatives">Nearby cameras that play on this page: {alternatives.map((c, i) => <>{i > 0 && ', '}<a href={cameraUrl(c)}>{c.name}</a></>)}.</p>
@@ -192,17 +201,22 @@ const faq = [
             {details.length > 0 && (
               <dl class="mt-3 space-y-2 text-sm">
                 {details.map((d) => d.sun ? (
-                  // Hidden until the browser has calculated it, so it never shows as an empty row.
-                  <div class="flex justify-between gap-3" hidden data-sun={`${d.sun.lat},${d.sun.lon}`} data-tz={timeZone}><dt class="text-slate-500">{d.k}</dt><dd class="text-right font-medium tabular-nums" data-sun-value></dd></div>
+                  // Invisible (not hidden) until the browser has calculated it: the space is kept, so filling it in moves nothing (CLS).
+                  // Line 1: today's sunrise and sunset; line 2: whether it is light or dark at the camera now, and for how long.
+                  <div class="invisible flex justify-between gap-3" data-sun={`${d.sun.lat},${d.sun.lon}`} data-tz={timeZone}><dt class="text-slate-500">{d.k}</dt><dd class="text-right font-medium tabular-nums"><span class="block" data-sun-value>&nbsp;</span><span class="block text-xs font-normal text-slate-500" data-sun-now>&nbsp;</span></dd></div>
                 ) : <div class="flex justify-between gap-3"><dt class="text-slate-500">{d.k}</dt><dd class="text-right font-medium">{d.clock ? <span data-clock={d.clock} class="tabular-nums" title={`Time zone: ${d.v}`}>{d.v}</span> : d.v}</dd></div>)}
               </dl>
             )}
+            <dl class="mt-3 space-y-2 border-t border-slate-200 pt-3 text-sm" data-stream-facts>
+              {streamFacts.map((d) => <div class="flex justify-between gap-3"><dt class="text-slate-500">{d.k}</dt><dd class="text-right font-medium">{d.date ? <time datetime={d.date}>{d.v}</time> : d.v}</dd></div>)}
+            </dl>
             {(city || (category && categoryPeers > 1)) && (
               <ul class="mt-4 space-y-0.5 border-t border-slate-200 pt-3 text-sm">
                 {city && <li><a href={cityUrl(city)} class="inline-block py-1 font-semibold no-underline hover:underline">All {city.name} live webcams →</a></li>}
                 {category && categoryPeers > 1 && <li><a href={categoryUrl(category)} class="inline-block py-1 font-semibold no-underline hover:underline">More {category.title.toLowerCase()} →</a></li>}
               </ul>
             )}
+            <p class="mt-2 text-sm"><a href={`/compare/?c=${camera.id}`} rel="nofollow" class="inline-block py-1 font-semibold no-underline hover:underline">Compare with other cameras →</a></p>
             {!verified && <p class="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">Exact camera position not yet verified. <a href="/about/#verification">How we verify</a></p>}
             {SITE.contactEmail && (
               <p class="mt-3 border-t border-slate-200 pt-3 text-xs text-slate-500">Stream not working or details wrong? <a href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent(`[GlobeLiveCams] Problem with ${camera.name}`)}&body=${encodeURIComponent(`Camera page: ${url}\nWhat is wrong:\n`)}`} data-report-camera>Report a problem</a></p>
@@ -227,11 +241,20 @@ const faq = [
           </>
         )}
 
-        {verified && (
+        {camera.viewingTips?.length ? (
+          <>
+            <h2>Tips for watching this camera</h2>
+            <ul data-viewing-tips>{camera.viewingTips.map((t) => <li>{t}</li>)}</ul>
+          </>
+        ) : verified && (
           <>
             <h2>Best time to watch and what to look for</h2>
             <p>{advice.time} {timeZone && <>Check the local clock ({timeZone.replaceAll('_', ' ')}).</>}</p>
             <p>{advice.tip}</p>
+          </>
+        )}
+        {verified && (
+          <>
             <p>See <a href="/guides/best-time-to-watch-webcams/">the best local times to watch live webcams</a>{camera.category === 'city-views' && <> and our <a href="/guides/city-webcam-travel-guide/">guide to city street and skyline webcams</a></>}{fujiView && <>, compare this view with <a href={fujiHubUrl()}>other Mount Fuji live webcams</a></>}, or read our <a href="/guides/using-public-webcams/">guide to interpreting public webcams</a>.</p>
           </>
         )}
@@ -250,6 +273,14 @@ const faq = [
             {city?.timeZone && <p class="flex items-center gap-2 text-sm text-slate-500"><Clock size={15} aria-hidden="true" /> Local time in {city.name}: <span data-localtime={city.timeZone}>{city.timeZone.replaceAll('_', ' ')}</span></p>}
           </>
         )}
+
+        {camera.sources?.length ? (
+          <section data-camera-sources>
+            <h2>Sources</h2>
+            <p class="text-sm text-slate-600">The text on this page was written by GlobeLiveCams from these references{camera.editorialReviewedAt && <> and last reviewed on <time datetime={camera.editorialReviewedAt}>{formatDate(camera.editorialReviewedAt)}</time></>}. Facts about the stream itself come from the owner's YouTube page.</p>
+            <ul class="text-sm">{camera.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.title}</a></li>)}</ul>
+          </section>
+        ) : null}
       </article>
 
       <aside class="space-y-4">
@@ -306,11 +337,16 @@ const faq = [
     <section class="pb-16" aria-labelledby="cfaq-h">
       <h2 id="cfaq-h" class="section-title mb-6">Frequently asked questions</h2>
       <FAQ items={faq} schema={indexable} />
+      <p class="mt-4 text-sm text-slate-600">General questions, such as apps, phones, paused streams, reporting a mistake or asking for removal, are answered in our <a href="/faq/">FAQ</a>.</p>
     </section>
   </div>
 </BaseLayout>
 
 <script>
+  // Recently viewed (this browser only), listed on My Favorites.
+  import { noteRecent } from '../../scripts/cams';
+  const pageId = document.querySelector<HTMLElement>('[data-camera-page]')?.dataset.cameraPage;
+  if (pageId) noteRecent(pageId);
   // Today's sunrise and sunset at the camera, from the standard sunrise equation (accurate to a minute or two).
   // Calculated here in the browser: no request, no third-party data.
   document.querySelectorAll<HTMLElement>('[data-sun]').forEach((row) => {
@@ -330,16 +366,27 @@ const faq = [
       const dec = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
       const cosW = (Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec));
       const out = row.querySelector<HTMLElement>('[data-sun-value]')!;
-      if (cosW > 1) out.textContent = 'Polar night (no sunrise today)';
-      else if (cosW < -1) out.textContent = 'Midnight sun (no sunset today)';
+      const now = row.querySelector<HTMLElement>('[data-sun-now]')!;
+      if (cosW > 1) { out.textContent = 'Polar night (no sunrise today)'; now.textContent = 'Dark at the camera all day'; }
+      else if (cosW < -1) { out.textContent = 'Midnight sun (no sunset today)'; now.textContent = 'Light at the camera all day'; }
       else {
         const w = Math.acos(cosW) / rad / 360;
+        const rise = transit - w, set = transit + w;
         const t = (jd: number) => new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(new Date((jd - 2440587.5) * 864e5));
-        out.textContent = `Sunrise ${t(transit - w)} · Sunset ${t(transit + w)}`;
+        out.textContent = `Sunrise ${t(rise)} · Sunset ${t(set)}`;
+        // Light or dark right now, so a black picture is explained before anyone thinks the camera is broken.
+        const until = (days: number) => { const m = Math.max(1, Math.round(days * 1440)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
+        const update = () => {
+          const jd = Date.now() / 864e5 + 2440587.5;
+          now.textContent = jd < rise ? `Dark now · sunrise in ${until(rise - jd)}`
+            : jd < set ? `Daylight now · sunset in ${until(set - jd)}`
+            : `Dark now · sunrise in about ${until(rise + 1 - jd)}`;
+        };
+        update(); setInterval(update, 60e3);
       }
       out.title = 'Today, local time at the camera (calculated)';
-      row.hidden = false;
-    } catch { /* leave the row hidden */ }
+      row.classList.remove('invisible');
+    } catch { /* leave the row invisible */ }
   });
 
   // Live clock in the camera's time zone: weekday and 12-hour time with AM/PM, e.g. "Wed 5:27 AM".
