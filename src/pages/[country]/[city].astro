@@ -91,7 +91,7 @@ const ld = collectionLd({ path, name: `${city.name} live cameras`, description: 
       <p class="mb-5 text-sm text-slate-700">{fujiHere === list.length ? 'These cameras show' : `${fujiHere} of these cameras show`} Mount Fuji. Compare them with views from other towns on the <a href={fujiHubUrl()} class="font-semibold">Mount Fuji live webcams</a> page.</p>
     )}
     <h2 class="section-title mb-6">Live cameras in {city.name}</h2>
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map((c, i) => <CameraCard camera={c} eager={i < 4} />)}</div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map((c, i) => <CameraCard camera={c} eager={i < 4} priority={i === 0} />)}</div>
     <AdSlot position="city" eligible={adEligible} />
     {otherInCountry.length > 0 && (
       <section class="mt-12"><h2 class="section-title mb-6">Elsewhere in {country.name}</h2>

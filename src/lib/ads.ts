@@ -18,13 +18,14 @@ export const adPreview = import.meta.env.DEV || env.ADS_PREVIEW === '1';
 export const adsLive = ADS.enabled && /^ca-pub-\d{10,20}$/.test(ADS.client);
 
 /**
- * The AdSense script is needed on this page: for live ads, or for script-based site verification. Never on
- * ineligible pages (noindex, search, 404, thin camera pages), so Auto ads switched on in the dashboard cannot reach them.
+ * The AdSense script is needed on this page: for live ads (eligible pages), or for script-based site verification
+ * (homepage only while ads are off). Never on ineligible pages (noindex, search, 404, thin camera pages), so Auto ads
+ * switched on in the dashboard cannot reach them. With `verification: 'meta'` and ads off: never.
  */
 const anySlot = Object.entries(ADS.slots).some(([k, v]) => v && ADS.placements[k] !== false);
-export const needsAdScript = (pageEligible: boolean) =>
+export const needsAdScript = (pageEligible: boolean, isHomepage = false) =>
   /^ca-pub-\d{10,20}$/.test(ADS.client) && pageEligible &&
-  ((adsLive && (ADS.mode === 'auto' || anySlot)) || ADS.verification === 'script');
+  ((adsLive && (ADS.mode === 'auto' || anySlot)) || (ADS.verification === 'script' && isHomepage));
 
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 

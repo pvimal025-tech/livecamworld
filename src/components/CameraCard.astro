@@ -2,8 +2,9 @@
 import type { Camera } from '../lib/data';
 import LiveBadge from './LiveBadge.astro';
 import { cameraUrl, countryByCode, cityBySlug, categoryBySlug, cardImage, CARD_SIZES, cameraHeading, shownStatus, formatDate, cameraDisplayName } from '../lib/data';
-interface Props { camera: Camera; eager?: boolean; headingLevel?: 'h2' | 'h3' }
-const { camera, eager = false, headingLevel = 'h3' } = Astro.props;
+// priority: the first card of a listing, usually the page's largest image on a phone, is fetched ahead of the rest.
+interface Props { camera: Camera; eager?: boolean; priority?: boolean; headingLevel?: 'h2' | 'h3' }
+const { camera, eager = false, priority = false, headingLevel = 'h3' } = Astro.props;
 const country = countryByCode(camera.countryCode);
 const city = cityBySlug(camera.countryCode, camera.citySlug);
 const category = categoryBySlug(camera.category);
@@ -24,7 +25,7 @@ const checked = camera.lastChecked ? ` at our last check, ${formatDate(camera.la
   data-search={`${cameraDisplayName(camera)} ${camera.name} ${camera.originalName ?? ''} ${place} ${category?.name ?? ''}`.toLowerCase()}>
   <div class="cam-media">
     <img src={img.src} srcset={img.srcset} sizes={img.srcset ? CARD_SIZES : undefined} alt={`${cameraHeading(camera)}${place ? `, ${place}` : ''}`}
-      width="320" height="180" loading={eager ? 'eager' : 'lazy'} decoding="async"
+      width="320" height="180" loading={eager || priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async"
       onerror="this.style.display='none'" />
     {status === 'live' ? <LiveBadge checked={camera.lastChecked} />
       : status === 'offline' ? <span class="cam-badge" title={`Offline${checked}`}>Last check: offline</span> : null}

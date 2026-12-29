@@ -33,7 +33,7 @@ const {
   imageAlt = 'GlobeLiveCams: explore the world through live cameras', noindex = false,
   ogType = 'website', jsonLd, siteSchema = false, geo, lang = 'en', ads = !noindex,
 } = Astro.props;
-const adScript = needsAdScript(ads);
+const adScript = needsAdScript(ads, canonicalPath === '/');
 
 // The brand is appended only while the whole title stays within about 60 characters, so the place name is not cut off in results.
 const fullTitle = title.includes(SITE.name) || title.length + SITE.name.length + 3 > 60 ? title : `${title} | ${SITE.name}`;

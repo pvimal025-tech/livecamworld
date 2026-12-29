@@ -438,5 +438,17 @@ for (const c of cams.filter((x) => !x.listed)) {
   check(!sitemap.includes(`/camera/${c.id}/`), `unlisted ${c.id}: still in the sitemap`);
 }
 
+// 7. Privacy policy: retention periods and the owner's name are published only once the owner has confirmed them
+// (src/config.ts → PRIVACY.confirmed). Never a claimed setting nobody has checked.
+{
+  const cfg = readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8');
+  const confirmed = /export const PRIVACY = \{[\s\S]*?confirmed:\s*true/.test(cfg);
+  const pp = readFileSync(`${DIST}privacy-policy/index.html`, 'utf8');
+  if (!confirmed) {
+    check(!/keep emails for up to|keeps this user-level and event-level data for|The site is run by/.test(pp), 'privacy policy states retention or owner before PRIVACY.confirmed');
+  }
+  check(!/AdSense code is loaded on some pages/.test(pp), 'privacy policy still describes the old AdSense script verification');
+}
+
 if (fails.length) { console.error(fails.map((f) => `  ✗ ${f}`).join('\n')); console.error(`\nRoute tests failed: ${fails.length}`); process.exit(1); }
 console.log(`Route tests passed: ${Object.keys(indexable).length} indexable route types, ${Object.keys(langs).length} languages, watch page, offline, homepage, host migration, excluded and removed cases.`);

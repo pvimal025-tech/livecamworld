@@ -6,6 +6,14 @@ import { fileURLToPath } from 'node:url';
 import { cameraSearchEligible } from '../src/lib/indexing.ts';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const SITE = 'https://globelivecams.com';
+// The AdSense settings, read from the source so the test follows the config (src/config.ts → ADS).
+const ADS_SRC = readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8').match(/export const ADS = \{[\s\S]*?\n\};/)?.[0] ?? '';
+const ADS_CFG = {
+  enabled: /\n\s*enabled:\s*true/.test(ADS_SRC),
+  client: ADS_SRC.match(/client:\s*'(ca-pub-\d{10,20})'/)?.[1] ?? '',
+  verification: ADS_SRC.match(/verification:\s*'(meta|script)'/)?.[1] ?? 'meta',
+};
+if (!ADS_SRC) throw new Error('test-dist: could not read ADS from src/config.ts');
 const WRONG_HOST = /(?:https?:)?\/\/www\.globelivecams\.com/;
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const files = walk(DIST);
@@ -82,6 +90,10 @@ for (const f of html) {
   if ((adLib || adUnits.length) && /<meta name="robots" content="noindex/.test(s)) p(f, 'advertising on a noindex page');
   for (const u of adUnits) if (!/data-ad-client="ca-pub-\d{10,20}"/.test(u) || !/data-ad-slot="\d+"/.test(u)) p(f, 'ad unit without a valid client or slot id');
   if (url.startsWith('/camera/') && adUnits.length && s.indexOf('class="adsbygoogle') < s.indexOf('About this camera')) p(f, 'ad unit before the camera information');
+  // Ownership verification is separate from ads: while ads are off, no AdSense JavaScript at all with meta verification,
+  // and only on the homepage with script verification. The meta tag stays on every page that carries one.
+  if (!ADS_CFG.enabled && adLib && !(ADS_CFG.verification === 'script' && url === '/')) p(f, `AdSense script loaded while ads are off (verification: ${ADS_CFG.verification})`);
+  if (ADS_CFG.client && url === '/' && !s.includes(`<meta name="google-adsense-account" content="${ADS_CFG.client}"`)) p(f, 'homepage is missing the google-adsense-account verification meta tag');
   const h1 = (s.match(/<h1[\s>]/g) ?? []).length;
   if (h1 !== 1) p(f, `${h1} <h1> elements`);
   const lang = s.match(/<html lang="([^"]+)"/)?.[1];
