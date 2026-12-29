@@ -4,6 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CameraCard from '../../components/CameraCard.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { ADS } from '../../config';
+import { listingAdEligible } from '../../lib/ads';
 import FAQ from '../../components/FAQ.astro';
 import type { City, Country } from '../../lib/data';
 import { citiesWithCameras, camerasInCity, countryByCode, cityIndexable, verifiedCount, listingStatusSummary, countryUrl, cityUrl, cities, camerasInCountry, categoryBySlug, categoryUrl, countryInSentence, lastUpdated, formatDate, distanceKm, continentBySlug, continentHasPage, continentUrl, stateHubFor, stateUrl, isFujiView, fujiHubUrl } from '../../lib/data';
@@ -21,8 +22,8 @@ const { city, country } = Astro.props as { city: City; country: Country };
 const list = camerasInCity(country.code, city.slug);
 const verified = verifiedCount(list);
 const indexable = cityIndexable(country.code, city.slug);
-// Ads only on indexable city pages with enough cameras to be a real listing (see ADS in src/config.ts).
-const adEligible = indexable && verified > 0 && list.length >= ADS.minCityCameras;
+// Listing pages are navigation screens: no ads (src/lib/ads.ts, listingAdEligible).
+const adEligible = listingAdEligible();
 const path = cityUrl(city);
 const shape = countrySilhouette(country.isoNumeric, 240, { lon: city.longitude, lat: city.latitude });
 const otherInCountry = camerasInCountry(country.code).filter((c) => c.citySlug !== city.slug).slice(0, 4);

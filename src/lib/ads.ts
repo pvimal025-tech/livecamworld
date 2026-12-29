@@ -30,13 +30,26 @@ export const needsAdScript = (pageEligible: boolean, isHomepage = false) =>
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
 /**
- * A camera page carries ads only when it is indexable, the owner allows embedding, the stream was live at the last
- * check (no ads next to a dead player) and the page has enough of our own text to stand on its own without the video
- * (YouTube API Services Developer Policies III.G.1.d).
+ * A camera page carries ads only when all of these hold:
+ *  - it is indexable, verified, the owner allows embedding, and the stream was live at a check in the last 7 days
+ *    (no ads next to a dead player);
+ *  - its text was editorially reviewed against independent sources (editorialReviewedAt, plus at least one source
+ *    besides the owner's stream page), so the page adds researched information and not only someone else's video
+ *    (Google Publisher Policies: replicated content; YouTube API Services Developer Policies III.G.1.d);
+ *  - there is enough of that text to stand on its own. The word floor is a guard against near-empty pages, not a quality
+ *    measure: review and sources are the quality gate.
  */
 export const cameraAdEligible = (c: Camera) =>
   isPageIndexable(c) && isVerified(c) && canEmbed(c) && isAvailable(c) && checkedWithin(c, 7) && c.whatYouCanSee.length > 0 &&
+  !!c.editorialReviewedAt && (c.sources?.length ?? 0) >= 2 &&
   words(`${c.description} ${c.whatYouCanSee.join(' ')} ${(c.viewingTips ?? []).join(' ')}`) >= ADS.minCameraWords;
+
+/**
+ * Country, city and category pages are lists of links to camera pages: navigation screens in the sense of Google's
+ * "screens without publisher-content" policy. They carry no ads. Change this only once listing pages hold substantial
+ * reviewed editorial content of their own.
+ */
+export const listingAdEligible = () => false;
 
 /** What a placement shows: a live ad unit (with its slot id), a preview box, or nothing. */
 export function placement(position: string, pageEligible: boolean) {

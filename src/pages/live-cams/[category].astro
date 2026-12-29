@@ -1,4 +1,5 @@
 ---
+import { listingAdEligible } from '../../lib/ads';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CameraCard from '../../components/CameraCard.astro';
@@ -63,7 +64,7 @@ const faq = [
 ];
 const ld = collectionLd({ path, name: category.title, description, items: cameraItems(list) });
 ---
-<BaseLayout title={title} description={description} noindex={!indexable} ads={indexable && verified >= CATEGORY_MIN_INDEXABLE} jsonLd={ld}>
+<BaseLayout title={title} description={description} noindex={!indexable} ads={listingAdEligible()} jsonLd={ld}>
   <section class="bg-navy-900 text-white">
     <div class="container-x py-12 sm:py-16">
       <Breadcrumbs dark items={[{ name: 'live webcams by type', href: '/live-cams/' }, { name: category.title, href: path }]} />

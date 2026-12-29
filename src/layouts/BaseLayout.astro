@@ -19,7 +19,7 @@ interface Props {
   image?: string;
   imageAlt?: string;
   noindex?: boolean;
-  /** May this page carry ads (src/lib/ads.ts)? Defaults to indexable pages only. */
+  /** May this page carry ads (src/lib/ads.ts)? Opt-in: only pages whose template passes a rule in src/lib/ads.ts. */
   ads?: boolean;
   ogType?: 'website' | 'article' | 'video.other';
   jsonLd?: object | object[];
@@ -31,8 +31,10 @@ interface Props {
 const {
   title, description, canonicalPath = Astro.url.pathname, image = '/og-image.png',
   imageAlt = 'GlobeLiveCams: explore the world through live cameras', noindex = false,
-  ogType = 'website', jsonLd, siteSchema = false, geo, lang = 'en', ads = !noindex,
+  ogType = 'website', jsonLd, siteSchema = false, geo, lang = 'en', ads: adsProp = false,
 } = Astro.props;
+// Never on a noindex page, whatever the template asked for.
+const ads = adsProp && !noindex;
 const adScript = needsAdScript(ads, canonicalPath === '/');
 
 // The brand is appended only while the whole title stays within about 60 characters, so the place name is not cut off in results.
@@ -144,7 +146,7 @@ const blocks = [...(siteSchema ? [org, website] : []), ...(jsonLd ? (Array.isArr
     {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b).replace(/</g, "\\u003c")} />)}
     <slot name="head" />
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body class="flex min-h-screen flex-col" data-ad-eligible={ads ? "1" : undefined}>
     {gtm && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
     <a href="#main" class="sr-only-focusable fixed top-2 left-2 z-[100] rounded-lg bg-white px-4 py-2 font-semibold text-navy-900 shadow-lg">{L?.nav.skip ?? 'Skip to content'}</a>
     {/* Optional strip above the header (the homepage's live ticker). */}

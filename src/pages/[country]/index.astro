@@ -1,4 +1,5 @@
 ---
+import { listingAdEligible } from '../../lib/ads';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CameraCard from '../../components/CameraCard.astro';
@@ -65,7 +66,7 @@ const faq = [
     `Watch ${country.name} live webcams for free${countryCities.length ? `, including ${countryCities.map((c) => c.name).join(', ')}` : ''}. ${list.length} live webcam${list.length === 1 ? '' : 's'} with local time. No sign-up.`,
     `Watch ${country.name} live webcams for free: ${list.length} live webcam${list.length === 1 ? '' : 's'} with local time. No sign-up.`,
   ].find((d) => d.length <= 155) ?? `Watch ${country.name} live webcams for free.`}
-  noindex={!indexable} ads={verified > 0 && indexable} jsonLd={ld}>
+  noindex={!indexable} ads={listingAdEligible()} jsonLd={ld}>
   <section class="relative overflow-hidden bg-navy-900 text-white">
     {shape && (
       <svg viewBox="0 0 280 280" class="pointer-events-none absolute top-1/2 right-0 hidden h-[130%] -translate-y-1/2 opacity-40 md:block" aria-hidden="true">

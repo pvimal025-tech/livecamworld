@@ -50,6 +50,7 @@ const MAX_KB = 330; // page weight budget for HTML, before compression
 const titles = new Map(); const descs = new Map(); const noindex = new Set();
 const langs = new Map(); const alts = new Map();
 let links = 0;
+let adEligibleCount = 0;
 for (const f of html) {
   const s = readFileSync(f, 'utf8');
   const url = urlOf(f);
@@ -92,6 +93,15 @@ for (const f of html) {
   if (url.startsWith('/camera/') && adUnits.length && s.indexOf('class="adsbygoogle') < s.indexOf('About this camera')) p(f, 'ad unit before the camera information');
   // Ownership verification is separate from ads: while ads are off, no AdSense JavaScript at all with meta verification,
   // and only on the homepage with script verification. The meta tag stays on every page that carries one.
+  // Ad eligibility (src/lib/ads.ts): only reviewed camera pages, never navigation, utility, error or noindex screens.
+  const adEligible = /<body[^>]*data-ad-eligible="1"/.test(s);
+  if (adEligible) {
+    adEligibleCount++;
+    if (!url.startsWith('/camera/')) p(f, 'ad-eligible page that is not a camera page');
+    else if (!s.includes('data-camera-sources')) p(f, 'ad-eligible camera page without a Sources section');
+    if (/<meta name="robots" content="noindex/.test(s)) p(f, 'ad-eligible noindex page');
+  }
+  if ((adLib || adUnits.length) && !adEligible && !(ADS_CFG.verification === 'script' && url === '/')) p(f, 'ad code on a page that is not ad-eligible');
   if (!ADS_CFG.enabled && adLib && !(ADS_CFG.verification === 'script' && url === '/')) p(f, `AdSense script loaded while ads are off (verification: ${ADS_CFG.verification})`);
   if (ADS_CFG.client && url === '/' && !s.includes(`<meta name="google-adsense-account" content="${ADS_CFG.client}"`)) p(f, 'homepage is missing the google-adsense-account verification meta tag');
   const h1 = (s.match(/<h1[\s>]/g) ?? []).length;
@@ -245,7 +255,7 @@ for (const need of ['404.html', 'web.config', 'vercel.json', '_headers', 'favico
   for (const { key, value } of vercelHeaders) if (!cf.includes(`${key}: ${value}`)) problems.push(`_headers: missing ${key}: ${value} (set in vercel.json)`);
 }
 
-console.log(`Checked ${html.length} pages, ${links} internal links, ${smUrls.length} sitemap URLs, ${noindex.size} noindex pages.`);
+console.log(`Checked ${html.length} pages, ${links} internal links, ${smUrls.length} sitemap URLs, ${noindex.size} noindex pages, ${adEligibleCount} ad-eligible pages (reviewed camera pages only).`);
 if (process.argv.includes('--report')) {
   const cams = JSON.parse(readFileSync(new URL('../src/data/cameras.json', import.meta.url), 'utf8')).filter((c) => c.listed);
   const count = (fn) => cams.filter(fn).length;
