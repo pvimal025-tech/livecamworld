@@ -711,7 +711,7 @@
     "category": "city-views",
     "youtubeVideoId": "rQ3VvxadJeo",
     "thumbnail": null,
-    "description": "A 24/7 live view of downtown Singapore around Telok Ayer, in the Central Business District. The camera looks towards Capital Tower, Frasers Tower and the Singtel Comcentre, with Telok Ayer Park and Street below.",
+    "description": "SingReef streams downtown Singapore around the clock. The owner names the landmarks in view: Capital Tower, Frasers Tower, the Singtel Comcentre, and Telok Ayer Park and Street. Telok Ayer Street is in Chinatown and links Church Street to Cecil Street, and Telok Ayer MRT station is where it meets Cross Street. The towers beyond are part of the city's Central Business District.",
     "whatYouCanSee": [
       "Capital Tower",
       "Frasers Tower",
@@ -732,9 +732,20 @@
     "addedDate": "2026-12-07",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-07: published by SingReef (@SingReef), embeddable, live. Owner's description lists the visible landmarks and links a Street View position. Coordinates are approximate (Telok Ayer).",
+    "notes": "Checked 2026-12-07: published by SingReef (@SingReef), embeddable, live. Owner's description lists the visible landmarks and links a Street View position. Coordinates are approximate (Telok Ayer). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-11-2026-12-29.json).",
     "channelId": "UCD-Hv0aJkZz0isAwOtFErVg",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by SingReef on YouTube",
+        "url": "https://www.youtube.com/watch?v=rQ3VvxadJeo"
+      },
+      {
+        "title": "Telok Ayer Street (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Telok_Ayer_Street"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "singapore-woodlands",
@@ -1019,12 +1030,11 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "_3HCFccLKCw",
     "thumbnail": null,
-    "description": "Webcams de México streams this live view of the Zócalo, Mexico City's vast main square. It is surrounded by the Metropolitan Cathedral and the National Palace and hosts the country's biggest celebrations, concerts and gatherings.",
+    "description": "Webcams de México streams a panoramic view of the Zócalo, the main square of central Mexico City, with digital zoom. Before the Spanish conquest it was the main ceremonial centre of the Aztec city of Tenochtitlan. Its formal name is Plaza de la Constitución, after the Cádiz Constitution signed in Spain in 1812, though almost everyone calls it the Zócalo. The owner asks chat users to stay polite and to keep away from politics and religion, as children may be watching.",
     "whatYouCanSee": [
       "The Zócalo (Plaza de la Constitución)",
-      "The Metropolitan Cathedral",
-      "The National Palace",
-      "Events and crowds in the square"
+      "Events and crowds in the square",
+      "Mexico City weather over the historic centre"
     ],
     "sourceName": "Webcams de México",
     "sourceUrl": "https://www.youtube.com/watch?v=_3HCFccLKCw",
@@ -1040,11 +1050,22 @@
     "addedDate": "2026-12-07",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-29 after manual review: gj6lXqFzzbQ was offline; the same channel (UColBcWm6ybTbQnNuQS8JaKg) is live and embeddable as _3HCFccLKCw; the owner title names the Zócalo panorama. Checked 2026-12-07: published by webcamsdemexico (@webcamsdemexico), embeddable, live. Webcams de México stream of the Zócalo (source webcamsdemexico.com). Coordinates are those of the square.",
+    "notes": "Stream replaced 2026-12-29 after manual review: gj6lXqFzzbQ was offline; the same channel (UColBcWm6ybTbQnNuQS8JaKg) is live and embeddable as _3HCFccLKCw; the owner title names the Zócalo panorama. Checked 2026-12-07: published by webcamsdemexico (@webcamsdemexico), embeddable, live. Webcams de México stream of the Zócalo (source webcamsdemexico.com). Coordinates are those of the square. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
     "channelId": "UColBcWm6ybTbQnNuQS8JaKg",
     "statusChangedAt": "2026-12-29",
-    "contentUpdatedAt": "2026-12-21",
-    "streamTitle": "En vivo Panorámica del Zócalo de la Ciudad de México"
+    "contentUpdatedAt": "2026-12-29",
+    "streamTitle": "En vivo Panorámica del Zócalo de la Ciudad de México",
+    "sources": [
+      {
+        "title": "Stream description by Webcams de México on YouTube",
+        "url": "https://www.youtube.com/watch?v=_3HCFccLKCw"
+      },
+      {
+        "title": "Zócalo (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Z%C3%B3calo"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "sydney-harbour-webcamsydney-1",
@@ -1117,11 +1138,11 @@
     "category": "beaches",
     "youtubeVideoId": "Bz9Hkrk1NcY",
     "thumbnail": null,
-    "description": "A panorama webcam at Posto 6, near Copacabana Fort, at the southern end of Copacabana beach in Rio de Janeiro. The view follows the 4.5-kilometre curve of the beach towards Sugarloaf Mountain at the far end.",
+    "description": "Homes in Rio streams a panorama of Copacabana beach from Posto 6, its southern end near Copacabana Fort, around the clock. Copacabana is a neighbourhood in Rio's South Zone, best known for its beach of about 4 km, one of the most famous in the world. Along the beach front stands the Copacabana Palace, a luxury hotel designed by Joseph Gire that opened in 1923.",
     "whatYouCanSee": [
-      "Copacabana beach",
-      "Sugarloaf Mountain at the far end of the beach",
-      "The Avenida Atlântica seafront"
+      "The curve of Copacabana beach from Posto 6",
+      "The seafront of the Copacabana neighbourhood",
+      "Beach life by day and lights at night"
     ],
     "sourceName": "Homes in Rio",
     "sourceUrl": "https://www.youtube.com/watch?v=Bz9Hkrk1NcY",
@@ -1137,10 +1158,25 @@
     "addedDate": "2026-12-07",
     "featured": true,
     "listed": true,
-    "notes": "Stream replaced 2026-12-24 (UTC): A9Ztonz1Lgs was no longer live; the same channel (UChWGYkK0I8U83C0FxAxWy4w) is streaming the same view as Bz9Hkrk1NcY (\"Panorama Webcam Rio de Janeiro - Copacabana beach - Posto 6\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-07: published by Homes in Rio (@homesinrio3840), embeddable, live. Owner's description places the camera at Posto 6 near Copacabana Fort. Coordinates are approximate (Posto 6).",
+    "notes": "Stream replaced 2026-12-24 (UTC): A9Ztonz1Lgs was no longer live; the same channel (UChWGYkK0I8U83C0FxAxWy4w) is streaming the same view as Bz9Hkrk1NcY (\"Panorama Webcam Rio de Janeiro - Copacabana beach - Posto 6\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-07: published by Homes in Rio (@homesinrio3840), embeddable, live. Owner's description places the camera at Posto 6 near Copacabana Fort. Coordinates are approximate (Posto 6). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
     "channelId": "UChWGYkK0I8U83C0FxAxWy4w",
-    "contentUpdatedAt": "2026-12-21",
-    "statusChangedAt": "2026-12-24"
+    "contentUpdatedAt": "2026-12-29",
+    "statusChangedAt": "2026-12-24",
+    "sources": [
+      {
+        "title": "Stream description by Homes in Rio on YouTube",
+        "url": "https://www.youtube.com/watch?v=Bz9Hkrk1NcY"
+      },
+      {
+        "title": "Copacabana, Rio de Janeiro (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Copacabana,_Rio_de_Janeiro"
+      },
+      {
+        "title": "Copacabana Palace (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Copacabana_Palace"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "south-africa-nkorho-bush-lodge-africam",
@@ -1547,11 +1583,11 @@
     "category": "city-views",
     "youtubeVideoId": "UemFRPrl1hk",
     "thumbnail": null,
-    "description": "A 4K street camera at the El Gaucho steakhouse on Soi 11, one of the liveliest side streets off Sukhumvit Road in Bangkok, packed with hotels, bars and restaurants. Evenings are the busiest time to watch.",
+    "description": "The Real Samui Webcam streams Soi 11 off Sukhumvit Road in 4K, from a camera hosted by the El Gaucho steakhouse. Sukhumvit Road, also called Highway 3, is one of Thailand's four main highways and a major road through Bangkok. It runs along the coast from Bangkok to the Cambodian border at Trat. It opened in 1936 and is named after Phra Bisal Sukhumvit, a former head of the Department of Highways. The numbered side streets, or sois, branch off it.",
     "whatYouCanSee": [
       "Sukhumvit Soi 11",
-      "Hotels, bars and restaurants",
-      "Evening crowds and traffic"
+      "Hotels, bars and restaurants on the soi",
+      "Evening street life and traffic"
     ],
     "sourceName": "The Real Samui Webcam",
     "sourceUrl": "https://www.youtube.com/watch?v=UemFRPrl1hk",
@@ -1567,9 +1603,23 @@
     "addedDate": "2026-12-11",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-11: published by The Real Samui Webcam on YouTube, embeddable, live. The channel states the camera is hosted by El Gaucho at Soi 11, Sukhumvit Road, Bangkok. Coordinates are approximate (Soi Sukhumvit 11).",
+    "notes": "Checked 2026-12-11: published by The Real Samui Webcam on YouTube, embeddable, live. The channel states the camera is hosted by El Gaucho at Soi 11, Sukhumvit Road, Bangkok. Coordinates are approximate (Soi Sukhumvit 11). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-11-2026-12-29.json).",
     "channelId": "UCmYyJaUxYiF5IbLx-0jFXHQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The same owner streams El Gaucho's Soi 19 branch in Bangkok and its Fisherman's Village branch on Koh Samui."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by The Real Samui Webcam on YouTube",
+        "url": "https://www.youtube.com/watch?v=UemFRPrl1hk"
+      },
+      {
+        "title": "Sukhumvit Road (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sukhumvit_Road"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "koh-samui-chaweng-bondi-aussie-bar",
@@ -2360,11 +2410,11 @@
     "category": "city-views",
     "youtubeVideoId": "DjdUEyjx8GM",
     "thumbnail": null,
-    "description": "A round-the-clock street camera on Kabukicho Ichibangai, the main entrance street to the Kabukicho entertainment district in Shinjuku, Tokyo. Its red neon arch, restaurants and bars stay busy late into the night.",
+    "description": "Kabukicho Live Channel streams Kabukicho Ichibangai around the clock, with the sound of the street. Ichibangai is a street in Shinjuku's Kabukicho, an entertainment district known as the 'Sleepless Town'. The district is full of bars, restaurants, cinemas and nightclubs, and the tiny bars of Golden Gai are part of it. It is named after a kabuki theatre planned in the late 1940s that was never built. Shinjuku and Seibu-Shinjuku stations are close by.",
     "whatYouCanSee": [
       "Kabukicho Ichibangai street",
-      "Neon signs and nightlife crowds",
-      "Street traffic in Shinjuku"
+      "Neon signs and late-night crowds",
+      "Street sounds of Shinjuku"
     ],
     "sourceName": "Kabukicho Live Channel",
     "sourceUrl": "https://www.youtube.com/watch?v=DjdUEyjx8GM",
@@ -2380,9 +2430,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 歌舞伎町 ライブ ちゃんねる『 Kabukicho Live Channel 』 on YouTube, embeddable, live. Owner's description gives the location as Kabukicho Ichibangai, Shinjuku. Coordinates are those of the street entrance.",
+    "notes": "Checked 2026-12-14: published by 歌舞伎町 ライブ ちゃんねる『 Kabukicho Live Channel 』 on YouTube, embeddable, live. Owner's description gives the location as Kabukicho Ichibangai, Shinjuku. Coordinates are those of the street entrance. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-10-2026-12-29.json).",
     "channelId": "UCCLnJzwda_Kcdkok3et7n0A",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The owner streams the opposite direction of the same street on a second channel, Kabukicho Live Channel 2."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Kabukicho Live Channel on YouTube",
+        "url": "https://www.youtube.com/watch?v=DjdUEyjx8GM"
+      },
+      {
+        "title": "Kabukichō (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kabukich%C5%8D"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-kabukicho-live-channel-2",
@@ -2392,11 +2456,11 @@
     "category": "city-views",
     "youtubeVideoId": "gFRtAAmiFbE",
     "thumbnail": null,
-    "description": "The second camera of the Kabukicho Live Channel looks the opposite way to its Ichibangai view, so the two together cover both directions of this Shinjuku nightlife area in Tokyo. The stream runs day and night.",
+    "description": "Kabukicho Live Channel II is the second camera of the Kabukicho Live Channel. It streams the opposite direction of the same street, 24 hours a day with sound, so together the two cover both ways. Kabukicho is Shinjuku's entertainment district, known as the 'Sleepless Town', full of bars, restaurants, cinemas and nightclubs. It is named after a kabuki theatre planned in the late 1940s that was never built.",
     "whatYouCanSee": [
-      "Streets around Kabukicho in Shinjuku",
+      "The street in Kabukicho, looking the other way from channel 1",
       "Pedestrians, taxis and delivery vans",
-      "Lit-up signs after dark"
+      "Lit signs after dark"
     ],
     "sourceName": "Kabukicho Live Channel II",
     "sourceUrl": "https://www.youtube.com/watch?v=gFRtAAmiFbE",
@@ -2412,9 +2476,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 歌舞伎町 ライブ ちゃんねる 2『 Kabukicho Live Channel II 』 on YouTube, embeddable, live. Permanent stream of the channel behind the supplied link heLoIrh4JXo, which is a daily \"Archive\" stream that ends each day. Owner states it is the reverse view of Kabukicho Live Channel. Coordinates are approximate.",
+    "notes": "Checked 2026-12-14: published by 歌舞伎町 ライブ ちゃんねる 2『 Kabukicho Live Channel II 』 on YouTube, embeddable, live. Permanent stream of the channel behind the supplied link heLoIrh4JXo, which is a daily \"Archive\" stream that ends each day. Owner states it is the reverse view of Kabukicho Live Channel. Coordinates are approximate. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
     "channelId": "UCBFDJXGCOdMjVtg2AnReoXA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "For the reverse view of the same street, open the Kabukicho Ichibangai camera."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Kabukicho Live Channel II on YouTube",
+        "url": "https://www.youtube.com/watch?v=gFRtAAmiFbE"
+      },
+      {
+        "title": "Kabukichō (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kabukich%C5%8D"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-shinjuku-jr-railway-omoide-yokocho",
@@ -2424,11 +2502,11 @@
     "category": "railways",
     "youtubeVideoId": "GLQhbRGv5qU",
     "thumbnail": null,
-    "description": "A railway camera beside the JR tracks on the north side of Shinjuku Station in Tokyo, next to the lantern-lit alleys of Omoide Yokocho. Trains pass every few moments from early morning until after midnight.",
+    "description": "This railway camera watches the JR lines beside Omoide Yokocho in West Shinjuku. Omoide Yokocho, often called Memory Lane, is Tokyo's best-known yokocho: a narrow side street of small bars and eateries, about 130 m long and roughly 2 m wide. Many such streets grew up around railway stations and post-war markets. The owner's title places the camera on the JR lines beside it.",
     "whatYouCanSee": [
-      "JR trains near Shinjuku Station",
-      "The Omoide Yokocho area",
-      "Shinjuku buildings and lights"
+      "JR trains beside Shinjuku Station",
+      "The edge of Omoide Yokocho",
+      "West Shinjuku buildings and lights"
     ],
     "sourceName": "Tokyo Shinjuku Live Ch (railway)",
     "sourceUrl": "https://www.youtube.com/watch?v=GLQhbRGv5qU",
@@ -2444,9 +2522,24 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 【LIVE】東京 新宿 鉄道 ライブ Tokyo Shinjuku Live Ch on YouTube, embeddable, live. Title names Shinjuku JR and Omoide Yokocho. Coordinates are approximate (Omoide Yokocho).",
+    "notes": "Checked 2026-12-14: published by 【LIVE】東京 新宿 鉄道 ライブ Tokyo Shinjuku Live Ch on YouTube, embeddable, live. Title names Shinjuku JR and Omoide Yokocho. Coordinates are approximate (Omoide Yokocho). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-11-2026-12-29.json).",
     "channelId": "UC1kDVgEX2DsE295Bkum_K9Q",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Tokyo Shinjuku Live Ch (railway) on YouTube",
+        "url": "https://www.youtube.com/watch?v=GLQhbRGv5qU"
+      },
+      {
+        "title": "Memory Lane (West Shinjuku) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Memory_Lane_(West_Shinjuku)"
+      },
+      {
+        "title": "Yokochō (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Yokoch%C5%8D"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-shinjuku-ogado-crossing",
@@ -2495,11 +2588,11 @@
     "category": "city-views",
     "youtubeVideoId": "lA6TaaMGgDo",
     "thumbnail": null,
-    "description": "A 24-hour camera on the crossing in front of Seibu-Shinjuku Station and the Pepe square in Tokyo, opposite the large Yunika Vision screens. Commuters, shoppers and visitors heading into Kabukicho stream past all day.",
+    "description": "Info Shinjuku channel streams the crossing at the PePe square in front of Seibu-Shinjuku Station, by the Yunika Vision screens, 24 hours a day with sound. Seibu-Shinjuku is the Tokyo terminus of the 47.5 km Seibu Shinjuku Line, which runs to Hon-Kawagoe in Saitama Prefecture. The station is part of the Shinjuku Prince Hotel and Seibu Shinjuku PePe complex, with its platforms on the second floor. It is about 420 m on foot from the main Shinjuku Station.",
     "whatYouCanSee": [
-      "The crossing by Seibu-Shinjuku Station",
-      "The Yunika Vision area",
-      "Crowds and street traffic"
+      "The crossing in front of Seibu-Shinjuku Station",
+      "The Yunika Vision screens",
+      "Crowds heading to and from Kabukicho"
     ],
     "sourceName": "Info Shinjuku channel",
     "sourceUrl": "https://www.youtube.com/watch?v=lA6TaaMGgDo",
@@ -2515,9 +2608,24 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by インフォ新宿 channel on YouTube, embeddable, live. Owner's description names the Seibu-Shinjuku Station Pepe square crossing. Coordinates are those of the station.",
+    "notes": "Checked 2026-12-14: published by インフォ新宿 channel on YouTube, embeddable, live. Owner's description names the Seibu-Shinjuku Station Pepe square crossing. Coordinates are those of the station. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-11-2026-12-29.json).",
     "channelId": "UC56apcbc2pLZ9xyBizbD1Dg",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Info Shinjuku channel on YouTube",
+        "url": "https://www.youtube.com/watch?v=lA6TaaMGgDo"
+      },
+      {
+        "title": "Seibu-Shinjuku Station (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Seibu-Shinjuku_Station"
+      },
+      {
+        "title": "Seibu Shinjuku Line (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Seibu_Shinjuku_Line"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-shinjuku-5-chome-crossing-teikei",
@@ -2528,11 +2636,11 @@
     "category": "traffic",
     "youtubeVideoId": "gTO_FJzv70k",
     "thumbnail": null,
-    "description": "The security company Teikei streams this view from the roof of its Tokyo head office. It looks over the Shinjuku 5-chome crossing, where Yasukuni-dori and Meiji-dori meet on the edge of Kabukicho.",
+    "description": "The security company Teikei streams the Shinjuku 5-chome crossing in 4K from the roof of its head office. The owner's tags name Yasukuni-dori, Meiji-dori and Kabukicho, the roads and district around the crossing. Shinjuku is one of Tokyo's 23 special wards. Since the Second World War it has grown into a business centre that rivals Marunouchi. It contains Shinjuku Station, the busiest railway station in the world, and the Tokyo Metropolitan Government Building.",
     "whatYouCanSee": [
       "The Shinjuku 5-chome crossing",
-      "Yasukuni-dori and Meiji-dori traffic",
-      "Rooftops around Kabukicho"
+      "Traffic on Yasukuni-dori and Meiji-dori",
+      "Rooftops towards Kabukicho"
     ],
     "sourceName": "Teikei (official channel)",
     "sourceUrl": "https://www.youtube.com/watch?v=gTO_FJzv70k",
@@ -2548,9 +2656,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by テイケイ公式チャンネル on YouTube, embeddable, live. Owner states the camera is on the Teikei head office roof looking at the crossing. Coordinates are approximate (the crossing).",
+    "notes": "Checked 2026-12-14: published by テイケイ公式チャンネル on YouTube, embeddable, live. Owner states the camera is on the Teikei head office roof looking at the crossing. Coordinates are approximate (the crossing). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-11-2026-12-29.json).",
     "channelId": "UCuv7xqb-jo3HEFMIVLTY_CA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Teikei says it occasionally pauses the stream for maintenance."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Teikei (official channel) on YouTube",
+        "url": "https://www.youtube.com/watch?v=gTO_FJzv70k"
+      },
+      {
+        "title": "Shinjuku (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Shinjuku"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-shinjuku-station-east-exit-cross-vision",
@@ -2592,10 +2714,10 @@
     "category": "city-views",
     "youtubeVideoId": "VM18f-IIUTw",
     "thumbnail": null,
-    "description": "News agency Kyodo streams this wide city view from Shiodome, looking across Shimbashi and Toranomon to the towers of Azabudai and Tokyo Tower. It is a good window for Tokyo's weather, sunsets and night lights.",
+    "description": "Kyodo News streams this 4K view from Shiodome across Shimbashi and Toranomon to Azabudai and Tokyo Tower, as its description says. Shiodome, next to Shimbashi and Ginza near Tokyo Bay, was once a railway terminal. It is now one of Tokyo's most modern districts. The skyscrapers of its Sio-Site hold the head offices of companies such as All Nippon Airways, Dentsu, Fujitsu, Nippon TV and SoftBank.",
     "whatYouCanSee": [
-      "The skyline of central Tokyo",
-      "Tokyo Tower and the Azabudai towers",
+      "Tokyo Tower",
+      "The Azabudai towers",
       "Shimbashi and Toranomon"
     ],
     "sourceName": "Kyodo News LiveCamera",
@@ -2612,9 +2734,20 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 共同通信LiveCamera on YouTube, embeddable, live. Owner's description gives Shiodome as the camera position and the viewing direction. Coordinates are approximate (Shiodome).",
+    "notes": "Checked 2026-12-14: published by 共同通信LiveCamera on YouTube, embeddable, live. Owner's description gives Shiodome as the camera position and the viewing direction. Coordinates are approximate (Shiodome). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-11-2026-12-29.json).",
     "channelId": "UCRZMs9s1P6o0b1nGibmtkJA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Kyodo News LiveCamera on YouTube",
+        "url": "https://www.youtube.com/watch?v=VM18f-IIUTw"
+      },
+      {
+        "title": "Shiodome (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Shiodome"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-shibuya-scramble-crossing-fnn",
@@ -2671,11 +2804,11 @@
     "category": "city-views",
     "youtubeVideoId": "VqTF7RQfRTc",
     "thumbnail": null,
-    "description": "A skyline camera in Nishi-Azabu, a quiet central neighbourhood in Minato, Tokyo, pointed towards the high-rises of Roppongi. The changing light on the towers makes it a calm view of the city.",
+    "description": "This camera looks from Nishi-Azabu towards Roppongi, as its owner, the video company Eizo Consul (映像コンサルドットコム), describes it. Nishi-Azabu is a district of Minato Ward that was part of the former Azabu Ward. Roppongi borders it to the north-east, so the view faces roughly that way, over a mainly residential part of central Tokyo. The wider Azabu area is one of the city's most expensive residential districts, and many foreign embassies are located there.",
     "whatYouCanSee": [
-      "Roppongi high-rises",
+      "The Roppongi high-rises to the north-east",
       "Nishi-Azabu rooftops",
-      "Tokyo weather and evening lights"
+      "The change from day to evening lights"
     ],
     "sourceName": "Eizo Consul",
     "sourceUrl": "https://www.youtube.com/watch?v=VqTF7RQfRTc",
@@ -2691,9 +2824,27 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 映像コンサルドットコム on YouTube, embeddable, live. Owner states the camera is in Nishi-Azabu facing Roppongi. Coordinates are approximate (Nishi-Azabu).",
+    "notes": "Checked 2026-12-14: published by 映像コンサルドットコム on YouTube, embeddable, live. Owner states the camera is in Nishi-Azabu facing Roppongi. Coordinates are approximate (Nishi-Azabu). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-10-2026-12-29.json).",
     "channelId": "UC7Et2H7QnWjaIY938jqrwKQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The owner notes that the stream can stop while the camera is being adjusted."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Eizo Consul on YouTube",
+        "url": "https://www.youtube.com/watch?v=VqTF7RQfRTc"
+      },
+      {
+        "title": "Nishi-Azabu (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Nishi-Azabu"
+      },
+      {
+        "title": "Azabu (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Azabu"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-station-marunouchi-square",
@@ -2998,10 +3149,10 @@
     "category": "city-views",
     "youtubeVideoId": "dntwcO81mX4",
     "thumbnail": null,
-    "description": "Electronics shop Onoden streams Chuo-dori, the main street of Akihabara, from its own building. The elevated JR Sobu Line crosses the picture, and the pavements fill with shoppers looking for gadgets, games and anime goods.",
+    "description": "Onoden streams Chuo-dori in 4K from its shop building in Akihabara, looking towards JR Akihabara Station. As the owner explains, Ueno is to the left and Kanda and Tokyo to the right. The viaduct at the top left carries the JR Sobu Line. The area around the station is known as Akihabara Electric Town. Its name is a shortening of Akibagahara, after Akiba, the fire-controlling deity of a shrine built after a fire destroyed the area in 1869.",
     "whatYouCanSee": [
-      "Chuo-dori in Akihabara",
-      "The JR Sobu Line bridge",
+      "Chuo-dori in Akihabara Electric Town",
+      "The JR Sobu Line viaduct",
       "Shoppers and shop signs"
     ],
     "sourceName": "Onoden",
@@ -3018,9 +3169,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by オノデンch on YouTube, embeddable, live. Owner states the camera is on the Onoden shop building facing JR Akihabara Station. Coordinates are approximate (Chuo-dori at Akihabara).",
+    "notes": "Checked 2026-12-14: published by オノデンch on YouTube, embeddable, live. Owner states the camera is on the Onoden shop building facing JR Akihabara Station. Coordinates are approximate (Chuo-dori at Akihabara). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-11-2026-12-29.json).",
     "channelId": "UChRQpufaxclkezElsQ04VXw",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Traffic on the left of the picture is heading towards Ueno; on the right, towards Kanda and Tokyo."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Onoden on YouTube",
+        "url": "https://www.youtube.com/watch?v=dntwcO81mX4"
+      },
+      {
+        "title": "Akihabara (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Akihabara"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-ryogoku-sumo-district",
@@ -3078,11 +3243,11 @@
     "category": "weather-views",
     "youtubeVideoId": "TPIzbMwlrOI",
     "thumbnail": null,
-    "description": "A street camera at the western end of Sapporo's Tanukikoji Shopping Street, near the border of blocks 8 and 9. In winter it is handy for checking snow depth and road conditions, even at night.",
+    "description": "A local-life publisher, Hokkaido Kurashi no Yomimono, streams this crossing at the western end of Tanukikoji Shopping Street, near the boundary of blocks 8 and 9. The owner points out that snow depth, road conditions and snow clearing can all be seen, even in the middle of the night. It also explains the street's history. Tanukikoji dates from the early Meiji era, the 1870s, but only blocks 1 to 7 have the famous arcade roof. Block 8 has never been covered, though its street lamps carry plaques reading 'Tanukikoji 8-chome Shopping Street'.",
     "whatYouCanSee": [
       "The Tanukikoji 8-chome crossing",
-      "Snow and road conditions",
-      "Passers-by and shops"
+      "Snow depth, snow clearing and road conditions",
+      "The uncovered western end of Tanukikoji"
     ],
     "sourceName": "Hokkaido Kurashi no Yomimono",
     "sourceUrl": "https://www.youtube.com/watch?v=TPIzbMwlrOI",
@@ -3098,9 +3263,20 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by Hokkaido Kurashi no Yomimono on YouTube, embeddable, live. Owner's description gives the intersection near blocks 8 and 9. Coordinates are those of Tanukikoji 8-chome.",
+    "notes": "Checked 2026-12-14: published by Hokkaido Kurashi no Yomimono on YouTube, embeddable, live. Owner's description gives the intersection near blocks 8 and 9. Coordinates are those of Tanukikoji 8-chome. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-11-2026-12-29.json).",
     "channelId": "UCIMs8atP2qoxcfAvhiFlzGQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Hokkaido Kurashi no Yomimono on YouTube",
+        "url": "https://www.youtube.com/watch?v=TPIzbMwlrOI"
+      },
+      {
+        "title": "Chūō-ku, Sapporo (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ch%C5%AB%C5%8D-ku,_Sapporo"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "sapporo-susukino-crossing",
@@ -3405,11 +3581,11 @@
     "category": "airports",
     "youtubeVideoId": "3nsYPW9PtDY",
     "thumbnail": null,
-    "description": "Live from Tokachi-Obihiro Airport, set among the fields south of Obihiro in eastern Hokkaido. Flights are few compared with a big-city airport, so the wide sky and the weather are often the main show.",
+    "description": "The local newspaper Tokachi Mainichi Shimbun streams Tokachi-Obihiro Airport (IATA code OBO) in eastern Hokkaido. The airport is officially Obihiro Airport and is about 25 km south of Obihiro Station. Obihiro, a city of about 159,000 people, is the centre of the Tokachi area. Japan named it a 'model environmental city' in 2008. The newspaper runs live cameras at other places in Tokachi too.",
     "whatYouCanSee": [
       "Tokachi-Obihiro Airport",
-      "Arriving and departing flights",
-      "Wide Tokachi skies"
+      "Arriving and departing aircraft",
+      "The open Tokachi sky and weather"
     ],
     "sourceName": "Tokachi Mainichi Shimbun",
     "sourceUrl": "https://www.youtube.com/watch?v=3nsYPW9PtDY",
@@ -3425,9 +3601,27 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 十勝毎日新聞 on YouTube, embeddable, live. Owner's description names the airport. Coordinates are those of the airport.",
+    "notes": "Checked 2026-12-14: published by 十勝毎日新聞 on YouTube, embeddable, live. Owner's description names the airport. Coordinates are those of the airport. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-10-2026-12-29.json).",
     "channelId": "UCT-PZ211r3_9mFdF0zC1HHg",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The owner warns that network congestion can interrupt the stream."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Tokachi Mainichi Shimbun on YouTube",
+        "url": "https://www.youtube.com/watch?v=3nsYPW9PtDY"
+      },
+      {
+        "title": "Tokachi–Obihiro Airport (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Tokachi%E2%80%93Obihiro_Airport"
+      },
+      {
+        "title": "Obihiro (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Obihiro"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "shihoro-town-centre",
@@ -3672,11 +3866,11 @@
     "category": "ski-resorts",
     "youtubeVideoId": "P3bq6nGkpnE",
     "thumbnail": null,
-    "description": "The Yoshinoya guesthouse watches the road to Hodaigi Ski Resort, just below the Shirakaba slope. Drivers coming from the Minakami motorway exit can check snow on the road; the marks on the pole show the depth.",
+    "description": "The Yoshinoya guesthouse in Fujiwara, Minakami, streams the road to Hodaigi Ski Resort for drivers coming from the Minakami motorway exit. The camera is just below the Shirakaba slope. The guesthouse points out what is in view. On the left is the Unkoshi family house, a National Important Cultural Property. At the back is Mount Asahi (1,945 m), in front of the Tanigawa range. The nearer peak is Amayobi-yama.",
     "whatYouCanSee": [
       "The road to Hodaigi Ski Resort",
-      "Snow depth on a marked pole",
-      "Driving conditions"
+      "Snow depth on the marked pole",
+      "The Unkoshi family house and Mount Asahi"
     ],
     "sourceName": "Minshuku Yoshinoya",
     "sourceUrl": "https://www.youtube.com/watch?v=P3bq6nGkpnE",
@@ -3692,9 +3886,19 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 民宿吉野屋 on YouTube, embeddable, live. Owner gives the position just below the Shirakaba slope and allows free use of the stream. Coordinates are approximate (the ski resort).",
+    "notes": "Checked 2026-12-14: published by 民宿吉野屋 on YouTube, embeddable, live. Owner gives the position just below the Shirakaba slope and allows free use of the stream. Coordinates are approximate (the ski resort). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
     "channelId": "UCfg8n0p5zxu4V9l2lnHgyyQ",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Read the snow on the small pole at the entrance: the centre of the lower white band is about 35 cm, the middle about 50 cm, the top about 65 cm and the highest point about 75 cm."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Minshuku Yoshinoya on YouTube",
+        "url": "https://www.youtube.com/watch?v=P3bq6nGkpnE"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "kusatsu-onsen-yubatake",
@@ -3704,11 +3908,11 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "caahuMvVxsw",
     "thumbnail": null,
-    "description": "The Yubatake is the steaming heart of Kusatsu Onsen. About 4,000 litres of hot spring water a minute flow along wooden channels and over a waterfall, and the town lights up the steam after dark.",
+    "description": "Kusatsu Town's official channel streams the Yubatake, the hot-water field at the centre of Kusatsu Onsen, from in front of its waterfall. The town says 4,040 litres of spring water a minute rise here, flow through wooden channels and fall over the yudaki waterfall. After dark the steam is lit up, and visitors stroll in yukata. Kusatsu is a hot spring resort in Gunma Prefecture, north-west of Tokyo, with 13 public baths. Its water comes from nearby Mount Kusatsu-Shirane.",
     "whatYouCanSee": [
-      "The Yubatake hot water field",
-      "The hot spring waterfall",
-      "Visitors in yukata and evening lights"
+      "The Yubatake hot-water field",
+      "The yudaki waterfall at its end",
+      "Lit steam and evening strollers in yukata"
     ],
     "sourceName": "Kusatsu Town (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=caahuMvVxsw",
@@ -3724,9 +3928,20 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 草津町公式YouTubeチャンネル2 on YouTube, embeddable, live. Official town channel; description names the Yubatake waterfall. Coordinates are those of the Yubatake.",
+    "notes": "Checked 2026-12-14: published by 草津町公式YouTubeチャンネル2 on YouTube, embeddable, live. Official town channel; description names the Yubatake waterfall. Coordinates are those of the Yubatake. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
     "channelId": "UCbLm5pG7JURHymVMcISf6_g",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Kusatsu Town (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=caahuMvVxsw"
+      },
+      {
+        "title": "Kusatsu Onsen (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kusatsu_Onsen"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "kusatsu-sainokawara-park",
@@ -3736,11 +3951,11 @@
     "category": "nature",
     "youtubeVideoId": "RT_yg_qsK_M",
     "thumbnail": null,
-    "description": "Hot springs bubble up all over Sainokawara Park and run together into a warm river. It is a short walk along a lane of souvenir shops from Kusatsu's Yubatake and is softly lit in the evening.",
+    "description": "Kusatsu Town's official channel streams Sainokawara Park and the warm Yukawa stream. The town describes it as its most popular sight after the Yubatake, reached along a busy street of souvenir shops and restaurants. Hot water springs up all over the park and gathers into pools that flow on as a river. Long ago the place was called 'the demons' spring'. After dark the park is lit, and visitors walk through it in yukata. Kusatsu's springs are fed from Mount Kusatsu-Shirane.",
     "whatYouCanSee": [
-      "Hot spring pools and the warm river",
-      "Steam rising from the rocks",
-      "Evening illumination"
+      "Hot spring pools in Sainokawara Park",
+      "The warm Yukawa stream",
+      "The park lit up in the evening"
     ],
     "sourceName": "Kusatsu Town (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=RT_yg_qsK_M",
@@ -3756,9 +3971,20 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 草津町公式YouTubeチャンネル on YouTube, embeddable, live. Official town channel; title names Sainokawara and the Yukawa. Coordinates are those of the park.",
+    "notes": "Checked 2026-12-14: published by 草津町公式YouTubeチャンネル on YouTube, embeddable, live. Official town channel; title names Sainokawara and the Yukawa. Coordinates are those of the park. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
     "channelId": "UCbn5eHDjwmPC2K9RG8P0i_A",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Kusatsu Town (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=RT_yg_qsK_M"
+      },
+      {
+        "title": "Kusatsu Onsen (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kusatsu_Onsen"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "kamakura-wakamiya-oji-dankazura",
@@ -4035,11 +4261,11 @@
     "category": "mountains",
     "youtubeVideoId": "rW5aaFv8oxs",
     "thumbnail": null,
-    "description": "Broadcaster UTY has a news camera at the observation deck of the Mt. Fuji Panoramic Ropeway above Lake Kawaguchiko. The frame may move when it is needed for local news, but Mount Fuji is the usual subject.",
+    "description": "UTY, the Yamanashi broadcaster, streams Mount Fuji from a broadcast-quality news camera at the observation deck of the Mt. Fuji Panoramic Ropeway. The ropeway, run by Fuji Kyuko and opened in 1959, climbs Mount Tenjō from the shore of Lake Kawaguchi. From the deck there are views of the lake, the Aokigahara forest and Mount Fuji. Lake Kawaguchi is the lowest-lying of the Fuji Five Lakes, at about 800 m, and the second largest by area.",
     "whatYouCanSee": [
-      "Mount Fuji from the observation deck",
-      "The town and forests below",
-      "Changing weather on the summit"
+      "Mount Fuji from the ropeway observation deck",
+      "Lake Kawaguchi and the town below",
+      "Weather on the mountain"
     ],
     "sourceName": "UTY TV Yamanashi",
     "sourceUrl": "https://www.youtube.com/watch?v=rW5aaFv8oxs",
@@ -4055,9 +4281,28 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by UTYテレビ山梨公式チャンネル on YouTube, embeddable, live. Broadcaster names the ropeway observation deck. Coordinates are those of the ropeway.",
+    "notes": "Checked 2026-12-14: published by UTYテレビ山梨公式チャンネル on YouTube, embeddable, live. Broadcaster names the ropeway observation deck. Coordinates are those of the ropeway. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
     "channelId": "UCk2oG--VyYST4SYyQkeadjA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Weekdays from 16:50 to 18:53 the camera may point elsewhere for local news, and it can switch to emergency or press-conference coverage at any time.",
+      "Set the quality to 1080p for the sharpest picture, as UTY recommends; the stream drops for about five minutes at 3 a.m. on the 3rd of each month for a camera restart."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by UTY TV Yamanashi on YouTube",
+        "url": "https://www.youtube.com/watch?v=rW5aaFv8oxs"
+      },
+      {
+        "title": "Kawaguchiko Mt. Fuji Panoramic Ropeway (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kawaguchiko_Mt._Fuji_Panoramic_Ropeway"
+      },
+      {
+        "title": "Lake Kawaguchi (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Lake_Kawaguchi"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "fujiyoshida-arakurayama-sengen-park-chureito",
@@ -4068,11 +4313,11 @@
     "category": "tourist-attractions",
     "youtubeVideoId": "ZWiRpUCPH8k",
     "thumbnail": null,
-    "description": "The city of Fujiyoshida streams from the Chureito Pagoda viewing deck in Arakurayama Sengen Park, reached by 398 steps. Mount Fuji rises beyond the town, and the cherry blossom season here is one of Japan's best-known scenes.",
+    "description": "Fujiyoshida's official tourism channel streams from the Chureito Pagoda viewing deck in Arakurayama Sengen Park, at the top of 398 steps. From the deck the town lies below, with the symmetrical cone of Mount Fuji beyond. In spring Fuji, the five-storey pagoda and the cherry blossom line up in one famous view. The 4.3-hectare park opened in 1959 on the slopes of Mount Arakura. It has about 650 Yoshino cherry trees and a memorial tower for the war dead.",
     "whatYouCanSee": [
       "Mount Fuji over Fujiyoshida",
-      "The Chureito Pagoda viewing deck area",
-      "Cherry blossom in April"
+      "The town below the viewing deck",
+      "Cherry blossom in spring"
     ],
     "sourceName": "Visit Fujiyoshida (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=ZWiRpUCPH8k",
@@ -4088,9 +4333,27 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 【公式】ふじよしだ-観光・イベント広報 on YouTube, embeddable, live. Official city tourism channel gives the viewing deck and address. Coordinates are those of the park.",
+    "notes": "Checked 2026-12-14: published by 【公式】ふじよしだ-観光・イベント広報 on YouTube, embeddable, live. Official city tourism channel gives the viewing deck and address. Coordinates are those of the park. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
     "channelId": "UCnqVpkMd8g9BvbePO-ZXTVA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The stream can be rewound up to 12 hours; if the picture freezes, the city asks viewers to restart it by hand."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Visit Fujiyoshida (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=ZWiRpUCPH8k"
+      },
+      {
+        "title": "Arakurayama Sengen Park (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Arakurayama_Sengen_Park"
+      },
+      {
+        "title": "Fujiyoshida (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fujiyoshida"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "yamanakako-hotel-mount-fuji",
@@ -4415,11 +4678,11 @@
     "category": "nature",
     "youtubeVideoId": "y77RD5gNpzQ",
     "thumbnail": null,
-    "description": "Ishikawa Prefecture streams Kenroku-en, counted among the three great gardens of Japan. In winter the pine branches are held up by cone-shaped ropes called yukitsuri to protect them from heavy snow.",
+    "description": "Ishikawa Prefecture's parks division streams Kenroku-en, the 'Garden of Six Attributes' in Kanazawa. The Maeda clan built it as a strolling garden during the Edo period. With Kairaku-en and Kōraku-en, it is counted among the Three Great Gardens of Japan, admired in every season and especially in winter. Its 25 acres hold winding paths, a large pond, tea houses and one of Japan's oldest fountains. It opened to the public in 1871 and has been a National Site of Special Scenic Beauty since 1985.",
     "whatYouCanSee": [
       "Kenroku-en garden",
-      "Pines, ponds and seasonal colour",
-      "Winter yukitsuri ropes"
+      "The pond, paths and pines",
+      "The garden through the seasons, winter included"
     ],
     "sourceName": "Ishikawa Prefecture Parks Division",
     "sourceUrl": "https://www.youtube.com/watch?v=y77RD5gNpzQ",
@@ -4435,11 +4698,29 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-29 after manual review: Cy03efFcGyk was offline; the same channel (UCI-AmuPKmbTweBgZgTqjXuw) is live and embeddable as y77RD5gNpzQ; the owner title names Kenroku-en; the owner warns that equipment faults may interrupt the stream. Checked 2026-12-14: published by 石川県土木部公園緑地課 on YouTube, embeddable, live. Official prefectural channel; title names Kenroku-en. Owner asks TV producers to apply for footage use; embedding is enabled. Coordinates are those of the garden.",
+    "notes": "Stream replaced 2026-12-29 after manual review: Cy03efFcGyk was offline; the same channel (UCI-AmuPKmbTweBgZgTqjXuw) is live and embeddable as y77RD5gNpzQ; the owner title names Kenroku-en; the owner warns that equipment faults may interrupt the stream. Checked 2026-12-14: published by 石川県土木部公園緑地課 on YouTube, embeddable, live. Official prefectural channel; title names Kenroku-en. Owner asks TV producers to apply for footage use; embedding is enabled. Coordinates are those of the garden. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
     "channelId": "UCI-AmuPKmbTweBgZgTqjXuw",
-    "contentUpdatedAt": "2026-12-21",
+    "contentUpdatedAt": "2026-12-29",
     "statusChangedAt": "2026-12-29",
-    "streamTitle": "兼六園ライブカメラ"
+    "streamTitle": "兼六園ライブカメラ",
+    "viewingTips": [
+      "The prefecture warns that an equipment fault may stop the stream at times, with no date yet for a full repair."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Ishikawa Prefecture Parks Division on YouTube",
+        "url": "https://www.youtube.com/watch?v=y77RD5gNpzQ"
+      },
+      {
+        "title": "Kenroku-en (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kenroku-en"
+      },
+      {
+        "title": "Three Great Gardens of Japan (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Three_Great_Gardens_of_Japan"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "kanazawa-station-shinkansen",
@@ -4924,10 +5205,10 @@
     "category": "airports",
     "youtubeVideoId": "M9tb1eYl1TI",
     "thumbnail": null,
-    "description": "Kansai International Airport is built on an artificial island in Osaka Bay and opened in 1994. Kansai TV's camera mainly shows Terminal 1, designed by Renzo Piano, and the aircraft parked along it.",
+    "description": "Kansai TV's news channel streams Kansai International Airport, mainly Terminal 1. Known as Kankū, it is the main international airport for the Osaka area and the closest one to Osaka, Kyoto and Kobe. It stands on the artificial island of Kankūjima in the middle of Osaka Bay, 38 km south-west of Osaka Station. The first airport island alone covers about 510 hectares.",
     "whatYouCanSee": [
-      "Terminal 1 and its gates",
-      "Aircraft movements",
+      "Terminal 1 at Kansai Airport",
+      "Aircraft at the gates and taxiing",
       "Weather over Osaka Bay"
     ],
     "sourceName": "Kansai TV News",
@@ -4944,11 +5225,25 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-29 after manual review: 1dY5_2BScEE was offline; the same channel (UCQhaZjODkIjuv38d-i5TVRw) is live and embeddable as M9tb1eYl1TI; the owner title and description name Terminal 1 of Kansai Airport, as before. Checked 2026-12-14: published by カンテレNEWS on YouTube, embeddable, live. Broadcaster states the camera mainly shows Terminal 1. Coordinates are those of the airport.",
+    "notes": "Stream replaced 2026-12-29 after manual review: 1dY5_2BScEE was offline; the same channel (UCQhaZjODkIjuv38d-i5TVRw) is live and embeddable as M9tb1eYl1TI; the owner title and description name Terminal 1 of Kansai Airport, as before. Checked 2026-12-14: published by カンテレNEWS on YouTube, embeddable, live. Broadcaster states the camera mainly shows Terminal 1. Coordinates are those of the airport. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
     "channelId": "UCQhaZjODkIjuv38d-i5TVRw",
-    "contentUpdatedAt": "2026-12-21",
+    "contentUpdatedAt": "2026-12-29",
     "statusChangedAt": "2026-12-29",
-    "streamTitle": "【LIVE】関西国際空港(KIX)ライブカメラ　第1ターミナル｜ Kansai International Airport - Osaka, Japan＜カンテレNEWS＞"
+    "streamTitle": "【LIVE】関西国際空港(KIX)ライブカメラ　第1ターミナル｜ Kansai International Airport - Osaka, Japan＜カンテレNEWS＞",
+    "viewingTips": [
+      "Kansai TV notes that the picture runs a few tens of seconds behind real time and can break up when the connection is poor."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Kansai TV News on YouTube",
+        "url": "https://www.youtube.com/watch?v=M9tb1eYl1TI"
+      },
+      {
+        "title": "Kansai International Airport (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kansai_International_Airport"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "osaka-itami-airport",
@@ -5262,10 +5557,10 @@
     "category": "railways",
     "youtubeVideoId": "YnCXegVqpKA",
     "thumbnail": null,
-    "description": "RCC's rooftop camera at a hotel near the baseball stadium looks over the Shinkansen and local platforms of Hiroshima Station. The Atago level crossing is also in view, so trains of every size go by.",
+    "description": "The broadcaster RCC streams Hiroshima Station from the roof of the Toyoko Inn Hiroshima Station Stadium-mae, in Nishi-Kaniya, Minami Ward. The owner says trains can be seen entering and leaving both the Shinkansen and the conventional-line platforms, along with the Atago level crossing. Hiroshima Station is run by JR West and is the terminus of several lines, and every San'yō Shinkansen train stops there.",
     "whatYouCanSee": [
-      "Shinkansen and local trains",
-      "Hiroshima Station platforms",
+      "Shinkansen at the Hiroshima Station platforms",
+      "Conventional JR trains",
       "The Atago level crossing"
     ],
     "sourceName": "RCC News Dig",
@@ -5282,9 +5577,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by RCC NEWS DIG Powered by JNN on YouTube, embeddable, live. Broadcaster states the camera is on the Toyoko Inn near the stadium in Nishikaniya. Coordinates are approximate.",
+    "notes": "Checked 2026-12-14: published by RCC NEWS DIG Powered by JNN on YouTube, embeddable, live. Broadcaster states the camera is on the Toyoko Inn near the stadium in Nishikaniya. Coordinates are approximate. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-11-2026-12-29.json).",
     "channelId": "UCATnyu9lou_Lw43gvyoh8uA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The stream runs 24 hours, but RCC notes that it can stop for equipment maintenance."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by RCC News Dig on YouTube",
+        "url": "https://www.youtube.com/watch?v=YnCXegVqpKA"
+      },
+      {
+        "title": "Hiroshima Station (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hiroshima_Station"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "miyajima-island-home-tv",
@@ -5344,11 +5653,11 @@
     "category": "city-views",
     "youtubeVideoId": "yETDDgrE2E4",
     "thumbnail": null,
-    "description": "The Asahi Shimbun streams the square in front of Hakata Station from its Fukuoka office. The station is the western end of the Sanyo Shinkansen and the largest rail hub in Kyushu.",
+    "description": "The Asahi Shimbun streams the square in front of Hakata Station from its Fukuoka bureau. Hakata is the largest and busiest railway terminal in Kyushu. Travellers arriving by rail from Honshu enter Kyushu here, and the San'yō Shinkansen from Osaka ends at this station. Its main building was demolished and replaced by a larger station building in 2011, as part of the Kyushu Shinkansen extension to Kagoshima. Hakata Ward also contains many of the city's main government, commercial and entertainment buildings.",
     "whatYouCanSee": [
       "The front of Hakata Station",
-      "Buses, taxis and commuters",
-      "Seasonal lights"
+      "Buses, taxis and commuters on the station square",
+      "Fukuoka weather and night lights"
     ],
     "sourceName": "The Asahi Shimbun LIVE",
     "sourceUrl": "https://www.youtube.com/watch?v=yETDDgrE2E4",
@@ -5364,9 +5673,27 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14: published by 朝日新聞LIVE on YouTube, embeddable, live. Owner states the view is Hakata Station from its Fukuoka bureau. Coordinates are those of the station.",
+    "notes": "Checked 2026-12-14: published by 朝日新聞LIVE on YouTube, embeddable, live. Owner states the view is Hakata Station from its Fukuoka bureau. Coordinates are those of the station. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-10-2026-12-29.json).",
     "channelId": "UCaHr0a1x8zmQ1dxanCeuesA",
-    "contentUpdatedAt": "2026-12-21"
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The newspaper notes that maintenance or connection problems can pause the stream."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by The Asahi Shimbun LIVE on YouTube",
+        "url": "https://www.youtube.com/watch?v=yETDDgrE2E4"
+      },
+      {
+        "title": "Hakata Station (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hakata_Station"
+      },
+      {
+        "title": "Hakata-ku (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hakata-ku"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "fukuoka-hakata-port-tvq",
@@ -5870,11 +6197,11 @@
     "category": "city-views",
     "youtubeVideoId": "JBfaZmbobr8",
     "thumbnail": null,
-    "description": "A street camera outside Notting Hill Gate Underground station in west London, served by the Central, Circle and District lines. Portobello Road and its market are a few minutes' walk north.",
+    "description": "This camera streams video and sound from outside Notting Hill Gate Underground station in west London. The station is on the street of the same name, which takes its name from the toll gates that once stood there. It is served by the Central, Circle and District lines. On the Central line it lies between Holland Park and Queensway, and on the Circle and District lines between High Street Kensington and Bayswater. It is on the boundary of fare zones 1 and 2.",
     "whatYouCanSee": [
-      "The pavement outside the station",
-      "Red buses and taxis",
-      "Shoppers and commuters"
+      "The pavement outside Notting Hill Gate station",
+      "Red buses and taxis on Notting Hill Gate",
+      "Street sound from west London"
     ],
     "sourceName": "Notting Hill Gate Cam",
     "sourceUrl": "https://www.youtube.com/watch?v=JBfaZmbobr8",
@@ -5890,10 +6217,28 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-24 (UTC): 4-ohS5jjboU was no longer live; the same channel (UC4-aIBtpNAPqEcMhAyFN6iQ) is streaming the same view as JBfaZmbobr8 (\"🔴LIVE Notting Hill Gate Station - London 4K Webcam\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-14 17:39 UTC: published by \"Notting Hill Gate Cam\" (https://www.youtube.com/@NottingHillGateCam), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴LIVE Notting Hill Gate Station - London 4K Webcam\". Coordinates: OpenStreetMap, \"Notting Hill Gate, Notting Hill, Royal Borough of Kensington and Chelsea, Greater London, England, W2 4EN, United Kingdom\". Stream replaced 2026-12-19 (UTC): PG_o_ENLQVQ ended; the same channel restarted it as 4-ohS5jjboU (same title and place).",
+    "notes": "Stream replaced 2026-12-24 (UTC): 4-ohS5jjboU was no longer live; the same channel (UC4-aIBtpNAPqEcMhAyFN6iQ) is streaming the same view as JBfaZmbobr8 (\"🔴LIVE Notting Hill Gate Station - London 4K Webcam\"), live, embedding allowed, available in 249 countries, no reuse ban in the description. Checked 2026-12-14 17:39 UTC: published by \"Notting Hill Gate Cam\" (https://www.youtube.com/@NottingHillGateCam), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴LIVE Notting Hill Gate Station - London 4K Webcam\". Coordinates: OpenStreetMap, \"Notting Hill Gate, Notting Hill, Royal Borough of Kensington and Chelsea, Greater London, England, W2 4EN, United Kingdom\". Stream replaced 2026-12-19 (UTC): PG_o_ENLQVQ ended; the same channel restarted it as 4-ohS5jjboU (same title and place). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-11-2026-12-29.json).",
     "statusChangedAt": "2026-12-24",
-    "contentUpdatedAt": "2026-12-21",
-    "liveStartDate": "2026-12-21T22:02:53+00:00"
+    "contentUpdatedAt": "2026-12-29",
+    "liveStartDate": "2026-12-21T22:02:53+00:00",
+    "viewingTips": [
+      "The owner suggests checking the queue at the Yo-Chi shop before going."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Notting Hill Gate Cam on YouTube",
+        "url": "https://www.youtube.com/watch?v=JBfaZmbobr8"
+      },
+      {
+        "title": "Notting Hill Gate tube station (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Notting_Hill_Gate_tube_station"
+      },
+      {
+        "title": "Notting Hill Gate (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Notting_Hill_Gate"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "london-barking-railcam",
@@ -5935,11 +6280,11 @@
     "category": "beaches",
     "youtubeVideoId": "oKHp1joZDMU",
     "thumbnail": null,
-    "description": "The southern end of Weymouth's main beach, towards the Pavilion, seen from the Cactus Tearooms. This is the busiest part of the sands in summer and lies close to the harbour entrance.",
+    "description": "Beach Life Cams streams the southern part of Weymouth's main beach, towards the Pavilion, in 4K from the Cactus Tearooms. The owner calls this the main tourist hotspot and says it is also the designated dog-walking area. Opposite are the Alexandra Gardens amusements, and the sand sculpture building and the Weymouth Wheel, new in 2025, are in view. Weymouth Beach is a gently curving arc of sand. The bay is sheltered by Chesil Beach and the Isle of Portland, about halfway along the Jurassic Coast.",
     "whatYouCanSee": [
-      "Weymouth's main beach",
-      "The Pavilion end of the seafront",
-      "Weather over Weymouth Bay"
+      "The Pavilion end of Weymouth beach",
+      "The Weymouth Wheel and the sand sculpture building",
+      "Dog walkers on the designated part of the beach"
     ],
     "sourceName": "Beach Life Cams",
     "sourceUrl": "https://www.youtube.com/watch?v=oKHp1joZDMU",
@@ -5956,8 +6301,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:39 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Weymouth Beach (UK) Live Webcam @ Cactus Tearooms (4k)\". Coordinates: OpenStreetMap, \"Weymouth Pavilion, The Esplanade, Rodwell, Wyke Regis, Weymouth, Dorset, England, DT4 8ED, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:39 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Weymouth Beach (UK) Live Webcam @ Cactus Tearooms (4k)\". Coordinates: OpenStreetMap, \"Weymouth Pavilion, The Esplanade, Rodwell, Wyke Regis, Weymouth, Dorset, England, DT4 8ED, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-10-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Beach Life Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=oKHp1joZDMU"
+      },
+      {
+        "title": "Weymouth Bay (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Weymouth_Bay"
+      },
+      {
+        "title": "Weymouth, Dorset (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Weymouth,_Dorset"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "weymouth-bandstand-saltwater-shack",
@@ -6082,11 +6442,11 @@
     "category": "beaches",
     "youtubeVideoId": "-BX78IEUC98",
     "thumbnail": null,
-    "description": "A second angle on Overcombe, this time from Cafe Oasis beside Preston Beach Road. It suits anyone checking the wind and waves before a swim or a walk along the sea wall.",
+    "description": "This is Beach Life Cams' second view of Overcombe beach, from Cafe Oasis on the seafront. The owner says local windsurfers, kitesurfers and wing foilers use it to check conditions. Overcombe is a coastal area of Preston, on cliffs about 2 miles (3 km) north-east of Weymouth, near the small River Jordan. The painter John Constable spent his honeymoon there.",
     "whatYouCanSee": [
-      "The beach below Cafe Oasis",
-      "Sea state and tide",
-      "Dog walkers and swimmers"
+      "Overcombe beach below Cafe Oasis",
+      "Windsurfers, kitesurfers and wing foilers",
+      "Wind, waves and tide in Weymouth Bay"
     ],
     "sourceName": "Beach Life Cams",
     "sourceUrl": "https://www.youtube.com/watch?v=-BX78IEUC98",
@@ -6103,8 +6463,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Overcombe Beach Live Webcam @  Cafe Oasis\". Coordinates: OpenStreetMap, \"Overcombe, Preston, Weymouth, Dorset, England, DT3 6PN, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Overcombe Beach Live Webcam @  Cafe Oasis\". Coordinates: OpenStreetMap, \"Overcombe, Preston, Weymouth, Dorset, England, DT3 6PN, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-10-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Beach Life Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=-BX78IEUC98"
+      },
+      {
+        "title": "Overcombe (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Overcombe"
+      },
+      {
+        "title": "River Jordan, Dorset (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/River_Jordan,_Dorset"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "weymouth-bowleaze-cove",
@@ -6400,11 +6775,11 @@
     "category": "beaches",
     "youtubeVideoId": "Eo87nKNvfIQ",
     "thumbnail": null,
-    "description": "Alum Chine is a wooded valley that opens onto a calm stretch of sand at Westbourne, west of Bournemouth Pier. The camera stands at the Alum Beach Hut and looks over Poole Bay.",
+    "description": "Beach Life Cams streams Alum Chine beach in Westbourne, Bournemouth, from a camera hosted by the Alum Beach Hut restaurant on the seafront. It looks out over the sands and Poole Bay. The owner says it is a favourite spot for swimmers, paddleboarders and families, with colourful beach huts along the promenade. Alum Chine is the largest of Bournemouth's chines, the steep wooded valleys that run down to the sea. By the early 20th century a suspension bridge crossed it.",
     "whatYouCanSee": [
-      "Alum Chine sands",
-      "Poole Bay",
-      "Beach huts and promenade life"
+      "Alum Chine beach and Poole Bay",
+      "Beach huts along the promenade",
+      "Swimmers and paddleboarders"
     ],
     "sourceName": "Beach Life Cams",
     "sourceUrl": "https://www.youtube.com/watch?v=Eo87nKNvfIQ",
@@ -6421,10 +6796,21 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-28 automatically: bEiN5uXL6u4 ended; the same channel (UCG-Icsd_kbKnt9QraydFQPQ) is live as Eo87nKNvfIQ with the identical owner title \"Alum Chine Beach Live Webcam @ Alum Beach Hut\", embedding allowed, worldwide, no reuse ban. Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Alum Chine Beach Live Webcam @ Alum Beach Hut\". Coordinates: OpenStreetMap, \"Alum Chine Beach, West Cliff, Bournemouth, Bournemouth, Christchurch and Poole, England, United Kingdom\".",
+    "notes": "Stream replaced 2026-12-28 automatically: bEiN5uXL6u4 ended; the same channel (UCG-Icsd_kbKnt9QraydFQPQ) is live as Eo87nKNvfIQ with the identical owner title \"Alum Chine Beach Live Webcam @ Alum Beach Hut\", embedding allowed, worldwide, no reuse ban. Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Alum Chine Beach Live Webcam @ Alum Beach Hut\". Coordinates: OpenStreetMap, \"Alum Chine Beach, West Cliff, Bournemouth, Bournemouth, Christchurch and Poole, England, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
     "statusChangedAt": "2026-12-28",
-    "contentUpdatedAt": "2026-12-21",
-    "streamTitle": "Alum Chine Beach Live Webcam @ Alum Beach Hut"
+    "contentUpdatedAt": "2026-12-29",
+    "streamTitle": "Alum Chine Beach Live Webcam @ Alum Beach Hut",
+    "sources": [
+      {
+        "title": "Stream description by Beach Life Cams on YouTube",
+        "url": "https://www.youtube.com/watch?v=Eo87nKNvfIQ"
+      },
+      {
+        "title": "Alum Chine (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Alum_Chine"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "christchurch-mudeford-quay",
@@ -6902,11 +7288,11 @@
     "category": "nature",
     "youtubeVideoId": "2occtpoOu_w",
     "thumbnail": null,
-    "description": "Loch Linnhe is a long sea loch running up to Fort William in the Highlands. The camera covers the West End car park and the water, with the hills of Ardgour on the opposite shore.",
+    "description": "Scotventure streams Loch Linnhe and the West End car park in Fort William. Loch Linnhe is a sea loch in the west of the Scottish Highlands, about 35 km long. It opens into the Firth of Lorne at its south-western end. It follows the line of the Great Glen Fault and is the only sea loch along it. Above the Corran narrows, the upper loch is known in Gaelic as An Linne Dhubh, the black pool. The name Linnhe itself comes from the Gaelic linne, a pool.",
     "whatYouCanSee": [
       "Loch Linnhe",
-      "The hills of Ardgour",
-      "Highland weather rolling in"
+      "The West End car park in Fort William",
+      "Highland weather over the water"
     ],
     "sourceName": "Alex  Scotventure",
     "sourceUrl": "https://www.youtube.com/watch?v=2occtpoOu_w",
@@ -6923,8 +7309,19 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Alex  Scotventure\" (https://www.youtube.com/@Scotventure), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴LIVE - Fort William Live Webcam - Scotland - Loch Linnhe & West End Car Park\". Coordinates: OpenStreetMap, \"West End Car Park, Achintore Road, Trislaig, Upper Achintore, Fort William, Highland, Scotland, PH33 6JH, United Kingdom\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Alex  Scotventure\" (https://www.youtube.com/@Scotventure), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴LIVE - Fort William Live Webcam - Scotland - Loch Linnhe & West End Car Park\". Coordinates: OpenStreetMap, \"West End Car Park, Achintore Road, Trislaig, Upper Achintore, Fort William, Highland, Scotland, PH33 6JH, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-11-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Alex  Scotventure on YouTube",
+        "url": "https://www.youtube.com/watch?v=2occtpoOu_w"
+      },
+      {
+        "title": "Loch Linnhe (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Loch_Linnhe"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "dawlish-blenheim-sea-wall",
@@ -7175,31 +7572,47 @@
     "countryCode": "GB",
     "citySlug": "berneray",
     "category": "beaches",
-    "youtubeVideoId": "Ahnfv5hZW4s",
+    "youtubeVideoId": "ww9O8IgEE-k",
     "thumbnail": null,
-    "description": "A long white beach on a Hebridean island of fewer than 150 people. The stream runs day and night, with winter storms, sunrises over the Sound of Harris and, on clear dark nights, stars.",
+    "description": "This camera streams day and night from the East Beach on the Isle of Berneray in the Outer Hebrides. Berneray is a small island in the Sound of Harris, joined to North Uist by a causeway, and one of the fifteen inhabited islands of the Outer Hebrides. It covers about 10 km² and rises to 93 m at Beinn Shlèibhe. The island lies within the South Lewis, Harris and North Uist National Scenic Area and is known for its sandy beaches.",
     "whatYouCanSee": [
-      "White sand and Atlantic light",
-      "Waves and weather",
-      "Sunrise over the Sound of Harris"
+      "East Beach on Berneray",
+      "Winter storms and Atlantic swells",
+      "Sunrises and rainbows over the Sound of Harris"
     ],
     "sourceName": "East Beach Berneray",
-    "sourceUrl": "https://www.youtube.com/watch?v=Ahnfv5hZW4s",
+    "sourceUrl": "https://www.youtube.com/watch?v=ww9O8IgEE-k",
     "channelId": "UCWuoYuUza2qNg4L2Di-rZsA",
     "embeddingPermission": "allowed",
     "verificationStatus": "verified",
     "locationVerified": true,
     "availabilityStatus": "live",
-    "lastChecked": "2026-12-24",
+    "lastChecked": "2026-12-29",
     "uploadDate": "2026-11-18T04:08:06-08:00",
-    "liveStartDate": "2026-11-18T12:09:44+00:00",
+    "liveStartDate": "2026-12-29T00:01:17+00:00",
     "latitude": 57.7197,
     "longitude": -7.1899,
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"East Beach Berneray\" (https://www.youtube.com/@EastBeachBerneray), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live Webcam East Beach, Isle of Berneray, Outer Hebrides, Scotland, 24 Hour Live Streaming\". Coordinates: OpenStreetMap, \"Berneray, Borve, Western Isles, Scotland, United Kingdom\" (town centre, approximate).",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Stream replaced 2026-12-29 after manual review: Ahnfv5hZW4s was unplayable; the same channel (UCWuoYuUza2qNg4L2Di-rZsA) is live and embeddable as ww9O8IgEE-k; the owner title names East Beach, Isle of Berneray. Checked 2026-12-14 17:40 UTC: published by \"East Beach Berneray\" (https://www.youtube.com/@EastBeachBerneray), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live Webcam East Beach, Isle of Berneray, Outer Hebrides, Scotland, 24 Hour Live Streaming\". Coordinates: OpenStreetMap, \"Berneray, Borve, Western Isles, Scotland, United Kingdom\" (town centre, approximate). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "statusChangedAt": "2026-12-29",
+    "streamTitle": "Scotland Live Webcam 🔴 East Beach, Isle of Berneray, Outer Hebrides | 24/7 Beach Cam | 29 Dec 2026",
+    "viewingTips": [
+      "The clock on screen shows UK time: GMT in winter, BST in summer."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by East Beach Berneray on YouTube",
+        "url": "https://www.youtube.com/watch?v=ww9O8IgEE-k"
+      },
+      {
+        "title": "Berneray, North Uist (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Berneray,_North_Uist"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "stornoway-harbour-ferry-port",
@@ -8742,11 +9155,11 @@
     "category": "beaches",
     "youtubeVideoId": "jdQ2O1gTn5Y",
     "thumbnail": null,
-    "description": "Set up to monitor the mouth of the Rio Basci stream during heavy rain, this camera also shows the beach and the approach to the port of Savona, with its ferries and cargo ships.",
+    "description": "This camera stands on the beach at the mouth of the Rio Basci in Albissola Marina. The owner explains that it belongs to a monitoring project for the stream: it lets people check the water level during heavy rain, weather alerts and storm surges, when a sandbar at the mouth can block the flow into the sea. To the right is the entrance to the Port of Savona and its breakwater, with ferries and cargo ships. The town is about 4 km north-east of Savona and 35 km west of Genoa on the Ligurian coast.",
     "whatYouCanSee": [
-      "The beach at Albissola Marina",
-      "Ferries entering Savona",
-      "Sea conditions"
+      "The mouth of the Rio Basci and its sandbar",
+      "The beach and the state of the sea",
+      "Ferries and cargo ships at the entrance to Savona port"
     ],
     "sourceName": "Cam from Italy",
     "sourceUrl": "https://www.youtube.com/watch?v=jdQ2O1gTn5Y",
@@ -8763,8 +9176,19 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:41 UTC: published by \"Cam from Italy\" (https://www.youtube.com/@camfromitaly), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Albissola Marina Live Cam - Rio Basci\". Coordinates: OpenStreetMap, \"Spiaggia libera, Poggio del Sole, Albissola Marina, Savona, Liguria, Italy\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:41 UTC: published by \"Cam from Italy\" (https://www.youtube.com/@camfromitaly), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Albissola Marina Live Cam - Rio Basci\". Coordinates: OpenStreetMap, \"Spiaggia libera, Poggio del Sole, Albissola Marina, Savona, Liguria, Italy\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-10-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Cam from Italy on YouTube",
+        "url": "https://www.youtube.com/watch?v=jdQ2O1gTn5Y"
+      },
+      {
+        "title": "Albissola Marina (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Albissola_Marina"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "mount-etna-volcano-sicily",
@@ -10601,11 +11025,11 @@
     "category": "wildlife",
     "youtubeVideoId": "W2CicgFq5oo",
     "thumbnail": null,
-    "description": "White storks raise their young in this nest near the Black Forest. The birds usually return from February, with chicks in late spring; in midwinter the nest is often empty.",
+    "description": "regiowebcam streams a white stork nest in Kirchzarten, a municipality east of Freiburg in the Breisgau-Hochschwarzwald district of Baden-Württemberg. In 2026 the owner reported three young storks from the nest, named Mars, Saturn and Jupiter. They were fitted with transmitters for a scientific study whose data appear in the Animal Tracker app. By 17 August 2026 Saturn had reached Africa. The owner posts dated updates on the birds in the stream description.",
     "whatYouCanSee": [
-      "White storks in season",
-      "Chicks in May and June",
-      "The nest and valley views"
+      "The Kirchzarten stork nest",
+      "Adult storks and chicks in the breeding season",
+      "The Black Forest valley around the nest"
     ],
     "sourceName": "regiowebcam",
     "sourceUrl": "https://www.youtube.com/watch?v=W2CicgFq5oo",
@@ -10622,8 +11046,22 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:42 UTC: published by \"regiowebcam\" (https://www.youtube.com/@regiowebcam-live), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live Storchennest Kirchzarten: Jungstörche Mars, Saturn und Jupiter besendert | Webcam Schwarzwald\". Coordinates: OpenStreetMap, \"Kirchzarten, GVV Dreisamtal, Landkreis Breisgau-Hochschwarzwald, Baden-Württemberg, 79199, Germany\" (town centre, approximate).",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:42 UTC: published by \"regiowebcam\" (https://www.youtube.com/@regiowebcam-live), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live Storchennest Kirchzarten: Jungstörche Mars, Saturn und Jupiter besendert | Webcam Schwarzwald\". Coordinates: OpenStreetMap, \"Kirchzarten, GVV Dreisamtal, Landkreis Breisgau-Hochschwarzwald, Baden-Württemberg, 79199, Germany\" (town centre, approximate). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-10-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The stream description carries the owner's latest news on the nest and on where the tagged young storks are."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by regiowebcam on YouTube",
+        "url": "https://www.youtube.com/watch?v=W2CicgFq5oo"
+      },
+      {
+        "title": "Kirchzarten (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kirchzarten"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "freiburg-mundenhof-meerkats",
@@ -10675,11 +11113,11 @@
     "category": "wildlife",
     "youtubeVideoId": "rurvbn9yH-k",
     "thumbnail": null,
-    "description": "The local heritage society streams two stork nests in this Franconian town, one of them on the old hose tower of the fire station. Eggs are usually laid in late March.",
+    "description": "The local heritage society, the Heimatverein Leutershausen, streams a stork nest on the town library. The building is the old fire station, and the nest sits on its hose tower. The society names both adult storks and gives their birth years. It also posts news about the camera, such as the latest lens cleaning, in the stream description. Leutershausen is a small town on the river Altmühl in Middle Franconia, Bavaria, about 12 km west of Ansbach.",
     "whatYouCanSee": [
-      "White storks from late winter",
-      "Eggs and chicks in spring",
-      "Franconian rooftops"
+      "The nest on the old fire-station hose tower",
+      "Adult storks and their young in season",
+      "Leutershausen rooftops"
     ],
     "sourceName": "Heimatverein Leutershausen",
     "sourceUrl": "https://www.youtube.com/watch?v=rurvbn9yH-k",
@@ -10696,8 +11134,22 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:42 UTC: published by \"Heimatverein Leutershausen\" (https://www.youtube.com/@heimatvereinleutershausen8564), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live aus dem Storchennest in Leutershausen Mittelfranken\". Coordinates: OpenStreetMap, \"Stadtbibliothek, 3, Am Ochsenhof, Sachsen, Leutershausen, Ansbach (district), Bavaria, 91578, Germany\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:42 UTC: published by \"Heimatverein Leutershausen\" (https://www.youtube.com/@heimatvereinleutershausen8564), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Live aus dem Storchennest in Leutershausen Mittelfranken\". Coordinates: OpenStreetMap, \"Stadtbibliothek, 3, Am Ochsenhof, Sachsen, Leutershausen, Ansbach (district), Bavaria, 91578, Germany\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-10-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Nest 1 streams from midnight to 13:00 and from 14:00 to 23:59, German time, according to the society."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Heimatverein Leutershausen on YouTube",
+        "url": "https://www.youtube.com/watch?v=rurvbn9yH-k"
+      },
+      {
+        "title": "Leutershausen (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Leutershausen"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "werl-hilbeck-stork-nest",
@@ -10772,11 +11224,11 @@
     "category": "nature",
     "youtubeVideoId": "jnOzc1or-oE",
     "thumbnail": null,
-    "description": "Arctic Campers watches the sky above Tromsø and adds an aurora forecast and cloud cover. The northern lights can be seen from about September to early April, when the nights are dark.",
+    "description": "Arctic Campers, a campervan rental firm in Tromsø, streams the sky above the city for anyone hoping to see the northern lights. The firm adds a panel to the picture. It shows the aurora forecast for the next 24 hours in three-hour blocks, Norwegian time, with the expected strength (the Kp index) and the chance that cloud allows a sighting. Tromsø is on the island of Tromsøya, linked to the mainland by the Tromsø Bridge and a tunnel. It has the largest number of old wooden houses in Northern Norway, the oldest from 1789.",
     "whatYouCanSee": [
-      "Northern lights on clear nights",
-      "Polar night and twilight",
-      "Aurora forecast data"
+      "The night sky over Tromsø",
+      "Northern lights when the sky is clear and active",
+      "The forecast panel: activity, visibility and cloud"
     ],
     "sourceName": "Arctic Campers",
     "sourceUrl": "https://www.youtube.com/watch?v=jnOzc1or-oE",
@@ -10793,8 +11245,22 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:43 UTC: published by \"Arctic Campers\" (https://www.youtube.com/@arcticcampers), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"NORTHERN LIGHTS LIVE FROM TROMSØ, NORWAY – 24/7 AURORA BOREALIS WEBCAM\". Coordinates: OpenStreetMap, \"Tromsø, Troms, Norway\" (town centre, approximate).",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:43 UTC: published by \"Arctic Campers\" (https://www.youtube.com/@arcticcampers), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"NORTHERN LIGHTS LIVE FROM TROMSØ, NORWAY – 24/7 AURORA BOREALIS WEBCAM\". Coordinates: OpenStreetMap, \"Tromsø, Troms, Norway\" (town centre, approximate). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-10-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "Read the panel on the right: the taller and greener a bar, the better the chance of seeing the aurora in that three-hour block."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Arctic Campers on YouTube",
+        "url": "https://www.youtube.com/watch?v=jnOzc1or-oE"
+      },
+      {
+        "title": "Tromsø (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Troms%C3%B8"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "selje-risnakken",
@@ -11783,11 +12249,11 @@
     "category": "ski-resorts",
     "youtubeVideoId": "ucfAqkh8c50",
     "thumbnail": null,
-    "description": "In summer and autumn this part of the Front Slopes becomes an adventure park, with climbing routes in the trees and bike trails from the lift. In winter it lies under snow.",
+    "description": "Levi Ski Resort streams its adventure park on Levi fell in Finnish Lapland. In summer and autumn, the resort says, the fell becomes an activity area with the adventure park, scenic cabin lifts, a summer sled run and the Levi Bike Park trails. Levi is Finland's largest ski resort, in the village of Sirkka in Kittilä municipality, about 170 km north of the Arctic Circle. The top of the fell is 531 m above sea level, and in winter it has 43 slopes, 17 of them floodlit.",
     "whatYouCanSee": [
-      "The adventure park",
-      "Autumn colours in September",
-      "Snow in winter"
+      "The Levi adventure park",
+      "Summer and autumn activity on the fell",
+      "The same slopes under snow in winter"
     ],
     "sourceName": "Levi Ski Resort",
     "sourceUrl": "https://www.youtube.com/watch?v=ucfAqkh8c50",
@@ -11804,8 +12270,26 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:43 UTC: published by \"Levi Ski Resort\" (https://www.youtube.com/@LeviSkiResort), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Levin Seikkailupuisto / Adventure Park Levi | Levi Ski Resort | Finland\". Coordinates: OpenStreetMap, \"Sirkka, Kittilä, Fell Lapland sub-region, Lapland, Mainland Finland, 99130, Finland\" (town centre, approximate).",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:43 UTC: published by \"Levi Ski Resort\" (https://www.youtube.com/@LeviSkiResort), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Levin Seikkailupuisto / Adventure Park Levi | Levi Ski Resort | Finland\". Coordinates: OpenStreetMap, \"Sirkka, Kittilä, Fell Lapland sub-region, Lapland, Mainland Finland, 99130, Finland\" (town centre, approximate). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-10-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "viewingTips": [
+      "The resort sells adventure park tickets through its online shop, linked from the stream description."
+    ],
+    "sources": [
+      {
+        "title": "Stream description by Levi Ski Resort on YouTube",
+        "url": "https://www.youtube.com/watch?v=ucfAqkh8c50"
+      },
+      {
+        "title": "Levi, Finland (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Levi,_Finland"
+      },
+      {
+        "title": "Kittilä (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kittil%C3%A4"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "prague-main-railway-station",
@@ -13149,11 +13633,11 @@
     "category": "wildlife",
     "youtubeVideoId": "m20bKZNdi98",
     "thumbnail": null,
-    "description": "A wild nest of the critically endangered Philippine eagle, one of the largest eagles in the world. The Philippine Eagle Foundation and the local Obu Manuvu community are partners in the project.",
+    "description": "explore.org streams a wild Philippine eagle nest on Mount Mamaon on the island of Mindanao. The project brings together the Raptor Resource Project, the Philippine Eagle Foundation and the Obu Manuvu Indigenous Cultural Community of Kabamban. The nest is deep in the forest, in a large dipterocarp tree more than 40 m above the ground, and the pair typically lays a single egg every two years. The Philippine eagle is critically endangered and found only in the forests of the Philippines. By length and wing area it is the largest living eagle, and it is the country's national bird.",
     "whatYouCanSee": [
-      "Philippine eagles",
-      "The rainforest canopy",
-      "Nest activity through the long breeding cycle"
+      "The Philippine eagle nest high in a dipterocarp tree",
+      "The adult eagles and, in a breeding year, their single chick",
+      "The Mindanao forest canopy"
     ],
     "sourceName": "Explore.org with the Philippine Eagle Foundation",
     "sourceUrl": "https://www.youtube.com/watch?v=m20bKZNdi98",
@@ -13170,8 +13654,19 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:44 UTC: published by \"Explore Live Nature Cams\" (https://www.youtube.com/@ExploreLiveNatureCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"LIVE Philippine Eagle - Wild Nest | Explore.org\". Coordinates: OpenStreetMap, \"Davao City\" (region only; the nest site of this endangered bird is deliberately not given).",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:44 UTC: published by \"Explore Live Nature Cams\" (https://www.youtube.com/@ExploreLiveNatureCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"LIVE Philippine Eagle - Wild Nest | Explore.org\". Coordinates: OpenStreetMap, \"Davao City\" (region only; the nest site of this endangered bird is deliberately not given). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Explore.org with the Philippine Eagle Foundation on YouTube",
+        "url": "https://www.youtube.com/watch?v=m20bKZNdi98"
+      },
+      {
+        "title": "Philippine eagle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Philippine_eagle"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "maho-beach-princess-juliana-airport",
@@ -15724,11 +16219,11 @@
     "category": "beaches",
     "youtubeVideoId": "MW3fisTCXRQ",
     "thumbnail": null,
-    "description": "A beach view from the House of Sanskara on Koh Phangan, with live sound of the waves. The island is a world away from its Full Moon Party image for most of the month.",
+    "description": "Teleport.camera streams the beach at the House of Sanskara on Koh Phangan in 4K, with stereo sound of the sea. Ko Pha-ngan is an island in the Gulf of Thailand, in Surat Thani Province. It lies between the larger Ko Samui to the south and the smaller Ko Tao to the north, and its main town is Thong Sala. Much of the island has been protected since 2018 as Than Sadet–Ko Pha-ngan National Park. The park is named after the waterfall that King Rama V first visited in 1888 and returned to many times.",
     "whatYouCanSee": [
-      "The beach and palms",
-      "Gulf of Thailand",
-      "The sound of the sea"
+      "The beach in front of the House of Sanskara",
+      "The Gulf of Thailand",
+      "Live sound of the waves"
     ],
     "sourceName": "Teleport.camera",
     "sourceUrl": "https://www.youtube.com/watch?v=MW3fisTCXRQ",
@@ -15745,8 +16240,23 @@
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:46 UTC: published by \"Teleport.camera\" (https://www.youtube.com/@Teleport.camera), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 Beach Live Stream · House of Sanskara · Koh Phangan, Thailand (live stereo sound)\". Coordinates: OpenStreetMap, \"House of Sanskara, 134 Moo 6, Ban Tai Subdistrict, Ban Tai Subdistrict Municipality, Ko Pha-ngan District, Ban Tai, Surat Thani Province, 84280, Thailand\".",
-    "contentUpdatedAt": "2026-12-21"
+    "notes": "Checked 2026-12-14 17:46 UTC: published by \"Teleport.camera\" (https://www.youtube.com/@Teleport.camera), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"🔴 Beach Live Stream · House of Sanskara · Koh Phangan, Thailand (live stereo sound)\". Coordinates: OpenStreetMap, \"House of Sanskara, 134 Moo 6, Ban Tai Subdistrict, Ban Tai Subdistrict Municipality, Ko Pha-ngan District, Ban Tai, Surat Thani Province, 84280, Thailand\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-11-2026-12-29.json).",
+    "contentUpdatedAt": "2026-12-29",
+    "sources": [
+      {
+        "title": "Stream description by Teleport.camera on YouTube",
+        "url": "https://www.youtube.com/watch?v=MW3fisTCXRQ"
+      },
+      {
+        "title": "Ko Pha-ngan (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ko_Pha-ngan"
+      },
+      {
+        "title": "Than Sadet–Ko Pha-ngan National Park (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Than_Sadet%E2%80%93Ko_Pha-ngan_National_Park"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "bali-bukit-jimbaran-panorama",
@@ -16690,11 +17200,11 @@
     "category": "nature",
     "youtubeVideoId": "kmkH60um3YM",
     "thumbnail": null,
-    "description": "See Jackson Hole streams this view of the South Fork of the Snake River from The Lodge at Palisades Creek in eastern Idaho, a fly-fishing lodge on one of the West's best-known trout rivers.",
+    "description": "See Jackson Hole streams the South Fork of the Snake River from The Lodge at Palisades Creek, in the Swan Valley of eastern Idaho. Swan Valley is a small city of about 225 people in Bonneville County, part of the Idaho Falls area. The Snake River rises in Yellowstone National Park and runs about 1,740 km across southern Idaho to join the Columbia, as its largest tributary.",
     "whatYouCanSee": [
-      "South Fork of the Snake River",
-      "Riverside cottonwoods",
-      "Fishing boats in season"
+      "The South Fork of the Snake River",
+      "The riverbank at The Lodge at Palisades Creek",
+      "Eastern Idaho weather"
     ],
     "sourceName": "See Jackson Hole (SeeJH)",
     "sourceUrl": "https://www.youtube.com/watch?v=kmkH60um3YM",
@@ -16710,10 +17220,25 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-16 03:41 UTC: published by \"See Jackson Hole\" (http://www.youtube.com/@Seejh), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"South Fork River - The Lodge at Palisades Creek - SeeJH.com\". Location from the owner's title and description. Coordinates: approximate, the centre of Swan Valley (OpenStreetMap); the landmark \"The Lodge at Palisades Creek, Irwin, Idaho\" could not be geocoded. Stream replaced 2026-12-19 (UTC): 8nyl-cf5ww8 ended; the same channel restarted it as kmkH60um3YM (same title and place).",
+    "notes": "Checked 2026-12-16 03:41 UTC: published by \"See Jackson Hole\" (http://www.youtube.com/@Seejh), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"South Fork River - The Lodge at Palisades Creek - SeeJH.com\". Location from the owner's title and description. Coordinates: approximate, the centre of Swan Valley (OpenStreetMap); the landmark \"The Lodge at Palisades Creek, Irwin, Idaho\" could not be geocoded. Stream replaced 2026-12-19 (UTC): 8nyl-cf5ww8 ended; the same channel restarted it as kmkH60um3YM (same title and place). Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-11-2026-12-29.json).",
     "statusChangedAt": "2026-12-19",
-    "contentUpdatedAt": "2026-12-21",
-    "liveStartDate": "2026-12-17T10:10:07+00:00"
+    "contentUpdatedAt": "2026-12-29",
+    "liveStartDate": "2026-12-17T10:10:07+00:00",
+    "sources": [
+      {
+        "title": "Stream description by See Jackson Hole (SeeJH) on YouTube",
+        "url": "https://www.youtube.com/watch?v=kmkH60um3YM"
+      },
+      {
+        "title": "Snake River (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Snake_River"
+      },
+      {
+        "title": "Swan Valley, Idaho (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Swan_Valley,_Idaho"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "hoback-river-jackson-hole",
@@ -21716,11 +22241,12 @@
     "category": "city-views",
     "youtubeVideoId": "mTwwPn2aNDQ",
     "thumbnail": null,
-    "description": "Tokyo Live Webcam streams the Tsukiji redevelopment area and the towers of Minato ward, with sunsets behind the skyline.",
+    "description": "Tokyo Live Cam streams the site of the former Tsukiji Market and the skyline beyond, day and night. The owner names the landmarks in view: the redevelopment site, the Sumida River flowing towards Tokyo Bay, the greenery of Hamarikyu Gardens, Tokyo Tower lit at night, the Azabudai Hills Mori Tower, and Shimbashi Station with its trains and Shinkansen. Tsukiji means 'reclaimed land'; the district was built on land reclaimed from Tokyo Bay in the 18th century. Its famous market opened in 1935 and closed in 2018, when wholesale trade moved to Toyosu. The old market buildings have since been demolished.",
     "whatYouCanSee": [
-      "Former Tsukiji market site",
-      "Minato towers",
-      "Sunsets"
+      "The former Tsukiji Market redevelopment site",
+      "Hamarikyu Gardens and the Sumida River",
+      "Tokyo Tower and the Azabudai Hills Mori Tower",
+      "Trains and Shinkansen at Shimbashi"
     ],
     "sourceName": "Tokyo Live Cam (NexSpark)",
     "sourceUrl": "https://www.youtube.com/watch?v=mTwwPn2aNDQ",
@@ -21737,10 +22263,25 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-28 automatically: n8EzBzyGV5Q ended; the same channel (UCkAB51Lbgor6SW8aE4S3zuQ) is live as mTwwPn2aNDQ with the identical owner title \"東京ライブカメラ Tokyo live camera｜港区・築地｜夕焼けと都心の景色｜24時間配信\", embedding allowed, worldwide, no reuse ban. Checked 2026-12-16 04:20 UTC: published by \"東京ライブカメラ | Tokyo Live Cam\" (http://www.youtube.com/@Tokyolive_NexSpark), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"東京ライブカメラ Tokyo live camera｜港区・築地｜夕焼けと都心の景色｜24時間配信\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"勝どき, 清澄通り, 勝どき二丁目, 勝どき, 中央区, 東京都, 104-0054, 日本\".",
+    "notes": "Stream replaced 2026-12-28 automatically: n8EzBzyGV5Q ended; the same channel (UCkAB51Lbgor6SW8aE4S3zuQ) is live as mTwwPn2aNDQ with the identical owner title \"東京ライブカメラ Tokyo live camera｜港区・築地｜夕焼けと都心の景色｜24時間配信\", embedding allowed, worldwide, no reuse ban. Checked 2026-12-16 04:20 UTC: published by \"東京ライブカメラ | Tokyo Live Cam\" (http://www.youtube.com/@Tokyolive_NexSpark), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"東京ライブカメラ Tokyo live camera｜港区・築地｜夕焼けと都心の景色｜24時間配信\". Location from the owner's title and description. Coordinates: OpenStreetMap, \"勝どき, 清澄通り, 勝どき二丁目, 勝どき, 中央区, 東京都, 104-0054, 日本\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
     "statusChangedAt": "2026-12-28",
-    "contentUpdatedAt": "2026-12-21",
-    "streamTitle": "東京ライブカメラ Tokyo live camera｜港区・築地｜夕焼けと都心の景色｜24時間配信"
+    "contentUpdatedAt": "2026-12-29",
+    "streamTitle": "東京ライブカメラ Tokyo live camera｜港区・築地｜夕焼けと都心の景色｜24時間配信",
+    "sources": [
+      {
+        "title": "Stream description by Tokyo Live Cam (NexSpark) on YouTube",
+        "url": "https://www.youtube.com/watch?v=mTwwPn2aNDQ"
+      },
+      {
+        "title": "Tsukiji (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Tsukiji"
+      },
+      {
+        "title": "Tsukiji fish market (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Tsukiji_fish_market"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "tokyo-skytree-sumida-from-kachidoki",
@@ -22459,11 +23000,11 @@
     "category": "ski-resorts",
     "youtubeVideoId": "ssElC7fQZYI",
     "thumbnail": null,
-    "description": "Marunuma Kogen streams its Violet course at about 1,500 metres.",
+    "description": "MARUNUMA, the official channel of the Marunuma Kogen ski resort in Katashina, Gunma Prefecture, streams the Violet course at an altitude of 1,500 m. The owner's tags also name Mount Nikko-Shirane and its ropeway, which rise above the resort. The owner says the camera system is managed by the security company Simux. The same channel streams other views of the resort, including its Camping Valley.",
     "whatYouCanSee": [
-      "Violet course",
-      "Skiers",
-      "Mountain snow"
+      "The Violet course at 1,500 m",
+      "Skiers and snowboarders on the course",
+      "Snow and weather high on the resort"
     ],
     "sourceName": "Marunuma Kogen (official)",
     "sourceUrl": "https://www.youtube.com/watch?v=ssElC7fQZYI",
@@ -22480,10 +23021,17 @@
     "addedDate": "2026-12-16",
     "featured": false,
     "listed": true,
-    "notes": "Stream replaced 2026-12-28 automatically: cqvEOhOzN2o ended; the same channel (UCVh1-I9rKs7w7C7_LuUhwcg) is live as ssElC7fQZYI with the identical owner title \"【ライブ配信】丸沼高原バイオレットコース　標高1500m\", embedding allowed, worldwide, no reuse ban. Checked 2026-12-16 04:20 UTC: published by \"MARUNUMA\" (http://www.youtube.com/@marunumakogen), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【ライブ配信】丸沼高原バイオレットコース　標高1500m\". Location from the owner's title and description. Coordinates: approximate, the centre of Katashina (OpenStreetMap); the landmark \"丸沼高原\" could not be geocoded.",
+    "notes": "Stream replaced 2026-12-28 automatically: cqvEOhOzN2o ended; the same channel (UCVh1-I9rKs7w7C7_LuUhwcg) is live as ssElC7fQZYI with the identical owner title \"【ライブ配信】丸沼高原バイオレットコース　標高1500m\", embedding allowed, worldwide, no reuse ban. Checked 2026-12-16 04:20 UTC: published by \"MARUNUMA\" (http://www.youtube.com/@marunumakogen), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"【ライブ配信】丸沼高原バイオレットコース　標高1500m\". Location from the owner's title and description. Coordinates: approximate, the centre of Katashina (OpenStreetMap); the landmark \"丸沼高原\" could not be geocoded. Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-12-2026-12-29.json).",
     "statusChangedAt": "2026-12-28",
-    "contentUpdatedAt": "2026-12-21",
-    "streamTitle": "【ライブ配信】丸沼高原バイオレットコース　標高1500m"
+    "contentUpdatedAt": "2026-12-29",
+    "streamTitle": "【ライブ配信】丸沼高原バイオレットコース　標高1500m",
+    "sources": [
+      {
+        "title": "Stream description by Marunuma Kogen (official) on YouTube",
+        "url": "https://www.youtube.com/watch?v=ssElC7fQZYI"
+      }
+    ],
+    "editorialReviewedAt": "2026-12-29"
   },
   {
     "id": "kusatsu-yubatake-mobile-camera",

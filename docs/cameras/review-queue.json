@@ -167,5 +167,33 @@
     "since": "2026-12-28",
     "lastSeen": "2026-12-28",
     "action": "wait and re-check"
+  },
+  {
+    "id": "berneray-east-beach",
+    "name": "East Beach, Isle of Berneray",
+    "countryCode": "GB",
+    "sourceUrl": "https://www.youtube.com/watch?v=Ahnfv5hZW4s",
+    "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "ww9O8IgEE-k",
+      "title": "Scotland Live Webcam 🔴 East Beach, Isle of Berneray, Outer Hebrides | 24/7 Beach Cam | 29 Dec 2026",
+      "decision": "review",
+      "reasons": [
+        "title differs: \"Scotland Live Webcam 🔴 East Beach, Isle of Berneray, Outer Hebrides | 24/7 Beach Cam | 29 Dec 2026\" vs recorded \"Live Webcam East Beach, Isle of Berneray, Outer Hebrides, Scotland, 24 Hour Live Streaming\""
+      ],
+      "evidence": {
+        "previousVideoId": "Ahnfv5hZW4s",
+        "candidateVideoId": "ww9O8IgEE-k",
+        "candidateTitle": "Scotland Live Webcam 🔴 East Beach, Isle of Berneray, Outer Hebrides | 24/7 Beach Cam | 29 Dec 2026",
+        "recordedTitle": "Live Webcam East Beach, Isle of Berneray, Outer Hebrides, Scotland, 24 Hour Live Streaming",
+        "candidateChannelId": "UCWuoYuUza2qNg4L2Di-rZsA",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-29T01:32:06.939Z"
+      }
+    },
+    "since": "2026-12-29",
+    "lastSeen": "2026-12-29",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
   }
 ]
