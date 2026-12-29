@@ -73,3 +73,17 @@ Google publishes no threshold, so no number guarantees approval. A reasonable ne
 | Owner identity, mailbox test, GA4 and email retention, certified CMP, `YOUTUBE_API_KEY` | MANUAL (doc 31 §8) |
 | Human check of the AI-assisted texts | MANUAL |
 | Request an AdSense review | NOT READY |
+
+## Phase 4 checklist status (2026-12-29)
+
+- [x] Quality states separated; no single reviewed flag
+- [x] Human review workflow built and tested
+- [ ] Human review of the 34-camera sample (owner)
+- [ ] Moderation of high-priority streams (owner)
+- [ ] Owner terms of the 22 restricted streams read (owner)
+- [ ] Owner identity, GA4 and email retention confirmed (owner)
+- [ ] Google-certified CMP enabled and verified (owner)
+- [ ] `YOUTUBE_API_KEY` repository secret added (owner)
+- [x] Offline CLS fixed; Grand Pier TBT not reproduced
+- [ ] Offline cameras: 14-day removals from 2 January 2027
+- [ ] AdSense review request (separate approval required; not ready)

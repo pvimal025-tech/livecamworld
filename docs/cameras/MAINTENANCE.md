@@ -128,3 +128,15 @@ refused, rate-limited or unclear check keeps each camera's last result and date 
 - Keyless mode: two public requests per camera (oEmbed + watch page) plus a pause. A 3-camera run took 6 s, so a full run of 764 cameras is roughly 25–40 minutes. No cost.
 - API mode: about 16 calls, a few seconds, within the free quota.
 - Build: about 2–3 minutes locally; Vercel builds are within the current plan. No paid services are used.
+
+## Human editorial review (Phase 4)
+
+1. Run `npm run review:build`. The default is a representative sample (2 per editorial batch). Use `--ids a,b` or `--all` for other sets.
+2. Open `review/index.html` locally. It is not deployed. Tick each supported claim, watch the stream, and choose a decision and a moderation verdict.
+3. Export, then run `npm run review:apply -- review-decisions-YYYY-MM-DD.json`. The script:
+   - records an approval with unticked claims as "corrections";
+   - logs corrections and rejections in `docs/cameras/human-review-log.json`.
+4. Fix corrections through a new editorial batch, then review again.
+5. If more than 20% of reviewed cameras need corrections or are rejected, review the rest of the affected batches in full before approving more.
+
+Only `approved` with moderation `cleared` (and owner terms with no restriction) counts towards ads.

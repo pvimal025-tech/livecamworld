@@ -81,3 +81,17 @@ Text counted: description, what you can see, and viewing tips. This is a measure
 - the owner only: 39.
 
 All batch texts are AI-assisted research, not checked by a person. See doc 31 for the method and what remains.
+
+## Phase 4 update (2026-12-29)
+
+**Measured** (`npm run classify:inventory`):
+
+| Measure | Count |
+|---|---|
+| AI-researched | 261 (219 at Phase 4 start) |
+| Not yet researched | 504 (546 at start) |
+| Researched but only one non-authoritative source | 107 |
+| Content-ready | 111 |
+| Human-reviewed | 0 |
+
+The 42 new pages are sourced from Wikipedia and the owner, so they do not reach content-ready under the unchanged evidence rule; each needs an operator or official source. The 24 "needs-verification" cameras are mostly indexable (23), not noindex as doc 31 first said.

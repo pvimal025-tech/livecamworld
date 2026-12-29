@@ -72,3 +72,16 @@ Branch `feature/adsense-seo-quality-recovery`. Nothing is deployed, ads are off,
 - **Editorial batches 10–14:** 67 cameras. Each fact comes from the owner's page or a page actually read; unsourced earlier claims were removed.
 - **Search Console queue:** `npm run gsc:priority -- Pages.csv`. Runs locally, needs no credentials.
 - **Privacy:** retention values stay empty until the owner confirms them.
+
+## Phase 4 fixes (2026-12-29)
+
+| Area | Change |
+|---|---|
+| States | `cameraStates()`; ads need human approval, moderation and clear owner terms (`src/lib/ads.ts`). |
+| Review | Local review tool (`npm run review:build`, `review:apply`), validated `humanReview` records, review log and escalation. |
+| Audits | `docs/cameras/permissions-audit.csv`, `docs/cameras/moderation-queue.json`. |
+| Features | `/compare/`, saved sets, recently viewed, sunrise or sunset now, "live at every check since". |
+| CLS | Offline streams no longer auto-start (YouTube's in-iframe error screen caused the 0.11 shift). |
+| GSC | URL normalisation, duplicate merge, missing metrics left empty, redirected and unmatched classes. |
+| Tests | `test-quality`, `test-gsc-priority`, dist secret scan, human-review validation. |
+| Content | Editorial batches 15–16 (42 cameras, AI-assisted). |

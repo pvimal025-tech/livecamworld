@@ -115,3 +115,16 @@ Details: `docs/seo/30-…` and `docs/seo/31-phase-3-readiness-2026-12-29.md`.
 - 4 cameras await human review.
 - Lab CLS of 0.06–0.11 on offline camera pages; cause not found.
 - The owner actions in doc 31 §8.
+
+## 8. Phase 4 (2026-12-29)
+
+Full report: `docs/seo/32-phase-4-original-value-recovery.md`.
+
+- **Quality states are separate**, from `cameraStates` in `src/lib/quality.ts`: published, indexable, functional, facts sourced, AI-researched, human-reviewed, moderation cleared, usage terms clear, operator consent and ad-eligible.
+- **Ad-eligible pages: 0**, down from 111. Ads now also need:
+  - a person's recorded approval of the text;
+  - moderation clearance of the stream;
+  - owner terms scanned with no restriction found.
+- **None of those reviews has happened yet.** The 111 content-ready pages are awaiting human review.
+- **Advertising stays disabled.** No AdSense review has been requested.
+- **Readiness: not ready.** Reasons: no human review; 504 pages not yet researched; no moderation; 22 owners state reuse restrictions; the CMP and privacy settings are not configured.
