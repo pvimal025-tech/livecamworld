@@ -11,5 +11,6 @@ export const hasEditorialReview = (c: Camera): boolean =>
   (c.availabilityStatus === 'live' || c.availabilityStatus === 'offline') &&
   c.description.trim().length >= 120;
 
+// searchExcluded: a page kept for visitors but withdrawn from search after an individual assessment ("date: reason").
 export const cameraSearchEligible = (c: Camera): boolean =>
-  c.listed && (c.verificationStatus === 'verified' || hasEditorialReview(c));
+  c.listed && !c.searchExcluded && (c.verificationStatus === 'verified' || hasEditorialReview(c));

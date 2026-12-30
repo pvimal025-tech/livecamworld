@@ -38,7 +38,13 @@ for (const [c, o] of [[{ availabilityStatus: 'offline' }], [{ lastChecked: '2026
 assert.equal(s({ humanReview: approved }).operatorConsent, false);
 
 // Usage terms.
-assert.equal(usageTerms({ notes: 'Asks TV producers to apply for footage.' }), 'restriction-noted');
+assert.equal(usageTerms({ notes: 'Asks TV producers to apply for footage.' }), 'broadcast-only');
+assert.equal(usageTerms({ notes: 'Owner allows reuse if the copyright holder is named.' }), 'conditions-met');
+assert.equal(usageTerms({ notes: 'Duplication and distribution prohibited without permission.' }), 'restriction-noted');
+// Terms that only concern broadcasters or require a credit we give do not block; a restriction or an embed hold does.
+assert.equal(s({ humanReview: approved, notes: 'Asks TV producers to apply for footage.' }).adEligible, true);
+assert.equal(s({ humanReview: approved, embedHold: 'owner terms unresolved' }).adEligible, false);
+assert.equal(s({ humanReview: approved, embedHold: 'owner terms unresolved' }).usageTermsClear, false);
 assert.equal(usageTerms({ notes: 'no reuse ban' }), 'none-found');
 assert.equal(usageTerms({}), 'not-scanned');
 

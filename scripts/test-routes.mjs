@@ -316,7 +316,13 @@ for (const [path, lang] of Object.entries(langs)) {
       check(h.includes('data-viewing-tips') && !h.includes('Best time to watch and what to look for'), `editorial ${c.id}: camera tips must replace the generic advice`);
     }
   }
-  const live = cams.find((x) => x.listed && x.embeddingPermission === 'allowed' && !x.thumbnail);
+  // Embeds on hold (owner terms unresolved): a link to YouTube only, no player or player script, and honest wording.
+  for (const held of cams.filter((x) => x.listed && x.embedHold)) {
+    const hh = page(`/camera/${held.id}/`)?.h ?? '';
+    check(hh.includes('data-no-embed') && !/<div[^>]*data-yt-player/.test(hh) && !/<iframe[^>]*youtube/.test(hh) && !/youtube(-nocookie)?\.com\/embed\//.test(hh), `embed hold ${held.id}: page must link to YouTube without a player`);
+    check(hh.includes('confirm the owner') && !hh.includes('allows this stream to play only on YouTube'), `embed hold ${held.id}: wording must not attribute the hold to the owner`);
+  }
+  const live = cams.find((x) => x.listed && x.embeddingPermission === 'allowed' && !x.embedHold && !x.thumbnail);
   const h = page(`/camera/${live.id}/`)?.h ?? '';
   const pic = h.match(/<picture>[\s\S]*?<\/picture>/)?.[0] ?? '';
   check(/<source media="\(max-width: 767px\)" type="image\/webp" srcset="https:\/\/i\.ytimg\.com\/vi_webp\/[^"]+\/sddefault\.webp"/.test(pic), 'preview: phone WebP source missing');

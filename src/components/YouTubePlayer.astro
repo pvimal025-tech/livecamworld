@@ -51,7 +51,7 @@ const PLAYER_SIZES = '(min-width: 1280px) 864px, (min-width: 1024px) calc(100vw 
     {/* The owner has turned off playback on other sites: no player, no workaround, a clear link to watch on YouTube. */}
     <img src={thumbnailFor(camera)} alt={`${cameraHeading(camera)}: preview image from the stream`} width="480" height="360" decoding="async" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-35" />
     <p class="rounded-full bg-navy-950/70 px-3 py-1 text-xs font-semibold uppercase tracking-wide">Viewing on YouTube required</p>
-    <p class="max-w-md text-base sm:text-lg">The camera's owner allows this stream to play only on YouTube, so it cannot be shown here.</p>
+    <p class="max-w-md text-base sm:text-lg">{camera.embedHold ? "We show this stream on YouTube only while we confirm the owner's terms for use on other websites." : "The camera's owner allows this stream to play only on YouTube, so it cannot be shown here."}</p>
     <a href={camera.sourceUrl} rel="noopener" target="_blank" data-source-link class="btn-primary px-6 py-3.5 text-base">Watch on YouTube <ExternalLink size={16} aria-hidden="true" /></a>
   </div>
 )}

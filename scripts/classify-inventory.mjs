@@ -65,11 +65,12 @@ for (const c of cams) {
     'operator consent not requested (embedding relies on the owner\'s YouTube embed setting)',
     ...(terms === 'restriction-noted' ? ['owner states usage terms: a person should read them against this use'] : []),
     ...(terms === 'not-scanned' ? ['owner description not yet scanned for usage terms'] : []),
-    ...(c.embeddingPermission !== 'allowed' ? ['embedding disabled: page links to YouTube only'] : []),
+    ...(c.embeddingPermission !== 'allowed' ? ['embedding disabled by the owner: page links to YouTube only'] : []),
+    ...(c.embedHold ? ['embed on hold by us: page links to YouTube only until the owner confirms'] : []),
   ];
   const [prio, mwhy] = moderation(c);
   const mod = c.humanReview?.moderation ?? 'not-checked';
-  perms.push({ id: c.id, operator: c.sourceName, channelId: c.channelId ?? '', source: c.sourceUrl, embedding: c.embeddingPermission,
+  perms.push({ id: c.id, operator: c.sourceName, channelId: c.channelId ?? '', source: c.sourceUrl, embedding: c.embedHold ? 'on hold (link only)' : c.embeddingPermission,
     usageTerms: terms, attribution: `operator named on page and linked to its stream (${c.sourceName})`, operatorConsent: 'not requested',
     moderation: mod, openQuestions: open.join('; ') });
   if (mod !== 'cleared') queue.push({ id: c.id, url: `https://globelivecams.com/camera/${c.id}/`, stream: c.sourceUrl, operator: c.sourceName,
