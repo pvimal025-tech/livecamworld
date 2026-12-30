@@ -134,7 +134,7 @@
     "sourceUrl": "https://www.youtube.com/watch?v=ykBTJHb8NM8",
     "problem": "embedding disabled",
     "since": "2026-12-24",
-    "lastSeen": "2026-12-24",
+    "lastSeen": "2026-12-30",
     "action": "wait and re-check"
   },
   {
@@ -144,7 +144,7 @@
     "sourceUrl": "https://www.youtube.com/watch?v=4ofn8wom_Fc",
     "problem": "embedding disabled",
     "since": "2026-12-24",
-    "lastSeen": "2026-12-24",
+    "lastSeen": "2026-12-30",
     "action": "wait and re-check"
   },
   {
@@ -288,6 +288,344 @@
     },
     "since": "2026-12-29",
     "lastSeen": "2026-12-29",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
+  },
+  {
+    "id": "cheddar-reservoir-watersports",
+    "name": "Cheddar Reservoir",
+    "countryCode": "GB",
+    "sourceUrl": "https://www.youtube.com/watch?v=5n3GIqQIXHs",
+    "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "ZrcscmsH9Io",
+      "title": "London City Airport Live Webcam | Royal Docks, London",
+      "decision": "review",
+      "reasons": [
+        "title differs: \"London City Airport Live Webcam | Royal Docks, London\" vs recorded \"Cheddar Reservoir (UK) Live Webcam @ Cheddar Watersports / BCYC\"",
+        "conflicting location: the candidate names \"London\", not this camera's place",
+        "no location evidence: the candidate never names \"Cheddar\""
+      ],
+      "evidence": {
+        "previousVideoId": "5n3GIqQIXHs",
+        "candidateVideoId": "ZrcscmsH9Io",
+        "candidateTitle": "London City Airport Live Webcam | Royal Docks, London",
+        "recordedTitle": "Cheddar Reservoir (UK) Live Webcam @ Cheddar Watersports / BCYC",
+        "candidateChannelId": "UCG-Icsd_kbKnt9QraydFQPQ",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-30T03:24:45.590Z"
+      }
+    },
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
+  },
+  {
+    "id": "drnis-town-view",
+    "name": "Drniš",
+    "countryCode": "HR",
+    "sourceUrl": "https://www.youtube.com/watch?v=9r_RnFZx02E",
+    "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "gC51rm8hwRc",
+      "title": "Punta Planka, Croatia - Live panorama view",
+      "decision": "review",
+      "reasons": [
+        "title differs: \"Punta Planka, Croatia - Live panorama view\" vs recorded \"Drniš, Croatia - Live panorama view\"",
+        "conflicting location: the candidate names \"Rogoznica\", not this camera's place",
+        "no location evidence: the candidate never names \"Drniš\""
+      ],
+      "evidence": {
+        "previousVideoId": "9r_RnFZx02E",
+        "candidateVideoId": "gC51rm8hwRc",
+        "candidateTitle": "Punta Planka, Croatia - Live panorama view",
+        "recordedTitle": "Drniš, Croatia - Live panorama view",
+        "candidateChannelId": "UC78C9zrxD8sWgQiGgi8VCrQ",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-30T03:36:25.793Z"
+      }
+    },
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
+  },
+  {
+    "id": "fujiyoshida-arakurayama-sengen-park-chureito",
+    "name": "Chureito Pagoda & Mount Fuji, Arakurayama Sengen Park",
+    "countryCode": "JP",
+    "sourceUrl": "https://www.youtube.com/watch?v=ZWiRpUCPH8k",
+    "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "CgWe_tZStEg",
+      "title": "【LIVE】新倉山浅間公園・忠霊塔 展望デッキ ライブカメラ (Mt.Fuji Live Camera from Arakurayama Sengen Park Chureito Pagoda)",
+      "decision": "review",
+      "reasons": [
+        "no recorded owner title to compare",
+        "conflicting location: the candidate names \"Fuji\", not this camera's place"
+      ],
+      "evidence": {
+        "previousVideoId": "ZWiRpUCPH8k",
+        "candidateVideoId": "CgWe_tZStEg",
+        "candidateTitle": "【LIVE】新倉山浅間公園・忠霊塔 展望デッキ ライブカメラ (Mt.Fuji Live Camera from Arakurayama Sengen Park Chureito Pagoda)",
+        "recordedTitle": null,
+        "candidateChannelId": "UCnqVpkMd8g9BvbePO-ZXTVA",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-30T03:18:12.815Z"
+      }
+    },
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
+  },
+  {
+    "id": "great-lakes-bald-eagle-nest",
+    "name": "Great Lakes Bald Eagle Nest",
+    "countryCode": "US",
+    "sourceUrl": "https://www.youtube.com/watch?v=kVIfqMTzkfI",
+    "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "j12zm36jnAQ",
+      "title": "Bald Eagle Nest LIVE Stream 2 🦅 Harry & Harriet | Traverse City, MI",
+      "decision": "review",
+      "reasons": [
+        "title differs: \"Bald Eagle Nest LIVE Stream 2 🦅 Harry & Harriet | Traverse City, MI\" vs recorded \"Bald Eagle Nest LIVE Stream 1 🦅 Harry & Harriet | Traverse City, MI\""
+      ],
+      "evidence": {
+        "previousVideoId": "kVIfqMTzkfI",
+        "candidateVideoId": "j12zm36jnAQ",
+        "candidateTitle": "Bald Eagle Nest LIVE Stream 2 🦅 Harry & Harriet | Traverse City, MI",
+        "recordedTitle": "Bald Eagle Nest LIVE Stream 1 🦅 Harry & Harriet | Traverse City, MI",
+        "candidateChannelId": "UCob_chLKvtrcg8KE-KpQiig",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-30T03:48:47.654Z"
+      }
+    },
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
+  },
+  {
+    "id": "hakodate-station-front",
+    "name": "Hakodate Station Front",
+    "countryCode": "JP",
+    "sourceUrl": "https://www.youtube.com/watch?v=BUDHEe4zrKg",
+    "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "mnOnHyj_9as",
+      "title": "【Live-Japan】函館駅前ライブカメラ① #函館 #HAKODATE #函館湾 #JR函館駅",
+      "decision": "review",
+      "reasons": [
+        "no recorded owner title to compare"
+      ],
+      "evidence": {
+        "previousVideoId": "BUDHEe4zrKg",
+        "candidateVideoId": "mnOnHyj_9as",
+        "candidateTitle": "【Live-Japan】函館駅前ライブカメラ① #函館 #HAKODATE #函館湾 #JR函館駅",
+        "recordedTitle": null,
+        "candidateChannelId": "UCynX4LJTQ_H7_KPy7QiIS2A",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-30T03:18:09.482Z"
+      }
+    },
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
+  },
+  {
+    "id": "koh-samui-lamai-no-stress",
+    "name": "Lamai Beach from No Stress Restaurant",
+    "countryCode": "TH",
+    "sourceUrl": "https://www.youtube.com/watch?v=1vDW4FyFd78",
+    "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "foCW5DciEEA",
+      "title": "Zephyr Beach Club 🔴 Lamai Beach, Koh Samui, Thailand | Live Webcam",
+      "decision": "review",
+      "reasons": [
+        "title differs: \"Zephyr Beach Club 🔴 Lamai Beach, Koh Samui, Thailand | Live Webcam\" vs recorded \"No Stress Restaurant | Lamai | Koh Samui | Thailand | Livecam on the beach\""
+      ],
+      "evidence": {
+        "previousVideoId": "1vDW4FyFd78",
+        "candidateVideoId": "foCW5DciEEA",
+        "candidateTitle": "Zephyr Beach Club 🔴 Lamai Beach, Koh Samui, Thailand | Live Webcam",
+        "recordedTitle": "No Stress Restaurant | Lamai | Koh Samui | Thailand | Livecam on the beach",
+        "candidateChannelId": "UC_cmEauzsnJ4trDXLiIug1Q",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-30T03:36:17.322Z"
+      }
+    },
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
+  },
+  {
+    "id": "monterey-bay-aquarium-coral-reef",
+    "name": "Monterey Bay Aquarium Coral Reef",
+    "countryCode": "US",
+    "sourceUrl": "https://www.youtube.com/watch?v=1VBPxAkaNDU",
+    "problem": "offline",
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "wait and re-check"
+  },
+  {
+    "id": "mumbai-siddhivinayak-temple",
+    "name": "Shree Siddhivinayak Temple Darshan",
+    "countryCode": "IN",
+    "sourceUrl": "https://www.youtube.com/watch?v=qiW284EssQk",
+    "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "KwsVIGdB560",
+      "title": "Shree Siddhivinayak Ganapati Temple Trust Live Stream",
+      "decision": "review",
+      "reasons": [
+        "no location evidence: the candidate never names \"Mumbai\""
+      ],
+      "evidence": {
+        "previousVideoId": "qiW284EssQk",
+        "candidateVideoId": "KwsVIGdB560",
+        "candidateTitle": "Shree Siddhivinayak Ganapati Temple Trust Live Stream",
+        "recordedTitle": "Shree Siddhivinayak Ganapati Temple Trust Live Stream",
+        "candidateChannelId": "UCF9FdiMBENIbM6jb44zWmCQ",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-30T03:24:52.662Z"
+      }
+    },
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
+  },
+  {
+    "id": "natal-ponta-negra-beach",
+    "name": "Ponta Negra Beach, Natal",
+    "countryCode": "BR",
+    "sourceUrl": "https://www.youtube.com/watch?v=rVC9i3Jsfzw",
+    "problem": "offline",
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "wait and re-check"
+  },
+  {
+    "id": "odaiba-tokyo-aqua-symphony",
+    "name": "Odaiba Tokyo Aqua Symphony Fountain",
+    "countryCode": "JP",
+    "sourceUrl": "https://www.youtube.com/watch?v=GJhnjzX5xYI",
+    "problem": "offline",
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "wait and re-check"
+  },
+  {
+    "id": "pigeon-river-hartford-tennessee",
+    "name": "Pigeon River, Hartford",
+    "countryCode": "US",
+    "sourceUrl": "https://www.youtube.com/watch?v=6tq8S2pp8PQ",
+    "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "AzQ_2Vi5wWA",
+      "title": "EarthCam Live:  Yule Globe Cam",
+      "decision": "review",
+      "reasons": [
+        "title differs: \"EarthCam Live:  Yule Globe Cam\" vs recorded \"EarthCam Live: Pigeon River Cam (Hartford, TN)\"",
+        "no location evidence: the candidate never names \"Hartford\""
+      ],
+      "evidence": {
+        "previousVideoId": "6tq8S2pp8PQ",
+        "candidateVideoId": "AzQ_2Vi5wWA",
+        "candidateTitle": "EarthCam Live:  Yule Globe Cam",
+        "recordedTitle": "EarthCam Live: Pigeon River Cam (Hartford, TN)",
+        "candidateChannelId": "UC6qrG3W8SMK0jior2olka3g",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-30T03:36:29.346Z"
+      }
+    },
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
+  },
+  {
+    "id": "sapporo-odori-park-asahi",
+    "name": "Odori Park & Sapporo TV Tower",
+    "countryCode": "JP",
+    "sourceUrl": "https://www.youtube.com/watch?v=RBHsITnIoI0",
+    "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "qwKh-LOkomQ",
+      "title": "【LIVE】大阪国際空港（伊丹空港）ライブカメラ　＠朝日新聞社格納庫",
+      "decision": "review",
+      "reasons": [
+        "no recorded owner title to compare",
+        "conflicting location: the candidate names \"Osaka\", not this camera's place",
+        "no location evidence: the candidate never names \"Sapporo\""
+      ],
+      "evidence": {
+        "previousVideoId": "RBHsITnIoI0",
+        "candidateVideoId": "qwKh-LOkomQ",
+        "candidateTitle": "【LIVE】大阪国際空港（伊丹空港）ライブカメラ　＠朝日新聞社格納庫",
+        "recordedTitle": null,
+        "candidateChannelId": "UCaHr0a1x8zmQ1dxanCeuesA",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-30T03:18:05.871Z"
+      }
+    },
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "review the suggested stream (same view?) and replace the video id by hand"
+  },
+  {
+    "id": "singapore-woodlands",
+    "name": "Woodlands, Singapore",
+    "countryCode": "SG",
+    "sourceUrl": "https://www.youtube.com/watch?v=Brd0HfcyFes",
+    "problem": "offline",
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "wait and re-check"
+  },
+  {
+    "id": "snow-king-mid-mountain",
+    "name": "Snow King Mountain, Mid-Mountain",
+    "countryCode": "US",
+    "sourceUrl": "https://www.youtube.com/watch?v=26IuQ0tUzKQ",
+    "problem": "offline",
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
+    "action": "wait and re-check"
+  },
+  {
+    "id": "stornoway-harbour-ferry-port",
+    "name": "Stornoway Harbour",
+    "countryCode": "GB",
+    "sourceUrl": "https://www.youtube.com/watch?v=Xajlompi7JA",
+    "problem": "offline",
+    "suggestion": {
+      "youtubeVideoId": "XZRikJIqxs4",
+      "title": "24/7 Live Cam - Stornoway Harbour (Ferry & Cruise Port) - Hebridean Live Webcam",
+      "decision": "accept",
+      "reasons": [
+        "same channel, identical owner title, names the same place, live, embeddable, worldwide, no reuse ban"
+      ],
+      "evidence": {
+        "previousVideoId": "Xajlompi7JA",
+        "candidateVideoId": "XZRikJIqxs4",
+        "candidateTitle": "24/7 Live Cam - Stornoway Harbour (Ferry & Cruise Port) - Hebridean Live Webcam",
+        "recordedTitle": "24/7 Live Cam - Stornoway Harbour (Ferry & Cruise Port) - Hebridean Live Webcam",
+        "candidateChannelId": "UClBjO6wiSJVHKWIPMAH6Ciw",
+        "candidateState": "live",
+        "candidateEmbeddable": true,
+        "checkedAt": "2026-12-30T03:24:49.298Z"
+      }
+    },
+    "since": "2026-12-30",
+    "lastSeen": "2026-12-30",
     "action": "review the suggested stream (same view?) and replace the video id by hand"
   }
 ]

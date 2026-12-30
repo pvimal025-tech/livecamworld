@@ -1,0 +1,45 @@
+{
+  "reviewedAt": "2026-12-29",
+  "method": "AI-assisted research, not a person's on-site check and not human editorial review. Phase 5 audit of cameras whose exact position is not verified: these six pages were two sentences with nothing listed to see. Rewritten from the owner's YouTube stream description (read 2026-12-29) and the Wikipedia introductions listed (read 2026-12-29). The text describes what the owner says is in view and the landmarks themselves; it does not claim a camera position, and each page keeps its 'position not verified' label. Four other thin pages with an unknown view were withdrawn from search instead (searchExcluded).",
+  "cameras": {
+    "los-angeles-venice-beach-north-boardwalk": {
+      "description": "Ready When You're Ready, a channel linked to a Venice Beach boardwalk gift shop, streams this 'North Boardwalk' camera 24 hours a day. It shows Ocean Front Walk, the 2.5-mile (4 km) pedestrian promenade of Venice, Los Angeles, known for its performers, fortune-tellers and vendors, with the beach and the Pacific beyond. Venice was founded by Abbot Kinney in 1905 as a seaside resort town and was an independent city until Los Angeles annexed it in 1926. The owner does not give the camera's exact position on the boardwalk, so this page names no address.",
+      "whatYouCanSee": ["Ocean Front Walk, the Venice boardwalk", "Performers, vendors and passers-by", "The beach and the Pacific"],
+      "sources": [{ "title": "Venice, Los Angeles (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Venice,_Los_Angeles" }]
+    },
+    "paris-sacre-coeur-montmartre": {
+      "description": "PARIS TV streams Montmartre around the clock through the glass roof of what it describes as an authentic artist's studio, looking over the rooftops towards the Sacré-Cœur. The basilica, dedicated to the Sacred Heart, stands at the summit of the butte of Montmartre; from its dome, two hundred metres above the Seine, it overlooks the whole of Paris, and it is the city's second most visited tourist site after the Eiffel Tower. The owner highlights sunrise and sunset over the rooftops and the changing weather. The studio's address is not published, so this page gives no exact position.",
+      "whatYouCanSee": ["The domes of the Sacré-Cœur", "Montmartre rooftops", "Sunrise and sunset over Paris"],
+      "sources": [{ "title": "Sacré-Cœur, Paris (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sacr%C3%A9-C%C5%93ur,_Paris" }]
+    },
+    "madrid-skyline-cuatro-torres": {
+      "description": "Madrid Live Skyline Music streams a view of the Madrid skyline that the owner says shows the 'Five Towers', from daytime through golden hour to night, with calm background music. The towers are the Cuatro Torres Business Area on the Paseo de la Castellana, built on Real Madrid's former Ciudad Deportiva: Torre Emperador, Torre de Cristal, Torre PwC and the tower now called Torre Moeve, finished in 2008, are the four tallest skyscrapers in Spain, and a fifth, Caleido, was completed in 2021. The owner does not say where the camera is, so this page gives no position.",
+      "whatYouCanSee": ["The Cuatro Torres skyscrapers", "The Madrid skyline from day to night", "City lights after dark"],
+      "sources": [
+        { "title": "Cuatro Torres Business Area (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Cuatro_Torres_Business_Area" },
+        { "title": "Torre Moeve (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Torre_Moeve" }
+      ]
+    },
+    "warsaw-skyline-national-stadium": {
+      "description": "Warsaw Livestream streams a panorama of central Warsaw, with the city's skyscrapers and the National Stadium, day and night and in every kind of weather. The stadium, known as the Orlen Narodowy since 2026, has a retractable roof and 58,580 seats, the largest football arena in Poland; it was completed in November 2011 on the site of the former 10th-Anniversary Stadium and is the home ground of the Poland national team, also used for concerts. The owner does not give the camera's position.",
+      "whatYouCanSee": ["The National Stadium (Orlen Narodowy)", "Warsaw's city-centre skyscrapers", "City lights at night"],
+      "sources": [{ "title": "Stadion Narodowy (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Stadion_Narodowy" }]
+    },
+    "bangkok-chao-phraya-river": {
+      "description": "Randomly Entertained streams the Chao Phraya River from a camera credited to Jack's Bar, live around the clock. The Chao Phraya is Thailand's major river; its plain forms the centre of the country, and it flows through Bangkok to the Gulf of Thailand. In the city it is also a transport route: the Chao Phraya Express Boat, running since 1971, carries commuters and tourists along a 21 km route with 65 boats, so boats are a regular sight on the river. The bar's exact position on the river is not confirmed, so this page gives none.",
+      "whatYouCanSee": ["The Chao Phraya River in Bangkok", "Boats on the river", "The river at night"],
+      "sources": [
+        { "title": "Chao Phraya River (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Chao_Phraya_River" },
+        { "title": "Chao Phraya Express Boat (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Chao_Phraya_Express_Boat" }
+      ]
+    },
+    "koh-samui-chaweng-bondi-aussie-bar": {
+      "description": "The Real Samui Webcam streams this 4K camera at the Bondi Aussie Bar & Grill in Chaweng, the main town and largest resort centre on Koh Samui. Samui, Thailand's second-largest island after Phuket, lies off the east coast in Surat Thani Province and received 2.7 million visitors in 2018; the island's airport is about 2 km north of Chaweng. The same owner streams other Chaweng bars and streets, linked from the stream. The owner states that duplication or distribution of its videos is prohibited without permission; here it is shown only in the owner's YouTube player. The camera's exact view is not confirmed.",
+      "whatYouCanSee": ["The area around the Bondi Aussie Bar & Grill", "Street life in Chaweng"],
+      "sources": [
+        { "title": "Ko Samui (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ko_Samui" },
+        { "title": "Samui Airport (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Samui_Airport" }
+      ]
+    }
+  }
+}
