@@ -1,7 +1,8 @@
 # Build and test gate. Runs every check in `npm run build` (data validation, indexing, camera-check tests, Astro build,
 # page budgets and links, routes, sitemaps, editorial SEO) on every push to main and every pull request.
-# Deployment is NOT done here: Vercel's Git integration builds and deploys main by itself, and also runs
-# `npm run build`, so a failing test stops the deploy there too. This workflow shows the result on GitHub.
+# Deployment is NOT done here: Cloudflare Workers Builds (production host) builds and deploys main by itself, and also
+# runs `npm run build`, so a failing test stops the deploy there too. This workflow shows the result on GitHub.
+# Vercel's Git integration is disconnected; Vercel is a manually maintained backup only (docs/hosting-cloudflare.md).
 name: CI
 on:
   push:

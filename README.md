@@ -1,6 +1,6 @@
 # GlobeLiveCams
 
-**Explore the World Through Live Cameras.** A fast, fully static directory of publicly available live webcams for https://globelivecams.com, built with Astro, TypeScript and Tailwind CSS. It builds to plain HTML files, so it needs no Node.js server. It is hosted on Vercel.
+**Explore the World Through Live Cameras.** A fast, fully static directory of publicly available live webcams for https://globelivecams.com, built with Astro, TypeScript and Tailwind CSS. It builds to plain HTML files, so it needs no Node.js server. It is hosted on Cloudflare (Workers static assets, Free plan), which builds and deploys every push to `main`. Vercel holds an older copy as a manually maintained emergency backup; see [docs/hosting-cloudflare.md](docs/hosting-cloudflare.md).
 
 ## Quick start
 

@@ -1,59 +1,91 @@
-# Hosting on Cloudflare (Workers static assets)
+# Hosting: Cloudflare (production) and Vercel (emergency backup)
+
+**Cloudflare is the production host** (Workers static assets, Free plan). Every push to `main` is built and deployed by
+Cloudflare Workers Builds. **Vercel is an emergency backup only**: its Git integration is disconnected, so pushes do not
+deploy there, and its last deployment is kept by hand.
 
 The site is fully static (`output: 'static'`): Cloudflare serves the files in `dist/`. There is no adapter and no Worker
-code. Do **not** add `@astrojs/cloudflare`; the build checks (`scripts/test-dist.mjs`) fail if it appears.
+code, no backend and no database. Do **not** add `@astrojs/cloudflare`; the build checks (`scripts/test-dist.mjs`) fail
+if it appears.
 
 | File | What it does |
 |---|---|
-| `wrangler.jsonc` | Worker name, `dist/` as assets, real 404 page, `/path` → `/path/` |
-| `public/_headers` | Security, cache and content-type headers (same as `vercel.json`) |
+| `wrangler.jsonc` | Worker name `livecamworld`, `dist/` as assets, real 404 page, `/path` → `/path/`, branch previews |
+| `public/_headers` | Security, cache and content-type headers (same rules as `vercel.json`) |
+| `public/_redirects` | 301s for removed camera pages (same as the redirects in both `vercel.json` files) |
 | `.node-version` | Node 24 for Cloudflare's build image (Astro 7 needs Node 22.23.4 or newer) |
-| `vercel.json` | Kept until the switch is done, so Vercel can stay as a fallback |
+| `vercel.json`, `public/vercel.json` | Rules for a manual Vercel backup deployment only; not used by Cloudflare |
 
-## 1. Build settings (Cloudflare dashboard)
+## 1. Cloudflare settings
 
 Workers & Pages → the Worker connected to `pvimal025-tech/livecamworld` → Settings → Build:
 
 - Production branch: `main`
-- Build command: `npm run build`
+- Build command: `npm run build` (runs every data, indexing, route, sitemap and editorial test; a failure stops the deploy)
 - Deploy command: `npx wrangler deploy`
 - Root directory: empty (repository root)
+- (Build and deploy commands as shown in the Cloudflare build log; confirm in the dashboard after any change.)
+- Environment variables: **none needed**. The build reads only files in the repository. Never add `YOUTUBE_API_KEY`
+  here; it belongs only in GitHub Actions secrets (daily camera check).
 
-The Worker's name must be `livecamworld`, as in `wrangler.jsonc`. If the dashboard shows another name, change `"name"`
-in `wrangler.jsonc` to match it.
+The Worker's name must be `livecamworld`, as in `wrangler.jsonc`.
 
-After the next build, the site answers at `https://livecamworld.<your-account>.workers.dev/`. Check it there first.
-Its pages all carry `<link rel="canonical" href="https://globelivecams.com/...">`, so search engines treat the real
-domain as the original.
+Domains and rules (dashboard, not in the repository; do not change them without approval):
 
-## 2. Move the domain (the switch)
+- Worker → Settings → Domains & Routes: custom domains `globelivecams.com` and `www.globelivecams.com`.
+- Rules → Redirect Rules: `www` → `https://globelivecams.com` with **301**, path and query kept.
+- SSL/TLS → Edge Certificates: **Always Use HTTPS** (http → https, 301).
 
-Do this in one sitting; the site is unreachable for a few minutes only if a step is skipped.
+Checked on the live site on 2026-12-30: `Server: cloudflare`; `https://www.globelivecams.com/camera/x/?a=1` → 301 to
+`https://globelivecams.com/camera/x/?a=1`; `http://globelivecams.com/` → 301 to https; unknown URLs → 404 page;
+`/sitemap.xml` `application/xml; charset=utf-8`; `/ads.txt` `text/plain; charset=utf-8`.
 
-1. Add `globelivecams.com` to Cloudflare (Websites → Add a domain, Free plan) if it is not there yet. Cloudflare copies
-   the current DNS records. At your registrar, replace the nameservers with the two Cloudflare gives you, and wait until
-   Cloudflare says the domain is **Active**.
-2. DNS: delete the records that point to Vercel (`A 76.76.21.21` on `@` and `CNAME cname.vercel-dns.com` on `www`, or
-   similar). Keep every other record (mail MX, TXT for Google verification and email).
-3. Worker → Settings → Domains & Routes → Add → Custom domain: `globelivecams.com`, then again for `www.globelivecams.com`.
-   Cloudflare creates the DNS records and the HTTPS certificates.
-4. Redirect www to the main domain: Rules → Redirect Rules → Create rule → template **"Redirect from WWW to root"**,
-   status **301**, preserve query string. (Vercel did this in `vercel.json`; static assets cannot redirect by host.)
-5. SSL/TLS → Edge Certificates: turn on **Always Use HTTPS**. Optionally turn on HSTS after a week without problems.
-6. Check: `https://globelivecams.com/`, a camera page, `https://www.globelivecams.com/camera/...` (must 301 to the same
-   path without www), `http://globelivecams.com/` (must go to https), `/ads.txt`, `/robots.txt`, `/sitemap.xml`, and an
-   unknown URL (must show the 404 page).
+**Character encoding.** Cloudflare's static assets send HTML as `Content-Type: text/html` without a charset. Every page
+starts with `<meta charset="utf-8">` within the first 1024 bytes, which browsers use instead, and `npm run test:dist`
+fails if a page lacks it or contains mis-encoded text (such as `Â·` or `â€¦`). Text files (`robots.txt`, `ads.txt`,
+`llms.txt`, sitemaps) get an explicit charset in `public/_headers`.
 
-## 3. After the switch
+**Branch previews.** `"previews": {}` lets Cloudflare build a preview for a pushed branch other than `main`. Preview URLs
+are unlisted, not private; protect them with Cloudflare Access (free for small teams) if needed.
 
-- In `wrangler.jsonc`, set `"workers_dev": false`, so the `workers.dev` copy stops answering.
-- Vercel: remove `globelivecams.com` from the Vercel project (Settings → Domains), then disconnect or delete the project,
-  so only one host builds from `main`.
-- Google Search Console, AdSense, Analytics and GTM need no change: the domain and the files are the same.
-  In Search Console, check Settings → Crawl stats for errors in the following days.
+**workers.dev.** `"workers_dev": true` still lets the site answer at `livecamworld.<account>.workers.dev`. All pages
+carry a canonical tag for `https://globelivecams.com`. Setting it to `false` is optional and needs approval.
+
+## 2. Publishing
+
+1. Merge the change into `main` locally and push from GitHub Desktop.
+2. Cloudflare → Workers & Pages → `livecamworld` → Deployments: the new build must end **Success** (a few minutes).
+3. Run `npm run check:live` (must end with "Live site OK.").
+4. Vercel → the project → Deployments: there must be **no new deployment** from that push.
+
+## 3. Rollback
+
+- **Cloudflare (preferred):** Workers & Pages → `livecamworld` → Deployments → choose the last good deployment →
+  **Rollback**. Takes effect in seconds; no DNS change.
+- **Code:** revert the merge commit on `main` (`git revert -m 1 <merge>`) and push; Cloudflare deploys the reverted code.
+- **Vercel backup:** only if Cloudflare itself is unavailable for a long time. That needs the DNS for `globelivecams.com`
+  to point to Vercel again, which is a DNS change and needs owner approval. Read the limitations below first.
+
+## Vercel backup: limitations
+
+- **No automatic updates.** Git deployments are disconnected. The backup shows the content of its last deployment
+  (before the move to Cloudflare): no Phase 4/5 features, outdated camera checks and LIVE badges, and removed or
+  redirected cameras may still have pages there. Update it only by hand (`npm run build`, then
+  `npx vercel deploy dist --prod` with a logged-in Vercel CLI), and only with approval.
+- **Certificates.** Vercel issues and renews certificates only for domains whose DNS points to Vercel. While the domain
+  is on Cloudflare, Vercel cannot renew the certificate for `globelivecams.com`, so it will expire (Let's Encrypt
+  certificates last 90 days). After switching DNS back, allow time for Vercel to issue a new certificate before
+  visitors get HTTPS errors. The `*.vercel.app` address keeps a valid certificate.
+- **Deployment retention.** Vercel's retention policy can delete old deployments after a period set by the plan
+  (Settings → Security → Deployment Retention). Check that the production deployment is kept, or redeploy the backup
+  from time to time. Do not delete it.
+- **Duplicate content.** The `*.vercel.app` copy carries canonical tags for `globelivecams.com`, so search engines treat
+  the real domain as the original.
+- **Different redirects.** On Vercel, the www and http redirects come from `vercel.json` and Vercel itself (308 for
+  http), not from Cloudflare rules.
 
 ## Differences from Vercel
 
-- A URL without the trailing slash (`/camera/x`) redirects with **307** on Cloudflare (308 on Vercel). Every link,
+- A URL without the trailing slash (`/camera/x`) redirects with **301** on Cloudflare (checked 2026-12-30; 308 on Vercel). Every link,
   canonical and sitemap entry already uses the trailing slash, so search engines rarely see it.
 - HTML is served with `Cache-Control: public, max-age=0, must-revalidate`, so a new deploy shows at once.

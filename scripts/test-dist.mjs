@@ -267,6 +267,12 @@ if (!/User-agent: \*\nAllow: \//.test(robots)) problems.push('robots.txt does no
     }
     // The local human-review tool must never be published.
     if (readFileSync(f, 'utf8').includes('glc-review-decisions')) problems.push(`${relative(DIST, f)}: contains the local review tool`);
+    // Encoding: UTF-8 text read back as Windows-1252 and saved again ("Â·", "â€¦", "Ã©") or replacement characters.
+    const enc = readFileSync(f, 'utf8');
+    const bad = enc.match(/\uFFFD|\u00C2[\u0080-\u00BF]|\u00C3[\u0080-\u00BF]|\u00E2\u20AC|\uFEFF/);
+    if (bad) problems.push(`${relative(DIST, f)}: mis-encoded text near "${enc.slice(Math.max(0, bad.index - 30), bad.index + 10).replace(/\s+/g, ' ')}"`);
+    // Cloudflare serves HTML as "text/html" without a charset, so the meta tag must come within the first 1024 bytes.
+    if (f.endsWith('.html') && !/<meta charset="utf-8"/i.test(enc.slice(0, 1024))) problems.push(`${relative(DIST, f)}: no <meta charset="utf-8"> in the first 1024 bytes`);
     // Other credentials that must never reach public files (GitHub, OpenAI/Anthropic-style keys, private keys, Cloudflare tokens).
     const text = readFileSync(f, 'utf8');
     for (const [name, re] of [['GitHub token', /\b(ghp|gho|ghs|ghu|github_pat)_[0-9A-Za-z_]{20,}/], ['secret key', /\bsk-(ant-|proj-)?[0-9A-Za-z_-]{24,}/],

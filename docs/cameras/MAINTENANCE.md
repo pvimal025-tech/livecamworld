@@ -13,7 +13,7 @@ npm run verify:youtube                    # report only, changes nothing
 npm run test:maintenance                  # fixture tests for the checker and the runner (also part of npm run build)
 ```
 
-Then deploy as usual (you run `vercel deploy --prod` or use the Vercel dashboard), and run `npm run maintain -- --mark-published`.
+Then publish as usual (merge into `main` and push; Cloudflare builds and deploys it), and run `npm run maintain -- --mark-published`.
 
 ## How it works
 
@@ -69,7 +69,7 @@ Accepted candidates are applied only with `--accept-safe-replacements` (off by d
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `YOUTUBE_API_KEY` | unset | Optional **server** key for YouTube Data API v3 (owner must create it; never the site's browser key, which is referrer-restricted). About 16 of the 10,000 free daily units per full check. |
-| `GLC_PUBLISH` | unset | Set to `vercel` to let `--publish` deploy. Needs a logged-in, linked Vercel CLI. Owner approval needed. |
+| `GLC_PUBLISH` | unset | Set to `vercel` to let `--publish` update the **Vercel emergency backup** (not production; production is Cloudflare, deployed by pushing `main`). Needs a logged-in, linked Vercel CLI. Owner approval needed. |
 | `MAX_FLIP_SHARE` | `0.2` | Largest share of live cameras allowed to turn offline in one run |
 | `PUBLISH_EVERY_DAYS` | `3` | Re-deploy reminder interval |
 | `CHECK_PAUSE_MS` | `1200` | Pause between cameras in keyless mode |
@@ -127,7 +127,7 @@ refused, rate-limited or unclear check keeps each camera's last result and date 
 
 - Keyless mode: two public requests per camera (oEmbed + watch page) plus a pause. A 3-camera run took 6 s, so a full run of 764 cameras is roughly 25–40 minutes. No cost.
 - API mode: about 16 calls, a few seconds, within the free quota.
-- Build: about 2–3 minutes locally; Vercel builds are within the current plan. No paid services are used.
+- Build: about 2–3 minutes locally; Cloudflare builds are within the Free plan. No paid services are used.
 
 ## Human editorial review (Phase 4)
 

@@ -2,7 +2,7 @@
 // owner has switched it on) publish. Safe to run unattended; it never deploys unless asked.
 //
 //   npm run maintain                       check + validate + build (no deploy)
-//   npm run maintain -- --publish          also deploy, but only if GLC_PUBLISH=vercel is set and the Vercel CLI is logged in
+//   npm run maintain -- --publish          also update the Vercel emergency backup (NOT production, which is Cloudflare via a push to main), only if GLC_PUBLISH=vercel is set and the Vercel CLI is logged in
 //   --accept-safe-replacements             pass through to verify-youtube (strict same-view rules; off by default)
 //   --no-build                             skip the build (tests only)
 //   --only JP,some-id                      check only these countries or camera ids (spot checks)

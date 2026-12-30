@@ -65,14 +65,19 @@ Also add both `globelivecams.com` and `www.globelivecams.com` as domain bindings
 - Run `npm run verify:youtube` regularly and keep `lastChecked` current.
 - Before enabling AdSense: publish verified cameras with real content, add `ads.txt` to `public/` with the line Google gives you, and follow the Ads notes in README.md.
 
-## Deploying to Vercel (current host)
+## Production host: Cloudflare
 
-The canonical address is `https://globelivecams.com` (no www), set in `SITE.url` in `src/config.ts` and `site` in `astro.config.mjs`. `vercel.json` sends `www.globelivecams.com` to it with a 301, keeping the path and query. Vercel itself upgrades `http://` to `https://` with a 308.
+**Cloudflare is the production host.** Cloudflare Workers Builds builds every push to `main` (`npm run build`, then `npx wrangler deploy`) and serves `dist/` as static assets on the Free plan. Setup, settings and the Vercel backup are described in [hosting-cloudflare.md](hosting-cloudflare.md). To publish, merge into `main` and push; there is no other deploy step.
 
-**Never set `globelivecams.com` to redirect to `www.globelivecams.com` in Vercel → Settings → Domains.** Together with the rule in `vercel.json` it would create an endless redirect loop. Both domains must stay attached to the project so the www redirect can work.
+The canonical address is `https://globelivecams.com` (no www), set in `SITE.url` in `src/config.ts` and `site` in `astro.config.mjs`. On Cloudflare, a Redirect Rule sends `www.globelivecams.com` to it with a 301 and "Always Use HTTPS" upgrades `http://` with a 301.
 
-- `vercel.json` (project root) sets the build command, output folder, trailing-slash redirects, security headers and caching. A copy in `public/` ends up in `dist/` so a direct `npx vercel deploy dist --prod` uses the same rules.
-- `web.config` is only for IIS hosting and is ignored by Vercel.
+## Vercel (emergency backup only)
+
+Vercel's Git integration is **disconnected**: pushing to `main` does not create a Vercel deployment. The last Vercel deployment is kept as an emergency fallback and is updated only by hand. Its limitations are listed in [hosting-cloudflare.md](hosting-cloudflare.md#vercel-backup-limitations).
+
+- `vercel.json` (project root) holds the build command, output folder, trailing-slash redirects, www redirect, security headers and caching for a Vercel deployment. A copy in `public/` ends up in `dist/` so a manual `npx vercel deploy dist --prod` uses the same rules. `npm run test:dist` checks that both copies and `public/_redirects` agree. Keep them in step.
+- **Never set `globelivecams.com` to redirect to `www.globelivecams.com` in Vercel → Settings → Domains.** Together with the rule in `vercel.json` it would create an endless redirect loop.
+- `web.config` is only for IIS hosting and is ignored by Cloudflare and Vercel.
 
 ## After each deploy: search engines
 

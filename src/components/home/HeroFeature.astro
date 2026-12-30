@@ -65,7 +65,7 @@ const sizes = '(min-width: 1536px) 700px, (min-width: 1280px) 45vw, (min-width: 
       </div>
       <p class="min-w-0 flex-1 truncate">
         {country?.flag} {place}
-        <span class="text-slate-400" data-tz={cameraTimeZone(camera)} data-prefix="Â· Local time " hidden></span>
+        <span class="text-slate-400" data-tz={cameraTimeZone(camera)} data-prefix="· Local time " hidden></span>
       </p>
       <a href={cameraUrl(camera)} class="inline-flex min-h-11 items-center gap-1 font-semibold text-glow-cyan no-underline hover:underline">Camera page <ArrowRight size={15} aria-hidden="true" /></a>
     </div>
