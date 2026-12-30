@@ -134,7 +134,7 @@ const answer = [
   viewSummary && (verified ? `It shows ${viewSummary}.` : `The listing describes views of ${viewSummary}.`),
   !verified && `The exact camera position has not been independently confirmed; treat the listed view and location as provisional.`,
   isLive ? `The stream was live when we last checked it on ${formatDate(camera.lastChecked)}, and is free to watch with no account.` : isOffline ? `The stream was offline when we last checked it on ${formatDate(camera.lastChecked)}.` : '',
-  noEmbed && 'Its owner allows it to play only on YouTube, so use the Watch on YouTube button.',
+  noEmbed && (camera.embedHold ? "It is shown on YouTube only while we confirm the owner's terms, so use the Watch on YouTube button." : 'Its owner allows it to play only on YouTube, so use the Watch on YouTube button.'),
 ].filter(Boolean).join(' ');
 const categoryPeers = category ? camerasInCategory(category.slug).length : 0;
 // Ads only on indexable, playable camera pages with enough of our own text (YouTube API policy III.G.1.d).
@@ -191,7 +191,7 @@ const streamFacts = [
           )}
           <p class="mt-3 flex flex-wrap items-center gap-x-2 text-sm text-slate-600">
             Source: <a href={camera.sourceUrl} target="_blank" rel="noopener" data-source-link class="inline-flex items-center gap-1 font-medium">{camera.sourceName} <ExternalLink size={13} aria-hidden="true" /></a>
-            <span aria-hidden="true">·</span> {noEmbed ? 'Plays on YouTube only, at the owner\'s choice.' : 'Embedded with YouTube\'s player.'} GlobeLiveCams does not host or record this video.
+            <span aria-hidden="true">·</span> {noEmbed ? (camera.embedHold ? 'Plays on YouTube only while we confirm the owner\'s terms.' : 'Plays on YouTube only, at the owner\'s choice.') : 'Embedded with YouTube\'s player.'} GlobeLiveCams does not host or record this video.
           </p>
         </div>
 

@@ -76,7 +76,12 @@ const gtmLoader = gtm ? `window.dataLayer=window.dataLayer||[];function gtag(){d
   `dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});` +
   // The container script itself (about 180 KB) is fetched once the page has loaded and the browser is idle,
   // so it never competes with the page's own content or with the visitor's first taps.
-  `addEventListener('load',function(){(self.requestIdleCallback||setTimeout)(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${gtm}';document.head.appendChild(s)},{timeout:2e3})});` : '';
+  // Visitors in Europe (the same time-zone test as src/scripts/consent.ts): the container is not fetched at all until they
+  // accept, so no tag, ping or cookie runs before consent (Phase 5; previously only analytics_storage was denied).
+  `var L=function(){(self.requestIdleCallback||setTimeout)(function(){if(L.d)return;L.d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${gtm}';document.head.appendChild(s)},{timeout:2e3})},z='';` +
+  `try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}` +
+  `var eu=/^Europe\\//.test(z)||/^(Atlantic\\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Arctic\\/Longyearbyen)$/.test(z),ok=!eu;try{ok=ok||localStorage.getItem('glc-consent')==='granted'}catch(e){}` +
+  `if(ok)addEventListener('load',L);else addEventListener('glc-consent',function(e){if(e.detail==='granted')L()});` : '';
 // Consent bar text (shown by src/scripts/consent.ts to visitors in Europe until they choose).
 const C = L?.consent ?? { text: 'We use cookies for visitor statistics, and camera players load from YouTube, which may also set cookies. If you accept, cameras start automatically.', accept: 'Accept', reject: 'Reject', settings: 'Cookie settings', policy: 'Privacy Policy' };
 // A stable WebPage entity on otherwise untyped public pages, without duplicating richer page-specific schema.
@@ -147,7 +152,7 @@ const blocks = [...(siteSchema ? [org, website] : []), ...(jsonLd ? (Array.isArr
     <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col" data-ad-eligible={ads ? "1" : undefined}>
-    {gtm && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
+    {/* No <noscript> GTM iframe: without JavaScript the visitor's consent cannot be checked, so nothing loads (Phase 5). */}
     <a href="#main" class="sr-only-focusable fixed top-2 left-2 z-[100] rounded-lg bg-white px-4 py-2 font-semibold text-navy-900 shadow-lg">{L?.nav.skip ?? 'Skip to content'}</a>
     {/* Optional strip above the header (the homepage's live ticker). */}
     <slot name="top" />

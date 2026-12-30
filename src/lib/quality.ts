@@ -120,22 +120,30 @@ export interface HumanReview {
 export interface StateCamera extends QualityCamera {
   availabilityStatus: string; embeddingPermission: string; verificationStatus: string; lastChecked: string | null; notes?: string;
   humanReview?: HumanReview | null;
+  embedHold?: string;
 }
 
 /**
  * Usage terms found in the owner's stream description, as recorded in the camera notes by the stream checks.
- *  - restriction-noted: the owner states a condition (reuse prohibited without permission, apply for footage, credit
- *    required). Embedding the owner's own player may still be allowed, but a person should read the terms.
+ *  - restriction-noted: copying, redistribution or "use" without permission is prohibited. What that means for an
+ *    ordinary embed of the owner's player is unresolved: no ads, and a person decides (docs/cameras/permissions-review.md).
+ *  - conditions-met: reuse is allowed on a condition this site meets (the copyright holder is named as the source).
+ *  - broadcast-only: terms only for broadcasters who want footage; they do not concern an embed.
  *  - none-found: the description was scanned and states no reuse restriction.
  *  - not-scanned: no record that the description was checked for terms.
  * Operator consent was never requested for any camera; that is recorded separately and stays false.
  */
-export function usageTerms(c: StateCamera): 'restriction-noted' | 'none-found' | 'not-scanned' {
+export type UsageTerms = 'restriction-noted' | 'conditions-met' | 'broadcast-only' | 'none-found' | 'not-scanned';
+export function usageTerms(c: StateCamera): UsageTerms {
   const n = c.notes ?? '';
-  if (/prohibit|without permission|asks? TV producers|apply for footage|allows reuse if|reproduction|copyright holder/i.test(n)) return 'restriction-noted';
+  if (/prohibit|without permission|reproduction/i.test(n)) return 'restriction-noted';
+  if (/allows reuse if|copyright holder/i.test(n)) return 'conditions-met';
+  if (/asks? TV producers|apply for footage/i.test(n)) return 'broadcast-only';
   if (/no reuse ban/i.test(n)) return 'none-found';
   return 'not-scanned';
 }
+/** Terms that do not stand in the way of embedding the owner's player with attribution. */
+export const termsAllowEmbed = (t: UsageTerms) => t === 'none-found' || t === 'conditions-met' || t === 'broadcast-only';
 
 export interface CameraStates {
   published: boolean;          // listed: the page is built
@@ -160,7 +168,7 @@ export function cameraStates(c: StateCamera, ctx: QualityContext, opts: { indexa
   const hr = c.humanReview;
   const humanReviewed = !!hr && hr.decision === 'approved' && /^\d{4}-\d{2}-\d{2}$/.test(hr.date) && hr.date <= opts.today && !!hr.reviewer;
   const moderationCleared = humanReviewed && hr!.moderation === 'cleared';
-  const usageTermsClear = c.embeddingPermission === 'allowed' && usageTerms(c) === 'none-found';
+  const usageTermsClear = c.embeddingPermission === 'allowed' && !c.embedHold && termsAllowEmbed(usageTerms(c));
   const contentReady = published && contentIssues(c, ctx).length === 0;
   return {
     published, indexable: opts.indexable, functional,

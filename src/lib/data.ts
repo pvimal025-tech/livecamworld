@@ -50,6 +50,10 @@ export interface Camera {
   humanReview?: import('./quality').HumanReview | null;
   /** Removed camera: the id of the camera its URL 301-redirects to. */
   redirectTo?: string;
+  /** Why the embed is on hold (link to YouTube only) although the owner allows embedding. */
+  embedHold?: string;
+  /** Withdrawn from search after an individual assessment ("YYYY-MM-DD: reason"); the page stays for visitors. */
+  searchExcluded?: string;
   /** Last time the stream check changed availability or embedding (YYYY-MM-DD). Set by verify-youtube. Optional. */
   statusChangedAt?: string | null;
   /** The owner's stream title at the last live check (set by verify-youtube); evidence for matching a restarted stream. */
@@ -125,8 +129,12 @@ export const isVerified = (c: Camera) => c.verificationStatus === 'verified';
 /** A camera can show a map marker only if its own coordinates have been verified. */
 export const hasVerifiedLocation = (c: Camera) =>
   c.locationVerified && typeof c.latitude === 'number' && typeof c.longitude === 'number';
-/** Videos are embedded only when the stream check confirmed the owner allows embedding. */
-export const canEmbed = (c: Camera) => c.embeddingPermission === 'allowed';
+/**
+ * Playable on this site: the owner allows embedding on YouTube, and we have not put the embed on hold. embedHold records why
+ * we show only a link to YouTube although embedding is technically allowed (owner terms whose meaning for embedding is
+ * unresolved; see docs/cameras/permissions-review.md). It is our decision, never presented as the owner's.
+ */
+export const canEmbed = (c: Camera) => c.embeddingPermission === 'allowed' && !c.embedHold;
 /** Live at the last stream check (see shownStatus for the date-aware status shown on pages). */
 export const isAvailable = (c: Camera) => c.availabilityStatus === 'live';
 /** Index useful, reviewed listings without inventing a precise camera location. */

@@ -85,6 +85,8 @@ for (const c of cameras) {
     if (!['cleared', 'concern', 'not-checked'].includes(h.moderation)) err(id, 'humanReview.moderation must be cleared, concern or not-checked');
   }
   if (c.redirectTo != null && c.listed) err(id, 'a camera with redirectTo must be listed: false');
+  if (c.searchExcluded != null && !/^\d{4}-\d{2}-\d{2}: .{20,}/.test(c.searchExcluded)) err(id, 'searchExcluded must start with the date (YYYY-MM-DD: ) and give the reason');
+  if (c.embedHold != null && !/^\d{4}-\d{2}-\d{2}: .{20,}/.test(c.embedHold)) err(id, 'embedHold must start with the date (YYYY-MM-DD: ) and give the reason');
   // From 17 Dec 2026, a camera is published only with embedding confirmed as allowed (not just "not refused").
   if (c.listed && c.addedDate >= '2026-12-17' && c.embeddingPermission !== 'allowed') err(id, 'new listed cameras need embeddingPermission: allowed');
   if (c.listed && c.lastChecked && (Date.now() - Date.parse(c.lastChecked)) / 864e5 > STALE_DAYS) stale.push(id);

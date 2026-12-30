@@ -106,7 +106,7 @@ const catNames = Object.fromEntries(categories.map((c) => [c.slug, c.name]));
           ${sunCell(c, now)}
           <p class="text-slate-700"><span class="text-slate-500">Last check</span> ${c.c ? `${c.a === 'live' ? 'live' : esc(c.a)} on ${fmtDate(c.c)}` : 'not yet checked'}${live ? '' : c.a === 'live' ? ' (not recent)' : ''}</p>
           ${since ? `<p class="text-xs text-slate-500">${esc(since)}</p>` : ''}
-          ${c.e ? '' : '<p class="text-xs text-slate-500">Plays on YouTube only, at the owner\'s choice.</p>'}
+          ${c.e ? '' : '<p class="text-xs text-slate-500">Plays on YouTube only.</p>'}
           ${dist ? `<p class="text-xs text-slate-500">${dist}</p>` : ''}
           <div class="mt-auto flex gap-2 pt-2"><a class="btn-light px-3 py-2" href="${cameraUrl(c.id)}">Open</a><button type="button" class="btn-light px-3 py-2" data-rm="${esc(c.id)}">Remove<span class="sr-only"> ${esc(c.n)}</span></button></div>
         </div></article>`;
