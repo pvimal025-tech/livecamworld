@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
 const listedCountries = countriesWithCameras().filter((c) => countryIndexable(c.code)).sort((a, b) => camerasInCountry(b.code).length - camerasInCountry(a.code).length).slice(0, 8);
 const cols = [
   { title: 'Explore', links: [
-    { href: '/cameras/', label: 'All cameras' }, { href: '/countries/', label: 'Countries' }, { href: '/cities/', label: 'Cities' }, { href: '/live-cams/', label: 'live webcams by type' },
+    { href: '/cameras/', label: 'All cameras' }, { href: '/countries/', label: 'Countries' }, { href: '/cities/', label: 'Cities' }, { href: '/live-cams/', label: 'Live webcams by type' },
     { href: '/world-map/', label: 'World map' }, { href: '/daylight-now/', label: 'Where it is daytime now' }, { href: '/compare/', label: 'Compare cameras' }, { href: '/statistics/', label: 'Directory statistics' }, { href: '/guides/', label: 'Viewing guides' }, { href: '/search/', label: 'Search' } ] },
   { title: 'GlobeLiveCams', links: [
     { href: '/about/', label: 'About us' }, { href: '/contact/', label: 'Contact us' }, { href: '/faq/', label: 'FAQ' }, { href: '/sitemap/', label: 'Sitemap' } ] },

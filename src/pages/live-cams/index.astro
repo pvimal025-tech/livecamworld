@@ -9,12 +9,12 @@ import { ArrowRight } from '@lucide/astro';
 const list = categoriesWithCameras()
   .map((c) => ({ c, n: camerasInCategory(c.slug).length }))
   .sort((a, b) => b.n - a.n);
-const ld = collectionLd({ path: '/live-cams/', name: 'live webcams by type', items: list.map(({ c }) => ({ name: c.title, path: categoryUrl(c) })) });
+const ld = collectionLd({ path: '/live-cams/', name: 'Live webcams by type', items: list.map(({ c }) => ({ name: c.title, path: categoryUrl(c) })) });
 ---
 <BaseLayout title="Live Webcams by Type: City, Wildlife, Beach and More" description="Browse free live webcams by type of view: city streets and skylines, famous landmarks, wildlife, beaches, mountains, harbors and traffic." jsonLd={ld}>
   <section class="border-b border-slate-200 bg-navy-50/60"><div class="container-x py-10">
-    <Breadcrumbs items={[{ name: 'live webcams by type', href: '/live-cams/' }]} />
-    <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl">live webcams by type</h1>
+    <Breadcrumbs items={[{ name: 'Live webcams by type', href: '/live-cams/' }]} />
+    <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl">Live webcams by type</h1>
     <p class="mt-2 max-w-2xl text-slate-600">Pick the kind of view you want to watch. Each one shows how many cameras it has.</p>
   </div></section>
   <div class="container-x py-10">

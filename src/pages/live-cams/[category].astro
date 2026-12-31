@@ -67,7 +67,7 @@ const ld = collectionLd({ path, name: category.title, description, items: camera
 <BaseLayout title={title} description={description} noindex={!indexable} ads={listingAdEligible()} jsonLd={ld}>
   <section class="bg-navy-900 text-white">
     <div class="container-x py-12 sm:py-16">
-      <Breadcrumbs dark items={[{ name: 'live webcams by type', href: '/live-cams/' }, { name: category.title, href: path }]} />
+      <Breadcrumbs dark items={[{ name: 'Live webcams by type', href: '/live-cams/' }, { name: category.title, href: path }]} />
       <p class="mt-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20"><CategoryIcon slug={category.slug} size={28} class="text-brand-400" /></p>
       <h1 class="mt-4 text-3xl font-extrabold text-white sm:text-5xl">{category.title}</h1>
       <p class="mt-3 max-w-2xl text-lg text-white/75">{category.intro}</p>

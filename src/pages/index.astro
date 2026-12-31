@@ -70,8 +70,8 @@ const continentStats = continents.map((ct) => {
 }).filter((x) => x.listed > 0);
 ---
 <BaseLayout
-  title="Live Webcams Worldwide & Free Live Cams"
-  description="Explore free public live webcams around the world. Watch city streets, beaches, airports, mountains, wildlife and famous landmarks on GlobeLiveCams."
+  title="Live Webcams Around the World – Free Live Cams | GlobeLiveCams"
+  description="Watch free public live webcams around the world. Explore cities, beaches, landmarks, wildlife, mountains and airports in real time."
   siteSchema>
 
   <LiveTicker slot="top" />
@@ -84,8 +84,8 @@ const continentStats = continents.map((ct) => {
     <section class="container-wide grid gap-8 pt-8 pb-4 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,32fr)_minmax(0,68fr)]" aria-labelledby="hero-h">
       <!-- Left: introduction, search and the main actions -->
       <div class="flex flex-col">
-        <p class="inline-flex w-fit items-center gap-2 rounded-full bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-slate-200 ring-1 ring-white/12 sm:text-sm"><Sparkles size={15} aria-hidden="true" class="text-glow-cyan" /> The World Live in Real Time</p>
-        <h1 id="hero-h" class="mt-5 text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl xl:text-[2.9rem] 2xl:text-[3.6rem]">Watch the World <span class="bg-gradient-to-r from-glow-cyan via-glow-blue to-glow-violet bg-clip-text text-transparent">Live</span>, Right Now</h1>
+        <p class="inline-flex w-fit items-center gap-2 rounded-full bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-slate-200 ring-1 ring-white/12 sm:text-sm"><Sparkles size={15} aria-hidden="true" class="text-glow-cyan" /> Watch the World Live, Right Now</p>
+        <h1 id="hero-h" class="mt-5 text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl xl:text-[2.9rem] 2xl:text-[3.6rem]"><span class="bg-gradient-to-r from-glow-cyan via-glow-blue to-glow-violet bg-clip-text text-transparent">Live</span> Webcams Around the World</h1>
         <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">Free public live webcams around the world, with no GlobeLiveCams sign-up or app. Watch city streets, beaches, airports, mountains and wildlife from {cameras.length} cameras in {totalCountries} countries, and check each stream's source and last recorded availability.</p>
         <div class="mt-7 max-w-xl"><SearchBox id="hero-search" tone="dark" placeholder="Search country, city, beach, airport..." /></div>
         {tags.length > 0 && (

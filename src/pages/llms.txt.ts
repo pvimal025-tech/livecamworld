@@ -23,10 +23,11 @@ ${SITE.name} is an independent directory of publicly available live webcams, mos
 - [Explore cameras](${SITE.url}/cameras/): every listed camera with filters
 - [Countries](${SITE.url}/countries/): cameras grouped by country
 - [Cities](${SITE.url}/cities/): cameras grouped by city
-- [live webcams by type](${SITE.url}/live-cams/): cameras grouped by type of view
+- [Live webcams by type](${SITE.url}/live-cams/): cameras grouped by type of view
 - [Where it is daytime now](${SITE.url}/daylight-now/): cities with cameras and their current daylight
-- [Directory statistics](${SITE.url}/statistics/): how many cameras are listed and verified, by continent, country and type, rebuilt from the database
+- [Directory statistics](${SITE.url}/statistics/): how many cameras are listed and verified, by continent, country and type, rebuilt from the camera list at every deploy
 - [World map](${SITE.url}/world-map/): interactive map
+- Tools (not indexed): compare two to four cameras side by side with local time, daylight and last check; a multi-cam wall of chosen streams; favorites, collections and recently viewed, stored only in the visitor's browser
 - [About and verification method](${SITE.url}/about/)
 - [FAQ](${SITE.url}/faq/)
 

@@ -118,12 +118,14 @@ for (const [path, lang] of Object.entries(langs)) {
 // 4c. Homepage: the main landing page for "livecams" (GSC 2026-12: position 7.3). Guards against accidental changes to
 // its title, canonical, H1 and discovery links. Change HOME_TITLE here only as a deliberate, documented decision.
 {
-  const HOME_TITLE = 'Live Webcams Worldwide & Free Live Cams | GlobeLiveCams';
+  // 2026-12-31: changed deliberately to the owner's worldwide-intent title (doc 35); keeps "Free Live Cams" for "livecams".
+  const HOME_TITLE = 'Live Webcams Around the World – Free Live Cams | GlobeLiveCams';
   const p = page('/');
   check(p && p.title.replace(/&amp;/g, '&') === HOME_TITLE, `home: title is "${p?.title}", expected "${HOME_TITLE}" (change deliberately)`);
   // H1 changed deliberately with the premium homepage redesign (2026-12-25); the title above did not.
   const h1Text = ((p?.h ?? '').match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-  check(h1Text === 'Watch the World Live, Right Now', `home: H1 changed ("${h1Text}")`);
+  // 2026-12-31: H1 states the worldwide intent; "Watch the World Live, Right Now" stays as the tagline above it.
+  check(h1Text === 'Live Webcams Around the World',`home: H1 changed ("${h1Text}")`);
   check(p && (p.h.match(/<meta property="og:url" content="([^"]*)"/) ?? [])[1] === `${SITE}/`, 'home: og:url is not the canonical');
   for (const href of ['/countries/', '/cities/', '/live-cams/', '/cameras/', '/world-map/', '/usa-live-cams/', '/live-cams/nature/'])
     check(p && p.h.includes(`href="${href}"`), `home: no link to ${href}`);
