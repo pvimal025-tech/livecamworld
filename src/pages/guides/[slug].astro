@@ -21,6 +21,7 @@ const jsonLd = {'@context':'https://schema.org','@type':'Article','@id':url+'#ar
       {guide.sections.map(s=><section><h2>{s.heading}</h2>{s.paragraphs.map(p=><p>{p}</p>)}</section>)}
       <h2>Explore the directory</h2>
       <ul>{guide.links.map(l=><li><a href={l.url}>{l.label}</a></li>)}</ul>
+      {'sources' in guide && Array.isArray(guide.sources) && guide.sources.length > 0 && <><h2>Sources</h2><p class="text-sm text-slate-500">Dates and facts were checked on these pages on {guide.updated}. Organisers can change programmes; check the official site before you plan around an event.</p><ul class="text-sm">{guide.sources.map((s: {name:string;url:string})=><li><a href={s.url} rel="nofollow noopener" target="_blank">{s.name}</a></li>)}</ul></>}
       <p><a href="/guides/">All viewing guides</a> · <a href="/contact/">Suggest a correction</a></p>
     </article>
   </div>

@@ -9,6 +9,7 @@ import {
   categoriesWithCameras, categoryUrl, camerasInCategory, camerasInCountry, camerasInContinent, continentHasPage, continentUrl,
   isVerified, verifiedCount, cameraUrl, cityBySlug, formatDate, lastUpdated, cameraDisplayName } from '../lib/data';
 import { SITE } from '../config';
+import { COVERAGE_DAYS, daylightByHour, latitudeBands } from '../lib/coverage';
 
 const verified = cameras.filter(isVerified);
 const liveAtCheck = cameras.filter((c) => c.availabilityStatus === 'live').length;
@@ -33,6 +34,17 @@ const byType = types
   .map((t) => ({ t, list: camerasInCategory(t.slug) }))
   .sort((a, b) => b.list.length - a.list.length);
 const recent = cameras.slice(0, 10);
+
+// Verified Global Webcam Coverage Index (calculated from the listings; see src/lib/coverage.ts)
+const liveVerified = verified.filter((c) => c.availabilityStatus === 'live');
+const locationConfirmed = verified.filter((c) => c.locationVerified).length;
+const reviewed = verified.filter((c) => c.editorialReviewedAt).length;
+const zones = new Set(verified.map((c) => cityBySlug(c.countryCode, c.citySlug)?.timeZone).filter(Boolean)).size;
+const bands = latitudeBands(verified);
+const year = 2027;
+const daylight = COVERAGE_DAYS.map(([m, d, label]) => ({ label, hours: daylightByHour(liveVerified, year, m, d) }));
+const lows = daylight.map((x) => ({ label: x.label, min: Math.min(...x.hours), max: Math.max(...x.hours), at: x.hours.indexOf(Math.min(...x.hours)) }));
+const hh = (h: number) => `${String(h).padStart(2, '0')}:30`;
 
 const description = `GlobeLiveCams in numbers: ${n(cameras.length)} public live webcams in ${countries.length} countries and ${cities.length} places, ${n(verified.length)} of them verified.`;
 const jsonLd = {
@@ -95,6 +107,35 @@ const jsonLd = {
       ))}
     </tbody>
   </table>
+
+  <h2 id="coverage-index">Verified Global Webcam Coverage Index</h2>
+  <p>This index measures how well the verified cameras cover the world: across latitudes, across time zones, and across the clock, meaning how many of them are in daylight at any given hour. It counts only cameras we have verified. Daylight is calculated from each camera's listed coordinates, not observed.</p>
+  <table>
+    <tbody>
+      <tr><th scope="row">Verified cameras</th><td>{n(verified.length)}</td></tr>
+      <tr><th scope="row">Position confirmed</th><td>{n(locationConfirmed)}</td></tr>
+      <tr><th scope="row">With an editorial review of the view</th><td>{n(reviewed)}</td></tr>
+      <tr><th scope="row">Live at their last check</th><td>{n(liveVerified.length)}</td></tr>
+      <tr><th scope="row">Time zones covered</th><td>{zones}</td></tr>
+    </tbody>
+  </table>
+  <h3>By latitude</h3>
+  <table>
+    <thead><tr><th scope="col">Band</th><th scope="col">Verified cameras</th></tr></thead>
+    <tbody>{bands.map((b) => <tr><td>{b.name}</td><td>{b.n}</td></tr>)}</tbody>
+  </table>
+  <h3>Cameras in daylight, hour by hour</h3>
+  <p>For each hour of three reference days in {year}, this counts the verified cameras that were live at their last check and have the sun above the horizon at their listed position. Times are UTC, sampled at half past each hour.</p>
+  <ul>
+    {lows.map((l) => <li>{l.label}: between <strong>{l.min}</strong> (at {hh(l.at)} UTC) and <strong>{l.max}</strong> cameras in daylight.</li>)}
+  </ul>
+  <div class="overflow-x-auto">
+    <table>
+      <thead><tr><th scope="col">UTC</th>{daylight.map((x) => <th scope="col">{x.label}</th>)}</tr></thead>
+      <tbody>{Array.from({ length: 24 }, (_, h) => <tr><td>{hh(h)}</td>{daylight.map((x) => <td>{x.hours[h]}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <p>How to read it: the quietest hours are when the sun is over the Pacific, where we list few cameras. The December figures are lower because winter days are short across the northern hemisphere, where most of the cameras are. Mountains, buildings and weather also change what a camera shows, so a camera can be "in daylight" here and still look dark.</p>
 
   <h2>Recently added</h2>
   <ul>

@@ -7,7 +7,21 @@
     "longitude": -74.006,
     "timeZone": "America/New_York",
     "description": "New York City is the most populous city in the United States, made up of five boroughs around one of the world's largest natural harbours. Times Square, the Brooklyn Bridge and the Manhattan skyline are among its best-known sights.",
-    "region": "New York"
+    "region": "New York",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "Two of the New York cameras are aimed at Times Square, both run by EarthCam. Times Square North 4K looks north from One Times Square over the pedestrian plazas and the big digital billboards. Times Square Crossroads looks down at the junction of Broadway, Seventh Avenue and 42nd Street. Between them you can follow the crowds and traffic at any hour, and the billboards make the square bright even in the middle of the night.",
+        "The busiest night of the year on these cameras is New Year's Eve. The Times Square Ball has been lowered from the roof of One Times Square since 31 December 1907. Wikipedia describes the drop as starting at 11:59 pm Eastern Time and ending at midnight. That is 04:59 GMT on 1 January, so viewers in Europe watch it in the early morning and viewers in India at about 10:29 am. Expect the plazas to be closed off and packed for hours beforehand.",
+        "The other New York cameras show calmer views: Herald Square, the Brooklyn Bridge, the Statue of Liberty from Brooklyn, the 9/11 Memorial and Museum, the Upper East Side, and the winter skating rink in Bryant Park. They are a good alternative when Times Square is too crowded to make anything out."
+      ],
+      "sources": [
+        {
+          "name": "Times Square Ball (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Times_Square_Ball"
+        }
+      ]
+    }
   },
   {
     "slug": "london",
@@ -190,7 +204,29 @@
     "longitude": -79.0849,
     "timeZone": "America/Toronto",
     "description": "Niagara Falls, Ontario, faces the falls of the same name across the Niagara River from the United States. The Horseshoe Falls, the largest of the three, drop about 57 metres and carry most of the river's water, making them one of North America's most visited natural sights.",
-    "region": "Ontario"
+    "region": "Ontario",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "The Niagara Falls camera is an EarthCam stream pointed at the Horseshoe Falls, the largest of the three falls. Wikipedia gives its height as about 51 metres and its crest as about 820 metres wide. It lies between Table Rock in Ontario and Terrapin Point on Goat Island in New York, which is why it is also called the Canadian Falls. On a clear day the camera shows the curve of the falls, the mist rising from the basin and, in the boating season, cruise boats close to the spray.",
+        "Niagara Falls Tourism says all three waterfalls are lit up every night of the year after sunset, so the camera is still worth opening after dark. This winter the Winter Festival of Lights runs from 14 November 2026 to 10 January 2027, with displays on from 5 pm to midnight. Winter fireworks are scheduled nightly at 8 pm from 18 December 2026 to 2 January 2027, with two shows on 31 December, at 9 pm and at midnight. Times are Eastern Time, the same as Toronto and New York.",
+        "Mist is the main thing that changes the view. On cold, still days the spray can hang over the basin and hide part of the falls, while wind can clear it in minutes. Check again later if the picture looks white."
+      ],
+      "sources": [
+        {
+          "name": "Horseshoe Falls (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Horseshoe_Falls"
+        },
+        {
+          "name": "Niagara Falls Tourism: Falls Illumination",
+          "url": "https://www.niagarafallstourism.com/illumination"
+        },
+        {
+          "name": "Niagara Falls Tourism: Winter Festival of Lights",
+          "url": "https://www.niagarafallstourism.com/WFOL/"
+        }
+      ]
+    }
   },
   {
     "slug": "venice",
@@ -2124,7 +2160,25 @@
     "longitude": -122.9543,
     "timeZone": "America/Vancouver",
     "description": "Whistler is a resort town in the Coast Mountains of British Columbia, north of Vancouver. It has one of the largest ski areas in North America and was a main venue of the 2010 Winter Olympics.",
-    "region": "British Columbia"
+    "region": "British Columbia",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "Whistler's three cameras are streamed by Tourism Whistler. Two look over Whistler Golf Club: one at the first hole and one at the 9th hole, with the Coast Mountains behind. In winter those fairways carry Nordic ski tracks and snow, and in summer they are used for golf. The third camera looks across Whistler Olympic Plaza in the village, with the Olympic rings in view. The plaza has ice skating in winter and concerts and events in summer.",
+        "For skiers the golf club views are a quick way to judge the weather around Whistler Mountain: you can see the cloud base, whether it is snowing in the valley, and how much snow lies on the ground. Whistler Blackcomb's published winter 2026–27 calendar gives Blackcomb Mountain from 20 November 2026 to 16 May 2027. Whistler Mountain, the PEAK 2 PEAK Gondola and the Creekside Gondola run from 25 November 2026 to 18 April 2027. The resort notes that dates depend on weather and conditions.",
+        "Whistler is on Pacific Time, three hours behind New York and eight hours behind London in winter. An evening session in Europe therefore shows Whistler's morning, before most visitors reach the plaza. The village cameras are busiest from late morning to evening, local time."
+      ],
+      "sources": [
+        {
+          "name": "Whistler Blackcomb: Hours of Operation",
+          "url": "https://www.whistlerblackcomb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+        },
+        {
+          "name": "Tourism Whistler live stream (YouTube)",
+          "url": "https://www.youtube.com/watch?v=IEhDUXECe_k"
+        }
+      ]
+    }
   },
   {
     "slug": "fort-erie",

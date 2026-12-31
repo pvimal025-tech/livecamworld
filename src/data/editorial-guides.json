@@ -1,41 +1,246 @@
 [
   {
-    "slug":"using-public-webcams",
-    "title":"How to Use Public Webcams Before a Trip",
-    "description":"Learn how to use public live webcams to compare visible weather, crowds and local conditions before a trip, without mistaking a picture for a forecast.",
-    "updated":"2026-12-21",
-    "intro":"A public webcam can help you see a destination before a visit. Check that the stream is playing, confirm the place and local time, then compare what is visible with official weather, transport or visitor information. GlobeLiveCams lists and embeds public streams rather than operating the cameras.",
-    "sections":[
-      {"heading":"Start with the place, not the picture","paragraphs":["Search for your destination by city, landmark or country. Two webcams with similar names can show different sides of a beach or square. Compare the descriptions and, when the location is verified, the map position. An unconfirmed location label means the listed location should not be used as proof of the viewpoint.","Choose the view that answers your question. A wide city panorama is useful for the skyline and surrounding clouds, while a street-level view may make umbrellas, pedestrians and road conditions easier to see. Neither view tells you everything about the destination."]},
-      {"heading":"Read the stream labels","paragraphs":["The availability date tells you when the directory last checked the stream. It is not the time of the picture. Press play or open the credited original source if the preview remains frozen. Video can be delayed, paused or replaced by the publisher.","Check the location and source labels separately. A verified listing is not a promise that the video is available at this moment. When an owner changes the stream, use the report link so the directory can review it."]},
-      {"heading":"Use the right evidence for your trip","paragraphs":["Look for visible cues first: cloud around a landmark, waves at the shore or snow on the ground. A camera cannot measure the temperature, air quality, road safety or overall visitor numbers reliably. Even two nearby views can look very different because of light, wind or the camera direction.","If you are heading to the coast, mountain or a busy venue, consult official forecasts, access information and transport updates before leaving. The webcam is a useful extra view, not an emergency, marine or avalanche warning service."]}
+    "slug": "using-public-webcams",
+    "title": "How to Use Public Webcams Before a Trip",
+    "description": "Learn how to use public live webcams to compare visible weather, crowds and local conditions before a trip, without mistaking a picture for a forecast.",
+    "updated": "2026-12-21",
+    "intro": "A public webcam can help you see a destination before a visit. Check that the stream is playing, confirm the place and local time, then compare what is visible with official weather, transport or visitor information. GlobeLiveCams lists and embeds public streams rather than operating the cameras.",
+    "sections": [
+      {
+        "heading": "Start with the place, not the picture",
+        "paragraphs": [
+          "Search for your destination by city, landmark or country. Two webcams with similar names can show different sides of a beach or square. Compare the descriptions and, when the location is verified, the map position. An unconfirmed location label means the listed location should not be used as proof of the viewpoint.",
+          "Choose the view that answers your question. A wide city panorama is useful for the skyline and surrounding clouds, while a street-level view may make umbrellas, pedestrians and road conditions easier to see. Neither view tells you everything about the destination."
+        ]
+      },
+      {
+        "heading": "Read the stream labels",
+        "paragraphs": [
+          "The availability date tells you when the directory last checked the stream. It is not the time of the picture. Press play or open the credited original source if the preview remains frozen. Video can be delayed, paused or replaced by the publisher.",
+          "Check the location and source labels separately. A verified listing is not a promise that the video is available at this moment. When an owner changes the stream, use the report link so the directory can review it."
+        ]
+      },
+      {
+        "heading": "Use the right evidence for your trip",
+        "paragraphs": [
+          "Look for visible cues first: cloud around a landmark, waves at the shore or snow on the ground. A camera cannot measure the temperature, air quality, road safety or overall visitor numbers reliably. Even two nearby views can look very different because of light, wind or the camera direction.",
+          "If you are heading to the coast, mountain or a busy venue, consult official forecasts, access information and transport updates before leaving. The webcam is a useful extra view, not an emergency, marine or avalanche warning service."
+        ]
+      }
     ],
-    "links":[{"label":"Beach live webcams","url":"/live-cams/beaches/"},{"label":"City live webcams","url":"/live-cams/city-views/"},{"label":"Weather webcams","url":"/live-cams/weather-views/"},{"label":"Verification method","url":"/about/#verification"}]
+    "links": [
+      {
+        "label": "Beach live webcams",
+        "url": "/live-cams/beaches/"
+      },
+      {
+        "label": "City live webcams",
+        "url": "/live-cams/city-views/"
+      },
+      {
+        "label": "Weather webcams",
+        "url": "/live-cams/weather-views/"
+      },
+      {
+        "label": "Verification method",
+        "url": "/about/#verification"
+      }
+    ]
   },
   {
-    "slug":"best-time-to-watch-webcams",
-    "title":"Best Time to Watch Live Webcams Worldwide",
-    "description":"Choose the best local viewing time for city lights, coastal scenery, landscapes and wildlife. Learn how daylight and time zones affect public webcams.",
-    "updated":"2026-12-21",
-    "intro":"The best time to watch a live webcam depends on the view. Local daylight usually helps you see scenery and street detail; illuminated city landmarks may be more interesting after sunset. Use the local clock and daylight information on the camera page rather than the time on your own device.",
-    "sections":[
-      {"heading":"Work with the local clock","paragraphs":["When it is evening at home, a destination across the world may be starting its day. The clock on the location page follows the published time zone, including seasonal clock changes where applicable. If you are looking for a landscape in daylight, start with the daylight directory and open a camera in a suitable location.","Sunrise and sunset vary by season and location. A camera aimed east may have a very different morning view from one looking west. The directory does not predict the quality of the light or the possibility of cloud."]},
-      {"heading":"Compare different views at different hours","paragraphs":["Times Square North 4K in New York emphasizes signs, streets and the public square. A daylight visit helps you recognize the street layout; an evening visit emphasizes the illuminated displays. Shibuya Scramble Crossing in Tokyo is another public urban view where the changing flow of pedestrians is part of the scene.","Mount Fuji from Oishi Park offers a landscape-oriented viewpoint. Daylight makes the mountain easier to see, but cloud and visibility determine whether it appears in the picture. Wildlife streams may be quiet for long periods; do not expect animals to follow a fixed timetable."]},
-      {"heading":"Build a viewing routine","paragraphs":["Pick two or three destinations in different time zones. Bookmark their camera pages and visit at different local hours instead of refreshing the same stream repeatedly. The camera description and last checked availability help you decide whether to try another viewpoint.","If a stream appears dark, first check whether it is night at the destination. A frozen picture or playback failure may indicate an owner-side interruption. Open the source link or return later; the directory cannot restart another owner’s stream."]}
+    "slug": "best-time-to-watch-webcams",
+    "title": "Best Time to Watch Live Webcams Worldwide",
+    "description": "Choose the best local viewing time for city lights, coastal scenery, landscapes and wildlife. Learn how daylight and time zones affect public webcams.",
+    "updated": "2026-12-21",
+    "intro": "The best time to watch a live webcam depends on the view. Local daylight usually helps you see scenery and street detail; illuminated city landmarks may be more interesting after sunset. Use the local clock and daylight information on the camera page rather than the time on your own device.",
+    "sections": [
+      {
+        "heading": "Work with the local clock",
+        "paragraphs": [
+          "When it is evening at home, a destination across the world may be starting its day. The clock on the location page follows the published time zone, including seasonal clock changes where applicable. If you are looking for a landscape in daylight, start with the daylight directory and open a camera in a suitable location.",
+          "Sunrise and sunset vary by season and location. A camera aimed east may have a very different morning view from one looking west. The directory does not predict the quality of the light or the possibility of cloud."
+        ]
+      },
+      {
+        "heading": "Compare different views at different hours",
+        "paragraphs": [
+          "Times Square North 4K in New York emphasizes signs, streets and the public square. A daylight visit helps you recognize the street layout; an evening visit emphasizes the illuminated displays. Shibuya Scramble Crossing in Tokyo is another public urban view where the changing flow of pedestrians is part of the scene.",
+          "Mount Fuji from Oishi Park offers a landscape-oriented viewpoint. Daylight makes the mountain easier to see, but cloud and visibility determine whether it appears in the picture. Wildlife streams may be quiet for long periods; do not expect animals to follow a fixed timetable."
+        ]
+      },
+      {
+        "heading": "Build a viewing routine",
+        "paragraphs": [
+          "Pick two or three destinations in different time zones. Bookmark their camera pages and visit at different local hours instead of refreshing the same stream repeatedly. The camera description and last checked availability help you decide whether to try another viewpoint.",
+          "If a stream appears dark, first check whether it is night at the destination. A frozen picture or playback failure may indicate an owner-side interruption. Open the source link or return later; the directory cannot restart another owner’s stream."
+        ]
+      }
     ],
-    "links":[{"label":"Daylight around the world","url":"/daylight-now/"},{"label":"Times Square North 4K live webcam","url":"/camera/new-york-times-square-north-4k-earthcam/"},{"label":"Shibuya Scramble Crossing live webcam","url":"/camera/tokyo-shibuya-scramble-crossing-ann/"},{"label":"Mount Fuji from Oishi Park live webcam","url":"/camera/fujikawaguchiko-oishi-park-mount-fuji/"},{"label":"All Mount Fuji live webcams","url":"/japan-live-cams/mount-fuji/"}]
+    "links": [
+      {
+        "label": "Daylight around the world",
+        "url": "/daylight-now/"
+      },
+      {
+        "label": "Times Square North 4K live webcam",
+        "url": "/camera/new-york-times-square-north-4k-earthcam/"
+      },
+      {
+        "label": "Shibuya Scramble Crossing live webcam",
+        "url": "/camera/tokyo-shibuya-scramble-crossing-ann/"
+      },
+      {
+        "label": "Mount Fuji from Oishi Park live webcam",
+        "url": "/camera/fujikawaguchiko-oishi-park-mount-fuji/"
+      },
+      {
+        "label": "All Mount Fuji live webcams",
+        "url": "/japan-live-cams/mount-fuji/"
+      }
+    ]
   },
   {
-    "slug":"city-webcam-travel-guide",
-    "title":"City Webcam Guide: Explore Streets and Skylines",
-    "description":"Compare public city webcams for travel inspiration, street activity and skyline views. Discover examples in New York and Tokyo and explore city pages.",
-    "updated":"2026-12-21",
-    "intro":"City webcams show different parts of urban life, from plazas and crossings to waterfronts and skylines. Start with a city page, compare the available viewpoints and read the source and location details before watching. The public streams are free to browse without a GlobeLiveCams account.",
-    "sections":[
-      {"heading":"Choose the view that suits you","paragraphs":["A wide skyline view helps you recognize buildings and the general shape of a city. Pedestrian plazas and road intersections give a closer look at daily movement. Waterfront cameras add boats, bridges and weather cues, while landmark cameras highlight a particular point of interest.","The location page can be a better starting point than a single camera search because you can compare the listing names, sources and categories without opening several unrelated websites. Each camera has a source link so you can see the original public broadcast."]},
-      {"heading":"Two ways to explore New York and Tokyo","paragraphs":["In New York the Times Square North 4K and Times Square Crossroads listings cover different perspectives of the same landmark area. Herald Square provides another Midtown scene. The Brooklyn Bridge listing offers a different part of the city, making a useful comparison of public spaces.","Tokyo has multiple views of Shibuya Scramble Crossing, along with public airport and waterfront streams. Choose a crossing camera to observe street activity, or switch to another part of the city for a change of view. The camera page identifies the publisher and describes what the stream is intended to show."]},
-      {"heading":"Make sense of crowd and weather cues","paragraphs":["A narrow camera angle may make a street appear busy while the next block is quiet. A crowd in a public square does not necessarily mean an attraction has long queues. Before travelling, check the destination’s official visitor and transport information as well as the picture.","When you see rain or snow in the frame, compare the observation with the local forecast. Conditions can change after a stream is checked and video can be delayed. For an evening view, check the local time rather than the clock at home."]}
+    "slug": "city-webcam-travel-guide",
+    "title": "City Webcam Guide: Explore Streets and Skylines",
+    "description": "Compare public city webcams for travel inspiration, street activity and skyline views. Discover examples in New York and Tokyo and explore city pages.",
+    "updated": "2026-12-21",
+    "intro": "City webcams show different parts of urban life, from plazas and crossings to waterfronts and skylines. Start with a city page, compare the available viewpoints and read the source and location details before watching. The public streams are free to browse without a GlobeLiveCams account.",
+    "sections": [
+      {
+        "heading": "Choose the view that suits you",
+        "paragraphs": [
+          "A wide skyline view helps you recognize buildings and the general shape of a city. Pedestrian plazas and road intersections give a closer look at daily movement. Waterfront cameras add boats, bridges and weather cues, while landmark cameras highlight a particular point of interest.",
+          "The location page can be a better starting point than a single camera search because you can compare the listing names, sources and categories without opening several unrelated websites. Each camera has a source link so you can see the original public broadcast."
+        ]
+      },
+      {
+        "heading": "Two ways to explore New York and Tokyo",
+        "paragraphs": [
+          "In New York the Times Square North 4K and Times Square Crossroads listings cover different perspectives of the same landmark area. Herald Square provides another Midtown scene. The Brooklyn Bridge listing offers a different part of the city, making a useful comparison of public spaces.",
+          "Tokyo has multiple views of Shibuya Scramble Crossing, along with public airport and waterfront streams. Choose a crossing camera to observe street activity, or switch to another part of the city for a change of view. The camera page identifies the publisher and describes what the stream is intended to show."
+        ]
+      },
+      {
+        "heading": "Make sense of crowd and weather cues",
+        "paragraphs": [
+          "A narrow camera angle may make a street appear busy while the next block is quiet. A crowd in a public square does not necessarily mean an attraction has long queues. Before travelling, check the destination’s official visitor and transport information as well as the picture.",
+          "When you see rain or snow in the frame, compare the observation with the local forecast. Conditions can change after a stream is checked and video can be delayed. For an evening view, check the local time rather than the clock at home."
+        ]
+      }
     ],
-    "links":[{"label":"New York live webcams","url":"/usa-live-cams/new-york/"},{"label":"Tokyo live webcams","url":"/japan-live-cams/tokyo/"},{"label":"Times Square Crossroads live webcam","url":"/camera/new-york-times-square-crossroads-earthcam/"},{"label":"Tourist attraction webcams","url":"/live-cams/tourist-attractions/"}]
+    "links": [
+      {
+        "label": "New York live webcams",
+        "url": "/usa-live-cams/new-york/"
+      },
+      {
+        "label": "Tokyo live webcams",
+        "url": "/japan-live-cams/tokyo/"
+      },
+      {
+        "label": "Times Square Crossroads live webcam",
+        "url": "/camera/new-york-times-square-crossroads-earthcam/"
+      },
+      {
+        "label": "Tourist attraction webcams",
+        "url": "/live-cams/tourist-attractions/"
+      }
+    ]
+  },
+  {
+    "slug": "carnival-2027-webcams",
+    "title": "Carnival 2027 Webcams: Venice, New Orleans and Rio",
+    "description": "Official Carnival 2027 dates for Venice, New Orleans and Rio, the live webcams in each city, local time differences and what the cameras actually show.",
+    "updated": "2026-12-31",
+    "intro": "Venice, New Orleans and Rio de Janeiro all build up to the same Tuesday in 2027: 9 February, the day before Ash Wednesday. This guide lists the dates the organisers have published, the live cameras we list in each city, and an honest note on what each camera can show. None of these cameras follows a parade route, so treat them as a view of the city during Carnival, not a broadcast of the events.",
+    "sections": [
+      {
+        "heading": "The dates at a glance",
+        "paragraphs": [
+          "Venice: the official Carnival site gives 23 January to 9 February 2027. New Orleans: the Carnival season begins on Twelfth Night, 6 January, and ends at midnight before Ash Wednesday, so Mardi Gras Day is Tuesday 9 February 2027. Rio de Janeiro: Riotur, the city tourism office, lists the official Carnival period as 2 January to 12 February 2027.",
+          "All three cities run on different clocks in February. New Orleans is on Central Time (UTC−6), Rio on Brasília time (UTC−3) and Venice on Central European Time (UTC+1). When it is 8 pm in New Orleans it is 11 pm in Rio and 3 am the next day in Venice. On Mardi Gras Day our sun calculation gives sunset at about 17:29 in Venice, 17:45 in New Orleans and 18:36 in Rio, local time."
+        ]
+      },
+      {
+        "heading": "Venice: canals and the San Marco basin",
+        "paragraphs": [
+          "The Venice programme published so far opens with a show on the stage in Piazza San Marco on Saturday 23 January 2027 from 17:30. The Festa delle Marie runs through the festival. The twelve Marie are selected on 25 January, they parade in Piazza Ferretto in Mestre on 7 February, and the Maria of the Year is elected at Teatro La Fenice on 8 February. She is proclaimed in Piazza San Marco on 9 February. Other events, including the flight from the bell tower, had no 2027 date on the pages we read.",
+          "We list fifteen live cameras in Venice, and none of them looks into Piazza San Marco itself. The closest are three cameras over the San Marco basin, which show the water, boats and the waterfront rather than the square: La Rosa dei Venti, A Tribute to Music and Via Garibaldi. For Carnival crowds the bridges and streets are more useful. The Rialto Bridge camera looks over the Grand Canal, and the Ponte delle Guglie and Strada Nova cameras show the busy streets and bridges of Cannaregio. A camera named for the area around Teatro La Fenice is also listed."
+        ]
+      },
+      {
+        "heading": "New Orleans: Bourbon Street, not the parade routes",
+        "paragraphs": [
+          "The Bourbon Street camera, run by EarthCam, looks along Bourbon Street in the French Quarter. It is where many visitors spend Carnival, and the crowds build through the evening. Do not expect floats, though. As Wikipedia's Mardi Gras article puts it, major parades start in the Uptown and Mid-City districts and follow St. Charles Avenue and Canal Street, so the big krewe parades do not pass this camera.",
+          "Because New Orleans is six hours behind London, the busiest evening hours on Bourbon Street fall in the European night. For viewers in Asia they fall in the morning. A second EarthCam stream, Balcony View, also shows a French Quarter street, but its exact position has not been confirmed, so we do not recommend it for any particular spot."
+        ]
+      },
+      {
+        "heading": "Rio de Janeiro: Copacabana, not the Sambadrome",
+        "paragraphs": [
+          "Our Rio camera looks over Copacabana beach at Posto 6. It does not show the Sambadrome (Marquês de Sapucaí), where the samba schools parade. Riotur lists Grupo Especial technical rehearsals at the Sapucaí on 23, 24, 30 and 31 January 2027, and the children's parade on Friday 12 February. Rio press reports give 7, 8 and 9 February 2027 as the nights of the competitive Grupo Especial parades. The parade order was drawn in April 2026.",
+          "What the Copacabana camera does show is the beach in the middle of the southern-hemisphere summer: long evenings, crowded sand at weekends and the light changing over the bay. Rio has about 13 hours of daylight in early February, against about 10 in Venice, so it is often the only one of the three still in daylight when you look in the evening in Europe."
+        ]
+      },
+      {
+        "heading": "Getting the most out of Carnival cameras",
+        "paragraphs": [
+          "Check the local time on each camera page before you open the stream: an empty street at 4 am says nothing about the festival. Big events can also take a camera offline, or the operator can turn it to face another way. Every camera page shows when we last checked the stream, and offline pages suggest other live cameras nearby.",
+          "If you want to watch a parade itself, use the organisers' official broadcasts. These cameras are best for the atmosphere around the events: the weather, the crowds and the light in each city."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Venice live webcams",
+        "url": "/italy-live-cams/venice/"
+      },
+      {
+        "label": "Rialto Bridge and Grand Canal live webcam",
+        "url": "/camera/venice-rialto-bridge-palazzo-bembo/"
+      },
+      {
+        "label": "San Marco basin from La Rosa dei Venti live webcam",
+        "url": "/camera/venice-san-marco-basin-rosa-dei-venti/"
+      },
+      {
+        "label": "New Orleans live webcams",
+        "url": "/usa-live-cams/new-orleans/"
+      },
+      {
+        "label": "Bourbon Street live webcam",
+        "url": "/camera/new-orleans-bourbon-street-earthcam/"
+      },
+      {
+        "label": "Rio de Janeiro live webcams",
+        "url": "/brazil-live-cams/rio-de-janeiro/"
+      },
+      {
+        "label": "Copacabana Beach, Posto 6 live webcam",
+        "url": "/camera/rio-de-janeiro-copacabana-posto-6/"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Carnevale di Venezia (official site)",
+        "url": "https://www.carnevale.venezia.it/en/"
+      },
+      {
+        "name": "Carnevale di Venezia: Festa delle Marie 2027",
+        "url": "https://carnevale.venezia.it/en/festa-delle-marie-2027/"
+      },
+      {
+        "name": "Mardi Gras in New Orleans (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mardi_Gras_in_New_Orleans"
+      },
+      {
+        "name": "Riotur: Carnaval do Rio",
+        "url": "https://www.riotur.rio/carnaval.rio"
+      },
+      {
+        "name": "Diário do Rio: Grupo Especial 2027 parade order",
+        "url": "https://diariodorio.com/grupo-especial-do-carnaval-rio-2027-tem-ordem-dos-desfiles-definida-em-festa-na-cidade-do-samba/"
+      }
+    ]
   }
 ]
