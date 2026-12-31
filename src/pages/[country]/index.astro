@@ -56,9 +56,7 @@ const crumbs = [
 ];
 const faq = [
   { q: `Which live webcams can I watch in ${country.name}?`, a: `GlobeLiveCams lists ${list.length} live webcam${list.length === 1 ? '' : 's'} in ${country.name}${countryCities.length ? `, in ${join(countryCities.map((c) => c.name))}` : ''}: ${join(names)}${list.length > names.length ? ' and more' : ''}. Each one is a free public YouTube stream credited to its owner.` },
-  { q: `How many live cameras in ${country.name} are on GlobeLiveCams?`, a: `We currently list ${list.length} camera${list.length === 1 ? '' : 's'} in ${country.name}, of which ${verified} ${verified === 1 ? 'has' : 'have'} been verified. We add more as we confirm genuine public streams.` },
-  ...(country.timeZone ? [{ q: `What time is it in ${country.name}?`, a: `${country.name} uses ${country.timeZone}. Remember the time difference when you watch, because many cameras show darkness at night.` }] : []),
-  { q: `Can I suggest a ${country.name} webcam?`, a: 'Yes. Send us the link to a public YouTube live stream through the contact page. We check the owner, the location and the embedding permission before listing it.' },
+  // Count, time-zone and suggestion questions removed (doc 38): generic or repeating the answer above.
 ];
 ---
 <BaseLayout title={fitTitle([`${country.name} Live Webcams: Watch Free`, `${country.name} Live Webcams`])}

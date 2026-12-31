@@ -42,7 +42,6 @@ const description = [
 const faq = [
   { q: `Which countries in ${continent.name} have live webcams on GlobeLiveCams?`, a: `${join(countries.map((c) => `${c.name} (${camerasInCountry(c.code).length})`))}. The number is how many cameras we list there.` },
   { q: `What kinds of live webcams can I watch in ${continent.name}?`, a: `${join(types.map(({ c, n }) => `${c.name.toLowerCase()} (${n})`)).replace(/^./, (x) => x.toUpperCase())}.` },
-  { q: `Are the ${continent.name} webcams free?`, a: 'Yes. Every camera here is a public YouTube live stream that plays in your browser, free and with no account.' },
 ];
 ---
 <BaseLayout title={title} description={description}

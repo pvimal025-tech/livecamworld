@@ -58,9 +58,7 @@ const liveDate = liveNow.map((c) => c.lastChecked!).sort().at(-1);
 const faq = [
   ...(liveNow.length ? [{ q: `Which ${lower} are live?`, a: `At our latest check, ${liveNow.length === list.length ? (list.length === 1 ? 'the only camera in this list was' : `all ${list.length} cameras in this list were`) : `${liveNow.length} of the ${list.length} cameras in this list ${liveNow.length === 1 ? 'was' : 'were'}`} live${liveNow.length <= 6 ? `: ${join(liveNow.map((c) => c.name))}` : ''}. A stream can stop at any time, so press play to see its current state.` }] : []),
   { q: `Where can I watch ${lower} for free?`, a: `On this page. GlobeLiveCams lists ${plural(list.length, 'camera')} in this category, from ${join(countryList.map((c) => c.name))}. Each one is a public YouTube stream that plays here for free, with no account needed.` },
-  { q: `Are these ${lower} live right now?`, a: `Each camera page shows whether its stream is live or offline, and we re-check every stream regularly. Owners can pause a stream at any time, so press play to see its current state.` },
-  { q: `Who runs these cameras?`, a: `Each stream belongs to its owner, such as a city, business, nature reserve or webcam channel, and is credited on its camera page. GlobeLiveCams embeds the streams with YouTube's player and does not host or record any video.` },
-  { q: `Can I suggest a camera for this list?`, a: 'Yes. Send the link to a public YouTube live stream through the contact page. We check who runs it, where it points and whether embedding is allowed before listing it.' },
+  // Generic questions (live right now, who runs them, suggestions) removed (doc 38); answered once on /faq/.
 ];
 const ld = collectionLd({ path, name: category.title, description, items: cameraItems(list) });
 ---
