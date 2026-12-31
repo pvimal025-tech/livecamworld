@@ -1,0 +1,1308 @@
+url,type,words,own_words,template_sentences,title_len,desc_len,h1,h2,breadcrumbs,internal_links,video_object,broadcast_event,video_sitemap,player_position,status,location_verified,editorial_review,sources,viewing_tips,issues
+https://globelivecams.com/,site,2294,1379,0,55,148,1,14,false,287,false,false,false,,,,,,,
+https://globelivecams.com/cameras/,site,2213,1283,0,47,152,1,3,true,96,false,false,false,,,,,,,
+https://globelivecams.com/countries/,continent,420,376,0,39,136,1,6,true,51,false,false,false,,,,,,,
+https://globelivecams.com/cities/,site,1621,746,0,36,130,1,26,true,427,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/,category,514,474,0,52,137,1,14,true,15,false,false,false,,,,,,,
+https://globelivecams.com/world-map/,site,352,309,0,53,124,1,1,true,192,false,false,false,,,,,,,
+https://globelivecams.com/daylight-now/,site,2861,2050,0,49,134,1,3,true,390,false,false,false,,,,,,,
+https://globelivecams.com/statistics/,site,609,449,0,48,103,1,6,true,76,false,false,false,,,,,,,
+https://globelivecams.com/about/,site,589,604,0,19,97,1,6,true,4,false,false,false,,,,,,,
+https://globelivecams.com/contact/,site,222,219,0,21,104,1,3,true,2,false,false,false,,,,,,,
+https://globelivecams.com/faq/,site,809,787,0,45,149,1,2,true,1,false,false,false,,,,,,,
+https://globelivecams.com/privacy-policy/,site,1017,1041,0,30,133,1,12,true,3,false,false,false,,,,,,,
+https://globelivecams.com/terms/,site,277,272,0,36,95,1,8,true,2,false,false,false,,,,,,,
+https://globelivecams.com/copyright-removal/,site,282,284,0,52,86,1,4,true,1,false,false,false,,,,,,,
+https://globelivecams.com/editorial-policy/,site,605,603,0,57,135,1,6,true,3,false,false,false,,,,,,,
+https://globelivecams.com/sitemap/,site,4303,2635,0,23,91,1,7,true,1256,false,false,false,,,,,,,
+https://globelivecams.com/guides/,guide,124,130,0,44,143,1,3,true,4,false,false,false,,,,,,,
+https://globelivecams.com/guides/using-public-webcams/,guide,359,360,0,55,151,1,4,true,6,false,false,false,,,,,,,
+https://globelivecams.com/guides/best-time-to-watch-webcams/,guide,383,358,0,57,150,1,4,true,8,false,false,false,,,,,,,
+https://globelivecams.com/guides/city-webcam-travel-guide/,guide,376,362,0,47,150,1,4,true,7,false,false,false,,,,,,,
+https://globelivecams.com/countries/europe/,continent,1705,648,2,47,127,1,6,true,256,false,false,false,,,,,,,
+https://globelivecams.com/countries/asia/,continent,1486,460,2,45,118,1,6,true,169,false,false,false,,,,,,,
+https://globelivecams.com/countries/north-america/,continent,1591,550,2,54,141,1,6,true,191,false,false,false,,,,,,,
+https://globelivecams.com/countries/africa/,continent,808,148,2,47,128,1,6,true,47,false,false,false,,,,,,,
+https://globelivecams.com/countries/oceania/,continent,458,144,2,48,112,1,6,true,34,false,false,false,,,,,,,
+https://globelivecams.com/germany-live-cams/,country,792,164,10,48,81,1,5,true,47,false,false,false,,,,,,,
+https://globelivecams.com/france-live-cams/,country,1215,286,10,47,80,1,5,true,88,false,false,false,,,,,,,
+https://globelivecams.com/italy-live-cams/,country,1778,467,10,46,79,1,7,true,131,false,false,false,,,,,,,
+https://globelivecams.com/united-kingdom-live-cams/,country,1643,328,10,55,88,1,5,true,103,false,false,false,,,,,,,
+https://globelivecams.com/ireland-live-cams/,country,393,70,9,48,97,1,5,true,22,false,false,false,,,,,,,
+https://globelivecams.com/russia-live-cams/,country,448,74,10,47,105,1,5,true,24,false,false,false,,,,,,,
+https://globelivecams.com/spain-live-cams/,country,865,218,10,46,79,1,7,true,47,false,false,false,,,,,,,
+https://globelivecams.com/netherlands-live-cams/,country,410,66,9,52,114,1,5,true,24,false,false,false,,,,,,,
+https://globelivecams.com/switzerland-live-cams/,country,773,181,10,52,85,1,5,true,48,false,false,false,,,,,,,
+https://globelivecams.com/poland-live-cams/,country,434,71,10,47,110,1,5,true,25,false,false,false,,,,,,,
+https://globelivecams.com/india-live-cams/,country,472,87,9,46,129,1,5,true,22,false,false,false,,,,,,,
+https://globelivecams.com/japan-live-cams/,country,1823,544,10,46,80,1,7,true,146,false,false,false,,,,,,,
+https://globelivecams.com/thailand-live-cams/,country,716,145,10,49,133,1,5,true,32,false,false,false,,,,,,,
+https://globelivecams.com/china-live-cams/,country,483,65,10,46,109,1,5,true,20,false,false,false,,,,,,,
+https://globelivecams.com/singapore-live-cams/,country,414,69,10,50,103,1,5,true,19,false,false,false,,,,,,,
+https://globelivecams.com/south-korea-live-cams/,country,482,93,10,52,108,1,5,true,20,false,false,false,,,,,,,
+https://globelivecams.com/indonesia-live-cams/,country,414,71,10,50,113,1,5,true,18,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/,country,2145,795,10,54,88,1,7,true,179,false,false,false,,,,,,,
+https://globelivecams.com/canada-live-cams/,country,1114,283,10,47,80,1,7,true,62,false,false,false,,,,,,,
+https://globelivecams.com/mexico-live-cams/,country,371,64,9,47,101,1,5,true,14,false,false,false,,,,,,,
+https://globelivecams.com/australia-live-cams/,country,540,118,9,50,132,1,6,true,18,false,false,false,,,,,,,
+https://globelivecams.com/new-zealand-live-cams/,country,533,128,9,52,134,1,5,true,17,false,false,false,,,,,,,
+https://globelivecams.com/brazil-live-cams/,country,405,95,9,47,123,1,4,true,9,false,false,false,,,,,,,
+https://globelivecams.com/namibia-live-cams/,country,355,63,10,48,79,1,4,true,10,false,false,false,,,,,,,
+https://globelivecams.com/south-africa-live-cams/,country,625,128,10,53,105,1,5,true,20,false,false,false,,,,,,,
+https://globelivecams.com/british-virgin-islands-live-cams/,country,437,74,10,51,120,1,5,true,15,false,false,false,,,,,,,
+https://globelivecams.com/israel-live-cams/,country,378,57,9,47,99,1,5,true,15,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/,country,885,211,10,47,80,1,5,true,54,false,false,false,,,,,,,
+https://globelivecams.com/finland-live-cams/,country,601,95,9,48,96,1,5,true,30,false,false,false,,,,,,,
+https://globelivecams.com/czech-republic-live-cams/,country,630,136,10,55,138,1,5,true,32,false,false,false,,,,,,,
+https://globelivecams.com/iceland-live-cams/,country,431,66,9,48,101,1,5,true,24,false,false,false,,,,,,,
+https://globelivecams.com/kenya-live-cams/,country,614,101,10,46,79,1,4,true,20,false,false,false,,,,,,,
+https://globelivecams.com/tanzania-live-cams/,country,347,46,10,49,81,1,4,true,11,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/botswana-live-cams/,country,474,72,10,49,81,1,4,true,15,false,false,false,,,,,,,
+https://globelivecams.com/zimbabwe-live-cams/,country,379,57,10,49,81,1,4,true,12,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/philippines-live-cams/,country,332,52,10,52,83,1,4,true,14,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/sint-maarten-live-cams/,country,571,142,10,53,121,1,5,true,22,false,false,false,,,,,,,
+https://globelivecams.com/curacao-live-cams/,country,552,113,10,48,109,1,5,true,23,false,false,false,,,,,,,
+https://globelivecams.com/aruba-live-cams/,country,353,51,10,46,99,1,5,true,14,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/bonaire-live-cams/,country,362,58,10,48,101,1,5,true,14,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/,country,892,219,10,47,80,1,5,true,50,false,false,false,,,,,,,
+https://globelivecams.com/greece-live-cams/,country,433,66,10,47,105,1,5,true,25,false,false,false,,,,,,,
+https://globelivecams.com/croatia-live-cams/,country,583,123,10,48,80,1,5,true,36,false,false,false,,,,,,,
+https://globelivecams.com/portugal-live-cams/,country,368,53,10,49,98,1,5,true,22,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/panama-live-cams/,country,380,62,10,47,78,1,4,true,13,false,false,false,,,,,,,
+https://globelivecams.com/canada-live-cams/province/british-columbia/,city,810,260,5,53,134,1,4,true,33,false,false,false,,,,,,,
+https://globelivecams.com/canada-live-cams/province/alberta/,city,480,123,6,60,110,1,4,true,15,false,false,false,,,,,,,
+https://globelivecams.com/canada-live-cams/province/ontario/,city,434,106,6,60,127,1,4,true,13,false,false,false,,,,,,,
+https://globelivecams.com/italy-live-cams/region/veneto/,city,797,114,7,58,117,1,4,true,30,false,false,false,,,,,,,
+https://globelivecams.com/italy-live-cams/region/umbria/,city,722,207,7,58,123,1,4,true,29,false,false,false,,,,,,,
+https://globelivecams.com/italy-live-cams/region/sicily/,city,727,204,7,58,128,1,4,true,30,false,false,false,,,,,,,
+https://globelivecams.com/italy-live-cams/region/liguria/,city,691,187,7,59,128,1,4,true,27,false,false,false,,,,,,,
+https://globelivecams.com/italy-live-cams/region/emilia-romagna/,city,526,167,7,50,147,1,4,true,17,false,false,false,,,,,,,
+https://globelivecams.com/italy-live-cams/region/tuscany/,city,515,129,7,59,127,1,4,true,17,false,false,false,,,,,,,
+https://globelivecams.com/italy-live-cams/region/apulia/,city,431,93,7,58,122,1,4,true,11,false,false,false,,,,,,,
+https://globelivecams.com/italy-live-cams/region/piedmont/,city,434,112,7,60,135,1,4,true,12,false,false,false,,,,,,,
+https://globelivecams.com/japan-live-cams/prefecture/gunma/,region,877,132,7,57,120,1,4,true,38,false,false,false,,,,,,,
+https://globelivecams.com/japan-live-cams/prefecture/hokkaido/,region,779,174,7,60,121,1,4,true,33,false,false,false,,,,,,,
+https://globelivecams.com/japan-live-cams/prefecture/yamanashi/,region,832,155,7,45,136,1,4,true,31,false,false,false,,,,,,,
+https://globelivecams.com/japan-live-cams/prefecture/kanagawa/,region,797,171,7,60,120,1,4,true,32,false,false,false,,,,,,,
+https://globelivecams.com/japan-live-cams/prefecture/ishikawa/,region,607,126,7,60,116,1,4,true,23,false,false,false,,,,,,,
+https://globelivecams.com/japan-live-cams/prefecture/shizuoka/,region,618,131,7,60,114,1,4,true,22,false,false,false,,,,,,,
+https://globelivecams.com/japan-live-cams/prefecture/hiroshima/,region,555,137,7,56,133,1,4,true,22,false,false,false,,,,,,,
+https://globelivecams.com/japan-live-cams/prefecture/okinawa/,region,524,133,7,59,113,1,4,true,18,false,false,false,,,,,,,
+https://globelivecams.com/japan-live-cams/prefecture/nagano/,region,529,127,7,53,131,1,4,true,18,false,false,false,,,,,,,
+https://globelivecams.com/japan-live-cams/prefecture/hyogo/,region,499,87,7,57,103,1,4,true,17,false,false,false,,,,,,,
+https://globelivecams.com/japan-live-cams/prefecture/aichi/,region,427,88,7,57,107,1,4,true,12,false,false,false,,,,,,,
+https://globelivecams.com/spain-live-cams/region/canary-islands/,city,624,172,6,50,145,1,4,true,20,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/california/,city,1379,269,6,54,141,1,4,true,58,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/florida/,city,1108,339,6,51,138,1,4,true,44,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/colorado/,city,803,191,7,52,141,1,4,true,29,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/wyoming/,city,737,173,6,51,123,1,4,true,29,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/maine/,city,692,149,7,49,146,1,4,true,25,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/new-york/,city,678,133,7,58,134,1,4,true,22,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/utah/,city,596,124,7,48,118,1,4,true,18,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/washington/,city,547,132,7,54,139,1,4,true,17,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/south-carolina/,city,527,113,7,58,132,1,4,true,14,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/idaho/,city,515,135,6,49,118,1,4,true,14,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/hawaii/,city,500,132,7,50,136,1,4,true,14,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/iowa/,city,490,109,7,48,130,1,4,true,15,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/texas/,city,459,119,7,49,125,1,4,true,14,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/pennsylvania/,city,433,82,7,56,131,1,4,true,11,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/new-jersey/,city,461,110,7,54,140,1,4,true,12,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/state/minnesota/,city,428,97,7,53,123,1,4,true,13,false,false,false,,,,,,,
+https://globelivecams.com/japan-live-cams/mount-fuji/,city,901,339,2,58,148,1,6,true,42,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/new-york/,city,659,36,10,52,96,1,6,true,25,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/london/,city,559,62,10,51,95,1,6,true,22,false,false,false,,,,,,,
+https://globelivecams.com/france-live-cams/paris/,city,434,28,13,58,134,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/tokyo/,city,1332,34,10,57,86,1,6,true,67,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/india-live-cams/mumbai/,city,408,39,10,58,117,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/australia-live-cams/sydney/,city,459,42,8,46,141,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/germany-live-cams/berlin/,city,422,25,11,60,126,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/toronto/,city,415,35,11,60,126,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/ireland-live-cams/dublin/,city,347,44,9,60,114,1,5,true,12,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/new-orleans/,city,501,67,11,55,153,1,6,true,17,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/los-angeles/,city,578,54,10,55,150,1,6,true,22,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/las-vegas/,city,475,48,11,53,137,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/niagara-falls/,city,440,48,11,50,121,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/venice/,city,770,38,10,58,87,1,6,true,33,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/spain-live-cams/madrid/,city,438,32,13,58,134,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/netherlands-live-cams/amsterdam/,city,360,37,9,51,113,1,6,true,13,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/switzerland-live-cams/lucerne/,city,417,24,11,49,107,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/poland-live-cams/warsaw/,city,383,33,11,59,135,1,6,true,13,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/thailand-live-cams/bangkok/,city,482,69,8,46,147,1,6,true,19,false,false,false,,,,,,,
+https://globelivecams.com/singapore-live-cams/singapore/,city,388,45,8,43,148,1,5,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/china-live-cams/shanghai/,city,422,30,9,60,131,1,6,true,15,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/china-live-cams/hong-kong/,city,467,47,8,45,89,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/south-korea-live-cams/seoul/,city,433,44,9,47,146,1,6,true,15,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/indonesia-live-cams/kintamani/,city,354,30,9,49,122,1,6,true,13,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/mexico-live-cams/mexico-city/,city,355,53,9,48,108,1,5,true,12,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/new-zealand-live-cams/auckland/,city,428,34,9,50,135,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/brazil-live-cams/rio-de-janeiro/,city,396,58,9,51,117,1,6,true,13,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/australia-live-cams/melbourne/,city,446,38,11,49,141,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/russia-live-cams/st-petersburg/,city,390,62,8,51,141,1,5,true,14,false,false,false,,,,,,,
+https://globelivecams.com/south-africa-live-cams/pretoria/,city,426,53,9,51,119,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/thailand-live-cams/koh-samui/,city,605,55,8,48,92,1,6,true,24,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/spain-live-cams/sabinillas/,city,403,22,11,46,103,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/spain-live-cams/palma/,city,407,30,11,57,109,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/spain-live-cams/tamariu/,city,402,32,11,59,109,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/philadelphia/,city,488,35,10,56,100,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/fort-myers/,city,464,42,11,54,127,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/israel-live-cams/jerusalem/,city,347,42,10,46,99,1,5,true,12,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/seaside-heights/,city,460,38,11,59,137,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/gaylord/,city,460,36,13,51,143,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/chicago/,city,478,36,10,51,151,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/madison/,city,461,36,13,51,143,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/roswell/,city,456,32,13,51,143,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/scottsville/,city,456,34,13,55,147,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/kansas-city/,city,463,27,11,55,128,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/wildwood/,city,450,35,11,52,121,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/saint-quay-portrieux/,city,408,42,11,57,126,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/gourette/,city,435,36,11,45,128,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/brest/,city,420,29,11,58,98,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/sapporo/,city,573,36,10,59,150,1,6,true,27,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/chitose/,city,405,30,11,59,103,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/hakodate/,city,462,37,10,60,148,1,6,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/otofuke/,city,433,31,11,59,143,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/obihiro/,city,436,37,10,59,131,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/shihoro/,city,404,34,11,59,103,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/sendai/,city,485,34,10,58,86,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/nikko/,city,451,36,10,57,140,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/katashina/,city,551,53,10,45,143,1,6,true,24,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/minakami/,city,404,29,11,60,108,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/kusatsu/,city,761,32,10,59,88,1,6,true,37,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/kamakura/,city,574,39,10,60,155,1,6,true,26,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/yokosuka/,city,405,27,11,60,102,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/hakone/,city,480,22,11,58,86,1,6,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/fujikawaguchiko/,city,613,30,11,51,95,1,6,true,26,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/fujiyoshida/,city,504,35,11,47,91,1,6,true,21,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/yamanakako/,city,477,26,12,46,90,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/shimoda/,city,486,49,10,59,141,1,6,true,21,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/nagano/,city,435,41,10,58,133,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/matsumoto/,city,473,28,10,45,89,1,6,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/kanazawa/,city,543,55,10,60,88,1,6,true,25,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/nagoya/,city,450,32,10,58,150,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/kyoto/,city,860,47,10,57,152,1,6,true,42,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/osaka/,city,609,54,10,57,149,1,6,true,27,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/kobe/,city,539,31,10,56,144,1,6,true,24,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/shirahama/,city,434,27,11,45,145,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/yasugi/,city,412,23,11,58,110,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/hiroshima/,city,501,46,10,45,153,1,6,true,23,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/miyajima/,city,404,29,11,60,100,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/fukuoka/,city,483,58,10,59,155,1,6,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/nagasaki/,city,520,51,10,60,153,1,6,true,22,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/kagoshima/,city,403,31,11,45,116,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/tarumizu/,city,409,31,11,60,117,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/naha/,city,484,35,10,56,150,1,6,true,21,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/nago/,city,404,31,11,56,93,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/ishigaki/,city,444,36,10,60,147,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/weymouth/,city,602,38,10,53,97,1,6,true,24,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/weston-super-mare/,city,471,40,11,46,106,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/bournemouth/,city,456,36,11,56,153,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/christchurch/,city,428,28,11,57,121,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/lulworth/,city,439,41,11,58,128,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/swanage/,city,431,34,11,52,121,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/cheddar/,city,414,23,11,52,110,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/portland/,city,468,22,10,53,97,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/seaton/,city,421,26,11,51,111,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/poole/,city,416,27,11,50,101,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/lyme-regis/,city,440,31,11,55,123,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/west-bay/,city,431,33,11,53,110,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/fort-william/,city,440,37,11,57,123,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/dawlish/,city,518,51,10,52,96,1,6,true,21,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/teignmouth/,city,455,37,10,55,149,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/dartmouth/,city,419,26,11,54,116,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/berneray/,city,426,20,11,53,122,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/stornoway/,city,410,22,11,54,112,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/linlithgow/,city,421,29,11,55,118,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/millport/,city,428,22,11,53,128,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/burry-port/,city,434,32,11,55,133,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/porthcawl/,city,420,34,11,54,122,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/tenby/,city,441,36,10,50,127,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/saundersfoot/,city,458,31,10,57,101,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/edinburgh/,city,430,23,11,54,126,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/rome/,city,473,37,10,56,152,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/jesolo/,city,416,26,11,58,119,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/chioggia/,city,483,34,10,60,88,1,6,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/lampedusa/,city,407,32,11,45,108,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/gallipoli/,city,442,41,10,45,151,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/pavullo-nel-frignano/,city,445,45,11,56,127,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/lizzano-in-belvedere/,city,442,45,11,56,125,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/varazze/,city,446,33,10,59,133,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/brisighella/,city,408,29,11,47,111,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/lido-adriano/,city,434,34,11,48,117,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/imperia/,city,413,20,11,59,120,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/albissola-marina/,city,461,34,11,52,96,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/catania/,city,414,26,11,59,102,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/switzerland-live-cams/grimentz/,city,414,24,11,50,107,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/switzerland-live-cams/geneva/,city,424,20,11,48,119,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/switzerland-live-cams/basel/,city,421,19,11,47,114,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/switzerland-live-cams/durnten/,city,423,27,11,49,125,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/switzerland-live-cams/silvaplana/,city,419,23,11,52,124,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/switzerland-live-cams/st-moritz/,city,436,34,11,52,123,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/switzerland-live-cams/verbier/,city,417,23,11,49,105,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/switzerland-live-cams/lausanne/,city,418,26,11,50,115,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/switzerland-live-cams/le-bouveret/,city,435,31,11,53,126,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/switzerland-live-cams/villars-sur-glane/,city,417,39,11,59,132,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/india-live-cams/ahmedabad/,city,409,39,10,45,121,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/india-live-cams/vrindavan/,city,413,39,10,45,122,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/india-live-cams/bengaluru/,city,426,44,10,45,89,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/saint-veran/,city,412,45,11,48,115,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/les-anses-d-arlet/,city,426,25,11,54,124,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/le-havre/,city,427,30,11,45,109,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/le-conquet/,city,421,42,11,47,120,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/plogoff/,city,403,31,11,60,108,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/albi/,city,407,32,11,57,106,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/saint-cast-le-guildo/,city,403,16,11,57,126,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/trouville-sur-mer/,city,399,35,11,54,120,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/arc-sous-cicon/,city,402,35,11,51,122,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/arvieux/,city,409,29,11,60,101,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/eu/,city,419,19,11,55,113,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/langrune-sur-mer/,city,401,36,11,53,116,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/toulouse/,city,399,30,11,45,109,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/fecamp/,city,411,26,11,59,112,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/binic/,city,402,27,11,58,96,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/mornac-sur-seudre/,city,396,36,11,54,112,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/luc-sur-mer/,city,399,38,11,48,109,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/les-fourgs/,city,422,39,11,47,110,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/sainte-fauste/,city,393,37,11,50,107,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/ajaccio/,city,397,27,11,60,101,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/saint-valery-en-caux/,city,431,22,10,57,101,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/cancale/,city,403,26,11,60,108,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/roscoff/,city,403,28,11,60,103,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/cannes/,city,403,38,11,59,109,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/germany-live-cams/warnemunde/,city,415,29,11,48,129,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/germany-live-cams/hamburg/,city,451,31,10,45,151,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/germany-live-cams/brunsbuttel/,city,409,29,11,49,119,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/germany-live-cams/kiel/,city,414,20,11,58,114,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/germany-live-cams/munich/,city,410,28,11,60,104,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/germany-live-cams/schluttsiel/,city,415,31,11,49,122,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/germany-live-cams/kirchzarten/,city,401,24,11,49,112,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/germany-live-cams/freiburg/,city,439,42,11,58,130,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/germany-live-cams/leutershausen/,city,404,25,11,51,117,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/germany-live-cams/werl/,city,425,40,11,58,127,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/tromso/,city,422,31,11,59,111,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/selje/,city,410,31,11,58,109,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/nordfjordeid/,city,447,34,10,49,134,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/maloy/,city,406,22,11,58,96,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/hjorundfjorden/,city,405,27,11,57,96,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/stavanger/,city,415,27,11,46,108,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/smola/,city,423,27,11,58,107,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/bud/,city,409,24,11,56,97,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/kongsberg/,city,403,24,11,46,107,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/uvdal/,city,414,27,11,58,99,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/oslo/,city,427,22,11,57,115,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/beitostolen/,city,412,25,11,48,111,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/myrkdalen/,city,414,26,11,46,107,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/skeikampen/,city,404,29,11,47,109,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/norway-live-cams/drammen/,city,411,24,11,60,103,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/spain-live-cams/arrecife/,city,448,49,10,60,139,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/spain-live-cams/puerto-del-carmen/,city,443,47,11,53,128,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/spain-live-cams/puerto-del-rosario/,city,431,51,11,54,116,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/spain-live-cams/san-cristobal-de-la-laguna/,city,460,21,11,46,125,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/spain-live-cams/rincon-de-la-victoria/,city,445,19,11,57,133,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/finland-live-cams/levi/,city,538,44,9,58,143,1,5,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/czech-republic-live-cams/prague/,city,476,59,8,51,152,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/czech-republic-live-cams/usti-nad-orlici/,city,452,50,9,60,126,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/czech-republic-live-cams/luzna/,city,424,48,9,50,116,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/czech-republic-live-cams/cercany/,city,421,44,9,52,110,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/iceland-live-cams/grindavik/,city,398,37,9,47,154,1,5,true,14,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/sint-maarten-live-cams/philipsburg/,city,450,42,8,54,98,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/sint-maarten-live-cams/simpson-bay/,city,476,58,8,54,98,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/curacao-live-cams/willemstad/,city,472,62,8,48,138,1,6,true,20,false,false,false,,,,,,,
+https://globelivecams.com/curacao-live-cams/lagun/,city,396,37,9,59,104,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/aruba-live-cams/oranjestad/,city,329,36,9,46,105,1,5,true,12,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/bonaire-live-cams/kralendijk/,city,332,36,9,48,111,1,5,true,12,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/canmore/,city,502,62,10,60,154,1,6,true,22,false,false,false,,,,,,,
+https://globelivecams.com/canada-live-cams/tofino/,city,405,30,11,59,107,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/calgary/,city,432,49,11,60,138,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/whistler/,city,476,36,10,45,142,1,6,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/fort-erie/,city,423,36,11,46,126,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/cranbrook/,city,438,47,10,46,148,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/vancouver/,city,484,27,10,46,90,1,6,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/alert-bay/,city,425,33,11,46,123,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/fredericton/,city,407,32,11,48,118,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/channel-port-aux-basques/,city,439,25,11,45,134,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/white-rock/,city,429,37,11,47,117,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/nanaimo/,city,409,27,11,60,100,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/canada-live-cams/port-alberni/,city,427,42,11,49,116,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/buffalo/,city,447,23,11,51,127,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/hollywood-florida/,city,479,59,11,46,106,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/miami/,city,442,34,11,49,114,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/san-francisco/,city,488,35,11,57,101,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/pacifica/,city,432,28,11,52,113,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/homosassa/,city,451,47,11,45,142,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/decorah/,city,432,35,11,51,118,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/ely/,city,435,29,11,47,127,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/long-beach/,city,458,27,11,54,133,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/volcano-hawaii/,city,505,66,11,59,103,1,6,true,19,false,false,false,,,,,,,
+https://globelivecams.com/new-zealand-live-cams/dunedin/,city,425,41,9,49,124,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/new-zealand-live-cams/wellington/,city,424,46,9,52,146,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/new-zealand-live-cams/te-anau/,city,437,56,9,49,113,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/taimali/,city,405,26,11,60,109,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/taoyuan/,city,431,30,11,60,88,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/sanxia/,city,443,21,11,59,154,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/hengchun/,city,402,30,11,45,107,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/green-island/,city,426,34,11,49,128,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/fengbin/,city,397,25,11,60,100,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/zhuqi/,city,399,27,11,58,107,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/wangan/,city,404,31,11,60,123,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/hualien/,city,458,39,10,60,127,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/tainan/,city,398,31,11,59,104,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/xindian/,city,404,26,11,60,104,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/kaohsiung/,city,397,30,11,46,101,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/south-korea-live-cams/busan/,city,397,46,9,47,109,1,6,true,15,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/thailand-live-cams/koh-phangan/,city,431,45,9,50,127,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/indonesia-live-cams/jimbaran/,city,350,30,9,48,128,1,6,true,13,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/brazil-live-cams/natal/,city,368,45,9,58,107,1,6,true,13,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/brazil-live-cams/cabo-frio/,city,382,48,9,46,112,1,6,true,13,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/greece-live-cams/arillas/,city,348,39,9,60,99,1,6,true,13,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/greece-live-cams/tinos/,city,348,44,9,58,97,1,6,true,13,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/croatia-live-cams/drnis/,city,375,23,11,59,89,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/croatia-live-cams/brodarica/,city,386,24,11,47,107,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/croatia-live-cams/knin/,city,383,23,11,58,87,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/croatia-live-cams/pirovac/,city,385,26,11,45,104,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/croatia-live-cams/primosten/,city,384,22,11,47,97,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/croatia-live-cams/rogoznica/,city,384,22,11,47,97,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/croatia-live-cams/prvic-sepurine/,city,388,37,11,52,107,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/portugal-live-cams/nazare/,city,333,35,9,45,108,1,5,true,12,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/weehawken/,city,458,23,11,53,142,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/greenville-south-carolina/,city,478,48,11,54,98,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/jamestown-north-dakota/,city,449,26,11,53,137,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/washington-dc/,city,472,39,11,60,143,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/spirit-lake/,city,459,46,11,55,132,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/shanksville/,city,452,22,11,55,140,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/hartford-tennessee/,city,431,35,11,52,115,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/jackson-wyoming/,city,656,41,10,51,150,1,6,true,28,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/teton-village/,city,456,36,11,57,111,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/moose-wyoming/,city,445,22,11,49,125,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/alpine-wyoming/,city,432,25,11,50,106,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/alta-wyoming/,city,448,20,11,48,128,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/swan-valley-idaho/,city,497,43,11,55,99,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/deerfield-beach/,city,629,59,10,59,103,1,6,true,25,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/huntington-beach/,city,451,33,11,60,122,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/seattle/,city,551,61,10,51,95,1,6,true,21,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/houston/,city,473,46,11,51,152,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/conroe/,city,435,32,11,50,102,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/galveston/,city,434,29,11,53,117,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/berkeley/,city,450,22,11,52,127,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/key-largo/,city,536,53,10,53,154,1,6,true,21,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/key-west/,city,516,56,10,52,152,1,6,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/big-pine-key/,city,471,48,11,56,119,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/islamorada/,city,466,38,11,54,149,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/marathon-florida/,city,432,28,11,52,117,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/breckenridge/,city,468,35,10,56,149,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/telluride/,city,431,26,11,53,112,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/bretton-woods/,city,465,38,11,57,139,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/valdez/,city,441,37,11,50,113,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/laramie/,city,421,33,11,51,108,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/nederland/,city,434,29,11,53,120,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/boulder/,city,432,29,11,51,117,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/burlington-vermont/,city,434,29,11,54,132,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/ellsworth-maine/,city,533,50,10,53,97,1,6,true,22,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/kitty-hawk/,city,459,36,11,54,124,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/myrtle-beach/,city,559,29,11,56,100,1,6,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/park-city/,city,462,42,11,53,134,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/mccall/,city,511,56,11,50,94,1,6,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/rehoboth-beach/,city,441,36,11,58,123,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/bettendorf/,city,466,36,10,54,98,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/auburn-alabama/,city,461,52,11,50,152,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/carrabassett-valley/,city,573,63,10,47,152,1,6,true,23,false,false,false,,,,,,,
+https://globelivecams.com/usa-live-cams/friday-harbor/,city,487,45,11,57,101,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/solitude-utah/,city,632,48,11,52,144,1,6,true,26,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/bemidji/,city,432,31,11,51,104,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/colchester-vermont/,city,425,27,11,54,123,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/milwaukee/,city,463,39,11,53,155,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/monterey/,city,678,31,10,52,97,1,6,true,28,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/ventura/,city,443,24,11,51,136,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/haleiwa/,city,440,41,11,52,130,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/avalon/,city,443,22,11,50,124,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/santa-monica/,city,457,36,11,56,124,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/missoula/,city,428,32,11,52,124,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/ithaca/,city,474,47,11,50,94,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/matinicus-isle/,city,498,47,11,58,102,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/mammoth-lakes/,city,646,51,11,57,101,1,6,true,25,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/steamboat-springs/,city,601,35,11,45,105,1,6,true,23,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/aspen/,city,512,54,11,49,142,1,6,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/oarai/,city,416,27,11,57,109,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/fujisawa/,city,438,39,11,60,88,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/zushi/,city,481,35,12,57,133,1,6,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/hayama/,city,425,28,12,58,105,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/fuji-shizuoka/,city,422,21,12,56,106,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/fujinomiya/,city,431,20,12,46,123,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/oshino/,city,426,20,12,58,119,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/uenohara/,city,393,28,11,60,122,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/kofu/,city,432,21,12,56,125,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/susono/,city,434,21,12,58,127,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/atami/,city,470,25,11,57,146,1,6,true,20,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/miyazaki/,city,395,29,11,60,106,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/narita/,city,400,21,11,58,114,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/suzu/,city,404,32,11,56,101,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/wajima/,city,404,32,11,58,105,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/hakui/,city,428,40,11,57,135,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/tokoname/,city,404,20,11,60,129,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/hashima/,city,402,21,11,59,123,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/shobara/,city,399,20,11,59,112,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/mihara/,city,389,22,11,58,100,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/asahi-chiba/,city,429,26,12,57,111,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/palermo/,city,415,29,11,59,115,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/floresta/,city,447,30,10,60,152,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/nicolosi/,city,415,29,11,60,113,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/linguaglossa/,city,412,28,11,48,117,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/mascali/,city,411,20,11,59,118,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/petralia-sottana/,city,460,37,11,52,96,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/cefalu/,city,409,30,11,58,108,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/todi/,city,412,32,11,56,103,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/gualdo-tadino/,city,419,40,11,49,132,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/montefalco/,city,406,31,11,46,115,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/assisi/,city,515,37,10,58,133,1,6,true,22,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/perugia/,city,415,28,11,59,110,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/piediluco/,city,399,25,11,45,100,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/gubbio/,city,408,27,11,58,103,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/bevagna/,city,402,29,11,59,100,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/orvieto/,city,410,29,12,59,108,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/viareggio/,city,406,25,11,45,111,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/lido-di-camaiore/,city,487,38,10,52,96,1,6,true,19,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/montalcino/,city,401,26,11,46,119,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/pisa/,city,416,31,11,56,101,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/santa-cesarea-terme/,city,444,42,11,55,135,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/rimini/,city,402,28,11,58,109,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/limone-piemonte/,city,425,47,11,51,121,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/mondovi/,city,407,28,11,59,107,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/sauze-di-cesana/,city,435,49,11,51,118,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/brescia/,city,418,24,11,59,112,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/genoa/,city,412,20,11,57,110,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/savona/,city,403,28,11,58,97,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/rapallo/,city,400,28,11,59,108,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/alassio/,city,409,20,11,59,121,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/italy-live-cams/chiavari/,city,400,26,11,60,103,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/australia-live-cams/newcastle/,city,432,38,9,49,115,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/spain-live-cams/playa-del-ingles/,city,484,50,11,52,96,1,6,true,18,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/france-live-cams/lourdes/,city,437,24,12,60,117,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/karuizawa/,city,423,29,11,45,115,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/japan-live-cams/sumoto/,city,413,36,11,58,109,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/duluth/,city,441,32,11,50,116,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/mackinaw-city/,city,449,38,11,57,113,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/portsmouth/,city,432,29,11,55,127,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/big-bear-lake/,city,497,46,13,57,149,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/australia-live-cams/adelaide/,city,422,40,9,48,115,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/thailand-live-cams/patong/,city,416,41,9,45,104,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/bali-district/,city,428,35,11,50,111,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/taiwan-live-cams/keelung/,city,416,25,11,60,103,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/traverse-city/,city,483,39,13,57,149,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/united-kingdom-live-cams/cresswell/,city,428,30,11,54,116,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/solomons/,city,442,22,11,52,127,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/kaanapali/,city,439,35,11,53,124,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/miramar-beach/,city,449,41,11,57,127,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/springfield-missouri/,city,442,31,11,55,123,1,6,true,16,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/usa-live-cams/leavenworth/,city,447,24,11,55,115,1,6,true,17,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/british-virgin-islands-live-cams/jost-van-dyke/,city,397,53,9,50,125,1,6,true,13,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/poland-live-cams/czestochowa/,city,372,33,10,48,123,1,6,true,13,false,false,false,,,,,,,mostly template text
+https://globelivecams.com/live-cams/city-views/,category,3489,298,13,43,135,1,4,true,194,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/beaches/,category,2795,287,13,44,153,1,4,true,157,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/mountains/,category,1321,215,12,47,136,1,4,true,69,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/nature/,category,1519,199,13,45,147,1,4,true,85,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/wildlife/,category,2032,237,13,47,149,1,4,true,111,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/traffic/,category,821,159,13,46,133,1,4,true,48,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/airports/,category,1191,217,13,46,132,1,4,true,77,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/harbors/,category,2116,178,13,45,150,1,4,true,120,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/tourist-attractions/,category,1838,227,13,57,151,1,4,true,102,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/weather-views/,category,951,201,12,46,147,1,4,true,64,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/ski-resorts/,category,2157,218,13,49,138,1,4,true,113,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/railways/,category,927,199,13,44,136,1,4,true,59,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/volcanoes/,category,844,189,13,46,136,1,4,true,51,false,false,false,,,,,,,
+https://globelivecams.com/live-cams/sacred-sites/,category,1009,174,13,59,137,1,4,true,61,false,false,false,,,,,,,
+https://globelivecams.com/camera/sanctuary-of-our-lady-of-lourdes/,camera,724,210,12,60,133,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/karuizawa-birds-and-squirrels/,camera,720,195,12,57,153,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/awaji-island-monkey-center/,camera,729,204,12,46,133,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/duluth-aerial-lift-bridge/,camera,754,203,12,53,127,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/mackinac-bridge/,camera,824,225,13,58,124,1,10,true,15,true,true,true,0.09,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/hms-warrior-portsmouth-harbour/,camera,720,169,12,59,129,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/southernmost-beach-resort-buoy/,camera,725,157,13,52,133,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/big-bear-lake/,camera,756,179,13,41,134,1,7,true,13,false,false,false,0.1,live,false,2026-12-25,0,false,
+https://globelivecams.com/camera/adelaide-airport-runway-23/,camera,751,291,10,54,143,1,10,true,14,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/nanai-road-patong/,camera,677,169,11,46,139,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/teign-estuary-teignmouth/,camera,714,182,12,53,155,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/canopy-tower-tropical-hummingbirds/,camera,598,177,10,54,134,1,8,true,10,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/guanyinshan-mountain/,camera,722,200,12,47,123,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/great-lakes-bald-eagle-nest/,camera,761,225,15,54,146,1,7,true,13,false,false,false,0.1,offline,false,2026-12-25,0,false,
+https://globelivecams.com/camera/little-miami-bald-eagle-nest-3/,camera,686,151,12,57,132,1,7,true,12,false,false,false,0.09,live,false,2026-12-25,0,false,
+https://globelivecams.com/camera/northumberland-aurora/,camera,698,165,12,60,143,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/calvert-marine-museum-river-otters/,camera,728,153,13,56,137,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/heping-island-park/,camera,709,187,12,55,112,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/sheraton-maui-kaanapali-beach/,camera,717,162,12,58,109,1,9,true,14,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/emerald-shores-miramar-beach/,camera,731,167,12,57,111,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/springfield-cid-railway-ptz/,camera,744,196,12,55,104,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/leavenworth-village/,camera,744,166,13,47,142,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/soggy-dollar-beach/,camera,737,227,10,45,150,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/fukuoka-airport/,camera,689,186,13,43,133,1,7,true,13,false,false,false,0.1,live,false,2026-12-25,0,false,
+https://globelivecams.com/camera/north-carolina-wildlife/,camera,678,146,12,50,124,1,7,true,12,false,false,false,0.09,live,false,2026-12-25,0,false,
+https://globelivecams.com/camera/jasna-gora-klasztor-ojcow-paulinow/,camera,734,268,10,60,137,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/singapore-woodlands/,camera,614,236,12,48,121,1,8,true,11,false,false,false,0.12,offline,true,,0,false,
+https://globelivecams.com/camera/singapore-port-tanjong-pagar/,camera,618,246,10,60,125,1,8,true,11,true,true,true,0.12,live,true,,0,false,
+https://globelivecams.com/camera/shanghai-waibaidu-bridge-lujiazui/,camera,689,278,10,58,154,1,9,true,13,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/hong-kong-the-peak-victoria-harbour/,camera,669,262,10,52,136,1,9,true,13,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/hong-kong-east-kowloon-victoria-harbour/,camera,674,267,10,56,145,1,9,true,13,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/hong-kong-victoria-harbour-tsim-sha-tsui/,camera,666,267,10,49,148,1,9,true,12,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/fredericton-officers-square/,camera,688,182,12,57,124,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/channel-port-aux-basques-harbour/,camera,653,212,12,60,150,1,9,true,12,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/white-rock-pier-promenade/,camera,688,147,12,57,142,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/nanaimo-harbour/,camera,674,140,12,43,145,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/port-alberni-harbour-quay/,camera,691,170,12,54,152,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/sydney-harbour-mcmahons-point/,camera,642,249,9,46,151,1,10,true,12,true,true,true,0.11,live,true,2026-12-28,2,true,
+https://globelivecams.com/camera/port-of-newcastle-harbour/,camera,634,223,10,53,145,1,9,true,12,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/playa-del-ingles-yumbo-centre/,camera,673,148,12,58,129,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/playa-del-ingles-atlantico-centre/,camera,676,146,12,46,149,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/gourette-panorama/,camera,666,135,14,45,148,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/koh-samui-lamai-teddy-weed/,camera,683,69,16,57,140,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/wellington-airport-primary/,camera,677,197,12,57,155,1,9,true,11,true,true,true,0.11,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/whistler-golf-club-9th-hole/,camera,663,113,12,56,131,1,9,true,15,true,true,true,0.08,live,true,,0,false,little own text
+https://globelivecams.com/camera/lincoln-harbor-weehawken-new-york-skyline/,camera,763,140,16,60,144,1,10,true,16,true,true,true,0.1,live,true,2026-12-28,1,false,
+https://globelivecams.com/camera/greenville-zoo-giraffe-barn/,camera,707,143,15,55,131,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/greenville-zoo-giraffe-paddock/,camera,706,147,15,58,130,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/jamestown-worlds-largest-buffalo/,camera,703,137,14,55,150,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/chicago-skydeck-willis-tower/,camera,709,128,14,59,127,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/washington-dc-national-mall-from-washington-monument/,camera,763,123,16,54,140,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,1,false,
+https://globelivecams.com/camera/west-okoboji-lake-spirit-lake/,camera,715,149,14,48,138,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/flight-93-memorial-tower-of-voices/,camera,759,168,13,56,137,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/statue-of-liberty-from-brooklyn/,camera,730,81,18,53,142,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/new-york-911-memorial-museum/,camera,746,106,18,51,146,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/pigeon-river-hartford-tennessee/,camera,699,138,17,50,123,1,9,true,15,false,false,false,0.1,offline,true,,0,false,
+https://globelivecams.com/camera/jackson-hole-rodeo/,camera,731,108,16,54,143,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,true,little own text
+https://globelivecams.com/camera/south-fork-snake-river-palisades-creek/,camera,780,152,15,50,115,1,10,true,15,true,true,true,0.09,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/hoback-river-jackson-hole/,camera,718,97,18,54,150,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/grand-targhee-dreamcatcher/,camera,722,123,14,57,151,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/snow-king-cowboy-coaster/,camera,718,84,18,54,146,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/snow-king-summit-gondola/,camera,715,82,18,54,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/snow-king-mid-mountain/,camera,725,84,20,53,142,1,9,true,15,false,false,false,0.1,offline,true,,0,false,little own text
+https://globelivecams.com/camera/snow-king-base-chairs/,camera,716,82,18,51,138,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/teton-village-wyoming/,camera,730,139,14,41,151,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/jackson-town-square-north-cache/,camera,790,149,16,51,135,1,9,true,16,false,false,false,0.11,live,true,,0,false,
+https://globelivecams.com/camera/jackson-town-square-antler-arch/,camera,802,161,16,59,152,1,9,true,16,false,false,false,0.11,live,true,,0,false,
+https://globelivecams.com/camera/alpine-wyoming-live/,camera,700,119,14,43,141,1,9,true,15,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/dornans-grand-teton-national-park/,camera,713,125,14,54,137,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/snake-river-brewing-jackson/,camera,768,132,16,56,149,1,10,true,16,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/swan-valley-river-retreat-lodge/,camera,720,123,14,60,155,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/bryant-park-winter-village-rink/,camera,735,96,16,51,154,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/hollywood-beach-theatre-broadwalk/,camera,721,141,13,46,120,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/deerfield-beach-underwater-camera/,camera,743,87,19,45,142,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/deerfield-beach-sports-courts/,camera,737,80,19,45,149,1,9,true,15,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/deerfield-beach-surf-cam/,camera,743,81,19,48,107,1,9,true,15,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/deerfield-beach-bee-apiary/,camera,738,78,19,54,140,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/deerfield-beach-arboretum-zen-cam/,camera,719,69,19,48,151,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/deerfield-beach-beach-cam/,camera,833,110,19,54,119,1,10,true,15,true,true,true,0.09,live,true,2026-12-29,2,false,little own text
+https://globelivecams.com/camera/deerfield-beach-fishing-pier/,camera,756,73,19,54,113,1,9,true,15,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/huntington-beach-pier/,camera,733,134,13,49,143,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/uw-lake-washington-cam/,camera,712,152,13,59,109,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/uw-quad-cherry-blossom-cam/,camera,719,149,13,50,115,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/uw-tower-continuum-college-cam/,camera,720,143,13,50,130,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/uw-red-square-cam/,camera,719,136,13,56,155,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/houston-abc13-tower-cam/,camera,695,124,12,45,129,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/lake-conroe-live/,camera,696,142,12,39,125,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/galveston-seawall-beach/,camera,706,141,12,51,137,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/houston-downtown-skyline/,camera,686,141,12,52,149,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/vollmer-peak-tilden-park/,camera,716,148,13,56,144,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/san-francisco-oakland-bay-bridge/,camera,725,151,13,60,135,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/key-largo-dolphin-cam/,camera,718,133,15,52,150,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/key-largo-marina/,camera,721,127,15,45,153,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/jewfish-creek-bridge-key-largo/,camera,715,133,15,59,141,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/stock-island-waterfront/,camera,714,134,15,45,149,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/key-west-bight-marina/,camera,715,123,15,49,140,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/bahia-honda-state-park/,camera,739,141,15,48,114,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/islamorada-little-basin/,camera,745,131,16,52,132,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,1,false,
+https://globelivecams.com/camera/islamorada-charter-boats/,camera,695,117,15,52,149,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/sombrero-beach-marathon/,camera,768,131,16,52,142,1,10,true,15,true,true,true,0.09,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/breckenridge-ski-area-mountain-cam/,camera,699,152,12,49,131,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/breckenridge-main-street/,camera,696,144,12,53,135,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/downtown-telluride/,camera,700,136,12,46,134,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/mount-washington-cog-railway-base/,camera,801,250,11,53,118,1,10,true,15,true,true,true,0.09,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/valdez-city-cameras/,camera,788,214,11,50,126,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/downtown-laramie/,camera,733,149,14,44,117,1,9,true,16,false,false,false,0.1,offline,true,,0,false,
+https://globelivecams.com/camera/nederland-colorado-live/,camera,702,133,12,54,155,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/boulder-pearl-street-cam/,camera,708,142,12,53,150,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/church-street-marketplace-burlington/,camera,710,145,13,49,142,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/ellsworth-city-hall-cupola/,camera,719,135,13,45,153,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/ellsworth-harbor-park/,camera,712,110,13,60,136,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/ellsworth-branch-lake/,camera,703,126,13,50,151,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/north-ellsworth-tower-cam/,camera,702,122,13,56,141,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/kitty-hawk-outer-banks-beach/,camera,740,156,13,57,147,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/myrtle-beach-captains-quarters/,camera,721,108,13,55,144,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/myrtle-beach-crown-reef/,camera,714,112,13,47,150,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/myrtle-beach-sea-watch/,camera,797,161,14,46,151,1,10,true,15,true,true,true,0.09,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/myrtle-beach-ocean-creek/,camera,708,123,13,60,144,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/stein-eriksen-lodge-ski-cam/,camera,713,158,12,55,116,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/brundage-activity-barn/,camera,692,136,12,51,152,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/brundage-centennial-express/,camera,765,170,13,56,120,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/brundage-summit/,camera,752,154,13,60,152,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/brundage-bear-cam/,camera,686,135,12,49,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/rehoboth-beach-boardwalk/,camera,717,139,13,52,143,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/bettendorf-i74-mississippi-bridge/,camera,707,122,12,53,151,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/bettendorf-duck-creek/,camera,686,122,12,50,146,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/auburn-toomers-corner-quad/,camera,689,146,12,47,150,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/auburn-toomers-corner/,camera,686,137,12,51,154,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/sugarloaf-snow-stake/,camera,694,63,18,53,152,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/sugarloaf-narrow-gauge/,camera,763,105,18,55,141,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,2,false,little own text
+https://globelivecams.com/camera/sugarloaf-the-beach/,camera,699,86,18,53,130,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/sugarloaf-bullwinkles/,camera,692,88,18,56,138,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/sugarloaf-top-of-skyline/,camera,702,81,18,58,149,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/sugarloaf-golf-course/,camera,697,81,18,54,155,1,9,true,15,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/port-of-friday-harbor/,camera,717,157,13,49,131,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/shipyard-cove-marina-friday-harbor/,camera,711,155,13,47,133,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/solitude-moonbeam-parking/,camera,701,72,18,50,153,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/solitude-eagle-express/,camera,698,70,18,50,138,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/solitude-snow-stake/,camera,685,51,18,47,139,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/solitude-powderhorn-top/,camera,699,65,18,54,154,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/solitude-link-lift/,camera,679,52,18,46,144,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/solitude-moonbeam-lift/,camera,692,61,18,50,154,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/solitude-honeycomb-canyon/,camera,758,102,18,53,139,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,little own text
+https://globelivecams.com/camera/solitude-sunshine-bowl/,camera,691,71,18,50,155,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/solitude-powderhorn-ii-lift/,camera,794,119,18,55,143,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,little own text
+https://globelivecams.com/camera/solitude-apex-sunrise-lifts/,camera,776,110,18,51,154,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,little own text
+https://globelivecams.com/camera/lake-bemidji/,camera,700,150,12,40,125,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/champlain-marina-colchester/,camera,691,135,13,56,144,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/milwaukee-downtown-deer-district/,camera,690,121,12,48,147,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/milwaukee-river-cam/,camera,686,127,12,50,137,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/monterey-bay-aquarium-african-penguins/,camera,708,69,19,50,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/monterey-bay-aquarium-coral-reef/,camera,732,79,21,60,133,1,9,true,15,false,false,false,0.1,offline,true,,0,false,little own text
+https://globelivecams.com/camera/monterey-bay-aquarium-aviary/,camera,699,77,19,56,154,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/monterey-bay-aquarium-moon-jellies/,camera,707,70,19,46,152,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/monterey-bay-aquarium-sea-nettles/,camera,706,75,19,45,138,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/monterey-bay-aquarium-open-sea/,camera,704,73,19,58,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/monterey-bay-live-cam/,camera,704,79,19,48,149,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/monterey-bay-aquarium-spider-crabs/,camera,707,79,19,46,141,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/monterey-bay-aquarium-sea-otters/,camera,713,74,19,60,137,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/monterey-bay-aquarium-kelp-forest/,camera,709,86,19,45,129,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/monterey-bay-aquarium-shark-cam/,camera,700,80,19,46,155,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/anacapa-island-cove-lookout/,camera,720,124,13,56,118,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/banzai-pipeline-north-shore/,camera,677,128,14,52,143,1,9,true,14,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/catalina-island-west-end-overlook/,camera,703,119,15,53,149,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/santa-monica-beach-pier/,camera,727,130,15,55,143,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/hellgate-ospreys-missoula/,camera,723,160,12,59,152,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/cornell-red-tailed-hawks/,camera,744,148,13,49,149,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/cornell-feederwatch-sapsucker-woods/,camera,726,142,13,59,155,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/seal-island-gray-seals-spine-tower/,camera,721,132,15,55,145,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/seal-island-gray-seal-pupping/,camera,714,135,15,49,154,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/mammoth-main-lodge-woolly/,camera,718,70,19,54,144,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mammoth-woollys-adventure-summit/,camera,717,63,19,60,151,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mammoth-mccoy-station/,camera,709,80,19,48,152,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mammoth-chair-14-outpost/,camera,712,70,19,51,151,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mammoth-summit/,camera,714,83,19,50,140,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mammoth-eagle-lodge/,camera,706,69,19,46,150,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mammoth-tamarack/,camera,711,82,19,59,154,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mammoth-the-village/,camera,709,79,19,49,139,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mammoth-canyon-lodge/,camera,709,66,19,47,128,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/steamboat-thunderhead-lodge/,camera,787,134,17,58,150,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/steamboat-champagne-powder-snow-cam/,camera,700,82,17,50,153,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/steamboat-christie-peak-wild-blue/,camera,712,82,17,57,133,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/steamboat-mid-mountain-snow-stake/,camera,697,64,17,45,119,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/steamboat-four-points/,camera,698,87,17,52,146,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/steamboat-gondola/,camera,772,122,17,48,155,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/steamboat-square/,camera,691,72,17,47,136,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/aspen-mountain-snow-stake/,camera,682,110,12,53,139,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/buttermilk-snow-stake/,camera,683,107,12,56,140,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/aspen-highlands-snow-stake/,camera,688,113,12,54,135,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/snowmass-snow-stake/,camera,681,106,12,54,136,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/oarai-aqua-world-shark-tank/,camera,663,131,14,55,128,1,9,true,15,false,false,false,0.11,offline,true,,0,false,
+https://globelivecams.com/camera/haneda-terminal-2-ann/,camera,687,99,14,56,139,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/odaiba-tokyo-aqua-symphony/,camera,686,93,17,47,136,1,9,true,15,false,false,false,0.11,offline,true,,0,false,little own text
+https://globelivecams.com/camera/odaiba-beach-fuji-tv/,camera,673,72,15,52,146,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/tokyo-ariake-shinonome-weather-cam/,camera,671,97,17,54,145,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kabukicho-ward-office-crossing/,camera,671,73,17,59,145,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kabukicho-sky-weather-cam/,camera,665,91,17,47,137,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kabukicho-crossing-yasukuni-dori/,camera,674,70,17,54,145,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/shirarahama-beach-hotel-seamore/,camera,667,124,12,59,141,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/hamamatsucho-railway-tracks/,camera,668,86,15,46,152,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mount-fuji-from-fuji-city/,camera,693,111,12,53,147,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/rainbow-bridge-odaiba-fnn/,camera,680,106,15,57,147,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/tokyo-sky-aoyama-from-nishi-azabu/,camera,646,98,15,52,146,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/naha-airport-ntv/,camera,674,174,13,52,125,1,9,true,14,false,false,false,0.11,offline,true,,0,false,
+https://globelivecams.com/camera/tokyo-bay-from-odaiba-endaiba/,camera,664,112,15,49,126,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/ariake-junction-tokyo-gate-bridge/,camera,662,93,15,49,141,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/tokyo-tsukiji-minato-skyline/,camera,789,165,17,45,121,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/tokyo-skytree-sumida-from-kachidoki/,camera,686,90,15,57,134,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/sapporo-chuo-ward-intersection/,camera,749,172,15,56,144,1,10,true,16,true,true,true,0.1,live,true,2026-12-28,1,true,
+https://globelivecams.com/camera/sapporo-streetcar-minami-1-jo/,camera,661,104,15,60,155,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/sapporo-sosei-square/,camera,665,100,15,48,147,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/osaka-nakanoshima-yodoyabashi/,camera,654,76,17,46,147,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/miyazaki-oyodo-river/,camera,650,108,14,49,127,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/narita-airport-runway-a-south/,camera,669,125,13,59,129,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/haneda-asahi-hangar-camera-3/,camera,677,62,16,58,141,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/haneda-asahi-hangar-camera-2/,camera,762,120,18,58,129,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/haneda-asahi-hangar-runways-a-b/,camera,675,71,16,49,155,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/tsukiji-waterfront-rainbow-bridge/,camera,684,83,17,56,148,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/jr-sapporo-station-htb/,camera,661,103,15,46,128,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/hakodate-station-front-camera-2/,camera,665,131,12,60,145,1,9,true,16,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/jr-obihiro-station/,camera,660,138,12,46,134,1,9,true,16,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/tokachi-river-hakucho-bridge/,camera,658,131,12,53,155,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/sendai-ohashi-bridge/,camera,693,176,12,47,137,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/nikko-futarasan-chugushi/,camera,667,133,12,59,151,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/marunuma-kogen-entrance/,camera,663,79,18,46,155,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/marunuma-kogen-yellow-course/,camera,653,69,18,51,143,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/marunuma-kogen-base/,camera,648,64,18,58,138,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/marunuma-kogen-tree-adventure/,camera,739,122,18,52,125,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,1,false,
+https://globelivecams.com/camera/marunuma-kogen-violet-course/,camera,728,91,18,60,120,1,10,true,15,true,true,true,0.11,live,true,2026-12-29,1,false,little own text
+https://globelivecams.com/camera/kusatsu-yubatake-mobile-camera/,camera,671,76,17,49,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kusatsu-route-292-maeguchi/,camera,675,72,17,57,136,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kusatsu-shiranesan-mobile-camera/,camera,663,70,17,48,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kusatsu-sainokawara-rotenburo-entrance/,camera,673,79,17,55,138,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kusatsu-onsen-bus-terminal/,camera,675,90,17,54,145,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kusatsu-ski-tenguyama-base/,camera,675,80,17,52,152,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kusatsu-michi-no-eki-undo-chaya/,camera,699,81,19,48,137,1,9,true,15,false,false,false,0.11,offline,true,,0,false,little own text
+https://globelivecams.com/camera/kusatsu-route-292-onsen-entrance/,camera,674,74,17,51,134,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kusatsu-ski-tenguyama-summit/,camera,734,99,18,54,144,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,little own text
+https://globelivecams.com/camera/kusatsu-ura-kusatsu-gensen-hiroba/,camera,738,119,18,58,142,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,little own text
+https://globelivecams.com/camera/kusatsu-shiranesan-fixed-camera/,camera,662,74,17,47,138,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kusatsu-ura-kusatsu-mangado/,camera,669,86,17,58,150,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kusatsu-onsen-mon-gate/,camera,671,87,17,58,139,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kusatsu-motoshiranesan-camera/,camera,667,76,17,53,152,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kamakura-wakamiya-oji-sky-cam/,camera,678,109,15,59,132,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kamakura-dankazura-camera-2/,camera,682,97,15,45,130,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/zaimokuza-yuigahama-beach/,camera,670,85,17,53,151,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/zushi-beach-camera-3/,camera,661,130,14,52,136,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/zushi-beach-camera-1/,camera,666,119,14,49,118,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/zushi-beach-camera-2-wide/,camera,660,126,14,49,127,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/enoshima-from-katase-higashihama/,camera,665,130,14,54,135,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/katase-higashihama-beach/,camera,750,175,15,56,152,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/mount-fuji-from-hayama/,camera,687,110,14,50,133,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mount-fuji-from-lake-yamanaka-ktv/,camera,687,99,14,53,152,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mount-fuji-shin-tomei-expressway/,camera,695,123,14,60,146,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/mount-fuji-from-lake-kawaguchi-ktv/,camera,674,50,17,54,114,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mount-fuji-from-lake-shoji/,camera,684,65,17,55,142,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/chuo-expressway-uenohara-ic/,camera,659,133,12,49,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/kawaguchiko-station-uty/,camera,673,87,15,60,149,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kofu-basin-science-museum/,camera,684,142,11,56,142,1,9,true,17,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/lake-ashi-sorakaze-cruise/,camera,704,107,14,59,155,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/grinpa-mount-fuji-second-station/,camera,696,126,14,56,115,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/lake-kawaguchi-appare-boat/,camera,689,80,17,50,114,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mount-fuji-from-oshino-ninja-village/,camera,683,101,14,48,136,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mount-fuji-from-fujisan-station-rooftop/,camera,685,103,14,51,116,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/mount-fuji-from-fujiyama-tower/,camera,774,155,15,59,143,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/fuji-motosuko-resort-shibazakura/,camera,691,78,17,55,114,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/jukkoku-pass-suruga-bay/,camera,686,112,14,48,153,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/jukkoku-pass-mount-fuji/,camera,702,108,14,48,152,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/shimoda-shirahama-chuo-beach/,camera,677,128,12,57,136,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/shimoda-sotoura-beach/,camera,677,125,12,50,130,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/shimoda-tsumekizaki/,camera,665,125,12,48,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/nagano-station-railway/,camera,665,144,12,57,147,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/kanazawa-castle-sannomaru-square/,camera,670,111,15,50,104,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kanazawa-gyokusen-inmaru-garden/,camera,655,108,15,60,150,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kanazawa-hab-headquarters/,camera,648,73,17,58,147,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/ishikawa-prefectural-office/,camera,652,79,17,49,151,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/noto-suzu-live-camera/,camera,661,127,14,48,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/noto-wajima-live-camera/,camera,651,111,14,50,134,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/chirihama-sunset/,camera,667,131,14,57,146,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/chirihama-nagisa-driveway/,camera,661,126,14,60,138,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/chubu-centrair-international-terminal/,camera,660,154,11,56,121,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/meishin-gifu-hashima-ic/,camera,658,162,12,51,152,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/kyoto-station-hachijo-taxi/,camera,682,76,17,48,145,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-kitano-tenmangu/,camera,670,85,17,46,150,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-gion-hanamikoji/,camera,660,75,17,58,136,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-nishiki-market/,camera,675,90,17,49,142,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-nene-no-michi/,camera,654,82,17,45,152,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-jonangu-shrine/,camera,661,60,17,49,150,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-jingoji-temple/,camera,667,60,17,56,139,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-oharano-jinja/,camera,678,69,17,49,131,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-jakkoin-temple/,camera,662,68,17,57,137,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-daigoji-temple/,camera,680,78,17,49,152,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-michi-no-eki-woody-keihoku/,camera,665,63,17,45,145,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-kifune-jinja/,camera,669,65,17,48,150,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-eikando-temple/,camera,670,56,17,45,144,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-ginkakuji-temple/,camera,671,83,17,47,150,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-fushimi-inari-omotesando/,camera,679,58,17,53,148,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-heian-jingu/,camera,669,67,17,53,149,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kyoto-higashioji-gojozaka/,camera,670,59,17,47,146,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/kobe-nankinmachi-chinatown/,camera,658,83,18,55,135,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/osaka-kitashinchi-hondori/,camera,657,79,18,54,118,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/osaka-ikuno-korea-town/,camera,660,86,18,51,124,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/osaka-shinsaibashi-nagahori-dori/,camera,723,115,19,55,136,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,false,little own text
+https://globelivecams.com/camera/itami-airport-ktv/,camera,626,57,16,49,138,1,9,true,15,false,false,false,0.11,offline,true,,0,false,little own text
+https://globelivecams.com/camera/kobe-airport-ktv/,camera,664,93,14,58,131,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/osaka-yumeshima-expo-grand-ring/,camera,669,89,15,57,147,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/shobara-michi-no-eki-takano/,camera,756,250,11,56,152,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/hiroshima-airport/,camera,634,114,11,53,129,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/hiroshima-station-south-exit/,camera,661,114,12,56,147,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/gunkanjima-battleship-island/,camera,664,137,12,52,145,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/nagasaki-city-hall-view/,camera,684,121,12,60,155,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/kujukuri-beach-iioka-port/,camera,678,152,12,48,138,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/hiroshima-satoyama-miyawaki-farm/,camera,639,114,12,45,128,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/naha-kokusai-dori-asato/,camera,609,128,12,51,127,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/ishigaki-island-rbc/,camera,650,136,12,55,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/shibuya-koen-dori-modi/,camera,656,100,15,52,147,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/shibuya-center-gai/,camera,743,150,17,53,148,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/shibuya-bunkamura-dori-near-crossing/,camera,648,78,15,55,154,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/haneda-terminal-2-tbs/,camera,670,71,14,56,139,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/shinjuku-station-front-tbs/,camera,740,126,17,53,146,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/haneda-terminal-1-tbs/,camera,742,129,16,56,135,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/palermo-teatro-massimo/,camera,663,123,14,59,143,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/floresta-nebrodi-north-east/,camera,667,120,14,49,151,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/floresta-etna-north-view/,camera,676,149,14,52,141,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/etna-south-rifugio-sapienza/,camera,727,204,13,50,131,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/etna-north-piano-provenzana/,camera,675,139,14,54,139,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/etna-east-nunziata-di-mascali/,camera,668,129,14,46,155,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/piano-battaglia-rifugio-grifone/,camera,666,120,14,48,150,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/piano-battaglia-madonna-delle-nevi/,camera,674,126,14,55,139,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/cefalu-cathedral-panorama/,camera,666,121,14,53,135,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/todi-piazza-del-popolo/,camera,662,135,14,50,128,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/gualdo-tadino-piazza-martiri/,camera,652,108,14,54,147,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/montefalco-piazza-del-comune/,camera,649,115,14,56,130,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/assisi-town-panorama/,camera,660,115,14,48,142,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/assisi-piazza-san-rufino/,camera,667,127,14,52,137,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/assisi-piazza-del-comune/,camera,665,130,14,52,137,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/assisi-basilica-san-francesco/,camera,679,120,14,60,153,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/perugia-piazza-iv-novembre/,camera,665,143,14,54,140,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/lago-di-piediluco/,camera,641,121,14,42,110,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/gubbio-piazza-grande/,camera,659,136,14,48,135,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/bevagna-live/,camera,675,152,13,44,117,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,4,true,
+https://globelivecams.com/camera/orvieto-piazza-del-duomo/,camera,746,188,15,52,149,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/lido-di-camaiore-apuan-alps/,camera,694,135,14,57,146,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/lido-di-camaiore-pier-beach/,camera,706,133,14,57,139,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/santa-cesarea-terme-otranto-channel/,camera,697,154,14,51,141,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/montalcino-camigliano-vineyards/,camera,645,120,14,60,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/rimini-torre-pedrera-beach/,camera,667,119,14,54,134,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/limone-piemonte-san-giovanni/,camera,679,125,14,57,143,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/mondovi-monte-mondole/,camera,668,107,14,51,133,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/brescia-castle-panorama/,camera,687,118,15,56,141,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/genoa-nervi-sant-ilario/,camera,678,119,14,56,138,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/sestriere-grangesises/,camera,677,137,14,55,153,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/savona-railcam/,camera,648,124,12,42,118,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/rapallo-porto-carlo-riva/,camera,657,116,14,52,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/pisa-porto-di-pisa-marina/,camera,673,129,14,48,129,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/alassio-marina-luca-ferrari/,camera,656,109,14,49,140,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/varazze-marina/,camera,664,134,14,45,126,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/chiavari-marina/,camera,652,104,14,46,130,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/viareggio-lega-navale/,camera,659,136,12,53,138,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/albissola-marina-rio-sodino/,camera,696,129,12,46,129,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/tokyo-kabukicho-ichibangai/,camera,707,138,15,49,142,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/tokyo-kabukicho-live-channel-2/,camera,721,139,15,60,153,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/tokyo-shinjuku-jr-railway-omoide-yokocho/,camera,731,121,17,54,126,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/tokyo-shinjuku-ogado-crossing/,camera,707,102,17,58,130,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,1,false,little own text
+https://globelivecams.com/camera/tokyo-seibu-shinjuku-station-square/,camera,742,140,17,48,127,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/tokyo-shinjuku-5-chome-crossing-teikei/,camera,687,127,17,53,139,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/tokyo-shinjuku-station-east-exit-cross-vision/,camera,766,131,17,52,115,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/tokyo-shiodome-skyline-kyodo/,camera,715,88,17,48,130,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,false,little own text
+https://globelivecams.com/camera/tokyo-shibuya-scramble-crossing-fnn/,camera,698,136,15,47,136,1,10,true,16,true,true,true,0.1,live,true,2026-12-28,2,true,
+https://globelivecams.com/camera/tokyo-nishi-azabu-roppongi/,camera,688,132,15,47,143,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/tokyo-station-marunouchi-square/,camera,780,217,15,59,101,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/tokyo-shimbashi-trains-furukawa-sangyo/,camera,739,135,17,56,147,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/tokyo-haneda-airport-terminal-2-ntv/,camera,686,116,15,60,150,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,true,little own text
+https://globelivecams.com/camera/tokyo-odaiba-marine-park-en-daiba/,camera,708,158,15,59,121,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/tokyo-asakusa-sensoji-hozomon-gate/,camera,722,157,15,49,155,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/tokyo-asakusa-sumida-river-skytree/,camera,704,95,17,49,131,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,false,little own text
+https://globelivecams.com/camera/tokyo-akihabara-chuo-dori-onoden/,camera,708,130,15,53,139,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/tokyo-ryogoku-sumo-district/,camera,756,183,15,56,141,1,10,true,16,true,true,true,0.1,live,true,2026-12-28,2,true,
+https://globelivecams.com/camera/sapporo-tanukikoji-8-chome/,camera,734,155,17,53,116,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/sapporo-susukino-crossing/,camera,701,99,17,54,153,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,false,little own text
+https://globelivecams.com/camera/sapporo-mount-moiwa-summit/,camera,711,158,15,55,137,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/sapporo-odori-park-asahi/,camera,697,100,17,57,130,1,10,true,16,false,false,false,0.11,offline,true,2026-12-29,2,true,little own text
+https://globelivecams.com/camera/chitose-new-chitose-airport/,camera,687,184,11,47,137,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,1,true,
+https://globelivecams.com/camera/hakodate-mount-hakodate-ropeway/,camera,717,207,11,53,139,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/hakodate-station-front/,camera,714,204,13,50,123,1,10,true,16,false,false,false,0.11,offline,true,2026-12-28,1,true,
+https://globelivecams.com/camera/otofuke-tokachi-ohashi-bridge/,camera,658,152,11,58,155,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,2,true,
+https://globelivecams.com/camera/obihiro-tokachi-obihiro-airport/,camera,671,171,11,51,132,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/shihoro-town-centre/,camera,710,164,13,47,126,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/sendai-station-khb/,camera,725,198,11,45,144,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/sendai-castle-site/,camera,737,242,11,60,137,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,4,true,
+https://globelivecams.com/camera/nikko-shinkyo-bridge/,camera,712,179,11,56,148,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/katashina-marunuma-kogen-nikko-shirane/,camera,724,105,19,59,153,1,10,true,15,true,true,true,0.11,live,true,2026-12-29,2,false,little own text
+https://globelivecams.com/camera/katashina-marunuma-kogen-sky-terrace/,camera,701,115,18,49,155,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/minakami-hodaigi-ski-resort-road/,camera,714,200,11,45,137,1,10,true,15,true,true,true,0.11,live,true,2026-12-29,1,true,
+https://globelivecams.com/camera/kusatsu-onsen-yubatake/,camera,728,114,18,50,127,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,little own text
+https://globelivecams.com/camera/kusatsu-sainokawara-park/,camera,737,128,18,52,155,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/kamakura-wakamiya-oji-dankazura/,camera,745,190,14,51,145,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/kamakura-gallery-miyabi/,camera,642,99,14,50,130,1,7,true,13,false,false,false,0.11,live,false,2026-12-21,0,false,little own text
+https://globelivecams.com/camera/kamakura-koshigoe-beach-enoshima/,camera,711,150,16,50,150,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,2,true,
+https://globelivecams.com/camera/yokosuka-kurihama-panorama/,camera,739,212,11,55,122,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/fujikawaguchiko-oishi-park-mount-fuji/,camera,798,210,13,55,141,1,10,true,16,false,false,false,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/fujikawaguchiko-station-mount-fuji/,camera,696,109,14,47,144,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,true,little own text
+https://globelivecams.com/camera/fujikawaguchiko-panoramic-ropeway-mount-fuji/,camera,774,182,14,49,142,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/fujiyoshida-arakurayama-sengen-park-chureito/,camera,753,200,13,56,152,1,10,true,16,false,false,false,0.1,offline,true,2026-12-29,3,true,
+https://globelivecams.com/camera/yamanakako-hotel-mount-fuji/,camera,762,192,11,58,149,1,10,true,16,true,true,true,0.1,live,true,2026-12-28,4,true,
+https://globelivecams.com/camera/hakone-mount-taikan-fuji-lake-ashi/,camera,765,187,11,60,150,1,10,true,16,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/shimoda-shirahama-ohama-beach/,camera,701,126,13,47,145,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/nagano-zenkoji-temple/,camera,728,210,11,51,134,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,2,true,
+https://globelivecams.com/camera/matsumoto-castle-honmaru-garden/,camera,666,145,14,48,137,1,9,true,15,false,false,false,0.11,offline,true,,0,false,
+https://globelivecams.com/camera/matsumoto-castle-kuromon-gate/,camera,766,254,11,50,117,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/matsumoto-kamikochi-kappa-bridge/,camera,676,175,11,46,131,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/kanazawa-kenrokuen-garden/,camera,709,168,14,55,142,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/kanazawa-station-shinkansen/,camera,733,171,16,46,147,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/nagoya-hisaya-odori-park/,camera,734,186,13,54,145,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/nagoya-station-trains-ctv/,camera,701,188,11,55,120,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/kyoto-arashiyama-togetsukyo-bridge/,camera,725,140,17,48,118,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/kyoto-arashiyama-bamboo-grove/,camera,698,125,17,47,153,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,1,true,
+https://globelivecams.com/camera/kyoto-fushimi-inari-back-approach/,camera,734,146,17,48,111,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,2,true,
+https://globelivecams.com/camera/kyoto-kiyomizu-zaka/,camera,731,189,15,54,152,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,2,true,
+https://globelivecams.com/camera/kyoto-philosophers-path/,camera,703,142,17,53,141,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/kyoto-station-bus-terminal/,camera,689,109,17,54,144,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,true,little own text
+https://globelivecams.com/camera/osaka-dotonbori-mbs/,camera,705,143,14,47,122,1,10,true,16,true,true,true,0.1,live,true,2026-12-28,1,true,
+https://globelivecams.com/camera/osaka-shinsaibashi-shopping-street/,camera,682,103,18,47,143,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/osaka-kansai-international-airport/,camera,707,135,14,58,144,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/osaka-itami-airport/,camera,675,121,14,47,132,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/kobe-meriken-park-port-tower/,camera,684,113,15,58,147,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/kobe-akashi-kaikyo-bridge-maiko-villa/,camera,718,144,14,55,121,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/kobe-airport-ytv/,camera,688,118,14,40,132,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/shirahama-shirarahama-beach/,camera,672,157,11,56,138,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,4,true,
+https://globelivecams.com/camera/yasugi-adachi-museum-of-art-garden/,camera,711,192,11,47,135,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/hiroshima-hondori-crossing/,camera,721,192,11,55,148,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/hiroshima-station-shinkansen/,camera,681,144,11,55,138,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/miyajima-island-home-tv/,camera,704,173,11,43,139,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/fukuoka-hakata-station-asahi/,camera,733,188,11,58,135,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/fukuoka-hakata-port-tvq/,camera,689,172,12,48,119,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/nagasaki-mount-nabekanmuri/,camera,727,190,11,51,141,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/nagasaki-station-kamome-shinkansen/,camera,682,158,12,48,145,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/kagoshima-sakurajima-volcano-mbc/,camera,709,199,11,53,147,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,4,true,
+https://globelivecams.com/camera/tarumizu-sakurajima-volcano-kyodo/,camera,699,178,11,60,147,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,4,true,
+https://globelivecams.com/camera/naha-kokusai-dori-kencho/,camera,656,172,12,53,152,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/naha-airport-rbc/,camera,693,187,12,40,141,1,10,true,14,true,true,true,0.1,live,true,2026-12-28,4,false,
+https://globelivecams.com/camera/nago-busena-beach/,camera,682,191,11,46,122,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,2,true,
+https://globelivecams.com/camera/ishigaki-730-crossing/,camera,708,177,11,57,140,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/london-bridge-golden-hinde-thames/,camera,761,133,17,60,142,1,10,true,16,true,true,true,0.08,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/london-tower-bridge-harpy-houseboat/,camera,774,151,17,57,145,1,10,true,15,true,true,true,0.08,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/london-notting-hill-gate-station/,camera,771,163,15,59,137,1,10,true,16,true,true,true,0.08,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/london-barking-railcam/,camera,762,144,17,51,119,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/weymouth-beach-cactus-tearooms/,camera,790,121,19,47,138,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/weymouth-bandstand-saltwater-shack/,camera,748,92,19,57,127,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,little own text
+https://globelivecams.com/camera/weymouth-greenhill-beach/,camera,724,101,17,53,124,1,9,true,15,true,true,true,0.08,live,true,,0,false,little own text
+https://globelivecams.com/camera/weymouth-overcombe-beach/,camera,717,104,17,53,124,1,9,true,15,true,true,true,0.08,live,true,,0,false,little own text
+https://globelivecams.com/camera/weymouth-overcombe-cafe-oasis/,camera,755,85,19,53,144,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,little own text
+https://globelivecams.com/camera/weymouth-bowleaze-cove/,camera,725,106,17,51,125,1,9,true,15,true,true,true,0.08,live,true,,0,false,little own text
+https://globelivecams.com/camera/weymouth-harbour-lifeboat-station/,camera,748,88,19,56,136,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,4,false,little own text
+https://globelivecams.com/camera/weymouth-harbour-george-bar/,camera,750,138,17,58,134,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,4,true,
+https://globelivecams.com/camera/weston-super-mare-grand-pier-south/,camera,747,118,15,50,134,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,little own text
+https://globelivecams.com/camera/weston-super-mare-grand-pier-knightstone/,camera,721,146,14,48,149,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/bournemouth-boscombe-beach-urban-reef/,camera,702,134,14,46,143,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/bournemouth-alum-chine-beach/,camera,769,148,15,57,128,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/christchurch-mudeford-quay/,camera,729,164,13,49,154,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,4,true,
+https://globelivecams.com/camera/lulworth-cove-jurassic-coast/,camera,769,210,11,56,116,1,10,true,15,true,true,true,0.08,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/swanage-bay-beach/,camera,764,208,13,56,121,1,10,true,15,true,true,true,0.08,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/cheddar-reservoir-watersports/,camera,753,181,15,45,118,1,10,true,15,false,false,false,0.08,offline,true,2026-12-29,3,true,
+https://globelivecams.com/camera/portland-harbour-otc-watersports/,camera,750,155,15,49,144,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,4,false,
+https://globelivecams.com/camera/portland-chesil-beach-quiddles/,camera,723,161,14,53,138,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/seaton-beach-devon/,camera,750,148,15,47,149,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/poole-quay-oriel/,camera,690,133,14,38,135,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/lyme-regis-beach-cobb/,camera,773,189,13,55,140,1,10,true,15,true,true,true,0.08,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/west-bay-harbour-bridport/,camera,746,154,15,44,152,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/fort-william-loch-linnhe/,camera,751,196,13,53,133,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/dawlish-blenheim-sea-wall/,camera,746,164,15,46,120,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/dawlish-sea-breeze-cam/,camera,697,138,14,60,134,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/dawlish-black-swans/,camera,769,201,13,50,148,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/dawlish-warren-brunel-holiday-park/,camera,744,155,15,42,153,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/teignmouth-back-beach/,camera,681,143,14,50,131,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/dartmouth-river-dart-waterfront/,camera,687,142,14,49,138,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/berneray-east-beach/,camera,723,179,11,56,123,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/stornoway-harbour-ferry-port/,camera,719,169,14,45,118,1,9,true,15,false,false,false,0.08,offline,true,,0,false,
+https://globelivecams.com/camera/linlithgow-canal-basin/,camera,725,197,11,50,141,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/millport-seafront-isle-of-cumbrae/,camera,732,178,12,46,117,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/burry-port-harbour-lifeboat/,camera,697,141,12,49,149,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/porthcawl-pier-lifeboat-station/,camera,701,162,11,55,146,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/tenby-south-beach/,camera,684,155,11,45,140,1,10,true,15,true,true,true,0.08,live,true,2026-12-28,1,true,
+https://globelivecams.com/camera/tenby-harbour/,camera,700,159,11,41,148,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/saundersfoot-beach/,camera,687,146,12,46,129,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/saundersfoot-royal-oak/,camera,760,154,13,51,145,1,10,true,16,true,true,true,0.08,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/edinburgh-arthurs-seat/,camera,755,232,11,54,144,1,10,true,15,true,true,true,0.08,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/venice-ponte-delle-guglie/,camera,777,165,18,50,148,1,10,true,16,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/venice-strada-nova-hotel-marte/,camera,723,101,18,59,152,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/venice-dorsoduro-hotel-american-dinesen/,camera,718,88,18,55,147,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/venice-rio-ca-rezzonico-hotel-pausania/,camera,721,95,18,60,145,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/venice-grand-canal-trattoria-povoledo/,camera,720,104,18,55,137,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/venice-scalzi-bridge/,camera,745,105,19,49,146,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,false,little own text
+https://globelivecams.com/camera/venice-grand-canal-ca-angeli/,camera,675,48,17,47,130,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/venice-grand-canal-hotel-san-cassiano/,camera,754,118,18,55,148,1,10,true,16,true,true,true,0.1,live,true,2026-12-28,3,true,little own text
+https://globelivecams.com/camera/venice-san-marco-basin-rosa-dei-venti/,camera,738,116,17,58,141,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,1,true,little own text
+https://globelivecams.com/camera/venice-st-marks-basin-tribute-to-music/,camera,711,90,17,59,140,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/venice-via-garibaldi-hotel-ca-formenta/,camera,757,100,19,54,152,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,4,false,little own text
+https://globelivecams.com/camera/venice-teatro-la-fenice/,camera,734,130,17,57,128,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/venice-campo-santa-maria-formosa/,camera,724,111,18,45,139,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/venice-north-lagoon-cantieri-biasin/,camera,704,88,17,57,145,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/jesolo-lido-hotel-termini/,camera,703,125,14,48,141,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/chioggia-sottomarina-bagni-miki/,camera,699,131,14,51,126,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/chioggia-lungomare-hotel-ambasciatori/,camera,694,121,14,55,127,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/chioggia-hotel-park-seafront/,camera,689,118,14,58,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/rome-prati-st-peters-dome/,camera,679,155,14,60,132,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/rome-monte-mario/,camera,709,191,13,45,125,1,10,true,16,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/rome-piazza-venezia/,camera,684,159,12,48,147,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/lampedusa-porto-nuovo/,camera,679,157,14,50,155,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/gallipoli-spiaggia-della-purita/,camera,716,147,15,51,123,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,1,false,
+https://globelivecams.com/camera/gallipoli-lungomare-galileo-galilei/,camera,673,159,14,48,131,1,9,true,16,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/pavullo-nel-frignano-modena-apennines/,camera,694,153,14,58,131,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/lizzano-monte-pizzo-paragliding/,camera,698,163,14,56,148,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/varazze-ligurian-riviera/,camera,688,145,14,54,145,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/brisighella-monteromano-observatory/,camera,664,127,14,48,151,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/lido-adriano-aparthotel-costa-paradiso/,camera,700,143,14,56,137,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/imperia-observatory/,camera,669,141,12,48,142,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/albissola-marina-rio-basci-beach/,camera,791,186,13,48,146,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/mount-etna-volcano-sicily/,camera,685,157,12,55,110,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/grimentz-village-val-danniviers/,camera,668,154,12,44,153,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/geneva-les-corsaires-lake-geneva/,camera,722,178,13,58,139,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/basel-hotel-east-west/,camera,685,146,12,54,149,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/durnten-lake-zurich-aurora-livecam/,camera,680,142,13,47,127,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/silvaplana-nira-alpina-engadine/,camera,644,102,13,55,141,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/st-moritz-suvretta-house/,camera,694,163,12,58,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/verbier-village/,camera,696,164,12,43,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/lausanne-pont-bessieres/,camera,733,172,13,52,118,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/le-bouveret-harbour-lake-geneva/,camera,686,167,12,60,148,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/villars-sur-glane-sarine-valley/,camera,672,175,12,60,150,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/mumbai-siddhivinayak-temple/,camera,666,183,15,54,143,1,9,true,11,false,false,false,0.12,offline,true,2026-12-29,4,false,
+https://globelivecams.com/camera/ahmedabad-kalupur-swaminarayan-mandir/,camera,621,171,12,58,154,1,9,true,12,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/vrindavan-chandrodaya-mandir/,camera,673,233,11,48,105,1,10,true,12,true,true,true,0.11,live,true,2026-12-28,2,true,
+https://globelivecams.com/camera/bengaluru-iskcon-hare-krishna-hill/,camera,656,157,13,58,125,1,10,true,12,true,true,true,0.11,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/bengaluru-iskcon-vaikuntha-hill/,camera,632,185,12,55,126,1,9,true,12,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/saint-veran-village-centre/,camera,708,126,15,54,147,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,1,false,
+https://globelivecams.com/camera/martinique-les-anses-d-arlet/,camera,688,139,14,57,137,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/le-havre-port-muma/,camera,692,132,14,51,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/le-conquet-kermorvan-lighthouse/,camera,725,153,15,60,135,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,false,
+https://globelivecams.com/camera/pointe-du-raz-brittany/,camera,732,209,13,60,143,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/albi-la-mascrabiere/,camera,673,142,14,52,145,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/saint-cast-le-guildo-port/,camera,665,126,14,56,141,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/trouville-sur-mer-port/,camera,691,181,13,53,142,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/arc-sous-cicon-jura/,camera,672,145,14,58,144,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/arvieux-queyras-nordic-area/,camera,673,143,14,44,148,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/eu-chateau-french-garden/,camera,683,129,14,45,144,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/langrune-sur-mer-beach/,camera,667,158,14,50,152,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/toulouse-garonne-river/,camera,666,142,14,51,135,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/fecamp-port-alabaster-coast/,camera,669,138,14,56,152,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/binic-harbour/,camera,659,135,14,41,141,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/mornac-sur-seudre/,camera,656,155,14,45,141,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/luc-sur-mer-seafront/,camera,675,162,14,48,153,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/les-fourgs-haute-joux/,camera,675,149,14,50,143,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/sarrays-golf-course/,camera,651,140,14,59,141,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/ajaccio-corsica/,camera,679,117,14,44,155,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/saint-valery-en-caux-beach/,camera,680,140,14,54,148,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/saint-valery-en-caux-port/,camera,661,135,14,56,133,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/cancale-port-mer-beach/,camera,662,134,14,51,151,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/roscoff-lighthouse/,camera,707,172,13,46,122,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,4,true,
+https://globelivecams.com/camera/cannes-boulevard-du-midi/,camera,751,228,11,53,150,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/warnemunde-lighthouse-harbour-entrance/,camera,720,203,13,52,136,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/hamburg-cruise-center-altona/,camera,667,135,14,56,155,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/hamburg-michel-harbour-panorama/,camera,672,104,14,59,129,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/brunsbuttel-lock-kiel-canal/,camera,663,136,14,57,134,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/kiel-holtenau-lock-kiel-canal/,camera,702,140,15,59,137,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,false,
+https://globelivecams.com/camera/munich-marienplatz-ludwig-beck/,camera,723,203,12,47,136,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/schluttsiel-wadden-sea-ferry-harbour/,camera,724,210,11,60,144,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/kirchzarten-stork-nest/,camera,686,161,11,50,133,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/freiburg-mundenhof-meerkats/,camera,710,196,11,59,137,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,1,true,
+https://globelivecams.com/camera/leutershausen-stork-nests/,camera,697,173,11,53,148,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/werl-hilbeck-stork-nest/,camera,658,139,12,52,139,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/werl-hilbeck-squirrel-box/,camera,617,106,12,54,150,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/tromso-northern-lights-arctic-campers/,camera,749,214,11,55,120,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/selje-risnakken/,camera,660,137,14,54,136,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/nordfjordeid-cruise-port/,camera,664,126,14,48,125,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/maloy-fishing-port/,camera,670,133,14,41,135,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/hjorundfjorden-sunnmore-alps/,camera,660,135,14,48,132,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/stavanger-tjuvholmen/,camera,663,130,14,49,130,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/nordfjord-red-deer/,camera,636,103,14,60,140,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/smola-sea-fishing-centre/,camera,671,147,14,52,131,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/bud-hustadvika-coast/,camera,669,147,14,44,131,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/kongsberg-ski-centre/,camera,656,124,14,48,129,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/uvdal-ski-centre/,camera,662,126,14,44,120,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/oslo-winter-park-tryvann/,camera,678,132,14,45,146,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/beitostolen-ski-resort/,camera,662,132,14,50,133,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/myrkdalen-ski-resort/,camera,659,124,14,48,116,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/skeikampen-ski-resort/,camera,645,115,14,49,135,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/drammen-ski-centre/,camera,670,134,14,46,144,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/lanzarote-airport-ace/,camera,632,142,13,55,150,1,9,true,13,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/lanzarote-cruise-dock-arrecife/,camera,613,127,14,59,145,1,9,true,13,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/puerto-del-carmen-beach-lanzarote/,camera,682,132,14,46,134,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/fuerteventura-airport-fue/,camera,630,144,13,53,152,1,9,true,13,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/tenerife-north-airport/,camera,696,160,13,50,151,1,10,true,13,true,true,true,0.11,live,true,2026-12-28,4,true,
+https://globelivecams.com/camera/rincon-de-la-victoria-beach-malaga/,camera,664,156,12,47,127,1,9,true,12,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/levi-zero-point/,camera,709,100,17,57,151,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/levi-summit-view/,camera,693,87,17,53,144,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/levi-glacier-express-lift/,camera,691,97,17,54,131,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/levi-village-view/,camera,696,93,17,46,147,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/levi-west-chairlift/,camera,690,102,17,47,130,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/levi-lifts-13-14/,camera,692,82,17,59,142,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/levi-gondola-lower-station/,camera,693,87,17,45,120,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/levi-south-point/,camera,683,98,17,45,135,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/levi-adventure-park/,camera,734,137,16,47,126,1,10,true,15,true,true,true,0.11,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/prague-main-railway-station/,camera,672,119,14,55,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/prague-vaclav-havel-airport/,camera,676,127,13,55,146,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/prague-dvorecky-bridge/,camera,674,116,14,51,123,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/usti-nad-orlici-railway-station/,camera,684,116,14,53,125,1,9,true,15,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/luzna-u-rakovnika-railway-station/,camera,671,130,14,53,135,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/cercany-railway-junction/,camera,681,133,14,45,139,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/reykjanes-volcano-watch-cam-b/,camera,632,268,9,56,136,1,9,true,11,true,true,true,0.11,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/reykjanes-volcano-watch-cam-d/,camera,611,242,10,56,141,1,8,true,11,true,true,true,0.12,live,true,,0,false,
+https://globelivecams.com/camera/grindavik-thorbjorn-mountain/,camera,593,216,10,52,143,1,8,true,11,true,true,true,0.12,live,true,,0,false,
+https://globelivecams.com/camera/campi-ya-kanzi-waterhole-kenya/,camera,627,100,15,59,140,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/angama-amboseli-kimana-sanctuary/,camera,622,107,15,52,154,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/angama-mara-great-rift-valley/,camera,650,71,17,47,154,1,10,true,14,true,true,true,0.09,live,true,2026-12-29,3,false,little own text
+https://globelivecams.com/camera/ol-pejeta-porini-rhino-camp/,camera,665,87,17,47,135,1,10,true,14,true,true,true,0.09,live,true,2026-12-28,3,false,little own text
+https://globelivecams.com/camera/mara-river-fig-tree-crossing/,camera,628,95,15,48,111,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/mara-river-main-crossing/,camera,640,122,15,60,119,1,10,true,14,true,true,true,0.09,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/amboseli-tortilis-camp-waterhole/,camera,618,103,15,52,146,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/mahali-mzuri-olare-motorogi/,camera,633,92,15,59,152,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/tsavo-finch-hattons-springs/,camera,630,108,15,60,147,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/ol-donyo-lodge-chyulu-hills/,camera,625,92,15,47,150,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/nimali-tarangire-waterhole/,camera,609,143,12,48,127,1,9,true,14,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/serengeti-explorer-safari-cam/,camera,619,142,12,47,132,1,9,true,14,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/senyati-safari-camp-waterhole-chobe/,camera,615,96,15,50,139,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/kalahari-salt-pan-makgadikgadi/,camera,619,109,15,59,142,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/selinda-basin-hide/,camera,617,84,15,53,136,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/zarafa-twin-pan-hide/,camera,614,86,15,48,135,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/meno-a-kwena-boteti-river/,camera,653,122,15,52,130,1,10,true,14,true,true,true,0.09,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/camelthorn-boteti-river-waterhole/,camera,619,105,15,56,138,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/hwange-the-hide-waterhole/,camera,679,175,14,48,146,1,10,true,14,true,true,true,0.09,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/hwange-deteema-springs/,camera,655,148,14,45,115,1,10,true,14,true,true,true,0.09,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/hwange-linkwasha-ngamo-plains/,camera,620,158,12,49,136,1,9,true,14,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/ulusaba-sabi-sand-waterhole/,camera,642,98,15,54,137,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/naledi-cat-eye-camera-greater-kruger/,camera,649,88,15,49,151,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/simbavati-waterside-klaserie/,camera,650,105,15,55,143,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/tembe-elephant-park/,camera,646,96,15,45,128,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/lisbon-falls-mpumalanga/,camera,661,86,17,50,136,1,10,true,14,true,true,true,0.09,live,true,2026-12-28,1,false,little own text
+https://globelivecams.com/camera/skukuza-kruger-shalati/,camera,709,120,17,50,149,1,10,true,14,true,true,true,0.09,live,true,2026-12-28,3,false,
+https://globelivecams.com/camera/roys-dam-silvan-safari-sabi-sand/,camera,639,85,15,46,122,1,9,true,14,true,true,true,0.09,live,true,,0,false,little own text
+https://globelivecams.com/camera/philippine-eagle-nest-mount-mamaon/,camera,660,227,12,56,125,1,9,true,10,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/maho-beach-princess-juliana-airport/,camera,682,137,14,49,142,1,9,true,14,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/simpson-bay-kim-sha-beach/,camera,678,140,15,54,133,1,9,true,14,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/simpson-bay-resort-marina/,camera,663,136,15,53,127,1,9,true,14,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/philipsburg-great-bay-seaview-hotel/,camera,676,136,15,54,136,1,9,true,14,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/philipsburg-boardwalk/,camera,675,146,15,49,145,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/willemstad-handelskade/,camera,639,85,18,51,133,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/curacao-mambo-beach/,camera,649,77,18,60,129,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/curacao-avila-beach-hotel/,camera,664,102,18,60,152,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/curacao-royal-sea-aquarium-resort/,camera,659,97,18,58,155,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/curacao-sea-aquarium-underwater/,camera,653,103,18,50,140,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/curacao-playa-lagun/,camera,647,127,14,48,146,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/klein-curacao-beach/,camera,661,107,18,59,152,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/aruba-eagle-beach/,camera,689,231,11,58,122,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/bonaire-sorobon-beach-windsurfing/,camera,664,186,12,46,134,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/canmore-three-sisters/,camera,663,141,12,60,134,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/canmore-ha-ling-peak/,camera,670,136,12,52,131,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/canmore-main-street/,camera,659,131,12,48,143,1,9,true,16,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/canmore-railway-avenue/,camera,651,129,12,51,143,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/tofino-mackenzie-beach-crystal-cove/,camera,696,144,12,51,137,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/calgary-skyline/,camera,679,139,12,45,132,1,9,true,16,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/calgary-central-memorial-park/,camera,671,131,12,58,149,1,9,true,16,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/whistler-olympic-plaza/,camera,669,131,12,50,144,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/whistler-golf-club/,camera,675,141,12,46,145,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/fort-erie-peace-bridge-canadian-inspection/,camera,674,136,12,51,141,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/cranbrook-st-eugene-resort/,camera,738,178,13,45,150,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/cranbrook-st-eugene-golf-course/,camera,674,143,12,45,139,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/vancouver-canada-place-city-views/,camera,674,139,12,48,132,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/vancouver-harbour-north-shore/,camera,752,176,13,53,146,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/vancouver-skyline-north-vancouver/,camera,683,126,12,50,131,1,9,true,16,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/orcalab-hanson-island/,camera,692,175,12,59,120,1,9,true,15,true,true,true,0.08,live,true,,0,false,
+https://globelivecams.com/camera/kilauea-volcano-v1cam-usgs/,camera,723,172,12,55,120,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/kilauea-volcano-v2cam-usgs/,camera,720,168,12,55,111,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/kilauea-volcano-v3cam-usgs/,camera,726,165,12,55,112,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/los-angeles-lax-north-runways/,camera,748,160,12,50,149,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/hollywood-beach-broadwalk-florida/,camera,723,141,13,46,121,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/miami-coral-city-camera/,camera,777,184,14,52,144,1,10,true,15,true,true,true,0.09,live,true,2026-12-29,4,false,
+https://globelivecams.com/camera/san-francisco-skyline-treasure-island/,camera,770,202,11,54,131,1,10,true,16,true,true,true,0.1,live,true,2026-12-28,2,true,
+https://globelivecams.com/camera/pacifica-mori-point/,camera,704,141,13,48,127,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/new-york-upper-east-side-lexington-avenue/,camera,740,100,16,55,150,1,9,true,16,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/buffalo-peace-bridge-us-inspection/,camera,727,145,13,56,154,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/homosassa-springs-underwater-manatees/,camera,726,162,13,55,151,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/decorah-eagles-north-nest/,camera,731,160,12,54,147,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/ely-international-wolf-center/,camera,725,138,12,56,109,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/long-beach-aquarium-tropical-reef/,camera,749,133,13,50,114,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/los-angeles-kitten-rescue-sanctuary/,camera,740,137,13,48,154,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/dunedin-royal-albatross-taiaroa-head/,camera,657,191,12,55,112,1,8,true,11,true,true,true,0.12,live,true,,0,false,
+https://globelivecams.com/camera/wellington-airport/,camera,605,152,11,46,152,1,8,true,11,true,true,true,0.12,live,true,,0,false,
+https://globelivecams.com/camera/te-anau-lake-fiordland/,camera,620,161,12,51,153,1,8,true,11,true,true,true,0.12,live,true,,0,false,
+https://globelivecams.com/camera/taimali-duoliang-station/,camera,715,176,13,45,106,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/taoyuan-airport-south-runway/,camera,675,158,11,56,155,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/taoyuan-airport-novotel-hyatt-view/,camera,653,116,11,50,136,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/sanxia-old-street-north/,camera,671,150,12,60,132,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/sanxia-old-street-south/,camera,664,136,12,60,135,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/kenting-nanwan-beach/,camera,666,137,12,59,151,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/green-island-chaikou/,camera,700,185,12,50,93,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/shitiping-hualien-coast/,camera,674,165,12,52,98,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/alishan-fenqihu/,camera,737,193,13,59,146,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,4,false,
+https://globelivecams.com/camera/penghu-dongyuping-island-360/,camera,662,154,12,59,116,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/hualien-qixingtan-beach/,camera,671,121,14,52,155,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/hualien-nanbin-coast/,camera,656,112,14,49,133,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/hualien-bridge-hualien-river/,camera,670,126,14,56,140,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/tainan-golden-coast/,camera,720,150,15,48,137,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,1,false,
+https://globelivecams.com/camera/meinong-bridge-kaohsiung/,camera,736,171,15,53,109,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/wenshan-farm-meadow/,camera,734,189,13,56,152,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/busan-haeundae-beach/,camera,685,244,10,49,143,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/seoul-n-tower-hannam-bridge/,camera,711,254,10,57,134,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/seoul-yeouido-hangang-park/,camera,698,237,10,58,140,1,9,true,16,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/koh-samui-bang-rak-the-deck/,camera,673,48,18,51,140,1,9,true,15,false,false,false,0.1,offline,true,,0,false,little own text
+https://globelivecams.com/camera/koh-samui-bang-rak-the-sunset/,camera,684,99,16,59,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/koh-samui-bang-po-karma-two-palms/,camera,681,87,16,52,143,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/koh-samui-lamai-no-stress/,camera,713,91,18,60,149,1,9,true,15,false,false,false,0.1,offline,true,,0,false,little own text
+https://globelivecams.com/camera/koh-samui-lamai-black-pearl/,camera,684,86,16,51,153,1,9,true,15,true,true,true,0.1,live,true,,0,false,little own text
+https://globelivecams.com/camera/koh-samui-banyan-food-market/,camera,672,81,16,57,150,1,9,true,16,true,true,true,0.11,live,true,,0,false,little own text
+https://globelivecams.com/camera/koh-phangan-house-of-sanskara/,camera,767,183,12,48,148,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/bali-bukit-jimbaran-panorama/,camera,610,226,10,51,129,1,9,true,12,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/natal-ponta-negra-beach/,camera,625,265,11,52,125,1,9,true,11,false,false,false,0.11,offline,true,2026-12-29,3,true,
+https://globelivecams.com/camera/cabo-frio-praia-do-forte/,camera,606,245,10,53,137,1,8,true,11,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/corfu-arillas-beach/,camera,682,228,10,42,131,1,9,true,15,true,true,true,0.1,live,true,,0,false,
+https://globelivecams.com/camera/tinos-new-port/,camera,590,216,10,42,143,1,8,true,11,true,true,true,0.12,live,true,,0,false,
+https://globelivecams.com/camera/primosten-old-town/,camera,646,135,14,37,136,1,9,true,16,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/rogoznica-harbour/,camera,646,145,14,37,148,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/pirovac-riva/,camera,625,120,14,46,134,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/brodarica-sibenik/,camera,661,132,16,47,120,1,9,true,15,false,false,false,0.11,offline,true,,0,false,
+https://globelivecams.com/camera/prvic-sepurine-island/,camera,633,131,14,42,151,1,9,true,15,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/knin-fortress-town/,camera,650,128,14,32,124,1,9,true,16,true,true,true,0.11,live,true,,0,false,
+https://globelivecams.com/camera/drnis-town-view/,camera,717,151,17,33,106,1,10,true,16,false,false,false,0.11,offline,true,2026-12-28,4,false,
+https://globelivecams.com/camera/nazare-praia-do-norte-big-waves/,camera,639,222,11,50,127,1,10,true,12,true,true,true,0.11,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/new-york-brooklyn-bridge-earthcam/,camera,763,90,19,53,142,1,10,true,15,true,true,true,0.09,live,true,2026-12-29,3,false,little own text
+https://globelivecams.com/camera/bangkok-sukhumvit-soi-19-el-gaucho/,camera,718,182,12,51,146,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/bangkok-sukhumvit-soi-11-el-gaucho/,camera,719,202,10,51,155,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,true,
+https://globelivecams.com/camera/koh-samui-chaweng-bondi-aussie-bar/,camera,759,155,14,56,143,1,8,true,13,false,false,false,0.11,live,false,2026-12-29,3,false,
+https://globelivecams.com/camera/sabinillas-beach-costa-del-sol/,camera,678,206,11,44,99,1,10,true,12,true,true,true,0.11,live,true,2026-12-29,1,true,
+https://globelivecams.com/camera/palma-mallorca-golf-son-muntaner-earthcam/,camera,703,150,15,46,123,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/scrub-island-resort-earthcam/,camera,694,164,14,56,138,1,10,true,14,true,true,true,0.09,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/philadelphia-benjamin-franklin-parkway-earthcam/,camera,776,154,16,51,115,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/fort-myers-caloosahatchee-river-earthcam/,camera,749,148,16,60,124,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/jerusalem-western-wall-earthcam/,camera,650,250,11,51,138,1,9,true,11,true,true,true,0.12,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/seaside-heights-boardwalk-north-earthcam/,camera,789,163,16,49,125,1,10,true,15,true,true,true,0.09,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/gaylord-snowman-cam-earthcam/,camera,652,113,16,51,109,1,7,true,13,false,false,false,0.1,live,false,2026-12-21,0,false,little own text
+https://globelivecams.com/camera/new-orleans-balcony-view-earthcam/,camera,689,134,16,52,110,1,7,true,13,false,false,false,0.1,live,false,2026-12-21,0,false,
+https://globelivecams.com/camera/tamariu-cove-club-nautic-earthcam/,camera,667,153,13,53,138,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/chicago-midway-airport-earthcam/,camera,806,222,14,50,140,1,10,true,15,true,true,true,0.09,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/madison-indiana-downtown-earthcam/,camera,661,123,16,53,111,1,7,true,13,false,false,false,0.1,live,false,2026-12-21,0,false,
+https://globelivecams.com/camera/philadelphia-liberty-bell-independence-hall-earthcam/,camera,777,151,16,60,142,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/roswell-new-mexico-earthcam/,camera,677,127,16,44,102,1,7,true,13,false,false,false,0.1,live,false,2026-12-21,0,false,
+https://globelivecams.com/camera/scottsville-kentucky-main-street-earthcam/,camera,629,98,16,51,109,1,7,true,13,false,false,false,0.1,live,false,2026-12-21,0,false,little own text
+https://globelivecams.com/camera/kansas-city-wwi-museum-earthcam/,camera,756,162,13,57,130,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/wildwood-boardwalk-sign-earthcam/,camera,746,155,15,56,143,1,9,true,15,true,true,true,0.09,live,true,,0,false,
+https://globelivecams.com/camera/saint-quay-portrieux-port-armor/,camera,692,166,13,56,128,1,10,true,15,true,true,true,0.11,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/gourette-ski-resort-front-de-neige/,camera,675,124,13,47,145,1,10,true,15,true,true,true,0.11,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/brest-hotel-de-ville/,camera,781,222,13,43,148,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/los-angeles-venice-beach-venice-v-hotel/,camera,741,182,11,57,138,1,6,true,13,false,false,false,0.1,live,false,2026-12-21,0,false,
+https://globelivecams.com/camera/dublin-temple-bar-earthcam/,camera,798,267,13,45,112,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/new-orleans-bourbon-street-earthcam/,camera,791,175,15,55,125,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/london-abbey-road-crossing-earthcam/,camera,774,145,19,55,120,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/las-vegas-fremont-street-camera-2/,camera,850,231,14,55,127,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/los-angeles-venice-beach-north-boardwalk/,camera,807,220,14,60,149,1,8,true,13,false,false,false,0.09,live,false,2026-12-29,2,false,
+https://globelivecams.com/camera/new-york-times-square-north-4k-earthcam/,camera,800,139,19,59,143,1,10,true,15,true,true,true,0.09,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/new-york-times-square-crossroads-earthcam/,camera,815,144,19,45,153,1,10,true,15,true,true,true,0.09,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/new-york-herald-square-earthcam/,camera,799,125,19,51,145,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/niagara-falls-horseshoe-falls-earthcam/,camera,780,224,15,58,128,1,10,true,15,true,true,true,0.08,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/paris-sacre-coeur-montmartre/,camera,735,191,14,57,115,1,8,true,13,false,false,false,0.1,live,false,2026-12-29,2,false,
+https://globelivecams.com/camera/berlin-tiergarten-strasse-des-17-juni/,camera,768,192,13,53,130,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/venice-rialto-bridge-palazzo-bembo/,camera,766,114,19,49,139,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,3,false,little own text
+https://globelivecams.com/camera/madrid-skyline-cuatro-torres/,camera,765,219,14,42,117,1,8,true,13,false,false,false,0.1,live,false,2026-12-29,3,false,
+https://globelivecams.com/camera/amsterdam-dam-square/,camera,721,205,11,49,150,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/lucerne-city-view-hauptpost/,camera,678,152,12,45,141,1,10,true,16,true,true,true,0.1,live,true,2026-12-28,1,true,
+https://globelivecams.com/camera/warsaw-skyline-national-stadium/,camera,725,231,12,47,130,1,8,true,13,false,false,false,0.11,live,false,2026-12-29,2,false,
+https://globelivecams.com/camera/tokyo-tower-official-live-camera/,camera,738,162,15,39,151,1,10,true,15,true,true,true,0.1,live,true,2026-12-28,3,true,
+https://globelivecams.com/camera/tokyo-shibuya-scramble-crossing-ann/,camera,680,98,17,60,133,1,9,true,16,false,false,false,0.11,offline,true,,0,false,little own text
+https://globelivecams.com/camera/bangkok-chao-phraya-river/,camera,733,211,13,54,124,1,8,true,13,false,false,false,0.1,live,false,2026-12-29,3,false,
+https://globelivecams.com/camera/singapore-downtown-telok-ayer/,camera,610,195,11,46,111,1,9,true,12,true,true,true,0.12,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/seoul-han-river-banpo-bridge/,camera,746,294,9,45,153,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,3,true,
+https://globelivecams.com/camera/bali-kintamani-mount-batur-arkaluna/,camera,599,207,12,60,133,1,8,true,11,false,false,false,0.11,offline,true,,0,false,
+https://globelivecams.com/camera/mexico-city-zocalo/,camera,685,265,11,47,127,1,9,true,11,true,true,true,0.11,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/auckland-viaduct-harbour/,camera,671,176,13,56,146,1,9,true,11,true,true,true,0.12,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/rio-de-janeiro-copacabana-posto-6/,camera,679,274,11,53,151,1,9,true,11,true,true,true,0.11,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/south-africa-nkorho-bush-lodge-africam/,camera,701,100,17,50,154,1,10,true,14,true,true,true,0.09,live,true,2026-12-29,2,false,little own text
+https://globelivecams.com/camera/toronto-cn-tower-gardiner-spadina/,camera,689,161,11,53,126,1,10,true,16,true,true,true,0.09,live,true,2026-12-28,2,true,
+https://globelivecams.com/camera/melbourne-city-intersection/,camera,564,196,10,55,119,1,6,true,10,false,false,false,0.11,live,false,2026-12-21,0,false,
+https://globelivecams.com/camera/st-petersburg-nevsky-prospekt-gostiny-dvor/,camera,665,255,11,57,152,1,9,true,12,true,true,true,0.1,live,true,2026-12-29,3,false,
+https://globelivecams.com/camera/st-petersburg-cruiser-aurora/,camera,692,289,11,58,141,1,9,true,11,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/namibia-namib-desert-waterhole-namibiacam/,camera,605,187,12,59,142,1,9,true,10,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/pretoria-garden-bird-feeder-birdwatchinghq/,camera,758,186,12,55,145,1,10,true,15,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/camera/tokyo-bay-rainbow-bridge-tokyo-views/,camera,765,146,17,54,153,1,10,true,16,true,true,true,0.1,live,true,2026-12-29,2,false,
+https://globelivecams.com/ja/,translated,405,292,0,38,58,1,6,false,75,false,false,false,,,,,,,no breadcrumb markup; description 58 chars
+https://globelivecams.com/ja/japan-live-cams/,translated,870,617,0,38,72,1,3,false,108,false,false,false,,,,,,,no breadcrumb markup
+https://globelivecams.com/es/,translated,790,614,0,51,134,1,6,false,75,false,false,false,,,,,,,no breadcrumb markup
+https://globelivecams.com/es/spain-live-cams/,translated,478,359,0,60,149,1,3,false,22,false,false,false,,,,,,,no breadcrumb markup
+https://globelivecams.com/it/,translated,742,563,0,52,130,1,6,false,75,false,false,false,,,,,,,no breadcrumb markup
+https://globelivecams.com/it/italy-live-cams/,translated,1218,788,0,57,133,1,3,false,93,false,false,false,,,,,,,no breadcrumb markup
+https://globelivecams.com/fr/,translated,759,584,0,53,142,1,6,false,75,false,false,false,,,,,,,no breadcrumb markup
+https://globelivecams.com/fr/france-live-cams/,translated,773,508,0,47,137,1,3,false,60,false,false,false,,,,,,,no breadcrumb markup
+https://globelivecams.com/de/,translated,696,523,0,48,136,1,6,false,75,false,false,false,,,,,,,no breadcrumb markup
+https://globelivecams.com/de/germany-live-cams/,translated,373,257,0,45,144,1,3,false,24,false,false,false,,,,,,,no breadcrumb markup
+https://globelivecams.com/de/switzerland-live-cams/,translated,351,266,0,57,140,1,3,false,22,false,false,false,,,,,,,no breadcrumb markup
+https://globelivecams.com/pt-br/,translated,677,551,0,45,135,1,6,false,70,false,false,false,,,,,,,no breadcrumb markup
