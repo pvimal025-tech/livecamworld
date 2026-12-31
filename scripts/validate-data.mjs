@@ -28,6 +28,21 @@ for (const c of cities) {
   if (!countryCodes.has(c.countryCode)) err(c.slug, `city country ${c.countryCode} not in countries.json`);
   if (typeof c.latitude !== 'number' || typeof c.longitude !== 'number') err(c.slug, 'city needs numeric latitude/longitude');
   if (!c.description) err(c.slug, 'city needs a description');
+  // Researched viewing guide: dated, sourced over https, and no paragraph copied from another city or the description.
+  if (c.guide) {
+    const g = c.guide;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(g.researched ?? '')) err(c.slug, 'guide.researched must be a YYYY-MM-DD date');
+    if (!Array.isArray(g.paragraphs) || !g.paragraphs.length || g.paragraphs.some((p) => typeof p !== 'string' || p.length < 60)) err(c.slug, 'guide needs paragraphs of at least 60 characters');
+    if (!Array.isArray(g.sources) || !g.sources.length || g.sources.some((s) => !s.name || !/^https:\/\//.test(s.url ?? ''))) err(c.slug, 'guide needs at least one named https source');
+    if (g.paragraphs?.includes(c.description)) err(c.slug, 'guide repeats the city description');
+  }
+}
+{
+  const seen = new Map();
+  for (const c of cities) for (const p of c.guide?.paragraphs ?? []) {
+    if (seen.has(p)) err(c.slug, `guide paragraph also used for ${seen.get(p)}`);
+    seen.set(p, c.slug);
+  }
 }
 const catSlugs = new Set(categories.map((c) => c.slug));
 const ids = new Set();

@@ -11,6 +11,7 @@ import { citiesWithCameras, camerasInCity, countryByCode, cityIndexable, verifie
 import { collectionLd, cameraItems, cityLd, fitTitle } from '../../lib/seo';
 import { countrySilhouette } from '../../lib/geo';
 import { Clock, ShieldAlert } from '@lucide/astro';
+import { sunYear } from '../../lib/sun';
 
 export function getStaticPaths() {
   return citiesWithCameras().map((city) => {
@@ -61,6 +62,8 @@ const faq = [
   { q: `What time is it in ${city.name} right now?`, a: `${city.name} uses the ${city.timeZone.replaceAll('_', ' ')} time zone. The current local time is shown at the top of this page; cameras show darkness at night.` },
   { q: `Why is a ${city.name} webcam not loading?`, a: 'The owner may have paused the stream, changed its link or be having network trouble. Try again later or pick another camera on this page.' },
 ];
+// Calculated sunrise, sunset and day length at the city centre on four reference days (src/lib/sun.ts).
+const sunRows = sunYear(city.latitude, city.longitude, city.timeZone);
 const ld = collectionLd({ path, name: `${city.name} live cameras`, description: pageDescription, about: cityLd(city), items: cameraItems(list) });
 ---
 <BaseLayout title={pageTitle}
@@ -94,6 +97,31 @@ const ld = collectionLd({ path, name: `${city.name} live cameras`, description: 
     <h2 class="section-title mb-6">Live cameras in {city.name}</h2>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map((c, i) => <CameraCard camera={c} eager={i < 4} priority={i === 0} />)}</div>
     <AdSlot position="city" eligible={adEligible} />
+    {city.guide && (
+      <section class="prose-lcw mt-12 max-w-3xl" aria-labelledby="guide-h">
+        <h2 id="guide-h">Watching {city.name}: what the cameras show</h2>
+        {city.guide.paragraphs.map((p) => <p>{p}</p>)}
+        <p class="text-sm text-slate-500">Researched {formatDate(city.guide.researched)} from the sources below and the cameras' own listings. Stream availability is shown on each camera.
+          Sources: {city.guide.sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.url} rel="noopener">{s.name}</a></>)}.</p>
+      </section>
+    )}
+    <section class="mt-12 max-w-3xl" aria-labelledby="sun-h">
+      <h2 id="sun-h" class="section-title mb-3">Daylight in {city.name} through the year</h2>
+      <p class="mb-4 text-sm text-slate-600">Calculated sunrise and sunset at the city centre, in local time ({city.timeZone.replaceAll('_', ' ')}), for a flat horizon. Hills, buildings and cloud change what a camera actually shows.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="text-slate-500"><tr><th class="py-2 pr-4 font-semibold">Date</th><th class="py-2 pr-4 font-semibold">Sunrise</th><th class="py-2 pr-4 font-semibold">Sunset</th><th class="py-2 font-semibold">Daylight</th></tr></thead>
+          <tbody class="divide-y divide-slate-200">
+            {sunRows.map((s) => (
+              <tr><td class="py-2 pr-4">{s.label}</td>
+                {s.note ? <td colspan="2" class="py-2 pr-4">{s.note === 'polar-night' ? 'Polar night: the sun does not rise' : 'Midnight sun: the sun does not set'}</td>
+                  : <><td class="py-2 pr-4">{s.sunrise ?? '–'}</td><td class="py-2 pr-4">{s.sunset ?? '–'}</td></>}
+                <td class="py-2">{s.daylight}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
     {otherInCountry.length > 0 && (
       <section class="mt-12"><h2 class="section-title mb-6">Elsewhere in {country.name}</h2>
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{otherInCountry.map((c) => <CameraCard camera={c} />)}</div></section>

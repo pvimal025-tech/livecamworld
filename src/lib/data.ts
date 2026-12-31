@@ -101,6 +101,11 @@ export interface City {
   image?: string | null;
   /** State, province or region, used only to group cities on large country pages. */
   region?: string | null;
+  /**
+   * Researched viewing guide (docs/seo/37): what the listed cameras show and how they differ, plus seasonal context.
+   * Every sentence comes from the cameras' own research or from the listed sources; nothing is observed or invented.
+   */
+  guide?: { researched: string; paragraphs: string[]; sources: { name: string; url: string }[] };
 }
 
 export interface Category { slug: string; name: string; title: string; icon: string; description: string; intro: string }
