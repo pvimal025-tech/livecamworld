@@ -62,7 +62,24 @@
     "latitude": 19.076,
     "longitude": 72.8777,
     "timeZone": "Asia/Kolkata",
-    "description": "Mumbai is India's financial capital, on the country's west coast facing the Arabian Sea. The curved seafront of Marine Drive and the Gateway of India are among its best-known views."
+    "description": "Mumbai is India's financial capital, on the country's west coast facing the Arabian Sea. The curved seafront of Marine Drive and the Gateway of India are among its best-known views.",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "The Mumbai stream is published by the Shree Siddhivinayak Ganapati Temple Trust, which runs the Siddhivinayak temple dedicated to Ganesha. It shows the idol of Shree Siddhivinayak, the aarti and puja, and the temple's decorations on festival days.",
+        "The stream was offline at our last check. When it returns, the temple's festival days are the most decorated times to watch; its official channel and the temple's own website announce them."
+      ],
+      "sources": [
+        {
+          "name": "Incredible India: Siddhivinayak Temple",
+          "url": "https://www.incredibleindia.gov.in/en/maharashtra/mumbai/siddhivinayak-temple"
+        },
+        {
+          "name": "Mumbai City district: Siddhivinayak Temple",
+          "url": "https://mumbaicity.gov.in/tourist-place/siddhivinayak-temple/"
+        }
+      ]
+    }
   },
   {
     "slug": "sydney",
@@ -90,7 +107,20 @@
     "longitude": -79.3832,
     "timeZone": "America/Toronto",
     "description": "Toronto is Canada's largest city, on the north-western shore of Lake Ontario. The CN Tower, 553 metres tall, dominates a waterfront skyline that looks out over the lake and the Toronto Islands.",
-    "region": "Ontario"
+    "region": "Ontario",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "The Toronto camera shows the CN Tower together with the Gardiner Expressway at the Spadina exit, so the tower and downtown traffic are in one view.",
+        "After dark the tower is lit by LED lighting that changes colour, so evening is the time to open this camera. In midwinter the calculated sunset in Toronto is around 16:45 local time (see the table below), so the lights are on early."
+      ],
+      "sources": [
+        {
+          "name": "The Canadian Encyclopedia: CN Tower",
+          "url": "https://thecanadianencyclopedia.ca/en/article/cn-tower"
+        }
+      ]
+    }
   },
   {
     "slug": "dublin",
@@ -109,7 +139,28 @@
     "longitude": -90.0715,
     "timeZone": "America/Chicago",
     "description": "New Orleans is a port city in Louisiana on a bend of the Mississippi River. It is famous for jazz, Creole cooking and Mardi Gras, and its French Quarter, centred on Bourbon Street and Jackson Square, is one of the oldest neighbourhoods in the United States.",
-    "region": "Louisiana"
+    "region": "Louisiana",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "Both New Orleans streams are run by EarthCam and look at the French Quarter. The Bourbon Street camera looks along Bourbon Street itself, where crowds gather outside the bars in the evening. The Balcony View camera shows a street lined with balconies, but its exact position has not been confirmed, so it is listed as a New Orleans street rather than a named one.",
+        "Carnival season starts on Twelfth Night, 6 January, and ends on Mardi Gras Day, which falls on 9 February in 2027. Parades run on selected days through January and become more frequent in the final days before Mardi Gras, so the street cameras are at their busiest on February evenings. Parade routes and times are published by the city's official tourism site and can change."
+      ],
+      "sources": [
+        {
+          "name": "New Orleans & Company: Carnival starts January 6",
+          "url": "https://www.neworleans.com/blog/post/early-mardi-gras-guide"
+        },
+        {
+          "name": "New Orleans & Company: future Mardi Gras dates",
+          "url": "https://www.neworleans.com/events/holidays-seasonal/mardi-gras/future-mardi-gras-dates"
+        },
+        {
+          "name": "Wikipedia: Bourbon Street",
+          "url": "https://en.wikipedia.org/wiki/Bourbon_Street"
+        }
+      ]
+    }
   },
   {
     "slug": "los-angeles",
@@ -240,7 +291,20 @@
     "latitude": -8.2464,
     "longitude": 115.3299,
     "timeZone": "Asia/Makassar",
-    "description": "Kintamani is a highland district in north-east Bali, around 1,300 metres above sea level on the rim of the Batur caldera. It looks out over Mount Batur, an active volcano, and Lake Batur, with Mount Agung on the horizon."
+    "description": "Kintamani is a highland district in north-east Bali, around 1,300 metres above sea level on the rim of the Batur caldera. It looks out over Mount Batur, an active volcano, and Lake Batur, with Mount Agung on the horizon.",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "The Kintamani camera, run by Arkaluna Resort & Adventure, looks across the Batur caldera to Mount Batur, with Mount Abang and Mount Agung beyond. Its main draw is sunrise and the mountain weather over the caldera.",
+        "The stream was offline at our last check. Its page shows when it was last seen live, and the cameras under \"Elsewhere in Indonesia\" below are alternatives while it is down."
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: Mount Batur",
+          "url": "https://en.wikipedia.org/wiki/Mount_Batur"
+        }
+      ]
+    }
   },
   {
     "slug": "mexico-city",
@@ -371,7 +435,24 @@
     "latitude": 31.7788,
     "longitude": 35.2258,
     "timeZone": "Asia/Jerusalem",
-    "description": "Jerusalem is one of the oldest cities in the world and a holy city for Judaism, Christianity and Islam. Its walled Old City contains the Western Wall, the Church of the Holy Sepulchre and the Al-Aqsa Mosque compound."
+    "description": "Jerusalem is one of the oldest cities in the world and a holy city for Judaism, Christianity and Islam. Its walled Old City contains the Western Wall, the Church of the Holy Sepulchre and the Al-Aqsa Mosque compound.",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "The Jerusalem camera, run by EarthCam, looks over the Western Wall Plaza to the Western Wall, with worshippers and visitors in view. The plaza is open around the clock, so even late at night Jerusalem time there are usually people at the wall on screen.",
+        "For a visit in person, the Western Wall Heritage Foundation publishes directions from central Jerusalem and the site's rules for filming and photography."
+      ],
+      "sources": [
+        {
+          "name": "Western Wall Heritage Foundation: directions",
+          "url": "https://thekotel.org/en/visitor_information/directions"
+        },
+        {
+          "name": "Western Wall Heritage Foundation: filming regulations",
+          "url": "https://thekotel.org/en/visitor_information/filming-regulations/"
+        }
+      ]
+    }
   },
   {
     "slug": "seaside-heights",
@@ -469,7 +550,24 @@
     "latitude": 42.9438,
     "longitude": -0.3291,
     "timeZone": "Europe/Paris",
-    "description": "Gourette is a ski resort high in the Pyrenees, in the commune of Eaux-Bonnes in Pyrénées-Atlantiques. Its slopes rise below the Col d'Aubisque, a mountain pass famous from the Tour de France."
+    "description": "Gourette is a ski resort high in the Pyrenees, in the commune of Eaux-Bonnes in Pyrénées-Atlantiques. Its slopes rise below the Col d'Aubisque, a mountain pass famous from the Tour de France.",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "Two Vision-Environnement cameras cover the Gourette ski area. The front-de-neige camera looks at the foot of the slopes, where skiers gather, with the Pyrenean peaks behind; the panorama camera shows the slopes themselves and is the better one for judging snow cover and mountain weather.",
+        "Gourette is a winter resort in the Béarn Pyrenees, and its lifts run from December into spring when there is enough snow. Opening dates depend on snowfall, so check the resort before travelling."
+      ],
+      "sources": [
+        {
+          "name": "Béarn Pyrénées tourism: Gourette",
+          "url": "https://www.guide-bearn-pyrenees.com/en/tourism/entertainment/snow/ski-resorts/eaux-bonnes-138/gourette-805.html"
+        },
+        {
+          "name": "Wikipedia: Gourette",
+          "url": "https://en.wikipedia.org/wiki/Gourette"
+        }
+      ]
+    }
   },
   {
     "slug": "brest",
@@ -1073,7 +1171,24 @@
     "longitude": 12.4829,
     "timeZone": "Europe/Rome",
     "description": "Rome is the capital of Italy and one of the oldest continuously inhabited cities in Europe. The Colosseum, the Forum, Baroque squares and the Vatican stand within a few kilometres of each other along the Tiber.",
-    "region": "Lazio"
+    "region": "Lazio",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "The three Rome cameras show different parts of the city. Two Webcam Italia streams look over the Prati district on the Vatican side of the Tiber: one frames the dome of St Peter's Basilica above the rooftops of Via Leone IV, the other faces Monte Mario, the hill to the north-west with the buildings of the astronomical observatory. The third, from Roma Five Suites, looks across the traffic of Piazza Venezia to the Vittoriano monument and Palazzo Venezia, where the works for the Metro C line are also in view.",
+        "For sunsets over the Vatican skyline, the St Peter's dome camera is the one to open. The Monte Mario channel notes that the hill and its observatory stand out most clearly on clear days."
+      ],
+      "sources": [
+        {
+          "name": "Turismo Roma: Monte Mario nature reserve",
+          "url": "https://www.turismoroma.it/en/places/monte-mario-nature-reserve"
+        },
+        {
+          "name": "Turismo Roma: Rome Astronomical Observatory",
+          "url": "https://www.turismoroma.it/it/luoghi/osservatorio-astronomico-di-roma"
+        }
+      ]
+    }
   },
   {
     "slug": "jesolo",
@@ -1292,7 +1407,20 @@
     "latitude": 23.0215,
     "longitude": 72.5801,
     "timeZone": "Asia/Kolkata",
-    "description": "Ahmedabad is the largest city in Gujarat, on the Sabarmati River. Its walled old city, with carved wooden houses, mosques and temples, became India's first UNESCO World Heritage City in 2017."
+    "description": "Ahmedabad is the largest city in Gujarat, on the Sabarmati River. Its walled old city, with carved wooden houses, mosques and temples, became India's first UNESCO World Heritage City in 2017.",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "The Ahmedabad stream is the official live darshan of the Kalupur Swaminarayan Mandir in the old city. It shows the deities and their daily shringar (adornment), the aarti ceremonies and the carved interior of the temple, rather than a street or skyline view.",
+        "The Kalupur temple was the first temple of the Swaminarayan Sampradaya; Swaminarayan inaugurated it in February 1822. Ceremonies follow the temple's own daily schedule, so the stream is busiest at aarti times; the temple's channel is the place to check them."
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia: Swaminarayan Temple, Ahmedabad (Kalupur)",
+          "url": "https://en.wikipedia.org/wiki/Swaminarayan_Temple,_Ahmedabad"
+        }
+      ]
+    }
   },
   {
     "slug": "vrindavan",
@@ -1526,7 +1654,24 @@
     "latitude": 43.5515,
     "longitude": 7.0134,
     "timeZone": "Europe/Paris",
-    "description": "Cannes is a resort on the French Riviera. It hosts the international film festival each May and has long sandy beaches either side of its old port."
+    "description": "Cannes is a resort on the French Riviera. It hosts the international film festival each May and has long sandy beaches either side of its old port.",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "The Cannes camera is run by the City of Cannes itself. It looks along the public beaches of the Boulevard du Midi, west of the town centre, with the Esterel hills on the horizon, and it is mainly a way to check sea and wind conditions.",
+        "For anyone heading out on the water, the city's webcams and weather stations page pairs this view with live readings from a weather station on the same boulevard, one of only two in Cannes. The stream's description links the city's two other cameras, at Quai Laubeuf and Palm Beach."
+      ],
+      "sources": [
+        {
+          "name": "Ville de Cannes: webcams and weather stations",
+          "url": "https://cannes.com/en/index/webcams-et-weather-stations.html"
+        },
+        {
+          "name": "Cannes tourist office: Boulevard du Midi beaches",
+          "url": "https://en.cannes-france.com/discover-visit/beaches/for-families/beaches-boulevard-du-midi/"
+        }
+      ]
+    }
   },
   {
     "slug": "warnemunde",
@@ -1706,7 +1851,20 @@
     "latitude": 60.2699,
     "longitude": 8.751,
     "timeZone": "Europe/Oslo",
-    "description": "Uvdal is a village high in the Numedal valley, at the edge of the Hardangervidda plateau. It has a small ski centre and a richly painted stave church."
+    "description": "Uvdal is a village high in the Numedal valley, at the edge of the Hardangervidda plateau. It has a small ski centre and a richly painted stave church.",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "The Uvdal camera, streamed by Norway Live, points at the slopes of Uvdal's ski centre. It is most useful for checking snow cover, mountain weather and visibility on the pistes before a trip into Numedal.",
+        "Uvdal lies at about 60 degrees north, so midwinter days are short: on the shortest day the calculated daylight is about six hours (see the table below), and the slopes are in daylight only around the middle of the day."
+      ],
+      "sources": [
+        {
+          "name": "Norway Live: Uvdal stream on YouTube",
+          "url": "https://www.youtube.com/watch?v=3YXP6HDx5_U"
+        }
+      ]
+    }
   },
   {
     "slug": "oslo",
@@ -1810,7 +1968,24 @@
     "latitude": 67.8076,
     "longitude": 24.8056,
     "timeZone": "Europe/Helsinki",
-    "description": "Levi is a fell resort beside the village of Sirkka in Finnish Lapland, about 170 kilometres north of the Arctic Circle. It is the largest ski resort in Finland and hosts Alpine Ski World Cup slalom races each November."
+    "description": "Levi is a fell resort beside the village of Sirkka in Finnish Lapland, about 170 kilometres north of the Arctic Circle. It is the largest ski resort in Finland and hosts Alpine Ski World Cup slalom races each November.",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "Levi Ski Resort streams nine cameras, more than any other place in Finland on GlobeLiveCams. Zero Point and the village view show the base area and Levi village; the Glacier Express, West chairlift, lifts 13 and 14 and the gondola lower station each show a different set of slopes and lifts; the summit camera looks out over frosted forests and the surrounding fells; South Point shows the beginner and long slopes; and the adventure park camera shows the same slopes in summer and autumn.",
+        "Levi is north of the Arctic Circle. Around the December solstice the calculated sun does not rise at all (the polar night, kaamos), so the cameras show blue twilight around midday instead of sunshine; around the June solstice the sun does not set. The resort hosts Alpine Ski World Cup slalom races each November, which the gondola camera covers in preparation."
+      ],
+      "sources": [
+        {
+          "name": "Levi: polar nights (8 seasons of Levi)",
+          "url": "https://www.levi.fi/en/news-and-stories/8-seasons-of-levi-polar-nights/"
+        },
+        {
+          "name": "Wikipedia: Levi, Finland",
+          "url": "https://en.wikipedia.org/wiki/Levi,_Finland"
+        }
+      ]
+    }
   },
   {
     "slug": "prague",
@@ -2599,7 +2774,24 @@
     "longitude": -94.7933,
     "timeZone": "America/Chicago",
     "description": "Galveston is a city on a barrier island on the Gulf coast of Texas. Its 10-mile seawall was built after the hurricane of 1900 and now carries a long beachfront boulevard.",
-    "region": "Texas"
+    "region": "Texas",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "The Galveston camera, streamed by ABC13 Houston (KTRK-TV), looks along the Galveston Seawall and Seawall Boulevard to the beachfront and the Gulf of Mexico. It is a quick way to see the beach and surf before driving down from Houston.",
+        "The seawall was built after the hurricane of 1900. The Atlantic hurricane season runs from 1 June to 30 November; for storm forecasts, use the National Hurricane Center rather than the camera."
+      ],
+      "sources": [
+        {
+          "name": "NOAA National Hurricane Center",
+          "url": "https://www.nhc.noaa.gov/"
+        },
+        {
+          "name": "Wikipedia: Galveston Seawall",
+          "url": "https://en.wikipedia.org/wiki/Galveston_Seawall"
+        }
+      ]
+    }
   },
   {
     "slug": "berkeley",
@@ -3219,7 +3411,24 @@
     "longitude": 14.9097,
     "timeZone": "Europe/Rome",
     "description": "Floresta is a small mountain village in the Nebrodi range of north-east Sicily. At about 1,275 m it is the highest town on the island, with open views south to Mount Etna.",
-    "region": "Sicily"
+    "region": "Sicily",
+    "guide": {
+      "researched": "2026-12-31",
+      "paragraphs": [
+        "Weather Sicily runs two cameras in Floresta, the highest town in Sicily. One looks north-east over the forested ridges of the Nebrodi mountains, which carry snow in winter. The other looks south to the north flank of Mount Etna above the Alcantara valley, and shows eruption plumes when the volcano is active and snow on Etna in winter.",
+        "For Etna's current activity, the Etna Observatory of Italy's National Institute of Geophysics and Volcanology (INGV) publishes official bulletins; the camera shows only what is visible from Floresta."
+      ],
+      "sources": [
+        {
+          "name": "INGV Osservatorio Etneo",
+          "url": "https://www.ct.ingv.it/"
+        },
+        {
+          "name": "Wikipedia: Floresta, Sicily",
+          "url": "https://en.wikipedia.org/wiki/Floresta,_Sicily"
+        }
+      ]
+    }
   },
   {
     "slug": "nicolosi",
