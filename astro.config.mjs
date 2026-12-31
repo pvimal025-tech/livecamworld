@@ -11,5 +11,7 @@ export default defineConfig({
   compressHTML: true,
   // Every internal link is fetched when the visitor hovers, focuses or touches it, so the next page opens at once.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
-  vite: { plugins: [tailwindcss()] },
+  // Stylesheets under 8 KB (such as the world map's 5 KB) are inlined, so they no longer block the first render
+  // (Lighthouse: render-blocking request on the homepage). Scripts and images keep Vite's default 4 KB limit.
+  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: (file, content) => (file.endsWith('.css') ? content.length < 8192 : undefined) } },
 });

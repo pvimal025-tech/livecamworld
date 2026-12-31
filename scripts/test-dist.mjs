@@ -313,6 +313,11 @@ for (const need of ['404.html', 'web.config', 'vercel.json', '_headers', 'favico
   const cf = readFileSync(join(DIST, '_headers'), 'utf8');
   const vercelHeaders = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).headers.find((h) => h.source === '/(.*)').headers;
   for (const { key, value } of vercelHeaders) if (!cf.includes(`${key}: ${value}`)) problems.push(`_headers: missing ${key}: ${value} (set in vercel.json)`);
+  // Trailing-slash URLs (/path/ served from /path/index.html) depend on this setting; canonicals and sitemaps use them.
+  if (w.assets?.html_handling !== 'auto-trailing-slash') problems.push('wrangler.jsonc: html_handling must be auto-trailing-slash');
+  if (!existsSync(new URL('../.node-version', import.meta.url))) problems.push('.node-version missing (Cloudflare build image needs Node 22.23.4+)');
+  // A header-level noindex would silently de-index pages that look indexable in their HTML.
+  if (/x-robots-tag/i.test(cf) || /x-robots-tag/i.test(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))) problems.push('_headers or vercel.json sets X-Robots-Tag; robots rules belong in the page <meta name="robots">');
 }
 
 console.log(`Checked ${html.length} pages, ${links} internal links, ${smUrls.length} sitemap URLs, ${noindex.size} noindex pages, ${adEligibleCount} ad-eligible pages (reviewed camera pages only).`);
