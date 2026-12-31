@@ -36,6 +36,7 @@ const cameras = all.filter((c) => !only || only.includes(c.countryCode) || only.
 const queue = existsSync(QUEUE) ? JSON.parse(readFileSync(QUEUE, 'utf8')) : [];
 const CITIES = JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/cities.json', import.meta.url)), 'utf8'));
 
+const apiErrors = new Set();
 async function checkWithApi(list) {
   const out = new Map();
   for (let i = 0; i < list.length; i += 50) {
@@ -43,7 +44,11 @@ async function checkWithApi(list) {
     const g = await get(`https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails,liveStreamingDetails&maxResults=50&id=${part.map((c) => c.youtubeVideoId).join(',')}&key=${KEY}`);
     if (!g.ok || !g.res.ok) {
       // Quota, key or network trouble: these cameras stay unchecked, with their last result.
-      const why = g.ok ? `YouTube Data API answered ${g.res.status}: ${(await g.res.text()).match(/"message": "([^"]+)"/)?.[1] ?? ''}` : g.why;
+      const body = g.ok ? await g.res.text() : '';
+      const why = g.ok ? `YouTube Data API answered ${g.res.status}: ${body.match(/"message": "([^"]+)"/)?.[1] ?? ''}${body.match(/"reason": "([^"]+)"/) ? ` (reason ${body.match(/"reason": "([^"]+)"/)[1]})` : ''}` : g.why;
+      // In GitHub Actions, show the API's own reason as a run annotation (readable without opening the log). The
+      // message and reason never contain the key; the request URL, which does, is not printed.
+      if (process.env.GITHUB_ACTIONS && !apiErrors.has(why)) { apiErrors.add(why); console.log(`::error::${why.replace(/[\r\n]+/g, ' ')}`); }
       for (const c of part) out.set(c.id, { state: 'unknown', blocked: true, rateLimited: g.rateLimited || g.res?.status === 403, why });
       continue;
     }

@@ -6,7 +6,9 @@
 #     Shared runners are usually refused by the public YouTube pages, so the keyless mode is not reliable here.
 #   - Settings > Actions > General: tick "Allow GitHub Actions to create and approve pull requests". The repository
 #     default can stay read-only: the permissions block below grants this workflow only contents + pull-requests write.
-# Runs on 2026-12-26 and 2026-12-27 failed with "Add the YOUTUBE_API_KEY secret first." (secret missing).
+# Runs on 2026-12-26, 27 and 28 failed with "Add the YOUTUBE_API_KEY secret first." (secret missing). Runs on 29 and
+# 30 Dec had the secret but failed inside maintain-cameras.mjs without a public reason; both scripts now print the
+# YouTube API's message and reason (never the key) as ::error:: annotations, readable on the run summary page.
 name: Check cameras
 on:
   schedule:

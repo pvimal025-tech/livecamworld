@@ -129,6 +129,66 @@ Backlink research (no outreach sent; every contact needs owner approval):
 
 No traffic, authority or backlink figures for these sites are given, because none were measured. Never buy links.
 
+## Release-approval checks (added after the owner's approval, 31 Dec)
+
+**Consent no longer depends only on the browser time zone (item 8).**
+- Layer 1, unchanged: Google Consent Mode region defaults deny analytics and ads storage in the EEA, UK and Switzerland. Google applies these from the visitor's IP address.
+- Layer 2, new (`src/lib/consent-region.ts`): the consent bar, camera autoplay and the GTM loader now ask when the time zone is European **or** a preferred browser language names a European region (de-DE, en-GB…) or is a mainly European language. Either signal is enough.
+- Tests:
+  - `scripts/test-consent.mjs`, in the build: 11 cases;
+  - browser: a US clock with a German browser, or an Indian clock with en-GB, gets the bar, no player and no GTM; a US clock with en-US gets autoplay and GTM.
+- A static site cannot read the visitor's IP itself; a server-side check would need a Worker script, which is outside the frontend-only constraint.
+
+**Camera-check workflow (item 9), from the public run annotations:**
+- 26–28 Dec: "Add the YOUTUBE_API_KEY secret first.", so the secret was missing.
+- 29 and 30 Dec: the secret was present, and the run failed inside `maintain-cameras.mjs` with no public reason.
+- Both scripts now print the YouTube API's message and reason (never the key) as `::error::` annotations. Once this is on `main`, run the workflow once (Actions → Check cameras → Run workflow); the reason then appears on the run's summary page.
+
+**The 9 questionable single-camera pages (item 7), checked 31 Dec. All stay indexable.**
+
+Position checked on EarthCam's own pages:
+
+| Page | Camera | Live on YouTube now | Position evidence |
+|---|---|---|---|
+| Scottsville | Main Street | yes | EarthCam: atop the Carpenter-Dent Building (1881), facing the town square |
+| Roswell | Roswell | yes | EarthCam: on the Pioneer Bank building, facing Veterans Memorial Park and the Chaves County Magistrate Court |
+| Gaylord | Snowman Cam | yes | EarthCam press release and Gaylord tourism: a backyard in Wilderness Valley, west of Gaylord (not in town) |
+| Madison (Indiana) | Madison, Indiana | yes | EarthCam's Madison page shows the Ohio River and the Milton-Madison Bridge, while our listing says "downtown". Exact view still unconfirmed: check the stream before marking the position verified |
+
+Offline at the last check, still offline on 31 Dec:
+
+| Page | Camera | YouTube now |
+|---|---|---|
+| Drniš | Town view | not playable (stream ended) |
+| Brodarica | Šibenik view | not playable (stream ended) |
+| Hartford (TN) | Pigeon River | not playable (stream ended) |
+| Laramie | Downtown | "login required" (private or restricted) |
+| Oarai | Aqua World shark tank | not playable (stream ended) |
+
+- Recommendation for the four live cameras: record the operator evidence in the camera notes. Scottsville and Roswell can then be marked "position confirmed" after a human looks at the stream.
+- Recommendation for the five offline cameras: look for replacement streams from the same operators; Drniš was replaced once before by the same channel. Consider noindex only if no replacement exists after the fixed workflow has run twice.
+
+**Carnival dates against official tourism sources (item 11):**
+- New Orleans: New Orleans & Company (neworleans.com), the official tourism site, gives Mardi Gras 2027 as 9 February. It is now cited in the guide.
+- Venice: carnevale.venezia.it (official) gives 23 Jan – 9 Feb 2027.
+- Rio: Riotur (official) gives the period 2 Jan – 12 Feb and the rehearsal dates. The Grupo Especial nights (7–9 Feb) are still attributed to press reports, because no Liesa page was found.
+
+**Homepage mobile performance (item 10), from the lab trace (4× CPU throttle):**
+- Largest paint: the hero text paragraph, not an image. TTFB is about 0.46 s, and render delay is about 2.0 s (81 %).
+- Main-thread work, before and around paint:
+  - style and layout about 2.3 s;
+  - "other" about 3.1 s;
+  - script evaluation about 1.1 s, of which GTM is about 0.78 s.
+- Page size: 2,354 DOM elements; 314 KB of HTML (uncompressed); 349 SVG circles on the world map.
+- Looping animations: the ticker, ping dots, the clock colon and the map pulses.
+- Third parties: GTM about 197 KB, loaded after `load` at idle; 11 YouTube thumbnails (about 225 KB).
+- CLS: 0.
+- Field data (CrUX) could not be read: the keyless PageSpeed API returned 429. Check Search Console → Core Web Vitals, or pagespeed.web.dev, for real-user LCP and INP.
+- Candidate fixes for the next phase, none applied yet, each to be measured before and after:
+  1. `content-visibility: auto` on homepage sections below the fold. This cuts the initial style and layout work without removing anything.
+  2. Render the world-map markers only when the map scrolls into view.
+  3. Pause the looping CSS animations while off-screen.
+
 ## Release checklist (owner)
 1. In the Cloudflare dashboard, confirm the non-production deploy command is `npx wrangler preview`.
 2. Push `feature/seo-indexing-video-2026-12-31` from GitHub Desktop, then open the preview URL from Cloudflare's build log. Check that its response has `X-Robots-Tag: noindex`.

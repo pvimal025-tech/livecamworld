@@ -157,7 +157,7 @@
       {
         "heading": "The dates at a glance",
         "paragraphs": [
-          "Venice: the official Carnival site gives 23 January to 9 February 2027. New Orleans: the Carnival season begins on Twelfth Night, 6 January, and ends at midnight before Ash Wednesday, so Mardi Gras Day is Tuesday 9 February 2027. Rio de Janeiro: Riotur, the city tourism office, lists the official Carnival period as 2 January to 12 February 2027.",
+          "Venice: the official Carnival site gives 23 January to 9 February 2027. New Orleans: the city's official tourism site, New Orleans & Company, gives Mardi Gras Day as Tuesday 9 February 2027, with the Carnival season opening on Twelfth Night, 6 January. Rio de Janeiro: Riotur, the city tourism office, lists the official Carnival period as 2 January to 12 February 2027.",
           "All three cities run on different clocks in February. New Orleans is on Central Time (UTC−6), Rio on Brasília time (UTC−3) and Venice on Central European Time (UTC+1). When it is 8 pm in New Orleans it is 11 pm in Rio and 3 am the next day in Venice. On Mardi Gras Day our sun calculation gives sunset at about 17:29 in Venice, 17:45 in New Orleans and 18:36 in Rio, local time."
         ]
       },
@@ -228,6 +228,10 @@
       {
         "name": "Carnevale di Venezia: Festa delle Marie 2027",
         "url": "https://carnevale.venezia.it/en/festa-delle-marie-2027/"
+      },
+      {
+        "name": "New Orleans & Company: future Mardi Gras dates",
+        "url": "https://www.neworleans.com/events/holidays-seasonal/mardi-gras/future-mardi-gras-dates"
       },
       {
         "name": "Mardi Gras in New Orleans (Wikipedia)",

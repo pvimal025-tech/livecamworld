@@ -60,8 +60,9 @@ const website = {
   description: SITE.description, inLanguage: 'en', publisher: { '@id': `${SITE.url}/#organization` },
   potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${SITE.url}/search/?q={search_term_string}` }, 'query-input': 'required name=search_term_string' },
 };
-// Regions where analytics cookies wait for consent (EEA, UK, Switzerland).
-const CONSENT_REGIONS = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'];
+// Regions where analytics cookies wait for consent (EEA, UK, Switzerland); Google applies these by IP address.
+// EU_TZ / EU_LANG: the same browser-side test as src/scripts/consent.ts.
+import { CONSENT_REGIONS, EU_TZ, EU_LANG } from '../lib/consent-region';
 const ga4 = SITE.analytics.ga4;
 const gtm = SITE.analytics.gtm;
 // Consent defaults are queued before the container loads, then the standard GTM loader (gtm.start / gtm.js event).
@@ -80,7 +81,8 @@ const gtmLoader = gtm ? `window.dataLayer=window.dataLayer||[];function gtag(){d
   // accept, so no tag, ping or cookie runs before consent (Phase 5; previously only analytics_storage was denied).
   `var L=function(){(self.requestIdleCallback||setTimeout)(function(){if(L.d)return;L.d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${gtm}';document.head.appendChild(s)},{timeout:2e3})},z='';` +
   `try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}` +
-  `var eu=/^Europe\\//.test(z)||/^(Atlantic\\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Arctic\\/Longyearbyen)$/.test(z),ok=!eu;try{ok=ok||localStorage.getItem('glc-consent')==='granted'}catch(e){}` +
+  `var ln=[];try{ln=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']}catch(e){}` +
+  `var eu=new RegExp(${JSON.stringify(EU_TZ)}).test(z)||ln.some(function(l){return new RegExp(${JSON.stringify(EU_LANG)},'i').test(l)}),ok=!eu;try{ok=ok||localStorage.getItem('glc-consent')==='granted'}catch(e){}` +
   `if(ok)addEventListener('load',L);else addEventListener('glc-consent',function(e){if(e.detail==='granted')L()});` : '';
 // Consent bar text (shown by src/scripts/consent.ts to visitors in Europe until they choose).
 const C = L?.consent ?? { text: 'We use cookies for visitor statistics, and camera players load from YouTube, which may also set cookies. If you accept, cameras start automatically.', accept: 'Accept', reject: 'Reject', settings: 'Cookie settings', policy: 'Privacy Policy' };

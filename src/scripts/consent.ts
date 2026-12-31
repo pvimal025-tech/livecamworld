@@ -1,11 +1,14 @@
 /**
- * Consent for visitors in Europe (EEA, UK, Switzerland and neighbours; detected from the browser's time zone, which
- * errs on the side of asking). Elsewhere cameras start on their own and analytics follow the Google consent defaults.
+ * Consent for visitors who may be in Europe (EEA, UK, Switzerland and neighbours), detected from the browser's time
+ * zone or its preferred languages (src/lib/consent-region.ts; either one is enough, which errs on the side of asking).
+ * Elsewhere cameras start on their own and analytics follow Google's IP-based consent defaults.
  * In Europe nothing from YouTube loads and analytics stay off until the visitor accepts; the choice is remembered.
  */
+import { inEurope } from '../lib/consent-region';
 const KEY = 'glc-consent';
 const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })();
-export const needsConsent = /^Europe\//.test(tz) || /^(Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Arctic\/Longyearbyen)$/.test(tz);
+const langs = (() => { try { return navigator.languages?.length ? navigator.languages : [navigator.language || '']; } catch { return []; } })();
+export const needsConsent = inEurope(tz, langs);
 
 export type Choice = 'granted' | 'denied' | null;
 export const choice = (): Choice => { try { return localStorage.getItem(KEY) as Choice; } catch { return null; } };

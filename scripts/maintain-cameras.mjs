@@ -80,6 +80,7 @@ const restore = (why) => {
   writeFileSync(FILE, beforeText);
   if (queueText !== null) writeFileSync(QUEUE, queueText);
   console.error(`Restored the previous camera data: ${why}`);
+  if (process.env.GITHUB_ACTIONS) console.log(`::error::Camera check stopped, data restored: ${String(why).replace(/[\r\n]+/g, ' ')}`);
 };
 // Interrupted (window closed, Ctrl+C, task stopped): put the last good data back, release the lock, log it.
 for (const sig of ['SIGINT', 'SIGTERM', 'SIGBREAK', 'SIGHUP']) {

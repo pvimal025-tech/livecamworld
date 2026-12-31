@@ -12,7 +12,7 @@
     "classify:inventory": "node scripts/classify-inventory.mjs",
     "review:build": "node scripts/build-review-queue.mjs",
     "review:apply": "node scripts/apply-human-review.mjs",
-    "build": "node scripts/validate-data.mjs && node scripts/test-indexing.mjs && node scripts/test-quality.mjs && node scripts/test-gsc-priority.mjs && node scripts/test-camera-check.mjs && node scripts/test-sun.mjs && astro build && node scripts/test-dist.mjs && node scripts/test-routes.mjs && node scripts/check-sitemaps.mjs && node scripts/test-seo-editorial.mjs",
+    "build": "node scripts/validate-data.mjs && node scripts/test-indexing.mjs && node scripts/test-quality.mjs && node scripts/test-gsc-priority.mjs && node scripts/test-camera-check.mjs && node scripts/test-sun.mjs && node scripts/test-consent.mjs && astro build && node scripts/test-dist.mjs && node scripts/test-routes.mjs && node scripts/check-sitemaps.mjs && node scripts/test-seo-editorial.mjs",
     "preview": "astro preview",
     "test:dist": "node scripts/test-dist.mjs",
     "seo:health": "node scripts/test-dist.mjs --report",
