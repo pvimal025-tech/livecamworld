@@ -17,6 +17,7 @@ import { cameras, mixedByCountry, countries, cities, categories, continents, isV
 import { countrySilhouette } from '../lib/geo';
 import { showcase } from '../lib/showcase';
 import faqBase from '../data/faq-home.json';
+import { seasonalNow } from '../lib/seasonal';
 import { ShieldCheck, Eye, Radio, ArrowRight, Sparkles, Zap, Shuffle, Map as MapIcon } from '@lucide/astro';
 
 const verifiedTotal = cameras.filter(isVerified).length;
@@ -26,6 +27,8 @@ const totalCountries = new Set(cameras.map((c) => c.countryCode)).size;
 // Hero cameras (src/lib/showcase.ts): Times Square, then Shibuya, Venice and the Maasai Mara, each only while verified,
 // playable here and live at a recent check.
 const [heroCam, ...sideCams] = showcase();
+// Event guides in season (Carnival 2027 until 17 Feb 2027), listed first among the viewing guides.
+const seasonalGuides = seasonalNow();
 // Popular tags: each opens an existing page (city, state, country, hub or category), never a new landing page.
 const cityLink = (cc: string, slug: string) => { const c = cityBySlug(cc, slug); return c && cityIndexable(cc, slug) ? cityUrl(c) : null; };
 const countryLink = (cc: string) => { const c = countryByCode(cc); return c && countryIndexable(cc) ? countryUrl(c) : null; };
@@ -145,7 +148,8 @@ const continentStats = continents.map((ct) => {
   <section class="container-x pt-10 pb-3">
     <h2 class="section-title">Practical webcam viewing guides</h2>
     <p class="mt-3 text-slate-600">Learn how to compare weather cues, city views and local viewing times.</p>
-    <ul class="mt-4 grid gap-3 sm:grid-cols-3">
+    <ul class={`mt-4 grid gap-3 ${seasonalGuides.length ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'}`}>
+      {seasonalGuides.map((s) => <li><a class="card block p-4 font-semibold" href={s.href} data-seasonal-link>{s.label}</a></li>)}
       <li><a class="card block p-4 font-semibold" href="/guides/using-public-webcams/">Use public webcams before a trip</a></li>
       <li><a class="card block p-4 font-semibold" href="/guides/best-time-to-watch-webcams/">Best time to watch webcams</a></li>
       <li><a class="card block p-4 font-semibold" href="/guides/city-webcam-travel-guide/">Explore streets and skylines</a></li>

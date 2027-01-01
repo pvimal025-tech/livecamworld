@@ -17,8 +17,9 @@ import {
   cameraHeading, cameraDisplayName, cameraH1, contentDate, categoryUrl, countryInSentence, shownStatus, camerasInCategory, cameraTimeZone, nearbyCameras, cameraUrl, formatDate, inSentence,
 } from '../../lib/data';
 import { countrySilhouette } from '../../lib/geo';
+import { seasonalFor } from '../../lib/seasonal';
 import { cameraAdEligible } from '../../lib/ads';
-import { cameraTitle, cityLd, countryLd, websiteRef } from '../../lib/seo';
+import { cameraTitle, cameraOverride, cityLd, countryLd, websiteRef } from '../../lib/seo';
 import { ShieldCheck, ShieldAlert, ExternalLink, MapPin, Clock, Eye, Globe } from '@lucide/astro';
 
 export function getStaticPaths() {
@@ -43,6 +44,8 @@ const isOffline = camera.availabilityStatus === 'offline';
 const noEmbed = !canEmbed(camera);
 const alternatives = isOffline || noEmbed ? [...new Set([...nearbyCameras(camera).map((x) => x.camera), ...relatedCameras(camera, 12)])].filter((c) => c.id !== camera.id && c.availabilityStatus === 'live' && canEmbed(c)).slice(0, 3) : [];
 const fujiView = isFujiView(camera);
+// In-season event guide for this camera's city, below the player and its source line (src/lib/seasonal.ts).
+const seasonal = seasonalFor(camera.countryCode, camera.citySlug);
 // Pin the city only once the camera's location is confirmed.
 const shape = country ? countrySilhouette(country.isoNumeric, 220, city && camera.locationVerified ? { lon: city.longitude, lat: city.latitude } : undefined) : null;
 
@@ -80,7 +83,9 @@ const descriptionOptions = !verified ? [
   snippetStart + ': free public webcam. ' + camera.sourceName + ' stream; check availability. No sign-up.',
   label + ': free, no sign-up. See source and availability.'
 ];
-const description = descriptionOptions.find((d) => d.length <= 155) ?? descriptionOptions[descriptionOptions.length - 1];
+// A reviewed description (src/data/search-overrides.json) only while it is still true: verified, playable here, not offline.
+const reviewedDescription = verified && !isOffline && canEmbed(camera) ? cameraOverride(camera.id)?.description : undefined;
+const description = reviewedDescription ?? descriptionOptions.find((d) => d.length <= 155) ?? descriptionOptions[descriptionOptions.length - 1];
 
 
 // Geo meta only for a confirmed camera position.
@@ -193,6 +198,9 @@ const streamFacts = [
             Source: <a href={camera.sourceUrl} target="_blank" rel="noopener" data-source-link class="inline-flex items-center gap-1 font-medium">{camera.sourceName} <ExternalLink size={13} aria-hidden="true" /></a>
             <span aria-hidden="true">·</span> {noEmbed ? (camera.embedHold ? 'Plays on YouTube only while we confirm the owner\'s terms.' : 'Plays on YouTube only, at the owner\'s choice.') : 'Embedded with YouTube\'s player.'} GlobeLiveCams does not host or record this video.
           </p>
+          {seasonal.map((s) => (
+            <p class="mt-3 rounded-2xl bg-brand-50 p-4 text-sm text-slate-700 ring-1 ring-brand-100" data-seasonal-link><a href={s.href} class="font-semibold">{s.label}</a>: {s.teaser}</p>
+          ))}
         </div>
 
         <aside class="space-y-4">

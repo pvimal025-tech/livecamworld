@@ -1,0 +1,20 @@
+{
+  "_note": "Localized spotlight sections on translated country pages, for places with demonstrated local search demand (doc 40). Every sentence restates facts from the camera's English record in src/data/cameras.json (description, whatYouCanSee); nothing is added. 'review' records who checked the wording. Cameras that are not listed, not verified or not playable here are skipped at build time.",
+  "it": {
+    "IT": {
+      "heading": "Webcam dell'Etna e delle piste da sci in Sicilia",
+      "intro": "Le webcam siciliane sono le più cercate dall'Italia su GlobeLiveCams, soprattutto quelle del Rifugio Sapienza, di Piano Provenzana e di Piano Battaglia. Qui sotto trovi cosa inquadra ciascuna, con l'altitudine indicata da chi la trasmette. Ogni scheda mostra l'ora locale e la data dell'ultimo controllo della diretta.",
+      "evidence": "Google Videos, 8-29 Dec 2026: Italy 1,042 of 2,490 impressions; queries 'webcam rifugio sapienza', 'webcam piano battaglia', 'webcam piano provenzana'",
+      "review": "Draft by GlobeLiveCams from the English records, 2027-01-01; to be reviewed by an Italian speaker before it is extended to a separate Sicily page.",
+      "items": [
+        { "id": "etna-south-rifugio-sapienza", "label": "Webcam Rifugio Sapienza (Etna Sud, Nicolosi)", "text": "Il piazzale del Rifugio Sapienza, a circa 1.900 metri sul versante sud dell'Etna, il punto più alto del vulcano raggiungibile in auto o in autobus. Da qui parte la funivia dell'Etna; intorno si vedono le colate laviche." },
+        { "id": "etna-north-piano-provenzana", "label": "Webcam Piano Provenzana (Etna Nord, Linguaglossa)", "text": "Piano Provenzana, a 1.810 metri sul versante nord sopra Linguaglossa: in inverno le piste e la neve, in estate il punto di partenza delle escursioni verso i crateri sommitali." },
+        { "id": "piano-battaglia-madonna-delle-nevi", "label": "Webcam Piano Battaglia, Madonna delle Nevi", "text": "Il pianoro di Piano Battaglia, a 1.570 metri nel Parco delle Madonie, visto dalla chiesetta della Madonna delle Nevi. In inverno si riempie di neve e di sciatori." },
+        { "id": "piano-battaglia-rifugio-grifone", "label": "Webcam Piano Battaglia dal Rifugio Grifone", "text": "Le piste di Piano Battaglia dal Rifugio Grifone, a 1.622 metri, sotto Pizzo Carbonara, la vetta più alta delle Madonie: utile per vedere la neve prima di partire." },
+        { "id": "etna-east-nunziata-di-mascali", "label": "Webcam Etna Est (Nunziata di Mascali)", "text": "Il versante orientale dell'Etna, verso la Valle del Bove, dove sono scese molte colate recenti: durante le eruzioni si vedono fontane di lava e nubi di cenere." },
+        { "id": "floresta-etna-north-view", "label": "L'Etna da Floresta (Parco dei Nebrodi)", "text": "Da Floresta, a 1.275 metri nel Parco dei Nebrodi, la webcam guarda a sud oltre la valle dell'Alcantara fino al versante nord dell'Etna, con la neve in inverno." },
+        { "id": "mount-etna-volcano-sicily", "label": "Etna in diretta da più telecamere (afarTV)", "text": "Una diretta continua che alterna diverse telecamere puntate sui crateri sommitali, con dati in tempo reale." }
+      ]
+    }
+  }
+}

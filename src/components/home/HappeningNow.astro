@@ -25,7 +25,8 @@ const tabs = [
   { id: 'snow', label: 'Ski & Mountains', icon: '🏔️', cams: pick(['ski-resorts', 'mountains']), more: catLink('ski-resorts') },
 ].filter((t) => t.id === 'sun' || t.cams.length >= 4);
 ---
-<section class="relative pt-12 pb-16 sm:pt-16" aria-labelledby="now-h" data-happening>
+<!-- cv-auto: 385 elements just below the hero; skipped until near the viewport, like the map (doc 40). -->
+<section class="relative pt-12 pb-16 sm:pt-16 cv-auto" aria-labelledby="now-h" data-happening>
   <div class="container-wide">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>

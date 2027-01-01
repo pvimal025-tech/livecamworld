@@ -39,9 +39,19 @@ mkdirSync(STATE, { recursive: true });
 // failed to start (0xC0000142) under the hidden scheduled-task console on 2026-12-24.
 const NPM_CLI = process.env.npm_execpath && /npm-cli\.js$/.test(process.env.npm_execpath) ? process.env.npm_execpath : join(dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
 const NPX_CLI = join(dirname(NPM_CLI), 'npx-cli.js');
+// Output is passed through unchanged and its error lines are kept, so a failed build can name the failing check in a
+// public run annotation (the full log needs a GitHub login; annotations do not). See doc 40.
+let errorLines = [];
 const run = (cmd, argv, env = {}) => new Promise((resolve) => {
   if (cmd === 'npm' || cmd === 'npx') { argv = [cmd === 'npm' ? NPM_CLI : NPX_CLI, ...argv]; cmd = process.execPath; }
-  const p = spawn(cmd, argv, { cwd: ROOT, env: { ...process.env, ...env }, stdio: 'inherit', windowsHide: true });
+  errorLines = [];
+  const p = spawn(cmd, argv, { cwd: ROOT, env: { ...process.env, ...env }, stdio: ['inherit', 'pipe', 'pipe'], windowsHide: true });
+  const keep = (chunk, out) => {
+    out.write(chunk);
+    for (const line of String(chunk).split(/\r?\n/)) if (/\berror\b|failed|✗/i.test(line) && !/^\s*warn/.test(line) && errorLines.length < 5) errorLines.push(line.trim().slice(0, 300));
+  };
+  p.stdout.on('data', (c) => keep(c, process.stdout));
+  p.stderr.on('data', (c) => keep(c, process.stderr));
   p.on('close', (code) => resolve(code ?? 1));
   p.on('error', () => resolve(1));
 });
@@ -130,7 +140,7 @@ report.needsPublish = needsPublish;
 // 6. Build and run every test (validate-data, indexing, astro build, dist, routes, sitemaps, editorial, maintenance).
 if (!args.includes('--no-build')) {
   const bcode = await run('npm', ['run', 'build']);
-  if (bcode !== 0) { restore(`the build or a test failed (exit ${bcode})`); finish('failed: build', 1); }
+  if (bcode !== 0) { restore(`the build or a test failed (exit ${bcode})${errorLines.length ? `: ${errorLines.join(' | ')}` : ''}`); finish('failed: build', 1); }
 }
 
 // 7. Publish only when switched on by the owner.

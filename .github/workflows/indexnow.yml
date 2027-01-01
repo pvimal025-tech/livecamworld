@@ -1,0 +1,48 @@
+# IndexNow for Bing and other participating engines (not Google: it does not use IndexNow).
+# Runs after CI passes on main, i.e. after a change that Cloudflare Workers Builds also deploys. It rebuilds the same
+# commit, compares each page's visible content with the last submitted manifest (kept in the Actions cache), waits
+# until production serves the new content, and submits only the URLs that really changed. The first run records a
+# baseline and submits nothing. No secret is needed: the IndexNow key is public by design (public/<key>.txt).
+# Free: GitHub-hosted runner minutes on a public repository and the Actions cache.
+name: IndexNow
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write   # save the manifest to the Actions cache
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Restore the last submitted manifest
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/indexnow/previous.json
+          key: indexnow-manifest-${{ github.run_id }}
+          restore-keys: indexnow-manifest-
+      - name: Submit changed URLs once production serves them
+        run: node scripts/indexnow.mjs --changed --previous .cache/indexnow/previous.json --write .cache/indexnow/next.json --wait 1200
+      - name: Keep this manifest for the next run
+        run: mkdir -p .cache/indexnow && mv .cache/indexnow/next.json .cache/indexnow/previous.json
+      - uses: actions/cache/save@v4
+        with:
+          path: .cache/indexnow/previous.json
+          key: indexnow-manifest-${{ github.run_id }}

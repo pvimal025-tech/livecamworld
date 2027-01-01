@@ -1,0 +1,48 @@
+{
+  "_note": "Reviewed search titles and descriptions for pages with demonstrated Google demand (doc 40; international SEO report, 31 Dec 2026). Each text was checked against the camera's own record (description and whatYouCanSee). URLs, canonicals, H1s and structured-data names are not changed. A camera description applies only while the stream is verified, embeddable and not offline; otherwise the generated, status-aware text is used. {count} is replaced by the build with the current number of cameras. 'until' (YYYY-MM-DD) switches an entry off after that date.",
+  "camera": {
+    "etna-south-rifugio-sapienza": {
+      "title": "Rifugio Sapienza Webcam: Etna South Live, Nicolosi",
+      "description": "Live view of the Rifugio Sapienza square and cable car station on Etna's south side, with local time and the date we last checked the stream.",
+      "evidence": "Google Videos: 236 impressions, position 8.4; query 'webcam rifugio sapienza' (Italy)"
+    },
+    "etna-north-piano-provenzana": {
+      "title": "Piano Provenzana Webcam: Etna North Live, Linguaglossa",
+      "description": "See the Piano Provenzana ski slopes on Etna's north side live, above Linguaglossa, with local time, stream source and last check.",
+      "evidence": "Google Videos: 136 impressions, position 14.2; autocomplete 'webcam piano provenzana' (Italy)"
+    },
+    "piano-battaglia-madonna-delle-nevi": {
+      "title": "Piano Battaglia Webcam: Live from Madonna delle Nevi",
+      "description": "Live view of the Piano Battaglia plateau in Sicily's Madonie mountains, seen from the Madonna delle Nevi church, with local time and last check.",
+      "evidence": "Google Videos: 198 impressions, 7 clicks, position 15.8; query 'webcam piano battaglia'"
+    },
+    "piano-battaglia-rifugio-grifone": {
+      "title": "Piano Battaglia Webcam: Live Slopes from Rifugio Grifone",
+      "description": "Check the Piano Battaglia ski slopes in Sicily live from Rifugio Grifone, with local time, stream source and last check.",
+      "evidence": "Google Videos: 170 impressions, 4 clicks, position 20.4"
+    },
+    "lanzarote-airport-ace": {
+      "title": "Lanzarote Airport Webcam (ACE): Live Runway View",
+      "description": "Watch take-offs and landings live at Lanzarote Airport (ACE), where planes approach low over the sea by Playa Honda, near Arrecife.",
+      "evidence": "Google Videos: 97 impressions, position 9.6; autocomplete 'lanzarote airport webcam' (Spain, UK)"
+    },
+    "calgary-skyline": {
+      "title": "Calgary Live Camera: Downtown Skyline and Traffic",
+      "description": "See downtown Calgary live: the skyline, traffic and city lights, with local time and stream source.",
+      "evidence": "Google Videos: 101 impressions, position 15.3; query 'calgary live cameras' (Canada)"
+    },
+    "deerfield-beach-surf-cam": {
+      "title": "Deerfield Beach Cam: Live Surf and Beach View",
+      "description": "Check the surf and waves at Deerfield Beach, Florida, live from the Kirk Cottrell Pavilion, with local time and last check.",
+      "evidence": "Google Videos: 61 impressions, position 11.9"
+    }
+  },
+  "city": {
+    "US/new-orleans": {
+      "title": "New Orleans Webcam: Bourbon Street & French Quarter Live",
+      "description": "Watch {count} live views of New Orleans, including Bourbon Street, with local time and our guide to Mardi Gras on 9 February 2027.",
+      "until": "2027-02-10",
+      "evidence": "Web: 251 impressions, position 59.8; 'new orleans webcam' plus 8 close variants (United States)"
+    }
+  }
+}

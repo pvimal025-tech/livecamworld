@@ -4,8 +4,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import FAQ from '../FAQ.astro';
 import LocaleCameraCard from './LocaleCameraCard.astro';
 import type { Country } from '../../lib/data';
-import { camerasInCountry, camerasInCity, cities, cityUrl, isVerified, mixedByCountry, verifiedCount } from '../../lib/data';
-import { LOCALES, countryName, cityName, regionName, joinList } from '../../i18n/locales';
+import { camerasInCountry, camerasInCity, cities, cityUrl, isVerified, mixedByCountry, verifiedCount, cameras, cameraUrl, canEmbed, shownStatus } from '../../lib/data';
+import spotlights from '../../i18n/spotlights.json';
+interface Spotlight { heading: string; intro: string; items: { id: string; label: string; text: string }[] }
+import { LOCALES, countryName, cityName, regionName, joinList, statusText } from '../../i18n/locales';
 import type { LocaleCode } from '../../i18n/locales';
 import { localeCountryUrl } from '../../i18n/routes';
 import { collectionLd, cameraItems, countryLd } from '../../lib/seo';
@@ -30,6 +32,11 @@ const regions = countryCities.some((c) => c.region)
 const topNames = byCount.slice(0, 4).map((c) => cityName(loc, c));
 const path = localeCountryUrl(loc, country);
 const description = [T.description(name, list.length, joinList(loc, topNames)), T.description(name, list.length, joinList(loc, topNames.slice(0, 2)))].find((d) => d.length <= 160) ?? T.description(name, list.length, topNames[0] ?? name);
+// Localized spotlight for places with demonstrated local demand (src/i18n/spotlights.json), e.g. Etna and the Sicilian
+// ski areas on the Italian page. Only listed, verified cameras that play here are shown.
+const spot = (spotlights as Record<string, Record<string, Spotlight>>)[loc]?.[country.code];
+const spotItems = (spot?.items ?? []).map((s) => ({ ...s, c: cameras.find((x) => x.id === s.id)! }))
+  .filter((s) => s.c && s.c.listed && isVerified(s.c) && canEmbed(s.c) && s.c.countryCode === country.code);
 const ld = collectionLd({ path, name: T.h1(name), description, inLanguage: L.hreflang, about: countryLd(country), items: cameraItems(shown) });
 ---
 <BaseLayout lang={loc} title={T.title(name)} description={description} canonicalPath={path} jsonLd={ld}>
@@ -46,6 +53,18 @@ const ld = collectionLd({ path, name: T.h1(name), description, inLanguage: L.hre
     <h2 class="section-title mb-6">{T.camerasIn(name)}</h2>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{shown.map((c, i) => <LocaleCameraCard camera={c} loc={loc} eager={i < 4} />)}</div>
     {shown.length < list.length && <p class="mt-6 text-slate-600">{T.shownNote(shown.length, list.length)}</p>}
+
+    {spotItems.length > 0 && (
+      <section class="mt-12 max-w-3xl" aria-labelledby="spot-h" data-spotlight>
+        <h2 id="spot-h" class="section-title mb-3">{spot!.heading}</h2>
+        <p class="text-slate-700">{spot!.intro}</p>
+        <ul class="mt-5 space-y-4">
+          {spotItems.map(({ c, label, text }) => (
+            <li><a href={cameraUrl(c)} hreflang="en" class="font-semibold">{label}</a> <span class="text-sm text-slate-500">({statusText(loc, c, shownStatus(c))})</span><br /><span class="text-slate-700">{text}</span></li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     {countryCities.length > 0 && (
       <section class="mt-12" aria-labelledby="ct-h">

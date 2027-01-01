@@ -152,6 +152,7 @@
     "title": "Carnival 2027 Webcams: Venice, New Orleans and Rio",
     "description": "Official Carnival 2027 dates for Venice, New Orleans and Rio, the live webcams in each city, local time differences and what the cameras actually show.",
     "updated": "2026-12-31",
+    "promote": { "from": "2026-12-31", "until": "2027-02-17", "cities": ["US/new-orleans", "IT/venice", "BR/rio-de-janeiro"], "label": "Carnival 2027 webcams", "teaser": "Official dates for Venice (23 January to 9 February), New Orleans (Mardi Gras, 9 February) and Rio, and what each camera can and cannot show." },
     "intro": "Venice, New Orleans and Rio de Janeiro all build up to the same Tuesday in 2027: 9 February, the day before Ash Wednesday. This guide lists the dates the organisers have published, the live cameras we list in each city, and an honest note on what each camera can show. None of these cameras follows a parade route, so treat them as a view of the city during Carnival, not a broadcast of the events.",
     "sections": [
       {

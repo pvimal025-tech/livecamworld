@@ -7,10 +7,11 @@ import { ADS } from '../../config';
 import { listingAdEligible } from '../../lib/ads';
 import type { City, Country } from '../../lib/data';
 import { citiesWithCameras, camerasInCity, countryByCode, cityIndexable, verifiedCount, listingStatusSummary, countryUrl, cityUrl, cities, camerasInCountry, categoryBySlug, categoryUrl, countryInSentence, lastUpdated, formatDate, distanceKm, continentBySlug, continentHasPage, continentUrl, stateHubFor, stateUrl, isFujiView, fujiHubUrl } from '../../lib/data';
-import { collectionLd, cameraItems, cityLd, fitTitle } from '../../lib/seo';
+import { collectionLd, cameraItems, cityLd, fitTitle, cityOverride } from '../../lib/seo';
 import { countrySilhouette } from '../../lib/geo';
 import { Clock, ShieldAlert } from '@lucide/astro';
 import { sunYear } from '../../lib/sun';
+import { seasonalFor } from '../../lib/seasonal';
 
 export function getStaticPaths() {
   return citiesWithCameras().map((city) => {
@@ -37,12 +38,16 @@ const views = cats.map((c) => c.name.toLowerCase());
 const updated = lastUpdated(list);
 const inCountry = countryInSentence(country);
 const sameName = city.name === country.name;
-const pageTitle = sameName ? `${city.name} City Live Webcams`
-  : fitTitle([`${city.name} Live Webcams: Free Webcams in ${inCountry}`, `${city.name} Live Webcams, ${country.name}`, `${city.name} Live Webcams, ${country.name}`]);
+// A reviewed title and description for a city with demonstrated search demand (src/data/search-overrides.json).
+const reviewed = verified > 0 ? cityOverride(country.code, city.slug, list.length) : undefined;
+const pageTitle = reviewed?.title ?? (sameName ? `${city.name} City Live Webcams`
+  : fitTitle([`${city.name} Live Webcams: Free Webcams in ${inCountry}`, `${city.name} Live Webcams, ${country.name}`, `${city.name} Live Webcams, ${country.name}`]));
 const continent = continentBySlug(country.continent);
 // The city's state, prefecture or region page, when that hub exists.
 const hub = stateHubFor(country.code, city.region);
 const fujiHere = list.filter(isFujiView).length;
+// In-season event guides covering this city (Carnival 2027 for New Orleans, Venice and Rio; src/lib/seasonal.ts).
+const seasonal = seasonalFor(country.code, city.slug);
 const crumbs = [
   { name: 'Countries', href: '/countries/' },
   ...(continent && continentHasPage(continent.slug) ? [{ name: continent.name, href: continentUrl(continent.slug) }] : []),
@@ -50,11 +55,11 @@ const crumbs = [
   ...(hub ? [{ name: hub.name, href: stateUrl(hub) }] : []),
   { name: city.name, href: path },
 ];
-const pageDescription = verified === 0 ? `Explore ${city.name}, ${country.name} webcam listings, credited sources, last checked availability and local time. Exact camera locations unconfirmed.` : [
+const pageDescription = reviewed?.description ?? (verified === 0 ? `Explore ${city.name}, ${country.name} webcam listings, credited sources, last checked availability and local time. Exact camera locations unconfirmed.` : [
   `Watch ${plural(list.length, 'free live webcam')} in ${city.name}, ${country.name}: ${listNames(camNames)}. See local time and source. No sign-up.`,
   `Watch ${plural(list.length, 'free live webcam')} in ${city.name}, ${country.name}, including ${listNames(camNames.slice(0, 2))}. Source credited. No sign-up.`,
   `Watch ${plural(list.length, 'free live webcam')} in ${city.name}, ${country.name}. See the source and local time. No sign-up.`,
-].find((d) => d.length <= 155)!;
+].find((d) => d.length <= 155)!);
 // No FAQ block: its four questions were the same on every city page (doc 38). Location-specific content is in the
 // researched guide and the calculated daylight table.
 // Calculated sunrise, sunset and day length at the city centre on four reference days (src/lib/sun.ts).
@@ -89,6 +94,9 @@ const ld = collectionLd({ path, name: `${city.name} live cameras`, description: 
     {fujiHere > 0 && (
       <p class="mb-5 text-sm text-slate-700">{fujiHere === list.length ? 'These cameras show' : `${fujiHere} of these cameras show`} Mount Fuji. Compare them with views from other towns on the <a href={fujiHubUrl()} class="font-semibold">Mount Fuji live webcams</a> page.</p>
     )}
+    {seasonal.map((s) => (
+      <p class="mb-5 rounded-2xl bg-brand-50 p-4 text-sm text-slate-700 ring-1 ring-brand-100" data-seasonal-link><a href={s.href} class="font-semibold">{s.label}</a>: {s.teaser}</p>
+    ))}
     <h2 class="section-title mb-6">Live cameras in {city.name}</h2>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{list.map((c, i) => <CameraCard camera={c} eager={i < 4} priority={i === 0} />)}</div>
     <AdSlot position="city" eligible={adEligible} />

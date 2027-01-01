@@ -3,7 +3,18 @@ import { SITE } from '../config';
 import { cameraUrl, cityUrl, countryByCode, countryUrl, cameraHeading, cameraDisplayName } from './data';
 import type { Camera, City, Country } from './data';
 
+import overrides from '../data/search-overrides.json';
+
 export const hasCamWord = (name: string) => /\b(web)?cam(era)?s?\b/i.test(name);
+
+interface Override { title?: string; description?: string; until?: string }
+const active = (o?: Override) => (o && (!o.until || new Date().toISOString().slice(0, 10) <= o.until) ? o : undefined);
+/** Reviewed title and description for a page with demonstrated search demand (src/data/search-overrides.json). */
+export const cameraOverride = (id: string) => active((overrides.camera as Record<string, Override>)[id]);
+export const cityOverride = (countryCode: string, slug: string, count: number) => {
+  const o = active((overrides.city as Record<string, Override>)[`${countryCode}/${slug}`]);
+  return o && { title: o.title, description: o.description?.replaceAll('{count}', String(count)) };
+};
 
 /** Page title for a camera: "<name> Live Webcam, <city>" without repeating words already in the name. */
 export function cameraTitle(camera: Camera, city?: City, country?: Country) {
@@ -18,6 +29,8 @@ export function cameraTitle(camera: Camera, city?: City, country?: Country) {
     'tokyo-shinjuku-5-chome-crossing-teikei': 'Shinjuku 5-chome Crossing Live Webcam',
   };
   if (camera.seoTitle) return camera.seoTitle;
+  const reviewed = cameraOverride(camera.id)?.title;
+  if (reviewed) return reviewed;
   if (shortNames[camera.id]) return shortNames[camera.id];
   const base = cameraHeading(camera);
   const placeName = city?.name ?? country?.name;

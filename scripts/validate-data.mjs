@@ -103,7 +103,12 @@ for (const c of cameras) {
   if (c.searchExcluded != null && !/^\d{4}-\d{2}-\d{2}: .{20,}/.test(c.searchExcluded)) err(id, 'searchExcluded must start with the date (YYYY-MM-DD: ) and give the reason');
   if (c.embedHold != null && !/^\d{4}-\d{2}-\d{2}: .{20,}/.test(c.embedHold)) err(id, 'embedHold must start with the date (YYYY-MM-DD: ) and give the reason');
   // From 17 Dec 2026, a camera is published only with embedding confirmed as allowed (not just "not refused").
-  if (c.listed && c.addedDate >= '2026-12-17' && c.embeddingPermission !== 'allowed') err(id, 'new listed cameras need embeddingPermission: allowed');
+  // The rule is about the listing decision. When a later stream check records that the owner has since turned embedding
+  // off (statusChangedAt after addedDate), that is a true fact to publish, not a listing error: the page then plays on
+  // YouTube only and offers embeddable alternatives. Rejecting it failed every API check from 29 Dec 2026 (doc 40).
+  const changedByCheck = c.embeddingPermission === 'not-allowed' && c.statusChangedAt && c.statusChangedAt > c.addedDate;
+  if (c.listed && c.addedDate >= '2026-12-17' && c.embeddingPermission !== 'allowed' && !changedByCheck) err(id, 'new listed cameras need embeddingPermission: allowed');
+  if (changedByCheck && c.addedDate >= '2026-12-17') warnings.push(`${id}: owner turned embedding off after listing (recorded ${c.statusChangedAt}); plays on YouTube only`);
   if (c.listed && c.lastChecked && (Date.now() - Date.parse(c.lastChecked)) / 864e5 > STALE_DAYS) stale.push(id);
   if (c.editorialReviewedAt && c.verificationStatus === 'unverified' && !hasEditorialReview(c)) err(id, 'editorial review requires source attribution, valid stream link, last check, allowed embedding and useful description');
   // Honesty rules: claims need evidence.

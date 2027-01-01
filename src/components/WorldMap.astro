@@ -265,7 +265,12 @@ const plural = (n: number) => `${n} camera${n === 1 ? '' : 's'}`;
     return el;
   };
 
-  document.querySelectorAll<HTMLElement>('[data-map]').forEach((root) => {
+  // Start each map only when it comes near the screen. On the homepage the map is far below the first screen, and
+  // starting it at load read its size, which forced layout of the whole content-visibility section (~0.5 s of main
+  // thread on a throttled phone, doc 40). The server-rendered map is already visible and its links work before this.
+  const init = (root: HTMLElement) => {
+    if (root.dataset.mapStarted) return;
+    root.dataset.mapStarted = '1';
     const svg = root.querySelector<SVGSVGElement>('[data-map-svg]')!;
     const data = JSON.parse(root.querySelector('[data-map-data]')!.textContent!) as { p: [number, number, number][]; b: { x: number; y: number; n: number }[]; c: string[]; v: Record<string, number[]> };
     const pts = data.p.map((p) => [p[0], p[1]] as [number, number]);
@@ -577,5 +582,16 @@ const plural = (n: number) => `${n} camera${n === 1 ? '' : 's'}`;
     apply(home());
     if (Math.abs(unitsPerPx() / Number(svg.dataset.u0) - 1) > 0.04) relayout();
     if (location.hash && root.closest('[data-map-page]')) select(location.hash.slice(1), true);
+  };
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((root) => {
+    if (!('IntersectionObserver' in window) || root.closest('[data-map-page]')) { init(root); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      init(root);
+    }, { rootMargin: '800px 0px' });
+    io.observe(root);
+    // A keyboard user tabbing into the map before it scrolls near, or a link to #map: start at once.
+    root.addEventListener('focusin', () => { io.disconnect(); init(root); }, { once: true });
   });
 </script>
