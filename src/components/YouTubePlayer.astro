@@ -10,7 +10,7 @@
  * visitor can still press play to see whether the stream is back.
  */
 import type { Camera } from '../lib/data';
-import { thumbnailFor, canEmbed, cameraHeading, cameraDisplayName, previewImage, PREVIEW_MOBILE_MEDIA, PREVIEW_SMALL_MEDIA, PREVIEW_ONERROR, PREVIEW_ONLOAD } from '../lib/data';
+import { thumbnailFor, canEmbed, isFreshLive, cameraHeading, cameraDisplayName, previewImage, PREVIEW_MOBILE_MEDIA, PREVIEW_SMALL_MEDIA, PREVIEW_ONERROR, PREVIEW_ONLOAD } from '../lib/data';
 import { SITE } from '../config';
 import { ExternalLink } from '@lucide/astro';
 interface Props { camera: Camera }
@@ -28,7 +28,7 @@ const PLAYER_SIZES = '(min-width: 1280px) 864px, (min-width: 1024px) calc(100vw 
     <iframe src={embed} title={cameraDisplayName(camera)} allow={allow} referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="absolute inset-0 h-full w-full"></iframe>
   </div>
 ) : canEmbed(camera) ? (
-  <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-950 shadow-xl ring-1 ring-navy-900/10" data-yt-player data-src={embedSrc} data-auto-src={SITE.autoStartPlayer && camera.availabilityStatus === 'live' ? `${embedSrc}&mute=1` : undefined} data-title={cameraDisplayName(camera)}>
+  <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-950 shadow-xl ring-1 ring-navy-900/10" data-yt-player data-src={embedSrc} data-auto-src={SITE.autoStartPlayer && isFreshLive(camera) ? `${embedSrc}&mute=1` : undefined} data-title={cameraDisplayName(camera)}>
     <picture>
       {preview.small && <source media={PREVIEW_SMALL_MEDIA} srcset={preview.small} width="480" height="360" />}
       {preview.webpMobile && <source media={PREVIEW_MOBILE_MEDIA} type="image/webp" srcset={preview.webpMobile} width="640" height="480" />}

@@ -26,3 +26,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Static HTML/XML built 8 and 30 days after the last camera check must make no live claims (doc 41).
+      - run: node scripts/test-stale-build.mjs 8,30

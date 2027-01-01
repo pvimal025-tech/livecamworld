@@ -9,6 +9,8 @@ dist/
 # Private exports (Search Console etc.) and stray scratch files: keep out of the repository.
 *.xlsx
 b10.json
+# Project archives (e.g. globelivecams.zip) contain private exports and local caches: never commit them (doc 41).
+*.zip
 
 # Wrangler (Cloudflare) local state
 .wrangler/

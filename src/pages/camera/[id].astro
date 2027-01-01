@@ -14,7 +14,7 @@ import type { Camera } from '../../lib/data';
 import {
   cameras, countryByCode, cityBySlug, categoryBySlug, continentBySlug, relatedCameras, camerasInCountry,
   countryUrl, cityUrl, isVerified, isPageIndexable, isVideoIndexable, isFujiView, fujiHubUrl, thumbnailFor, hasVerifiedLocation, canEmbed,
-  cameraHeading, cameraDisplayName, cameraH1, contentDate, categoryUrl, countryInSentence, shownStatus, camerasInCategory, cameraTimeZone, nearbyCameras, cameraUrl, formatDate, inSentence,
+  cameraHeading, cameraDisplayName, cameraH1, contentDate, categoryUrl, isFreshLive, countryInSentence, shownStatus, camerasInCategory, cameraTimeZone, nearbyCameras, cameraUrl, formatDate, inSentence,
 } from '../../lib/data';
 import { countrySilhouette } from '../../lib/geo';
 import { seasonalFor } from '../../lib/seasonal';
@@ -42,7 +42,7 @@ const isOffline = camera.availabilityStatus === 'offline';
 // Live cameras to offer when this one is offline: nearest first, then related ones.
 // The same list is offered when the owner allows playback only on YouTube, so visitors can keep watching here.
 const noEmbed = !canEmbed(camera);
-const alternatives = isOffline || noEmbed ? [...new Set([...nearbyCameras(camera).map((x) => x.camera), ...relatedCameras(camera, 12)])].filter((c) => c.id !== camera.id && c.availabilityStatus === 'live' && canEmbed(c)).slice(0, 3) : [];
+const alternatives = isOffline || noEmbed ? [...new Set([...nearbyCameras(camera).map((x) => x.camera), ...relatedCameras(camera, 12)])].filter((c) => c.id !== camera.id && isFreshLive(c) && canEmbed(c)).slice(0, 3) : [];
 const fujiView = isFujiView(camera);
 // In-season event guide for this camera's city, below the player and its source line (src/lib/seasonal.ts).
 const seasonal = seasonalFor(camera.countryCode, camera.citySlug);

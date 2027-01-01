@@ -27,6 +27,8 @@
     "check:gsc-export": "node scripts/check-gsc-export.mjs",
     "apply:editorial": "node scripts/apply-editorial.mjs",
     "test:seo-editorial": "node scripts/test-seo-editorial.mjs",
+    "test:stale": "node scripts/test-stale-build.mjs",
+    "metrics": "node scripts/metrics.mjs",
     "test:maintenance": "node scripts/test-camera-check.mjs",
     "maintain": "node scripts/maintain-cameras.mjs"
   },

@@ -145,7 +145,9 @@ export const isAvailable = (c: Camera) => c.availabilityStatus === 'live';
 /** Index useful, reviewed listings without inventing a precise camera location. */
 export const isPageIndexable = cameraSearchEligible;
 /** A camera can be submitted as a video only when its page is indexable, it embeds, is live and has an upload date. */
-export const isVideoIndexable = (c: Camera) => isPageIndexable(c) && isVerified(c) && canEmbed(c) && isAvailable(c) && !!c.uploadDate;
+// Fresh live, not merely stored live: a build made long after the last check must not describe the stream as a playable
+// video (VideoObject, video sitemap). Same 7-day rule as the LIVE badge and BroadcastEvent (doc 41).
+export const isVideoIndexable = (c: Camera) => isPageIndexable(c) && isVerified(c) && canEmbed(c) && isFreshLive(c) && !!c.uploadDate;
 /**
  * Date of the last meaningful change to a camera page: added, content edited, stream replaced or status changed.
  * A routine check that changes nothing does not move it, so sitemap lastmod stays honest.
@@ -418,11 +420,16 @@ export const verificationLabel = (c: Camera) =>
  * so a site rebuilt without new checks never keeps calling a stopped stream live. Dated sentences keep the real result.
  */
 export { LIVE_FRESH_DAYS };
-const BUILT_AT = Date.now();
+// GLC_BUILD_NOW (ISO date) exists only for the stale-build test (scripts/test-stale-build.mjs): it builds the site as if
+// it were 8, 14 or 30 days after the last check. Production builds never set it.
+const BUILD_NOW_OVERRIDE = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.GLC_BUILD_NOW;
+const BUILT_AT = BUILD_NOW_OVERRIDE ? Date.parse(BUILD_NOW_OVERRIDE) : Date.now();
 /** The build day (UTC), YYYY-MM-DD, for date comparisons in src/lib/quality.ts. */
 export const BUILD_DAY = new Date(BUILT_AT).toISOString().slice(0, 10);
 export const checkedWithin = (c: Camera, days: number) => checkedWithinAt(c.lastChecked, days, BUILT_AT);
 export const shownStatus = (c: Camera): Camera['availabilityStatus'] => shownStatusAt(c, BUILT_AT) as Camera['availabilityStatus'];
+/** Live at a check no older than LIVE_FRESH_DAYS at build time. Use this, not isAvailable, for anything undated. */
+export const isFreshLive = (c: Camera) => shownStatus(c) === 'live';
 export const availabilityLabel = (c: Camera) =>
   c.availabilityStatus === 'live' ? 'Live' : c.availabilityStatus === 'offline' ? 'Offline' : 'Availability unknown';
 
