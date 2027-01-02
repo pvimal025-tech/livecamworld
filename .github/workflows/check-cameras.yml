@@ -45,6 +45,7 @@ jobs:
       # Only from main. A manual run on a feature branch (Run workflow > branch) proves the check and the full build pass
       # in the real environment without opening a data PR that would carry unmerged branch commits (doc 41).
       - name: Open or update a pull request
+        id: pr
         if: success() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,17 +61,41 @@ jobs:
           gh pr view "$BRANCH" >/dev/null 2>&1 || gh pr create --head "$BRANCH" --title "Camera check $(date -u +%F)" \
             --body "Automated stream check. Data passed the maintenance guards and the full build/test suite. Review the diff and docs/cameras/review-queue.json before merging."
           # Optional, OFF unless the owner sets the repository variable CAMERA_AUTOMERGE to "true" (Settings > Secrets
-          # and variables > Actions > Variables). Then a check that passed every guard and the full build is merged, so
-          # Cloudflare republishes dated statuses daily and static pages never keep stale live markup for long. Only
-          # cameras.json and the review queue are in this PR; the guards reject any change to listing or verification.
+          # and variables > Actions > Variables). The full build and every test already passed in this job on exactly
+          # this data. It then merges only what scripts/camera-pr-guard.mjs accepts: status fields of the same cameras,
+          # a full-directory check (90 %+ checked today), real dates, no outage-sized drop, no new source, listing,
+          # text or code. Anything else stays open for a person, with the reasons as a PR comment.
           if [ "${{ vars.CAMERA_AUTOMERGE }}" = "true" ]; then
-            CHANGED=$(git diff --name-only HEAD~1 HEAD | sort | tr '\n' ' ')
-            if [ "$CHANGED" = "docs/cameras/review-queue.json src/data/cameras.json " ] || [ "$CHANGED" = "src/data/cameras.json " ]; then
-              gh pr merge "$BRANCH" --squash --delete-branch
+            git fetch -q origin main
+            if [ "$(git rev-parse HEAD~1)" != "$(git rev-parse origin/main)" ]; then
+              echo "::warning::main changed during the check; this PR was tested on an older main and is left for review."
+              gh pr comment "$BRANCH" --body "Not merged automatically: main changed while the check ran. Tomorrow's run will use the new main."
             else
-              echo "::warning::Not merged automatically: unexpected files changed: $CHANGED"
+              git show HEAD~1:src/data/cameras.json > "$RUNNER_TEMP/cameras.before.json"
+              FILES=$(git diff --name-only HEAD~1 HEAD | tr '\n' ' ')
+              GUARD=0
+              node scripts/camera-pr-guard.mjs "$RUNNER_TEMP/cameras.before.json" src/data/cameras.json --files "$FILES" --today "$(date -u +%F)" > "$RUNNER_TEMP/guard.txt" || GUARD=$?
+              cat "$RUNNER_TEMP/guard.txt"
+              if [ "$GUARD" = "0" ]; then
+                gh pr merge "$BRANCH" --squash --delete-branch
+                echo "merged=true" >> "$GITHUB_OUTPUT"
+              else
+                echo "::warning::Camera PR left for review: $(sed -n '2,4p' "$RUNNER_TEMP/guard.txt" | tr '\n' ' ')"
+                gh pr comment "$BRANCH" --body "Not merged automatically. $(cat "$RUNNER_TEMP/guard.txt")"
+              fi
             fi
           fi
+      # After an automatic merge, Cloudflare Workers Builds deploys main. Prove it: wait until production serves today's
+      # check dates. A warning (not a failure) if it does not within 25 minutes; the freshness alert covers later days.
+      - name: Verify the deploy reached production
+        if: success() && steps.pr.outputs.merged == 'true'
+        run: |
+          TODAY=$(date -u +%F)
+          for i in $(seq 1 25); do
+            N=$(curl -fsS -H 'Cache-Control: no-cache' https://globelivecams.com/cameras/all.json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const r=JSON.parse(s);console.log(r.filter(c=>c.c==='$TODAY').length+' of '+r.length)})" || echo "0 of ?")
+            case "$N" in 0\ *) sleep 60;; *) echo "Production serves today's checks: $N cameras checked $TODAY."; exit 0;; esac
+          done
+          echo "::warning::Merged, but production did not serve $TODAY check dates within 25 minutes. Check Cloudflare Workers Builds."
       # Actionable alert (main only): one open issue per failure streak, with the run link and the date the live badges
       # start to expire; a later passing run closes it. The reason itself is in the run's ::error:: annotations.
       - name: Alert on failure
