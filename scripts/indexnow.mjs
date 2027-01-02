@@ -11,8 +11,8 @@
 // "Changed" means what a reader or search engine sees changed: title, meta description, canonical, robots and the
 // visible text of the page. Script, style and asset-hash differences alone never cause a submission.
 // The key file public/<key>.txt must be live (it is public by design: IndexNow verifies ownership with it).
-import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
@@ -24,7 +24,11 @@ for (const ev of ['uncaughtException', 'unhandledRejection']) process.on(ev, (e)
 });
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const DIST = join(ROOT, 'dist');
+// Test-only overrides (scripts/test-indexnow.mjs): a temporary dist, a local stand-in for the live site (same paths, other
+// origin) and a local IndexNow endpoint. Never set in CI or production.
+const DIST = process.env.INDEXNOW_DIST ?? join(ROOT, 'dist');
+const ENDPOINT = process.env.INDEXNOW_ENDPOINT ?? 'https://api.indexnow.org/indexnow';
+const FETCH_ORIGIN = process.env.INDEXNOW_FETCH_ORIGIN;
 const args = process.argv.slice(2);
 const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
 const DRY = args.includes('--dry-run');
@@ -35,6 +39,10 @@ const SITE = config.match(/url: '([^']+)'/)?.[1];
 const KEY = config.match(/indexNowKey: '([^']*)'/)?.[1];
 if (!SITE || !KEY) { console.error('Set SITE.url and SITE.indexNowKey in src/config.ts first.'); process.exit(1); }
 const HOST = new URL(SITE).host;
+/** Where to fetch a site URL from: the site itself, or the test server. */
+const fetchUrl = (u) => (FETCH_ORIGIN ? u.replace(SITE, FETCH_ORIGIN) : u);
+/** Writes a manifest, creating its folder first: on a fresh runner (Actions cache miss) .cache/indexnow/ does not exist. */
+const writeJson = (file, data) => { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, JSON.stringify(data)); };
 
 /** The parts of a page that matter to a reader or a search engine, as one hash. Exported for the tests. */
 export function contentHash(html) {
@@ -72,10 +80,10 @@ async function submit(urlList) {
   const keyLocation = `${SITE}/${KEY}.txt`;
   // Failures are printed as ::error:: annotations too: a run's log needs a login, its annotations are public.
   const fail = (msg) => { console.error(msg); if (process.env.GITHUB_ACTIONS) console.log(`::error::${msg.replace(/\r?\n/g, ' ')}`); process.exit(1); };
-  const keyCheck = await fetch(keyLocation, { headers: { 'User-Agent': 'globelivecams-indexnow/1.0' } }).catch((e) => ({ ok: false, status: `network error (${e.cause?.code ?? e.message})`, text: async () => '' }));
+  const keyCheck = await fetch(fetchUrl(keyLocation), { headers: { 'User-Agent': 'globelivecams-indexnow/1.0' } }).catch((e) => ({ ok: false, status: `network error (${e.cause?.code ?? e.message})`, text: async () => '' }));
   const keyText = keyCheck.ok ? (await keyCheck.text()).trim() : '';
   if (!keyCheck.ok || keyText !== KEY) fail(`IndexNow key file ${keyLocation} answered ${keyCheck.status}${keyCheck.ok ? ' with other content' : ''}. Nothing submitted.`);
-  const res = await fetch('https://api.indexnow.org/indexnow', {
+  const res = await fetch(ENDPOINT, {
     method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify({ host: HOST, key: KEY, keyLocation, urlList: list }),
   }).catch((e) => fail(`IndexNow API not reachable: ${e.cause?.code ?? e.message}`));
@@ -89,22 +97,27 @@ async function submit(urlList) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function liveHash(url) {
   try {
-    const r = await fetch(url, { headers: { 'User-Agent': 'globelivecams-indexnow/1.0', 'Cache-Control': 'no-cache' }, redirect: 'manual' });
+    const r = await fetch(fetchUrl(url), { headers: { 'User-Agent': 'globelivecams-indexnow/1.0', 'Cache-Control': 'no-cache' }, redirect: 'manual' });
     return r.status === 200 ? contentHash(await r.text()) : `status ${r.status}`;
   } catch { return 'error'; }
 }
 
 if (args.includes('--manifest')) {
   const m = manifestFromDist();
-  writeFileSync(opt('--manifest'), JSON.stringify(m));
+  writeJson(opt('--manifest'), m);
   console.log(`Manifest: ${Object.keys(m.pages).length} URLs.`);
 } else if (args.includes('--changed')) {
   const next = manifestFromDist();
   const prevFile = opt('--previous');
-  const prev = prevFile && existsSync(prevFile) ? JSON.parse(readFileSync(prevFile, 'utf8')) : null;
+  // A missing manifest (first run, or an Actions cache miss) or an unreadable one means: record a baseline, submit nothing.
+  let prev = null;
+  if (prevFile && existsSync(prevFile)) {
+    try { prev = JSON.parse(readFileSync(prevFile, 'utf8')); if (!prev?.pages || typeof prev.pages !== 'object') throw new Error('no pages'); }
+    catch (e) { prev = null; console.log(`::warning::Previous IndexNow manifest ${prevFile} is unreadable (${e.message}); recording a new baseline.`); }
+  }
   const out = opt('--write');
   if (!prev) {
-    if (out) writeFileSync(out, JSON.stringify(next));
+    if (out) writeJson(out, next);
     console.log(`No previous manifest: baseline of ${Object.keys(next.pages).length} URLs recorded, nothing submitted.`);
     process.exit(0);
   }
@@ -132,7 +145,9 @@ if (args.includes('--manifest')) {
     for (const u of pending) keep.pages[u] = prev.pages[u];
     for (const u of removed) if (!gone.includes(u)) keep.pages[u] = prev.pages[u];
     for (const u of Object.keys(keep.pages)) if (keep.pages[u] === undefined) delete keep.pages[u];
-    writeFileSync(out, JSON.stringify(keep));
+    // Reached only after a successful submission (submit exits on any failure), so a failed run never replaces the
+    // baseline: the workflow's later steps that save it do not run either.
+    writeJson(out, keep);
   }
 } else if (args.includes('--urls')) {
   const list = opt('--urls').split(',').map((s) => s.trim()).filter(Boolean);
