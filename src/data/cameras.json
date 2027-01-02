@@ -7781,7 +7781,7 @@
     "countryCode": "GB",
     "citySlug": "cheddar",
     "category": "nature",
-    "youtubeVideoId": "5n3GIqQIXHs",
+    "youtubeVideoId": "-3Gu7uEjbgo",
     "thumbnail": null,
     "description": "Beach Life Cams streams Cheddar Reservoir in Somerset from the base of Cheddar Watersports and Bristol Corinthian Yacht Club. Bristol Water's reservoir is man-made: Sir Robert McAlpine completed it in 1937, and it was the first reservoir in Britain to allow sailing. Its open water, of more than 265 acres according to the camera's host, is also one of the county's best sites for water birds, and scarce visitors turn up regularly.",
     "whatYouCanSee": [
@@ -7790,21 +7790,21 @@
       "Wind and weather over the Mendips"
     ],
     "sourceName": "Beach Life Cams",
-    "sourceUrl": "https://www.youtube.com/watch?v=5n3GIqQIXHs",
+    "sourceUrl": "https://www.youtube.com/watch?v=-3Gu7uEjbgo",
     "channelId": "UCG-Icsd_kbKnt9QraydFQPQ",
     "embeddingPermission": "allowed",
     "verificationStatus": "verified",
     "locationVerified": true,
-    "availabilityStatus": "offline",
-    "lastChecked": "2026-12-30",
-    "uploadDate": "2026-10-20T06:08:09-07:00",
-    "liveStartDate": "2026-10-20T13:17:08+00:00",
+    "availabilityStatus": "live",
+    "lastChecked": "2027-01-02",
+    "uploadDate": "2026-12-30T01:10:29-08:00",
+    "liveStartDate": "2026-12-30T09:13:56+00:00",
     "latitude": 51.2804,
     "longitude": -2.802,
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Cheddar Reservoir (UK) Live Webcam @ Cheddar Watersports / BCYC\". Coordinates: OpenStreetMap, \"Cheddar Reservoir SSSI, Hythe, Cheddar, Somerset, England, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
+    "notes": "Stream replaced 2027-01-02 automatically: 5n3GIqQIXHs ended; the same channel (UCG-Icsd_kbKnt9QraydFQPQ) is live as -3Gu7uEjbgo with the identical owner title \"Cheddar Reservoir (UK) Live Webcam @ Cheddar Watersports / BCYC\", embedding allowed, worldwide, no reuse ban. Checked 2026-12-14 17:40 UTC: published by \"Beach Life Cams\" (https://www.youtube.com/@BeachLifeCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"Cheddar Reservoir (UK) Live Webcam @ Cheddar Watersports / BCYC\". Coordinates: OpenStreetMap, \"Cheddar Reservoir SSSI, Hythe, Cheddar, Somerset, England, United Kingdom\". Text rewritten 2026-12-29 from the owner's stream description and the listed sources (batch-05-2026-12-29.json).",
     "contentUpdatedAt": "2026-12-29",
     "viewingTips": [
       "Birdwatchers: Somerset Birding suggests combining the reservoir with nearby Mendip sites such as Crook Peak and Shute Shelve."
@@ -7812,7 +7812,7 @@
     "sources": [
       {
         "title": "Stream description by Beach Life Cams on YouTube",
-        "url": "https://www.youtube.com/watch?v=5n3GIqQIXHs"
+        "url": "https://www.youtube.com/watch?v=-3Gu7uEjbgo"
       },
       {
         "title": "Cheddar Reservoir (Wikipedia)",
@@ -7824,7 +7824,8 @@
       }
     ],
     "editorialReviewedAt": "2026-12-29",
-    "statusChangedAt": "2026-12-30"
+    "statusChangedAt": "2027-01-02",
+    "streamTitle": "Cheddar Reservoir (UK) Live Webcam @ Cheddar Watersports / BCYC"
   },
   {
     "id": "portland-harbour-otc-watersports",
@@ -8442,7 +8443,7 @@
     "countryCode": "GB",
     "citySlug": "stornoway",
     "category": "harbors",
-    "youtubeVideoId": "Xajlompi7JA",
+    "youtubeVideoId": "XZRikJIqxs4",
     "thumbnail": null,
     "description": "Hebridean Live Webcams streams Stornoway Harbour, the ferry and cruise port of Stornoway on the Isle of Lewis. Stornoway is the largest town in the Outer Hebrides and the capital of Lewis and Harris, and its harbour is a working port. The CalMac ferry to Ullapool on the Scottish mainland is the regular visitor, while fishing boats, freight ships and, in summer, cruise liners come and go. The owner calls it a front-row seat to a full day of maritime activity.",
     "whatYouCanSee": [
@@ -8452,23 +8453,24 @@
       "Stornoway's harbour front"
     ],
     "sourceName": "Hebridean Live Cams",
-    "sourceUrl": "https://www.youtube.com/watch?v=Xajlompi7JA",
+    "sourceUrl": "https://www.youtube.com/watch?v=XZRikJIqxs4",
     "channelId": "UClBjO6wiSJVHKWIPMAH6Ciw",
     "embeddingPermission": "allowed",
     "verificationStatus": "verified",
     "locationVerified": true,
-    "availabilityStatus": "offline",
-    "lastChecked": "2026-12-30",
-    "uploadDate": "2026-09-20T03:46:00-07:00",
-    "liveStartDate": "2026-09-20T10:46:37+00:00",
+    "availabilityStatus": "live",
+    "lastChecked": "2027-01-02",
+    "uploadDate": "2026-12-27T06:05:47-08:00",
+    "liveStartDate": "2026-12-27T14:07:29+00:00",
     "latitude": 58.2063,
     "longitude": -6.3845,
     "addedDate": "2026-12-14",
     "featured": false,
     "listed": true,
-    "notes": "Checked 2026-12-14 17:40 UTC: published by \"Hebridean Live Cams\" (https://www.youtube.com/@HebrideanLiveCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"24/7 Live Cam - Stornoway Harbour (Ferry & Cruise Port) - Hebridean Live Webcam\". Coordinates: OpenStreetMap, \"Stornoway Ferry Terminal, 10, Town Centre, Stornoway, Western Isles, Scotland, HS1 2BS, United Kingdom\". Content rewritten 2026-12-19 from the owner's stream description and Wikipedia.",
+    "notes": "Stream replaced 2027-01-02 automatically: Xajlompi7JA ended; the same channel (UClBjO6wiSJVHKWIPMAH6Ciw) is live as XZRikJIqxs4 with the identical owner title \"24/7 Live Cam - Stornoway Harbour (Ferry & Cruise Port) - Hebridean Live Webcam\", embedding allowed, worldwide, no reuse ban. Checked 2026-12-14 17:40 UTC: published by \"Hebridean Live Cams\" (https://www.youtube.com/@HebrideanLiveCams), live, embedding allowed, available in 249 countries, no reuse ban in the description. Owner's title: \"24/7 Live Cam - Stornoway Harbour (Ferry & Cruise Port) - Hebridean Live Webcam\". Coordinates: OpenStreetMap, \"Stornoway Ferry Terminal, 10, Town Centre, Stornoway, Western Isles, Scotland, HS1 2BS, United Kingdom\". Content rewritten 2026-12-19 from the owner's stream description and Wikipedia.",
     "contentUpdatedAt": "2026-12-21",
-    "statusChangedAt": "2026-12-30"
+    "statusChangedAt": "2027-01-02",
+    "streamTitle": "24/7 Live Cam - Stornoway Harbour (Ferry & Cruise Port) - Hebridean Live Webcam"
   },
   {
     "id": "linlithgow-canal-basin",

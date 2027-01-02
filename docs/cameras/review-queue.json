@@ -291,36 +291,6 @@
     "action": "review the suggested stream (same view?) and replace the video id by hand"
   },
   {
-    "id": "cheddar-reservoir-watersports",
-    "name": "Cheddar Reservoir",
-    "countryCode": "GB",
-    "sourceUrl": "https://www.youtube.com/watch?v=5n3GIqQIXHs",
-    "problem": "offline",
-    "suggestion": {
-      "youtubeVideoId": "ZrcscmsH9Io",
-      "title": "London City Airport Live Webcam | Royal Docks, London",
-      "decision": "review",
-      "reasons": [
-        "title differs: \"London City Airport Live Webcam | Royal Docks, London\" vs recorded \"Cheddar Reservoir (UK) Live Webcam @ Cheddar Watersports / BCYC\"",
-        "conflicting location: the candidate names \"London\", not this camera's place",
-        "no location evidence: the candidate never names \"Cheddar\""
-      ],
-      "evidence": {
-        "previousVideoId": "5n3GIqQIXHs",
-        "candidateVideoId": "ZrcscmsH9Io",
-        "candidateTitle": "London City Airport Live Webcam | Royal Docks, London",
-        "recordedTitle": "Cheddar Reservoir (UK) Live Webcam @ Cheddar Watersports / BCYC",
-        "candidateChannelId": "UCG-Icsd_kbKnt9QraydFQPQ",
-        "candidateState": "live",
-        "candidateEmbeddable": true,
-        "checkedAt": "2026-12-30T03:24:45.590Z"
-      }
-    },
-    "since": "2026-12-30",
-    "lastSeen": "2026-12-30",
-    "action": "review the suggested stream (same view?) and replace the video id by hand"
-  },
-  {
     "id": "drnis-town-view",
     "name": "Drniš",
     "countryCode": "HR",
@@ -599,33 +569,5 @@
     "since": "2026-12-30",
     "lastSeen": "2026-12-30",
     "action": "wait and re-check"
-  },
-  {
-    "id": "stornoway-harbour-ferry-port",
-    "name": "Stornoway Harbour",
-    "countryCode": "GB",
-    "sourceUrl": "https://www.youtube.com/watch?v=Xajlompi7JA",
-    "problem": "offline",
-    "suggestion": {
-      "youtubeVideoId": "XZRikJIqxs4",
-      "title": "24/7 Live Cam - Stornoway Harbour (Ferry & Cruise Port) - Hebridean Live Webcam",
-      "decision": "accept",
-      "reasons": [
-        "same channel, identical owner title, names the same place, live, embeddable, worldwide, no reuse ban"
-      ],
-      "evidence": {
-        "previousVideoId": "Xajlompi7JA",
-        "candidateVideoId": "XZRikJIqxs4",
-        "candidateTitle": "24/7 Live Cam - Stornoway Harbour (Ferry & Cruise Port) - Hebridean Live Webcam",
-        "recordedTitle": "24/7 Live Cam - Stornoway Harbour (Ferry & Cruise Port) - Hebridean Live Webcam",
-        "candidateChannelId": "UClBjO6wiSJVHKWIPMAH6Ciw",
-        "candidateState": "live",
-        "candidateEmbeddable": true,
-        "checkedAt": "2026-12-30T03:24:49.298Z"
-      }
-    },
-    "since": "2026-12-30",
-    "lastSeen": "2026-12-30",
-    "action": "review the suggested stream (same view?) and replace the video id by hand"
   }
 ]
