@@ -76,6 +76,16 @@ check(!r.ok && r.reasons.some((x) => /turned offline/.test(x)), 'six of 100 goin
 a = checkedAll(clone()); for (let i = 0; i < 5; i++) a[i].availabilityStatus = 'offline';
 check(guard(a).ok, 'five of 100 going offline should merge');
 
+// Mass change in the other direction (offline -> live) or of embedding: more than max(10, 5 %) needs review.
+const b5 = clone(); for (let i = 0; i < 20; i++) b5[i].availabilityStatus = 'offline';
+a = b5.map((c) => ({ ...c, lastChecked: TODAY })); for (let i = 0; i < 11; i++) a[i].availabilityStatus = 'live';
+r = guardCameraChange(b5, a, FILES, TODAY);
+check(!r.ok && r.reasons.some((x) => /changed status or embedding/.test(x)), `eleven cameras coming back at once must need review: ${r.reasons.join('; ')}`);
+a = b5.map((c) => ({ ...c, lastChecked: TODAY })); for (let i = 0; i < 10; i++) a[i].availabilityStatus = 'live';
+check(guardCameraChange(b5, a, FILES, TODAY).ok, 'ten cameras coming back should merge');
+a = checkedAll(clone()); for (let i = 0; i < 11; i++) a[i].embeddingPermission = 'not-allowed';
+check(!guard(a).ok, 'eleven embedding withdrawals at once must need review');
+
 // Unlisted cameras do not count towards coverage.
 const b4 = clone(); for (let i = 90; i < 100; i++) b4[i].listed = false;
 a = b4.map((c) => ({ ...c, lastChecked: c.listed ? TODAY : c.lastChecked }));

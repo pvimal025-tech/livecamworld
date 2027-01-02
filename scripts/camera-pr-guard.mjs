@@ -10,14 +10,19 @@
 //   only where they were empty; never youtubeVideoId, sourceUrl, sources, text, location, listing or verification;
 // - check dates are real: never in the future and never earlier than the recorded one;
 // - a full-directory run: at least MIN_COVERAGE of listed cameras were checked today;
-// - no anomaly: at most max(MAX_FLIPS_ABS, MAX_FLIP_SHARE of live cameras) turned offline.
+// - no anomaly: at most max(MAX_FLIPS_ABS, MAX_FLIP_SHARE of live cameras) turned offline, and at most
+//   max(MAX_CHANGES_ABS, MAX_CHANGE_SHARE of listed cameras) changed status or embedding in either direction.
+// Thresholds, strictest first: here (a person reviews) more than 5 % or 5 cameras turning offline, more than 5 % or
+// 10 cameras changing in any direction; scripts/maintain-cameras.mjs (data restored, no PR) more than 20 % of live
+// cameras turning offline, or under 50 % of cameras checked; verify-youtube.mjs (nothing written) a suspicious mass
+// offline result.
 // The maintenance runner already rejects worse cases (20 % flips, id changes); this is the stricter bar for no review.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export const AUTO_FILES = new Set(['src/data/cameras.json', 'docs/cameras/review-queue.json']);
 export const STATUS_FIELDS = new Set(['availabilityStatus', 'lastChecked', 'statusChangedAt', 'liveStartDate', 'streamTitle']);
-export const MIN_COVERAGE = 0.9, MAX_FLIP_SHARE = 0.05, MAX_FLIPS_ABS = 5;
+export const MIN_COVERAGE = 0.9, MAX_FLIP_SHARE = 0.05, MAX_FLIPS_ABS = 5, MAX_CHANGE_SHARE = 0.05, MAX_CHANGES_ABS = 10;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function guardCameraChange(before, after, files, today) {
@@ -27,7 +32,7 @@ export function guardCameraChange(before, after, files, today) {
   for (const f of changed) if (!AUTO_FILES.has(f)) reasons.push(`unexpected file changed: ${f}`);
   if (!Array.isArray(before) || !Array.isArray(after)) return { ok: false, reasons: [...reasons, 'camera data is not a list'], stats: {} };
   if (before.length !== after.length) reasons.push(`camera count changed ${before.length} -> ${after.length}`);
-  let flips = 0, checkedToday = 0, liveBefore = 0, listed = 0;
+  let flips = 0, statusChanges = 0, checkedToday = 0, liveBefore = 0, listed = 0;
   before.forEach((b, i) => {
     const a = after[i];
     if (!a || a.id !== b.id) { reasons.push(`camera id or order changed at ${i}: ${b.id} -> ${a?.id}`); return; }
@@ -47,13 +52,16 @@ export function guardCameraChange(before, after, files, today) {
       if (b.availabilityStatus === 'live') liveBefore++;
       if (b.availabilityStatus === 'live' && a.availabilityStatus !== 'live') flips++;
       if (a.lastChecked === today) checkedToday++;
+      if (a.availabilityStatus !== b.availabilityStatus || a.embeddingPermission !== b.embeddingPermission) statusChanges++;
     }
   });
   const coverage = listed ? checkedToday / listed : 0;
   if (coverage < MIN_COVERAGE) reasons.push(`only ${checkedToday} of ${listed} listed cameras were checked today (${Math.round(coverage * 100)} %, need ${MIN_COVERAGE * 100} %)`);
   const maxFlips = Math.max(MAX_FLIPS_ABS, Math.floor(liveBefore * MAX_FLIP_SHARE));
   if (flips > maxFlips) reasons.push(`${flips} live cameras turned offline (more than ${maxFlips}): check for an outage before merging`);
-  return { ok: reasons.length === 0, reasons, stats: { listed, checkedToday, coverage: Math.round(coverage * 1000) / 10, liveBefore, newlyOffline: flips } };
+  const maxChanges = Math.max(MAX_CHANGES_ABS, Math.floor(listed * MAX_CHANGE_SHARE));
+  if (statusChanges > maxChanges) reasons.push(`${statusChanges} cameras changed status or embedding (more than ${maxChanges}): unusual for one day, check before merging`);
+  return { ok: reasons.length === 0, reasons, stats: { listed, checkedToday, coverage: Math.round(coverage * 1000) / 10, liveBefore, newlyOffline: flips, statusChanges } };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

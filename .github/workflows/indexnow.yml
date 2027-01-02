@@ -1,5 +1,6 @@
 # IndexNow for Bing and other participating engines (not Google: it does not use IndexNow).
-# Runs after CI passes on main, i.e. after a change that Cloudflare Workers Builds also deploys. It rebuilds the same
+# Runs after CI passes on a push to main, and after Check cameras (whose automatic merge is made with GITHUB_TOKEN and
+# so starts no push CI). Both are changes that Cloudflare Workers Builds also deploys. It rebuilds the same
 # commit, compares each page's visible content with the last submitted manifest (kept in the Actions cache), waits
 # until production serves the new content, and submits only the URLs that really changed. The first run records a
 # baseline and submits nothing. No secret is needed: the IndexNow key is public by design (public/<key>.txt).
@@ -7,7 +8,7 @@
 name: IndexNow
 on:
   workflow_run:
-    workflows: [CI]
+    workflows: [CI, Check cameras]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -19,13 +20,18 @@ concurrency:
   cancel-in-progress: false
 jobs:
   submit:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    # CI: pushes only (not PRs, not CI called by Check cameras). Check cameras: a successful run on main; it builds main as
+    # it is now (the merged data, or nothing changed if the PR was left for review), so only real changes are submitted.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.name == 'CI' && github.event.workflow_run.event == 'push') ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.name == 'Check cameras' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.event.workflow_run.name == 'Check cameras' && 'main' || github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version

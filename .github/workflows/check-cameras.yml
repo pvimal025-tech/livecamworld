@@ -1,26 +1,28 @@
-# Daily camera check that proposes changes as a pull request. It never pushes to the default branch, so nothing reaches
-# production until a person merges the PR (Cloudflare deploys only what is merged into main; Vercel is a manual backup).
-# Scheduled runs use the workflow file on the default branch (main). Needs (see docs/cameras/MAINTENANCE.md):
-#   - repository secret YOUTUBE_API_KEY: a YouTube Data API v3 key used only here, API-restricted to "YouTube Data API
-#     v3". Never the site's public browser key. A full check costs about 16 of the 10,000 free daily quota units.
-#     Shared runners are usually refused by the public YouTube pages, so the keyless mode is not reliable here.
-#   - Settings > Actions > General: tick "Allow GitHub Actions to create and approve pull requests". The repository
-#     default can stay read-only: the permissions block below grants this workflow only contents + pull-requests write.
-# Runs on 2026-12-26, 27 and 28 failed with "Add the YOUTUBE_API_KEY secret first." (secret missing). Runs on 29 and
-# 30 Dec had the secret but failed inside maintain-cameras.mjs without a public reason; both scripts now print the
-# YouTube API's message and reason (never the key) as ::error:: annotations, readable on the run summary page.
-# 31 Dec: the annotation showed the build failing after the check. Cause (doc 40): validate-data rejected the embedding
-# change the check recorded for sydney-harbour-mcmahons-point; fixed on feature/video-international-growth.
-# A passing run is the only proof; see doc 41 for how to run it on the branch before merging.
+# Daily camera check. Jobs: check (check every stream with the YouTube Data API, guard, full build and tests, open a
+# camera-data PR) -> ci (the normal CI workflow, called on the PR branch: a separate, read-only run of every test on
+# exactly the PR commit) -> merge (only if the owner switched CAMERA_AUTOMERGE on and scripts/camera-pr-guard.mjs
+# accepts the change; then proves Cloudflare deployed it) -> alert (one issue per failure streak, closed on success).
+#
+# GITHUB_TOKEN limitation, handled without a personal token or app secret: a PR opened or merged with GITHUB_TOKEN does
+# not start other workflows (no pull_request CI, no push CI). So CI is called here as a reusable workflow on the PR
+# branch before any merge, and IndexNow starts from this workflow's completion (workflow_run, which is not subject to the
+# limitation). Cloudflare Workers Builds deploys any push to main through its own GitHub app and runs `npm run build`
+# again, so a failing test also stops the deploy there.
+#
+# Needs (docs/cameras/MAINTENANCE.md): secret YOUTUBE_API_KEY (YouTube Data API v3 only, never the site's browser key;
+# a full check costs about 16 of the 10,000 free daily units); Settings > Actions > General > "Allow GitHub Actions to
+# create and approve pull requests". Optional variable CAMERA_AUTOMERGE=true enables the merge job.
+# Emergency stop: delete or change the CAMERA_AUTOMERGE variable (merging stops at the next run), or Actions > Check
+# cameras > "..." > Disable workflow. Rollback: revert the camera-check commit on main (Cloudflare redeploys it) or roll
+# back in Cloudflare > Workers > Deployments. Doc 41 section 7d.
+#
+# History: 26-28 Dec secret missing; 29 Dec-2 Jan failures fixed in doc 40 (Sydney validation) and deployed 2 Jan.
 name: Check cameras
 on:
   schedule:
     - cron: '17 4 * * *'
   workflow_dispatch:
-permissions:
-  contents: write        # push the camera-check/* branch only
-  pull-requests: write   # open or update the PR
-  issues: write          # open, update or close the "Camera check failing" alert issue
+permissions: {}          # nothing by default; each job asks only for what it needs
 concurrency:
   group: check-cameras
   cancel-in-progress: false
@@ -28,6 +30,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write        # push the camera-check/* branch only
+      pull-requests: write   # open or update the PR
+    outputs:
+      branch: ${{ steps.pr.outputs.branch }}
+      sha: ${{ steps.pr.outputs.sha }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -35,18 +43,18 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      # Check, guard (restores the data on failure, mass change or forbidden edit), rebuild and run every test.
+      # Check, guard (restores the data on failure, >20 % live->offline, forbidden edit, <50 % checked), rebuild, test.
       - name: Check streams, validate and build
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           if [ -z "$YOUTUBE_API_KEY" ]; then echo "::error::Add the YOUTUBE_API_KEY secret first."; exit 1; fi
           node scripts/maintain-cameras.mjs
-      # Only from main. A manual run on a feature branch (Run workflow > branch) proves the check and the full build pass
-      # in the real environment without opening a data PR that would carry unmerged branch commits (doc 41).
+          node -e "const s=require('./.cache/maintenance/last-check.json'); console.log('::notice::Checked ' + s.checked + ' of ' + s.cameras + ' cameras: ' + (s.live ?? '?') + ' live, ' + (s.notLive ?? '?') + ' not live, ' + (s.unchecked ?? 0) + ' could not be checked.')" || true
+      # Only from main. A manual run on another branch proves the check and build without opening a data PR.
       - name: Open or update a pull request
         id: pr
-        if: success() && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -59,61 +67,97 @@ jobs:
           git commit -m "Camera check $(date -u +%F)"
           git push --force origin "$BRANCH"
           gh pr view "$BRANCH" >/dev/null 2>&1 || gh pr create --head "$BRANCH" --title "Camera check $(date -u +%F)" \
-            --body "Automated stream check. Data passed the maintenance guards and the full build/test suite. Review the diff and docs/cameras/review-queue.json before merging."
-          # Optional, OFF unless the owner sets the repository variable CAMERA_AUTOMERGE to "true" (Settings > Secrets
-          # and variables > Actions > Variables). The full build and every test already passed in this job on exactly
-          # this data. It then merges only what scripts/camera-pr-guard.mjs accepts: status fields of the same cameras,
-          # a full-directory check (90 %+ checked today), real dates, no outage-sized drop, no new source, listing,
-          # text or code. Anything else stays open for a person, with the reasons as a PR comment.
-          if [ "${{ vars.CAMERA_AUTOMERGE }}" = "true" ]; then
-            git fetch -q origin main
-            if [ "$(git rev-parse HEAD~1)" != "$(git rev-parse origin/main)" ]; then
-              echo "::warning::main changed during the check; this PR was tested on an older main and is left for review."
-              gh pr comment "$BRANCH" --body "Not merged automatically: main changed while the check ran. Tomorrow's run will use the new main."
-            else
-              git show HEAD~1:src/data/cameras.json > "$RUNNER_TEMP/cameras.before.json"
-              FILES=$(git diff --name-only HEAD~1 HEAD | tr '\n' ' ')
-              GUARD=0
-              node scripts/camera-pr-guard.mjs "$RUNNER_TEMP/cameras.before.json" src/data/cameras.json --files "$FILES" --today "$(date -u +%F)" > "$RUNNER_TEMP/guard.txt" || GUARD=$?
-              cat "$RUNNER_TEMP/guard.txt"
-              if [ "$GUARD" = "0" ]; then
-                gh pr merge "$BRANCH" --squash --delete-branch
-                echo "merged=true" >> "$GITHUB_OUTPUT"
-              else
-                echo "::warning::Camera PR left for review: $(sed -n '2,4p' "$RUNNER_TEMP/guard.txt" | tr '\n' ' ')"
-                gh pr comment "$BRANCH" --body "Not merged automatically. $(cat "$RUNNER_TEMP/guard.txt")"
-              fi
-            fi
-          fi
-      # After an automatic merge, Cloudflare Workers Builds deploys main. Prove it: wait until production serves today's
-      # check dates. A warning (not a failure) if it does not within 25 minutes; the freshness alert covers later days.
-      - name: Verify the deploy reached production
-        if: success() && steps.pr.outputs.merged == 'true'
-        run: |
-          TODAY=$(date -u +%F)
-          for i in $(seq 1 25); do
-            N=$(curl -fsS -H 'Cache-Control: no-cache' https://globelivecams.com/cameras/all.json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const r=JSON.parse(s);console.log(r.filter(c=>c.c==='$TODAY').length+' of '+r.length)})" || echo "0 of ?")
-            case "$N" in 0\ *) sleep 60;; *) echo "Production serves today's checks: $N cameras checked $TODAY."; exit 0;; esac
-          done
-          echo "::warning::Merged, but production did not serve $TODAY check dates within 25 minutes. Check Cloudflare Workers Builds."
-      # Actionable alert (main only): one open issue per failure streak, with the run link and the date the live badges
-      # start to expire; a later passing run closes it. The reason itself is in the run's ::error:: annotations.
-      - name: Alert on failure
-        if: failure() && github.ref == 'refs/heads/main'
+            --body "Automated stream check. Data passed the maintenance guards and the full build/test suite; CI runs again on this commit in the same workflow run. Merged automatically only when CAMERA_AUTOMERGE is on and scripts/camera-pr-guard.mjs accepts it."
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  ci:
+    needs: check
+    if: needs.check.outputs.branch != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.check.outputs.sha }}
+
+  merge:
+    needs: [check, ci]
+    if: needs.check.outputs.branch != '' && vars.CAMERA_AUTOMERGE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write        # squash-merge the camera-check PR
+      pull-requests: write   # merge or comment on it
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.check.outputs.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+      - name: Guard and merge
+        id: guard
         env:
           GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ needs.check.outputs.branch }}
+          SHA: ${{ needs.check.outputs.sha }}
+        run: |
+          git fetch -q origin main
+          if [ "$(git rev-parse HEAD~1)" != "$(git rev-parse origin/main)" ]; then
+            echo "::warning::main changed while the check ran; the PR stays open for review."
+            gh pr comment "$BRANCH" --body "Not merged automatically: main changed while the check ran."
+            exit 0
+          fi
+          git show HEAD~1:src/data/cameras.json > "$RUNNER_TEMP/cameras.before.json"
+          FILES=$(git diff --name-only HEAD~1 HEAD | tr '\n' ' ')
+          GUARD=0
+          node scripts/camera-pr-guard.mjs "$RUNNER_TEMP/cameras.before.json" src/data/cameras.json --files "$FILES" --today "$(date -u +%F)" > "$RUNNER_TEMP/guard.txt" || GUARD=$?
+          cat "$RUNNER_TEMP/guard.txt"
+          if [ "$GUARD" != "0" ]; then
+            echo "::warning::Camera PR left for review: $(sed -n '2,4p' "$RUNNER_TEMP/guard.txt" | tr '\n' ' ')"
+            gh pr comment "$BRANCH" --body "Not merged automatically. $(cat "$RUNNER_TEMP/guard.txt")"
+            exit 0
+          fi
+          # --match-head-commit: merge only the exact commit that the check job and the CI job tested.
+          gh pr merge "$BRANCH" --squash --delete-branch --match-head-commit "$SHA"
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+      # Cloudflare Workers Builds deploys main. Proof: production serves today's check dates. Fails (and alerts) if not.
+      - name: Verify the production deploy
+        if: steps.guard.outputs.merged == 'true'
+        run: |
+          TODAY=$(date -u +%F)
+          for i in $(seq 1 30); do
+            N=$(curl -fsS -H 'Cache-Control: no-cache' "https://globelivecams.com/cameras/all.json?v=$i" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const r=JSON.parse(s);console.log(r.filter(c=>c.c==='$TODAY').length+' of '+r.length)})" || echo "0 of ?")
+            case "$N" in 0\ *) sleep 60;; *) echo "::notice::Production serves today's checks: $N cameras checked $TODAY."; exit 0;; esac
+          done
+          echo "::error::Merged, but production did not serve $TODAY check dates within 30 minutes. Check Cloudflare Workers Builds."
+          exit 1
+
+  # Failure alert, independent of the freshness workflow: any failed job opens or updates one issue; a fully passing
+  # run closes it. Main only.
+  alert:
+    needs: [check, ci, merge]
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open, update or close the alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+          RESULTS: "check=${{ needs.check.result }} ci=${{ needs.ci.result }} merge=${{ needs.merge.result }}"
         run: |
           TITLE="Camera check failing"
           RUN="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          BODY="Check cameras failed on $(date -u +%F): $RUN
-          Open the run and read the red annotations for the reason (the key is never printed). Cameras stop being shown as
-          live 7 days after their last passing check, so fix within a few days. See docs/cameras/MAINTENANCE.md."
           N=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
-          if [ -n "$N" ]; then gh issue comment "$N" --body "$BODY"; else gh issue create --title "$TITLE" --body "$BODY"; fi
-      - name: Close the failure alert
-        if: success() && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          N=$(gh issue list --state open --search "\"Camera check failing\" in:title" --json number --jq '.[0].number // empty')
-          if [ -n "$N" ]; then gh issue close "$N" --comment "Passed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; fi
+          if [ "$FAILED" = "true" ]; then
+            BODY="Check cameras failed on $(date -u +%F) ($RESULTS): $RUN. Read the red annotations on the run for the reason (the key is never printed). Cameras stop being shown as live 7 days after their last passing check."
+            if [ -n "$N" ]; then gh issue comment "$N" --body "$BODY"; else gh issue create --title "$TITLE" --body "$BODY"; fi
+            exit 1
+          elif [ -n "$N" ]; then
+            gh issue close "$N" --comment "Passed ($RESULTS): $RUN"
+          fi
