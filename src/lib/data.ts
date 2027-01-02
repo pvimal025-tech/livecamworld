@@ -224,6 +224,21 @@ export const categoryUrl = (c: Category) => `/live-cams/${c.slug}/`;
 export const lastUpdated = (list: Camera[]) =>
   list.filter(isPageIndexable).map((c) => c.lastChecked ?? c.addedDate).sort().at(-1) ?? null;
 
+/**
+ * What the recorded checks really say about a list. Cameras are not all checked on the same day (a partial check, a
+ * failed daily run or a manual recheck leaves different dates), so a single "check on <date>" must never be implied:
+ * `from`/`to` are the oldest and newest check dates, and `live` counts cameras live at a check that is still inside the
+ * freshness window (the same rule as the badges). `sameDay` is true only when every checked camera shares one date.
+ */
+export const checkSummary = (list: Camera[]) => {
+  const dates = list.map((c) => c.lastChecked).filter((d): d is string => !!d).sort();
+  const from = dates[0] ?? null, to = dates.at(-1) ?? null;
+  return { total: list.length, checked: dates.length, live: list.filter(isFreshLive).length, from, to, sameDay: !!from && from.slice(0, 10) === to!.slice(0, 10) };
+};
+/** "on 2 January 2027" or "between 29 December 2026 and 2 January 2027"; null when nothing was checked. */
+export const checkDates = (s: ReturnType<typeof checkSummary>) =>
+  !s.from ? null : s.sameDay ? `on ${formatDate(s.from)}` : `between ${formatDate(s.from)} and ${formatDate(s.to!)}`;
+
 /** Camera name as a heading: adds "Live Webcam" unless the name already says cam, camera or webcam. */
 export const cameraHeading = (c: Camera) => {
   const name = c.name.replace(/\bLive (?:Cam|Camera|Webcam)s?\b/gi, 'Live Webcam').replace(/\bCam\b/g, 'Camera');

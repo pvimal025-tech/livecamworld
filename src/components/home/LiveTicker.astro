@@ -5,10 +5,11 @@
  * No events, weather or viewer numbers. It scrolls slowly, pauses on hover, focus or its pause button (WCAG 2.2.2),
  * and stands still for visitors who ask for reduced motion. Its height is fixed, so it never shifts the page.
  */
-import { cameras, isVerified, canEmbed, shownStatus, mixedByCountry, cameraUrl, cityBySlug, countryByCode, cameraTimeZone, lastUpdated, formatDate, cameraDisplayName } from '../../lib/data';
+import { cameras, isVerified, canEmbed, shownStatus, mixedByCountry, cameraUrl, cityBySlug, countryByCode, cameraTimeZone, checkSummary, checkDates, cameraDisplayName } from '../../lib/data';
 
-const updated = lastUpdated(cameras);
-const liveAtCheck = cameras.filter((c) => c.availabilityStatus === 'live' && c.lastChecked === updated).length;
+// Cameras carry their own check dates; a partial recheck must not read as a check of the whole directory (doc 41).
+const checks = checkSummary(cameras);
+const when = checkDates(checks);
 const good = cameras.filter((c) => isVerified(c) && canEmbed(c) && shownStatus(c) === 'live');
 const picks = [...good.filter((c) => c.featured), ...mixedByCountry(good.filter((c) => !c.featured))].slice(0, 9);
 const short = (c: typeof cameras[number]) => {
@@ -19,7 +20,7 @@ const short = (c: typeof cameras[number]) => {
 const newest = cameras[0];
 type Item = { href: string; text: string; flag?: string; tz?: string | null; checked?: string | null; kind: 'cam' | 'info' };
 const items: Item[] = [
-  ...(updated && liveAtCheck ? [{ kind: 'info' as const, href: '/statistics/', text: `${liveAtCheck} of ${cameras.length} streams were live at our check on ${formatDate(updated)}` }] : []),
+  ...(when && checks.live ? [{ kind: 'info' as const, href: '/statistics/', text: `${checks.live} of ${checks.total} streams were live at their latest checks, ${when}` }] : []),
   ...picks.slice(0, 6).map((c) => ({ kind: 'cam' as const, href: cameraUrl(c), text: [cameraDisplayName(c), short(c).place].filter(Boolean).join(' · '), flag: short(c).flag, tz: cameraTimeZone(c), checked: c.lastChecked })),
   ...(newest ? [{ kind: 'info' as const, href: cameraUrl(newest), text: `Newly added: ${cameraDisplayName(newest)}` }] : []),
   ...picks.slice(6).map((c) => ({ kind: 'cam' as const, href: cameraUrl(c), text: [cameraDisplayName(c), short(c).place].filter(Boolean).join(' · '), flag: short(c).flag, tz: cameraTimeZone(c), checked: c.lastChecked })),

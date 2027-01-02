@@ -111,8 +111,39 @@ for (const [path, lang] of Object.entries(langs)) {
     check(!video || c.availabilityStatus === 'live', `camera ${c.id}: VideoObject on a stream that is ${c.availabilityStatus}`);
     check(!video?.publication || c.availabilityStatus === 'live', `camera ${c.id}: BroadcastEvent on a stream that is not live`);
     check(!video || c.embeddingPermission === 'allowed', `camera ${c.id}: VideoObject although embedding is not allowed`);
+    // Same video everywhere (doc 41, 2 Jan audit): the sitemap entry, the markup and the player on the page must all
+    // name this camera's current stream, so a replaced stream can never leave the old id in one of them.
+    if (video) {
+      const id = c.youtubeVideoId;
+      const entry = videoSitemap.split('<url>').find((u) => u.includes(`<loc>${SITE}/camera/${c.id}/</loc>`)) ?? '';
+      check(entry.includes(`/embed/${id}</video:player_loc>`), `camera ${c.id}: video sitemap player_loc is not /embed/${id}`);
+      check(String(video.embedUrl ?? '').endsWith(`/embed/${id}`), `camera ${c.id}: VideoObject.embedUrl is not /embed/${id}`);
+      check([].concat(video.thumbnailUrl ?? []).every((t) => !/ytimg\.com\/vi\//.test(t) || t.includes(`/vi/${id}/`)), `camera ${c.id}: VideoObject thumbnail is not of ${id}`);
+      check(new RegExp(`<iframe[^>]+/embed/${id.replace(/[-]/g, '\\-')}[?"]`).test(p.h), `camera ${c.id}: no player iframe for ${id} in the static HTML`);
+    }
   }
   check(withVideo > 0, 'no camera page has a VideoObject');
+}
+
+// 4c. Directory check wording (doc 41, 2 Jan): cameras carry their own check dates. A recheck of a few cameras on a newer
+// day once produced "2 of 788 streams were live at our check on 2 January" although 765 were live at their latest checks.
+// The homepage must count every camera live at its own (fresh) check and give the real range of check dates.
+{
+  const h = page('/')?.h ?? '';
+  const fmt = (d) => new Date(`${d.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const listed = cams.filter((c) => c.listed);
+  const dates = listed.map((c) => c.lastChecked).filter(Boolean).sort();
+  const when = dates[0].slice(0, 10) === dates.at(-1).slice(0, 10) ? `on ${fmt(dates[0])}` : `between ${fmt(dates[0])} and ${fmt(dates.at(-1))}`;
+  check(!/streams were live at our check on/.test(h), 'homepage: still says "at our check on <date>", which implies one check of every camera');
+  const m = h.match(/(\d+) of (\d+) streams were live at their latest checks, ((?:on|between) [^<(]+?)(?=[<(]|$)/m);
+  check(m, 'homepage: no "N of M streams were live at their latest checks, <dates>" ticker item');
+  if (m) {
+    check(+m[2] === listed.length, `homepage: ticker total ${m[2]} is not the ${listed.length} listed cameras`);
+    check(m[3].trim() === when, `homepage: ticker dates "${m[3].trim()}" should be "${when}"`);
+    const { LIVE_FRESH_DAYS, checkedWithinAt } = await import('../src/lib/freshness.mjs');
+    const freshLive = listed.filter((c) => c.availabilityStatus === 'live' && checkedWithinAt(c.lastChecked, LIVE_FRESH_DAYS, Date.now())).length;
+    check(+m[1] === freshLive, `homepage: ticker live count ${m[1]} is not the ${freshLive} cameras live at a fresh check`);
+  }
 }
 
 // 4c. Homepage: the main landing page for "livecams" (GSC 2026-12: position 7.3). Guards against accidental changes to
@@ -131,7 +162,7 @@ for (const [path, lang] of Object.entries(langs)) {
     check(p && p.h.includes(`href="${href}"`), `home: no link to ${href}`);
   const countryLinks = new Set([...(p?.h ?? '').matchAll(/href="(\/[a-z-]+-live-cams\/)"/g)].map((m) => m[1]));
   check(countryLinks.size >= 12, `home: links only ${countryLinks.size} country pages`);
-  check(p && /At our latest check, on [^<]+, \d+ of \d+ streams were live/.test(p.h.replace(/<!--.*?-->/g, '')), 'home: no dated live-check statement');
+  check(p && /At their latest checks, (?:on|between) [^<]+, \d+ of \d+ streams were live/.test(p.h.replace(/<!--.*?-->/g, '')), 'home: no dated live-check statement');
 }
 
 // 4d. Host migration (www -> non-www, 2026-12-14): no built page, sitemap or text file may name the www or http host,

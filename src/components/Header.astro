@@ -4,7 +4,7 @@ import SearchBox from './SearchBox.astro';
 import { Search, Menu, X, Heart } from '@lucide/astro';
 import { LOCALES } from '../i18n/locales';
 import type { LocaleCode } from '../i18n/locales';
-import { cameras, lastUpdated, formatDate } from '../lib/data';
+import { cameras, checkSummary, checkDates } from '../lib/data';
 interface Props { lang?: 'en' | LocaleCode }
 const { lang = 'en' } = Astro.props;
 const L = lang === 'en' ? null : LOCALES[lang];
@@ -32,8 +32,9 @@ const more: Item[] = L ? [] : [{ href: '/countries/', label: 'Countries' }, { hr
 const hl = (href: string) => (L && href !== home ? 'en' : undefined);
 const isActive = (href: string) => (href === home ? path === home : path.startsWith(href));
 // A dated fact from the latest availability check, never a visitor or viewer count.
-const checked = lastUpdated(cameras);
-const liveAtCheck = cameras.filter((c) => c.availabilityStatus === 'live' && c.lastChecked === checked).length;
+// Each camera has its own check date: count and date them honestly (checkSummary in src/lib/data.ts).
+const checks = checkSummary(cameras);
+const when = checkDates(checks);
 ---
 <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/[0.97] text-white shadow-lg shadow-ink-950/20 backdrop-blur">
   <div class="container-wide flex h-16 items-center gap-3">
@@ -51,10 +52,10 @@ const liveAtCheck = cameras.filter((c) => c.availabilityStatus === 'live' && c.l
         ))}
       </ul>
     </nav>
-    {!L && checked && liveAtCheck > 0 && (
-      <a href="/statistics/" title={`${liveAtCheck} of ${cameras.length} listed streams were live at our check on ${formatDate(checked)}`}
+    {!L && when && checks.live > 0 && (
+      <a href="/statistics/" title={`${checks.live} of ${checks.total} listed streams were live at their latest checks, ${when}`}
         class="ml-2 hidden items-center gap-2 rounded-full bg-online/10 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-green-300 no-underline ring-1 ring-online/30 hover:bg-online/15 2xl:inline-flex">
-        <span class="h-2 w-2 rounded-full bg-online" aria-hidden="true"></span>{liveAtCheck} live at last check
+        <span class="h-2 w-2 rounded-full bg-online" aria-hidden="true"></span>{checks.live} live at last check
       </a>
     )}
     <button type="button" data-open-search class="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/10 xl:ml-1" aria-label={L?.nav.search ?? 'Search'} aria-haspopup="dialog">

@@ -9,7 +9,7 @@ import FAQ from '../../components/FAQ.astro';
 import type { Category } from '../../lib/data';
 import {
   categoriesWithCameras, camerasInCategory, categoryIndexable, categoryUrl, verifiedCount, listingStatusSummary, isVerified, countryByCode,
-  cityBySlug, countryUrl, cityUrl, lastUpdated, formatDate, countryInSentence, CATEGORY_MIN_INDEXABLE, stateHubs, stateUrl,
+  cityBySlug, countryUrl, cityUrl, lastUpdated, formatDate, checkSummary, checkDates, countryInSentence, CATEGORY_MIN_INDEXABLE, stateHubs, stateUrl,
 } from '../../lib/data';
 import guides from '../../data/guides.json';
 import { collectionLd, cameraItems, fitTitle } from '../../lib/seo';
@@ -104,7 +104,7 @@ const ld = collectionLd({ path, name: category.title, description, items: camera
       <dl class="card h-fit space-y-3 p-5 text-sm">
         <div><dt class="text-slate-500">Cameras</dt><dd class="font-medium text-navy-900">{list.length} ({verified} verified)</dd></div>
         <div><dt class="text-slate-500">Countries</dt><dd class="font-medium text-navy-900">{countryList.length}</dd></div>
-        {updated && <div><dt class="text-slate-500">Last checked</dt><dd class="font-medium text-navy-900">{formatDate(updated)}</dd></div>}
+        {updated && <div><dt class="text-slate-500">Checked</dt><dd class="font-medium text-navy-900">{checkDates(checkSummary(list))?.replace(/^on /, '')}</dd></div>}
       </dl>
     </section>
 

@@ -1,9 +1,9 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import { SITE } from '../config';
-import { cameras, isVerified, countriesWithCameras, citiesWithCameras, categoriesWithCameras, lastUpdated, formatDate } from '../lib/data';
+import { cameras, isVerified, countriesWithCameras, citiesWithCameras, categoriesWithCameras, checkSummary, checkDates } from '../lib/data';
 const verified = cameras.filter(isVerified).length;
-const updated = lastUpdated(cameras);
+const checkedWhen = checkDates(checkSummary(cameras));
 const facts = [
   { k: 'Name', v: SITE.name },
   { k: 'Website', v: SITE.url.replace('https://', '') },
@@ -34,7 +34,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Abou
     <li><strong>Verification status.</strong> “Verified” means we have confirmed who publishes the stream and that the listing details are correct. “Unverified” means we have not done that yet.</li>
     <li><strong>Location.</strong> We confirm a camera's location from the owner's own description, recognisable landmarks or official sources. Only cameras with a confirmed location get a marker on the world map.</li>
     <li><strong>Embedding permission.</strong> We check that the owner allows the video to be played on other websites. If they do not, we link to the source instead of embedding it.</li>
-    <li><strong>Availability.</strong> We re-check every stream regularly and show whether it is live or offline. A camera can go offline at any time, so treat this as a guide, not a promise. {updated && <>The latest check of the directory was on {formatDate(updated)}.</>}</li>
+    <li><strong>Availability.</strong> We re-check every stream regularly and show whether it is live or offline. A camera can go offline at any time, so treat this as a guide, not a promise. {checkedWhen && <>Each camera keeps its own check date; the current ones were checked {checkedWhen}.</>}</li>
   </ul>
   <p>Search eligibility is separate from exact location verification. A reviewed, source-attributed listing can be offered to search engines when its publisher, stream link, availability check and useful description are documented, with any location uncertainty clearly disclosed. Unreviewed or failed listings remain excluded. Search engines decide whether to index each page.</p>
 

@@ -13,7 +13,7 @@ import LiveTicker from '../components/home/LiveTicker.astro';
 import HeroFeature from '../components/home/HeroFeature.astro';
 import DarkCamCard from '../components/home/DarkCamCard.astro';
 import HappeningNow from '../components/home/HappeningNow.astro';
-import { cameras, mixedByCountry, countries, cities, categories, continents, isVerified, camerasInCountry, camerasInCity, countryByCode, cityUrl, categoryUrl, cityBySlug, formatDate, lastUpdated, categoriesWithCameras, countryIndexable, cityIndexable, continentUrl, stateHubs, stateUrl, countryUrl, fujiViewCameras, fujiHubUrl, categoryBySlug, cameraDisplayName } from '../lib/data';
+import { cameras, mixedByCountry, countries, cities, categories, continents, isVerified, camerasInCountry, camerasInCity, countryByCode, cityUrl, categoryUrl, cityBySlug, formatDate, checkSummary, checkDates, categoriesWithCameras, countryIndexable, cityIndexable, continentUrl, stateHubs, stateUrl, countryUrl, fujiViewCameras, fujiHubUrl, categoryBySlug, cameraDisplayName } from '../lib/data';
 import { countrySilhouette } from '../lib/geo';
 import { showcase } from '../lib/showcase';
 import faqBase from '../data/faq-home.json';
@@ -58,9 +58,10 @@ const verifiedCams = cameras.filter(isVerified);
 const landmarkCams = verifiedCams.filter((c) => c.category === 'tourist-attractions' || c.featured).slice(0, 6);
 const where = (c: typeof cameras[number]) => cityBySlug(c.countryCode, c.citySlug)?.name ?? countryByCode(c.countryCode)?.name ?? '';
 const timesSquare = verifiedCams.filter((c) => /times square/i.test(c.name));
-const updated = lastUpdated(cameras);
-// Streams found live by the check on that date (a dated fact, so it stays true even if the page is built later).
-const liveAtCheck = cameras.filter((c) => c.availabilityStatus === 'live' && c.lastChecked === updated).length;
+// Streams live at their own latest check (inside the freshness window), with the real range of check dates: a
+// partial recheck on a newer date must not read as a check of the whole directory.
+const checks = checkSummary(cameras);
+const checkedWhen = checkDates(checks);
 const listJoin = (a: string[]) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
 const faq = [
   ...faqBase,
@@ -292,7 +293,7 @@ const continentStats = continents.map((ct) => {
       </div>
       <div class="mt-10 grid gap-6 md:grid-cols-3">
         <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10"><ShieldCheck size={26} aria-hidden="true" class="text-brand-400" /><h3 class="mt-4 text-lg font-semibold text-white">Verified sources</h3><p class="mt-2 text-sm text-white/70">A camera is marked verified only after we confirm who runs it, where it points and that its owner allows embedding.</p></div>
-        <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10"><Radio size={26} aria-hidden="true" class="text-brand-400" /><h3 class="mt-4 text-lg font-semibold text-white">No fake “live” badges</h3><p class="mt-2 text-sm text-white/70">We re-check every stream regularly. A camera is shown as live only when its stream is broadcasting, and if we do not know, we say so.{updated && <> At our latest check, on {formatDate(updated)}, {liveAtCheck} of {cameras.length} streams were live (<a href="/statistics/" class="text-white underline">statistics</a>).</>}</p></div>
+        <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10"><Radio size={26} aria-hidden="true" class="text-brand-400" /><h3 class="mt-4 text-lg font-semibold text-white">No fake “live” badges</h3><p class="mt-2 text-sm text-white/70">We re-check every stream regularly. A camera is shown as live only when its stream is broadcasting, and if we do not know, we say so.{checkedWhen && <> At their latest checks, {checkedWhen}, {checks.live} of {checks.total} streams were live (<a href="/statistics/" class="text-white underline">statistics</a>).</>}</p></div>
         <div class="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10"><Eye size={26} aria-hidden="true" class="text-brand-400" /><h3 class="mt-4 text-lg font-semibold text-white">Owners stay in control</h3><p class="mt-2 text-sm text-white/70">Streams play from their owner's YouTube channel. We never record or re-upload them, and we remove listings on request.</p></div>
       </div>
     </div>

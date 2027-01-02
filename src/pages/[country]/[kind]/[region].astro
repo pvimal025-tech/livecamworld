@@ -13,7 +13,7 @@ import FAQ from '../../../components/FAQ.astro';
 import type { StateHub } from '../../../lib/data';
 import {
   stateHubs, stateUrl, countryUrl, cityUrl, cameraUrl, camerasInCity, categoryBySlug, categoryUrl, continentBySlug,
-  continentHasPage, continentUrl, mixedByCountry, cities as allCities, isVerified, verifiedCount, lastUpdated, formatDate, shownStatus,
+  continentHasPage, continentUrl, mixedByCountry, cities as allCities, isVerified, verifiedCount, lastUpdated, formatDate, checkSummary, checkDates, shownStatus,
 } from '../../../lib/data';
 import { collectionLd, cameraItems, countryLd, abs } from '../../../lib/seo';
 import intros from '../../../data/state-intros.json';
@@ -117,7 +117,7 @@ const faq = [
         <div><dt class="text-slate-500">Country</dt><dd class="font-medium text-navy-900"><a href={countryUrl(country)}>{country.flag} {country.name}</a></dd></div>
         <div><dt class="text-slate-500">Cameras</dt><dd class="font-medium text-navy-900">{list.length} ({verified} verified)</dd></div>
         <div><dt class="text-slate-500">Newest camera</dt><dd class="font-medium text-navy-900"><a href={cameraUrl(newest)}>{newest.name}</a></dd></div>
-        {updated && <div><dt class="text-slate-500">Last checked</dt><dd class="font-medium text-navy-900">{formatDate(updated)}</dd></div>}
+        {updated && <div><dt class="text-slate-500">Checked</dt><dd class="font-medium text-navy-900">{checkDates(checkSummary(list))?.replace(/^on /, '')}</dd></div>}
       </dl>
     </section>
 
