@@ -106,7 +106,7 @@ const itemList = collectionLd({ path: '/cameras/', name: 'Explore live cameras',
         <button type="button" data-reset data-clear-top hidden class="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline"><RotateCcw size={14} aria-hidden="true" /> Clear all</button>
       </div>
       <label class="flex items-center gap-2 text-sm text-slate-600">Sort by
-        <select name="sort" data-sort class={`${sel} w-auto cursor-pointer py-2`}><option value="newest">Newest first</option><option value="name">Name A–Z</option><option value="live">Live first</option></select>
+        <select name="sort" data-sort class={`${sel} w-auto cursor-pointer py-2`}><option value="newest">Newest first</option><option value="name">Name A–Z</option><option value="live">Live first</option><option value="checked">Recently checked live</option></select>
       </label>
     </div>
 
@@ -115,7 +115,7 @@ const itemList = collectionLd({ path: '/cameras/', name: 'Explore live cameras',
     <h2 class="sr-only">Cameras</h2>
     <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-grid>
       {first.map((c, i) => (
-        <div data-item data-added={c.addedDate} data-name={cameraDisplayName(c).toLowerCase()} data-l={shownStatus(c) === 'live' ? 0 : 1}><CameraCard camera={c} eager={i < 4} priority={i === 0} /></div>
+        <div data-item data-added={c.addedDate} data-name={cameraDisplayName(c).toLowerCase()} data-l={shownStatus(c) === 'live' ? 0 : 1} data-lc={c.lastChecked ?? ''}><CameraCard camera={c} eager={i < 4} priority={i === 0} /></div>
       ))}
     </div>
     <div class="mt-8 text-center"><button type="button" data-more hidden class="btn-light">Show more cameras</button></div>
@@ -143,12 +143,14 @@ const itemList = collectionLd({ path: '/cameras/', name: 'Explore live cameras',
   const form = root.querySelector<HTMLFormElement>('[data-filters]')!;
   const grid = root.querySelector<HTMLElement>('[data-grid]')!;
   // Each camera is kept as plain data; its card element is only built the first time it has to be shown.
-  type Rec = { el?: HTMLElement; row?: Row; added: string; name: string; l: number; cc: string; ci: string; co: string; ca: string; a: string; s: string };
+  type Rec = { el?: HTMLElement; row?: Row; added: string; name: string; l: number; lc: string; cc: string; ci: string; co: string; ca: string; a: string; s: string };
   type Row = { id: string; n: string; h: string; p: string; pf: string; cc: string; ci: string; co: string; ca: string; v: string; a: string; s: string; d: string; t: string; lc: string | null };
   const template = grid.querySelector<HTMLElement>('[data-item]')!;
   const items: Rec[] = [...grid.querySelectorAll<HTMLElement>('[data-item]')].map((el) => {
     const c = el.querySelector<HTMLElement>('[data-camera]')!.dataset;
-    return { el, added: el.dataset.added!, name: el.dataset.name!, l: Number(el.dataset.l), cc: c.country!.toLowerCase(), ci: c.city ?? '', co: c.continent ?? '', ca: c.category ?? '', a: c.availability ?? '', s: c.search ?? '' };
+    // Live only while its check is inside the freshness window: the same rule as the badges (src/lib/freshness.mjs).
+    const lc = el.dataset.lc ?? '';
+    return { el, added: el.dataset.added!, name: el.dataset.name!, lc, l: el.dataset.l === '0' && checkedWithinAt(lc || null, LIVE_FRESH_DAYS, Date.now()) ? 0 : 1, cc: c.country!.toLowerCase(), ci: c.city ?? '', co: c.continent ?? '', ca: c.category ?? '', a: c.availability ?? '', s: c.search ?? '' };
   });
   const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
   const PAGE_SIZE = items.length;
@@ -156,7 +158,7 @@ const itemList = collectionLd({ path: '/cameras/', name: 'Explore live cameras',
   /** Builds a card for a camera that is not in the page yet, from a copy of the first card. */
   const makeItem = (r: Row) => {
     const item = template.cloneNode(true) as HTMLElement;
-    Object.assign(item.dataset, { added: r.d, name: r.n.toLowerCase(), l: r.a === 'live' ? '0' : '1' });
+    Object.assign(item.dataset, { added: r.d, name: r.n.toLowerCase(), l: r.a === 'live' ? '0' : '1', lc: r.lc ?? '' });
     const card = item.querySelector<HTMLElement>('[data-camera]')!;
     Object.assign(card.dataset, { country: r.cc, city: r.ci, continent: r.co, category: r.ca, verification: r.v, availability: r.a, search: r.s });
     const img = document.createElement('img');
@@ -174,7 +176,7 @@ const itemList = collectionLd({ path: '/cameras/', name: 'Explore live cameras',
     card.querySelector('.cam-place')!.textContent = r.pf;
     return item;
   };
-  const fromRow = (r: Row): Rec => ({ row: r, added: r.d, name: r.n.toLowerCase(), l: r.a === 'live' ? 0 : 1, cc: r.cc.toLowerCase(), ci: r.ci, co: r.co, ca: r.ca, a: r.a, s: r.s });
+  const fromRow = (r: Row): Rec => ({ row: r, added: r.d, name: r.n.toLowerCase(), lc: r.lc ?? '', l: r.a === 'live' && checkedWithinAt(r.lc, LIVE_FRESH_DAYS, Date.now()) ? 0 : 1, cc: r.cc.toLowerCase(), ci: r.ci, co: r.co, ca: r.ca, a: r.a, s: r.s });
   const elementOf = (x: Rec) => (x.el ??= makeItem(x.row!));
   const countEl = root.querySelector('[data-count]')!;
   const empty = root.querySelector<HTMLElement>('[data-empty]')!;
@@ -243,6 +245,7 @@ const itemList = collectionLd({ path: '/cameras/', name: 'Explore live cameras',
     if (key !== sortedBy || items.length !== sortedCount) {
       items.sort((a, b) => key === 'name' ? a.name.localeCompare(b.name)
         : key === 'live' ? a.l - b.l || b.added.localeCompare(a.added)
+        : key === 'checked' ? a.l - b.l || b.lc.localeCompare(a.lc) || a.name.localeCompare(b.name)
         : b.added.localeCompare(a.added));
       sortedBy = key; sortedCount = items.length;
     }

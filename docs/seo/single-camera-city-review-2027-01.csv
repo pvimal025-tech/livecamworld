@@ -1,0 +1,274 @@
+city,country,cityUrl,pageBuilt,guide,camera,status,lastChecked,verified,sourceEvidence,contentReady,cityClicks,cityImpr,cityPos,camClicks,camImpr,camPos,action
+Galveston,United States,/usa-live-cams/galveston/,true,true,galveston-seawall-beach,live,2026-12-30,verified,none,false,0,95,78.7,0,25,79.6,"traffic: keep, improve the page that earns it"
+Niagara Falls,Canada,/canada-live-cams/niagara-falls/,true,true,niagara-falls-horseshoe-falls-earthcam,live,2026-12-30,verified,single,false,0,0,,0,112,72,"traffic: keep, improve the page that earns it"
+Cannes,France,/france-live-cams/cannes/,true,true,cannes-boulevard-du-midi,live,2026-12-30,verified,independent,true,0,94,9.5,0,1,57,"traffic: keep, improve the page that earns it"
+Jerusalem,Israel,/israel-live-cams/jerusalem/,true,true,jerusalem-western-wall-earthcam,live,2026-12-30,verified,authoritative-primary,true,0,83,65.3,0,3,55.7,"traffic: keep, improve the page that earns it"
+Seaside Heights,United States,/usa-live-cams/seaside-heights/,true,false,seaside-heights-boardwalk-north-earthcam,live,2026-12-30,verified,independent,true,0,43,65.6,0,42,74.9,"traffic: keep, improve the page that earns it"
+Uvdal,Norway,/norway-live-cams/uvdal/,true,true,uvdal-ski-centre,live,2026-12-30,verified,none,false,2,61,7.3,0,0,,"traffic: keep, improve the page that earns it"
+Buffalo,United States,/usa-live-cams/buffalo/,true,false,buffalo-peace-bridge-us-inspection,live,2026-12-30,verified,none,false,1,58,50.1,0,0,,"traffic: keep, improve the page that earns it"
+Porthcawl,United Kingdom,/united-kingdom-live-cams/porthcawl/,true,false,porthcawl-pier-lifeboat-station,live,2026-12-30,verified,independent,true,0,13,39.4,0,44,65.6,"traffic: keep, improve the page that earns it"
+Toronto,Canada,/canada-live-cams/toronto/,true,true,toronto-cn-tower-gardiner-spadina,live,2026-12-30,verified,authoritative-primary,true,0,54,62.4,0,0,,"traffic: keep, improve the page that earns it"
+Wildwood,United States,/usa-live-cams/wildwood/,true,false,wildwood-boardwalk-sign-earthcam,live,2026-12-30,verified,none,false,0,52,64.4,0,0,,"traffic: keep, improve the page that earns it"
+Edinburgh,United Kingdom,/united-kingdom-live-cams/edinburgh/,true,false,edinburgh-arthurs-seat,live,2026-12-30,verified,independent,true,0,49,54.6,0,0,,"traffic: keep, improve the page that earns it"
+Munich,Germany,/germany-live-cams/munich/,true,false,munich-marienplatz-ludwig-beck,live,2026-12-30,verified,authoritative-primary,true,0,0,,0,47,55.8,"traffic: keep, improve the page that earns it"
+Catania,Italy,/italy-live-cams/catania/,true,false,mount-etna-volcano-sicily,live,2026-12-30,verified,none,false,0,1,2,0,41,65.9,"traffic: keep, improve the page that earns it"
+Lyme Regis,United Kingdom,/united-kingdom-live-cams/lyme-regis/,true,false,lyme-regis-beach-cobb,live,2026-12-30,verified,independent,true,0,19,75,0,20,75.2,"traffic: keep, improve the page that earns it"
+Leavenworth,United States,/usa-live-cams/leavenworth/,true,false,leavenworth-village,live,2026-12-30,verified,none,false,0,17,61.1,0,21,55.4,"traffic: keep, improve the page that earns it"
+Ahmedabad,India,/india-live-cams/ahmedabad/,true,true,ahmedabad-kalupur-swaminarayan-mandir,live,2026-12-30,verified,none,false,4,34,7.9,0,0,,"traffic: keep, improve the page that earns it"
+Rio de Janeiro,Brazil,/brazil-live-cams/rio-de-janeiro/,true,false,rio-de-janeiro-copacabana-posto-6,live,2026-12-30,verified,single,false,0,21,20.6,0,12,43.3,"traffic: keep, improve the page that earns it"
+Mumbai,India,/india-live-cams/mumbai/,true,true,mumbai-siddhivinayak-temple,offline,2026-12-30,verified,independent,true,3,28,13.1,0,5,8.8,"traffic: keep, improve the page that earns it"
+Duluth,United States,/usa-live-cams/duluth/,true,false,duluth-aerial-lift-bridge,live,2026-12-30,verified,none,false,0,22,83.5,0,10,76.6,"traffic: keep, improve the page that earns it"
+Traverse City,United States,/usa-live-cams/traverse-city/,true,false,great-lakes-bald-eagle-nest,offline,2026-12-30,unverified,none,false,0,26,76.9,0,5,30.4,"traffic: keep, improve the page that earns it"
+Mexico City,Mexico,/mexico-live-cams/mexico-city/,true,false,mexico-city-zocalo,live,2026-12-29,verified,single,false,1,20,60.1,0,9,55.1,"traffic: keep, improve the page that earns it"
+Amsterdam,Netherlands,/netherlands-live-cams/amsterdam/,true,false,amsterdam-dam-square,live,2026-12-30,verified,single,false,0,22,52,0,6,66.7,"traffic: keep, improve the page that earns it"
+White Rock,Canada,/canada-live-cams/white-rock/,true,false,white-rock-pier-promenade,live,2026-12-30,verified,none,false,0,8,69.8,0,19,74.7,"traffic: keep, improve the page that earns it"
+Big Bear Lake,United States,/usa-live-cams/big-bear-lake/,true,false,big-bear-lake,live,2026-12-30,unverified,none,false,0,18,77.3,0,9,82.3,"traffic: keep, improve the page that earns it"
+Las Vegas,United States,/usa-live-cams/las-vegas/,true,false,las-vegas-fremont-street-camera-2,live,2026-12-30,verified,single,false,0,0,,0,27,46.6,"traffic: keep, improve the page that earns it"
+Kintamani,Indonesia,/indonesia-live-cams/kintamani/,true,true,bali-kintamani-mount-batur-arkaluna,offline,2026-12-29,verified,none,false,5,25,7,0,0,,"traffic: keep, improve the page that earns it"
+Le Conquet,France,/france-live-cams/le-conquet/,true,false,le-conquet-kermorvan-lighthouse,live,2026-12-30,verified,independent,true,0,12,28.6,0,12,57.4,"traffic: keep, improve the page that earns it"
+Les Anses-d'Arlet,France,/france-live-cams/les-anses-d-arlet/,true,false,martinique-les-anses-d-arlet,live,2026-12-30,verified,none,false,0,2,27.5,0,21,68.9,"traffic: keep, improve the page that earns it"
+Grimentz,Switzerland,/switzerland-live-cams/grimentz/,true,false,grimentz-village-val-danniviers,live,2026-12-30,verified,none,false,0,1,70,0,19,66.8,"traffic: keep, improve the page that earns it"
+Lucerne,Switzerland,/switzerland-live-cams/lucerne/,true,false,lucerne-city-view-hauptpost,live,2026-12-30,verified,none,false,0,20,53.5,0,0,,"traffic: keep, improve the page that earns it"
+Mackinaw City,United States,/usa-live-cams/mackinaw-city/,true,false,mackinac-bridge,live,2026-12-30,verified,single,false,0,7,74.1,0,13,74.9,"traffic: keep, improve the page that earns it"
+Mondovì,Italy,/italy-live-cams/mondovi/,true,false,mondovi-monte-mondole,live,2026-12-30,verified,none,false,0,10,44.1,0,9,66.2,research: add sourced facts (doc 41 P2); keep indexed
+Fort Myers,United States,/usa-live-cams/fort-myers/,true,false,fort-myers-caloosahatchee-river-earthcam,live,2026-12-30,verified,independent,true,0,19,84.9,0,0,,keep: measure at 28 days
+Cefalù,Italy,/italy-live-cams/cefalu/,true,false,cefalu-cathedral-panorama,live,2026-12-30,verified,none,false,0,7,22,0,11,78.7,research: add sourced facts (doc 41 P2); keep indexed
+Swanage,United Kingdom,/united-kingdom-live-cams/swanage/,true,false,swanage-bay-beach,live,2026-12-30,verified,independent,true,0,13,71.1,0,4,81.3,keep: measure at 28 days
+Portsmouth,United Kingdom,/united-kingdom-live-cams/portsmouth/,true,false,hms-warrior-portsmouth-harbour,live,2026-12-30,verified,none,false,0,10,46.5,0,6,42.2,research: add sourced facts (doc 41 P2); keep indexed
+Boulder,United States,/usa-live-cams/boulder/,true,false,boulder-pearl-street-cam,live,2026-12-30,verified,none,false,0,16,70.8,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Fredericton,Canada,/canada-live-cams/fredericton/,true,false,fredericton-officers-square,live,2026-12-30,verified,none,false,0,6,62,1,9,6.4,"traffic: keep, improve the page that earns it"
+Saint-Véran,France,/france-live-cams/saint-veran/,true,false,saint-veran-village-centre,live,2026-12-30,verified,none,false,0,0,,0,15,68.8,research: add sourced facts (doc 41 P2); keep indexed
+Millport,United Kingdom,/united-kingdom-live-cams/millport/,true,false,millport-seafront-isle-of-cumbrae,live,2026-12-30,verified,none,false,0,13,28.8,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Plogoff,France,/france-live-cams/plogoff/,true,false,pointe-du-raz-brittany,live,2026-12-30,verified,independent,true,0,0,,0,12,49.4,keep: measure at 28 days
+Miramar Beach,United States,/usa-live-cams/miramar-beach/,true,false,emerald-shores-miramar-beach,live,2026-12-30,verified,none,false,0,11,74.2,0,1,87,research: add sourced facts (doc 41 P2); keep indexed
+Bevagna,Italy,/italy-live-cams/bevagna/,true,false,bevagna-live,live,2026-12-30,verified,independent,true,0,9,25.1,0,2,43,keep: measure at 28 days
+Poole,United Kingdom,/united-kingdom-live-cams/poole/,true,false,poole-quay-oriel,live,2026-12-30,verified,none,false,0,11,86.5,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+West Bay,United Kingdom,/united-kingdom-live-cams/west-bay/,true,false,west-bay-harbour-bridport,live,2026-12-30,verified,independent,true,0,7,58.9,0,4,88,keep: measure at 28 days
+Albi,France,/france-live-cams/albi/,true,false,albi-la-mascrabiere,live,2026-12-30,verified,none,false,0,2,43,0,8,31.6,research: add sourced facts (doc 41 P2); keep indexed
+Dublin,Ireland,/ireland-live-cams/dublin/,true,false,dublin-temple-bar-earthcam,live,2026-12-30,verified,single,false,0,4,71.8,0,6,59.2,keep: measure at 28 days
+Linguaglossa,Italy,/italy-live-cams/linguaglossa/,true,false,etna-north-piano-provenzana,live,2026-12-30,verified,none,false,0,0,,0,10,70.9,research: add sourced facts (doc 41 P2); keep indexed
+Pisa,Italy,/italy-live-cams/pisa/,true,false,pisa-porto-di-pisa-marina,live,2026-12-30,verified,none,false,0,6,16.8,0,4,72.5,research: add sourced facts (doc 41 P2); keep indexed
+Fort Erie,Canada,/canada-live-cams/fort-erie/,true,false,fort-erie-peace-bridge-canadian-inspection,live,2026-12-30,verified,none,false,0,9,8.3,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Dartmouth,United Kingdom,/united-kingdom-live-cams/dartmouth/,true,false,dartmouth-river-dart-waterfront,live,2026-12-30,verified,none,false,0,9,77.8,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Cabo Frio,Brazil,/brazil-live-cams/cabo-frio/,true,false,cabo-frio-praia-do-forte,live,2026-12-30,verified,none,false,0,0,,0,8,43.3,research: add sourced facts (doc 41 P2); keep indexed
+Berneray,United Kingdom,/united-kingdom-live-cams/berneray/,true,false,berneray-east-beach,live,2026-12-29,verified,single,false,0,5,25.4,0,3,47.3,keep: measure at 28 days
+Weehawken,United States,/usa-live-cams/weehawken/,true,false,lincoln-harbor-weehawken-new-york-skyline,live,2026-12-30,verified,none,false,0,0,,0,8,58.5,research: add sourced facts (doc 41 P2); keep indexed
+Jost Van Dyke,British Virgin Islands,/british-virgin-islands-live-cams/jost-van-dyke/,true,false,soggy-dollar-beach,live,2026-12-30,verified,none,false,0,7,7.7,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Saint-Quay-Portrieux,France,/france-live-cams/saint-quay-portrieux/,true,false,saint-quay-portrieux-port-armor,live,2026-12-30,verified,single,false,0,5,63.4,0,2,74,keep: measure at 28 days
+Gubbio,Italy,/italy-live-cams/gubbio/,true,false,gubbio-piazza-grande,live,2026-12-30,verified,none,false,0,3,57,0,4,68.3,research: add sourced facts (doc 41 P2); keep indexed
+Warsaw,Poland,/poland-live-cams/warsaw/,true,false,warsaw-skyline-national-stadium,live,2026-12-30,unverified,single,false,0,7,18.4,0,0,,keep: measure at 28 days
+Seaton,United Kingdom,/united-kingdom-live-cams/seaton/,true,false,seaton-beach-devon,live,2026-12-30,verified,independent,true,0,5,29.2,0,2,38,keep: measure at 28 days
+Nanaimo,Canada,/canada-live-cams/nanaimo/,true,false,nanaimo-harbour,live,2026-12-30,verified,none,false,0,4,37.5,0,2,45,research: add sourced facts (doc 41 P2); keep indexed
+Fécamp,France,/france-live-cams/fecamp/,true,false,fecamp-port-alabaster-coast,live,2026-12-30,verified,none,false,0,6,64.5,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Saint-Cast-le-Guildo,France,/france-live-cams/saint-cast-le-guildo/,true,false,saint-cast-le-guildo-port,live,2026-12-30,verified,none,false,0,1,59,0,5,78.8,research: add sourced facts (doc 41 P2); keep indexed
+Nicolosi,Italy,/italy-live-cams/nicolosi/,true,false,etna-south-rifugio-sapienza,live,2026-12-30,verified,independent,true,0,1,3,0,5,39.8,keep: measure at 28 days
+Palermo,Italy,/italy-live-cams/palermo/,true,false,palermo-teatro-massimo,live,2026-12-30,verified,none,false,0,3,21.3,0,3,21.7,research: add sourced facts (doc 41 P2); keep indexed
+Todi,Italy,/italy-live-cams/todi/,true,false,todi-piazza-del-popolo,live,2026-12-30,verified,none,false,0,1,61,0,5,52.6,research: add sourced facts (doc 41 P2); keep indexed
+Beitostølen,Norway,/norway-live-cams/beitostolen/,true,false,beitostolen-ski-resort,live,2026-12-30,verified,none,false,0,6,62.5,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Kongsberg,Norway,/norway-live-cams/kongsberg/,true,false,kongsberg-ski-centre,live,2026-12-30,verified,none,false,1,6,29.3,0,0,,"traffic: keep, improve the page that earns it"
+San Cristóbal de La Laguna,Spain,/spain-live-cams/san-cristobal-de-la-laguna/,true,false,tenerife-north-airport,live,2026-12-30,verified,independent,true,0,0,,0,6,64.7,keep: measure at 28 days
+Cheddar,United Kingdom,/united-kingdom-live-cams/cheddar/,true,false,cheddar-reservoir-watersports,live,2027-01-02,verified,independent,true,1,4,8.3,0,2,43.5,"traffic: keep, improve the page that earns it"
+Christchurch,United Kingdom,/united-kingdom-live-cams/christchurch/,true,false,christchurch-mudeford-quay,live,2026-12-30,verified,independent,true,0,6,82.5,0,0,,keep: measure at 28 days
+Cresswell,United Kingdom,/united-kingdom-live-cams/cresswell/,true,false,northumberland-aurora,live,2026-12-30,verified,none,false,0,3,10.7,0,3,21.3,research: add sourced facts (doc 41 P2); keep indexed
+Fort William,United Kingdom,/united-kingdom-live-cams/fort-william/,true,false,fort-william-loch-linnhe,live,2026-12-30,verified,single,false,0,3,39.3,0,3,62,keep: measure at 28 days
+Natal,Brazil,/brazil-live-cams/natal/,true,false,natal-ponta-negra-beach,offline,2026-12-30,verified,independent,true,1,5,18.6,0,0,,"traffic: keep, improve the page that earns it"
+Port Alberni,Canada,/canada-live-cams/port-alberni/,true,false,port-alberni-harbour-quay,live,2026-12-30,verified,none,false,0,5,63.6,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Roscoff,France,/france-live-cams/roscoff/,true,false,roscoff-lighthouse,live,2026-12-30,verified,independent,true,0,0,,0,5,58.6,keep: measure at 28 days
+Vrindavan,India,/india-live-cams/vrindavan/,true,false,vrindavan-chandrodaya-mandir,live,2026-12-30,verified,authoritative-primary,true,0,5,6,0,0,,keep: measure at 28 days
+Miyajima,Japan,/japan-live-cams/miyajima/,true,false,miyajima-island-home-tv,live,2026-12-30,verified,independent,true,0,4,8.8,0,1,10,keep: measure at 28 days
+Koh Phangan,Thailand,/thailand-live-cams/koh-phangan/,true,false,koh-phangan-house-of-sanskara,live,2026-12-30,verified,single,false,0,5,54.6,0,0,,keep: measure at 28 days
+Adelaide,Australia,/australia-live-cams/adelaide/,true,false,adelaide-airport-runway-23,live,2026-12-30,verified,single,false,0,3,73.3,0,1,8,keep: measure at 28 days
+Channel-Port aux Basques,Canada,/canada-live-cams/channel-port-aux-basques/,true,false,channel-port-aux-basques-harbour,live,2026-12-30,verified,none,false,0,4,9,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Le Havre,France,/france-live-cams/le-havre/,true,false,le-havre-port-muma,live,2026-12-30,verified,none,false,0,0,,0,4,68.8,research: add sourced facts (doc 41 P2); keep indexed
+Luc-sur-Mer,France,/france-live-cams/luc-sur-mer/,true,false,luc-sur-mer-seafront,live,2026-12-30,verified,none,false,0,2,41,0,2,84,research: add sourced facts (doc 41 P2); keep indexed
+Toulouse,France,/france-live-cams/toulouse/,true,false,toulouse-garonne-river,live,2026-12-30,verified,none,false,0,4,65.8,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Tinos,Greece,/greece-live-cams/tinos/,true,false,tinos-new-port,live,2026-12-30,verified,none,false,0,4,18,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Lampedusa,Italy,/italy-live-cams/lampedusa/,true,false,lampedusa-porto-nuovo,live,2026-12-30,verified,none,false,0,3,57.3,0,1,56,research: add sourced facts (doc 41 P2); keep indexed
+Puerto del Rosario,Spain,/spain-live-cams/puerto-del-rosario/,true,false,fuerteventura-airport-fue,live,2026-12-30,verified,none,false,0,0,,0,4,53.5,research: add sourced facts (doc 41 P2); keep indexed
+Tamariu,Spain,/spain-live-cams/tamariu/,true,false,tamariu-cove-club-nautic-earthcam,live,2026-12-30,verified,independent,true,0,1,44,0,3,41.7,keep: measure at 28 days
+Haleʻiwa,United States,/usa-live-cams/haleiwa/,true,false,banzai-pipeline-north-shore,live,2026-12-30,verified,none,false,0,4,42,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Kansas City,United States,/usa-live-cams/kansas-city/,true,false,kansas-city-wwi-museum-earthcam,live,2026-12-30,verified,independent,true,0,0,,0,4,9.3,keep: measure at 28 days
+Eu,France,/france-live-cams/eu/,true,false,eu-chateau-french-garden,live,2026-12-30,verified,none,false,0,0,,0,3,5.7,research: add sourced facts (doc 41 P2); keep indexed
+Mascali,Italy,/italy-live-cams/mascali/,true,false,etna-east-nunziata-di-mascali,live,2026-12-30,verified,none,false,0,0,,0,3,67.3,research: add sourced facts (doc 41 P2); keep indexed
+Drammen,Norway,/norway-live-cams/drammen/,true,false,drammen-ski-centre,live,2026-12-30,verified,none,false,0,3,35,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Skeikampen,Norway,/norway-live-cams/skeikampen/,true,false,skeikampen-ski-resort,live,2026-12-30,verified,none,false,0,3,24,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Pretoria,South Africa,/south-africa-live-cams/pretoria/,true,false,pretoria-garden-bird-feeder-birdwatchinghq,live,2026-12-30,verified,single,false,0,0,,0,3,77.7,keep: measure at 28 days
+Palma,Spain,/spain-live-cams/palma/,true,false,palma-mallorca-golf-son-muntaner-earthcam,live,2026-12-30,verified,single,false,0,3,67,0,0,,keep: measure at 28 days
+Keelung,Taiwan,/taiwan-live-cams/keelung/,true,false,heping-island-park,live,2026-12-30,verified,none,false,0,0,,0,3,7,research: add sourced facts (doc 41 P2); keep indexed
+Xindian,Taiwan,/taiwan-live-cams/xindian/,true,false,wenshan-farm-meadow,live,2026-12-30,verified,independent,true,0,2,4,0,1,10,keep: measure at 28 days
+Burry Port,United Kingdom,/united-kingdom-live-cams/burry-port/,true,false,burry-port-harbour-lifeboat,live,2026-12-30,verified,none,false,0,1,4,0,2,10,research: add sourced facts (doc 41 P2); keep indexed
+Brunsbüttel,Germany,/germany-live-cams/brunsbuttel/,true,false,brunsbuttel-lock-kiel-canal,live,2026-12-30,verified,none,false,0,0,,0,2,37.5,research: add sourced facts (doc 41 P2); keep indexed
+Freiburg im Breisgau,Germany,/germany-live-cams/freiburg/,true,false,freiburg-mundenhof-meerkats,live,2026-12-30,verified,none,false,0,2,71,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Kirchzarten,Germany,/germany-live-cams/kirchzarten/,true,false,kirchzarten-stork-nest,live,2026-12-30,verified,single,false,0,2,44.5,0,0,,keep: measure at 28 days
+Brisighella,Italy,/italy-live-cams/brisighella/,true,false,brisighella-monteromano-observatory,live,2026-12-30,verified,none,false,0,0,,0,2,41,research: add sourced facts (doc 41 P2); keep indexed
+Montefalco,Italy,/italy-live-cams/montefalco/,true,false,montefalco-piazza-del-comune,live,2026-12-30,verified,none,false,0,0,,0,2,72,research: add sourced facts (doc 41 P2); keep indexed
+Orvieto,Italy,/italy-live-cams/orvieto/,true,false,orvieto-piazza-del-duomo,live,2026-12-30,verified,single,false,0,1,50,0,1,58,keep: measure at 28 days
+Pavullo nel Frignano,Italy,/italy-live-cams/pavullo-nel-frignano/,true,false,pavullo-nel-frignano-modena-apennines,live,2026-12-30,verified,none,false,0,2,60,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Perugia,Italy,/italy-live-cams/perugia/,true,false,perugia-piazza-iv-novembre,live,2026-12-30,verified,none,false,0,0,,0,2,69.5,research: add sourced facts (doc 41 P2); keep indexed
+Oslo,Norway,/norway-live-cams/oslo/,true,false,oslo-winter-park-tryvann,live,2026-12-30,verified,none,false,0,2,9,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Sabinillas,Spain,/spain-live-cams/sabinillas/,true,false,sabinillas-beach-costa-del-sol,live,2026-12-30,verified,none,false,0,0,,0,2,8.5,research: add sourced facts (doc 41 P2); keep indexed
+Hengchun,Taiwan,/taiwan-live-cams/hengchun/,true,false,kenting-nanwan-beach,live,2026-12-30,verified,none,false,0,0,,0,2,38.5,research: add sourced facts (doc 41 P2); keep indexed
+Stornoway,United Kingdom,/united-kingdom-live-cams/stornoway/,true,false,stornoway-harbour-ferry-port,live,2027-01-02,verified,none,false,0,2,63.5,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Conroe,United States,/usa-live-cams/conroe/,true,false,lake-conroe-live,live,2026-12-30,verified,none,false,0,2,28.5,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Binic,France,/france-live-cams/binic/,true,false,binic-harbour,live,2026-12-30,verified,none,false,0,1,2,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Alassio,Italy,/italy-live-cams/alassio/,true,false,alassio-marina-luca-ferrari,live,2026-12-30,verified,none,false,0,0,,0,1,5,research: add sourced facts (doc 41 P2); keep indexed
+Imperia,Italy,/italy-live-cams/imperia/,true,false,imperia-observatory,live,2026-12-30,verified,none,false,0,1,9,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Lido Adriano,Italy,/italy-live-cams/lido-adriano/,true,false,lido-adriano-aparthotel-costa-paradiso,live,2026-12-30,verified,none,false,0,1,53,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Limone Piemonte,Italy,/italy-live-cams/limone-piemonte/,true,false,limone-piemonte-san-giovanni,live,2026-12-30,verified,none,false,0,0,,0,1,71,research: add sourced facts (doc 41 P2); keep indexed
+Lizzano in Belvedere,Italy,/italy-live-cams/lizzano-in-belvedere/,true,false,lizzano-monte-pizzo-paragliding,live,2026-12-30,verified,none,false,0,0,,0,1,77,research: add sourced facts (doc 41 P2); keep indexed
+Montalcino,Italy,/italy-live-cams/montalcino/,true,false,montalcino-camigliano-vineyards,live,2026-12-30,verified,none,false,0,0,,0,1,7,research: add sourced facts (doc 41 P2); keep indexed
+Rimini,Italy,/italy-live-cams/rimini/,true,false,rimini-torre-pedrera-beach,live,2026-12-30,verified,none,false,0,0,,0,1,79,research: add sourced facts (doc 41 P2); keep indexed
+Santa Cesarea Terme,Italy,/italy-live-cams/santa-cesarea-terme/,true,false,santa-cesarea-terme-otranto-channel,live,2026-12-30,verified,none,false,0,1,41,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Sauze di Cesana,Italy,/italy-live-cams/sauze-di-cesana/,true,false,sestriere-grangesises,live,2026-12-30,verified,none,false,0,1,51,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Viareggio,Italy,/italy-live-cams/viareggio/,true,false,viareggio-lega-navale,live,2026-12-30,verified,none,false,0,0,,0,1,66,research: add sourced facts (doc 41 P2); keep indexed
+Chitose,Japan,/japan-live-cams/chitose/,true,false,chitose-new-chitose-airport,live,2026-12-30,verified,none,false,0,0,,0,1,10,research: add sourced facts (doc 41 P2); keep indexed
+Nago,Japan,/japan-live-cams/nago/,true,false,nago-busena-beach,live,2026-12-30,verified,authoritative-primary,true,0,1,6,0,0,,keep: measure at 28 days
+Te Anau,New Zealand,/new-zealand-live-cams/te-anau/,true,false,te-anau-lake-fiordland,live,2026-12-30,verified,none,false,0,0,,0,1,10,research: add sourced facts (doc 41 P2); keep indexed
+Bud,Norway,/norway-live-cams/bud/,true,false,bud-hustadvika-coast,live,2026-12-30,verified,none,false,0,0,,0,1,2,research: add sourced facts (doc 41 P2); keep indexed
+Tromsø,Norway,/norway-live-cams/tromso/,true,false,tromso-northern-lights-arctic-campers,live,2026-12-30,verified,single,false,0,0,,0,1,10,keep: measure at 28 days
+Green Island,Taiwan,/taiwan-live-cams/green-island/,true,false,green-island-chaikou,live,2026-12-30,verified,none,false,0,1,2,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Kaohsiung,Taiwan,/taiwan-live-cams/kaohsiung/,true,false,meinong-bridge-kaohsiung,live,2026-12-30,verified,single,false,0,1,9,0,0,,keep: measure at 28 days
+Wang'an,Taiwan,/taiwan-live-cams/wangan/,true,false,penghu-dongyuping-island-360,live,2026-12-30,verified,none,false,0,0,,0,1,2,research: add sourced facts (doc 41 P2); keep indexed
+Zhuqi,Taiwan,/taiwan-live-cams/zhuqi/,true,false,alishan-fenqihu,live,2026-12-30,verified,independent,true,0,0,,0,1,9,keep: measure at 28 days
+Linlithgow,United Kingdom,/united-kingdom-live-cams/linlithgow/,true,false,linlithgow-canal-basin,live,2026-12-30,verified,independent,true,0,1,59,0,0,,keep: measure at 28 days
+Kaanapali,United States,/usa-live-cams/kaanapali/,true,false,sheraton-maui-kaanapali-beach,live,2026-12-30,verified,none,false,0,1,82,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Pacifica,United States,/usa-live-cams/pacifica/,true,false,pacifica-mori-point,live,2026-12-30,verified,none,false,0,0,,0,1,64,research: add sourced facts (doc 41 P2); keep indexed
+Solomons,United States,/usa-live-cams/solomons/,true,false,calvert-marine-museum-river-otters,live,2026-12-30,verified,none,false,0,0,,0,1,59,research: add sourced facts (doc 41 P2); keep indexed
+Oranjestad,Aruba,/aruba-live-cams/oranjestad/,true,false,aruba-eagle-beach,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Melbourne,Australia,/australia-live-cams/melbourne/,true,false,melbourne-city-intersection,live,2026-12-30,unverified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Newcastle,Australia,/australia-live-cams/newcastle/,true,false,port-of-newcastle-harbour,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Kralendijk,Bonaire,/bonaire-live-cams/kralendijk/,true,false,bonaire-sorobon-beach-windsurfing,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Alert Bay,Canada,/canada-live-cams/alert-bay/,true,false,orcalab-hanson-island,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Tofino,Canada,/canada-live-cams/tofino/,true,false,tofino-mackenzie-beach-crystal-cove,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Shanghai,China,/china-live-cams/shanghai/,true,false,shanghai-waibaidu-bridge-lujiazui,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Brodarica,Croatia,/croatia-live-cams/brodarica/,true,false,brodarica-sibenik,offline,2026-12-29,verified,none,false,0,0,,0,0,,"replace: find a same-operator, same-place stream; keep until a person decides"
+Drniš,Croatia,/croatia-live-cams/drnis/,true,false,drnis-town-view,offline,2026-12-30,verified,independent,true,0,0,,0,0,,"replace: find a same-operator, same-place stream; keep until a person decides"
+Knin,Croatia,/croatia-live-cams/knin/,true,false,knin-fortress-town,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Pirovac,Croatia,/croatia-live-cams/pirovac/,true,false,pirovac-riva,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Primošten,Croatia,/croatia-live-cams/primosten/,true,false,primosten-old-town,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Prvić Šepurine,Croatia,/croatia-live-cams/prvic-sepurine/,true,false,prvic-sepurine-island,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Rogoznica,Croatia,/croatia-live-cams/rogoznica/,true,false,rogoznica-harbour,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Lagun,Curaçao,/curacao-live-cams/lagun/,true,false,curacao-playa-lagun,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Čerčany,Czech Republic,/czech-republic-live-cams/cercany/,true,false,cercany-railway-junction,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Lužná,Czech Republic,/czech-republic-live-cams/luzna/,true,false,luzna-u-rakovnika-railway-station,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Ústí nad Orlicí,Czech Republic,/czech-republic-live-cams/usti-nad-orlici/,true,false,usti-nad-orlici-railway-station,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Ajaccio,France,/france-live-cams/ajaccio/,true,false,ajaccio-corsica,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Arc-sous-Cicon,France,/france-live-cams/arc-sous-cicon/,true,false,arc-sous-cicon-jura,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Arvieux,France,/france-live-cams/arvieux/,true,false,arvieux-queyras-nordic-area,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Brest,France,/france-live-cams/brest/,true,false,brest-hotel-de-ville,live,2026-12-30,verified,single,false,0,0,,0,0,,keep: measure at 28 days
+Cancale,France,/france-live-cams/cancale/,true,false,cancale-port-mer-beach,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Langrune-sur-Mer,France,/france-live-cams/langrune-sur-mer/,true,false,langrune-sur-mer-beach,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Les Fourgs,France,/france-live-cams/les-fourgs/,true,false,les-fourgs-haute-joux,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Lourdes,France,/france-live-cams/lourdes/,true,false,sanctuary-of-our-lady-of-lourdes,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Mornac-sur-Seudre,France,/france-live-cams/mornac-sur-seudre/,true,false,mornac-sur-seudre,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Paris,France,/france-live-cams/paris/,true,false,paris-sacre-coeur-montmartre,live,2026-12-30,unverified,single,false,0,0,,0,0,,keep: measure at 28 days
+Sainte-Fauste,France,/france-live-cams/sainte-fauste/,true,false,sarrays-golf-course,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Trouville-sur-Mer,France,/france-live-cams/trouville-sur-mer/,true,false,trouville-sur-mer-port,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Berlin,Germany,/germany-live-cams/berlin/,true,false,berlin-tiergarten-strasse-des-17-juni,live,2026-12-30,verified,single,false,0,0,,0,0,,keep: measure at 28 days
+Kiel,Germany,/germany-live-cams/kiel/,true,false,kiel-holtenau-lock-kiel-canal,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Leutershausen,Germany,/germany-live-cams/leutershausen/,true,false,leutershausen-stork-nests,live,2026-12-30,verified,single,false,0,0,,0,0,,keep: measure at 28 days
+Schlüttsiel,Germany,/germany-live-cams/schluttsiel/,true,false,schluttsiel-wadden-sea-ferry-harbour,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Warnemünde,Germany,/germany-live-cams/warnemunde/,true,false,warnemunde-lighthouse-harbour-entrance,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Arillas,Greece,/greece-live-cams/arillas/,true,false,corfu-arillas-beach,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Jimbaran,Indonesia,/indonesia-live-cams/jimbaran/,true,false,bali-bukit-jimbaran-panorama,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Brescia,Italy,/italy-live-cams/brescia/,true,false,brescia-castle-panorama,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Chiavari,Italy,/italy-live-cams/chiavari/,true,false,chiavari-marina,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Genoa,Italy,/italy-live-cams/genoa/,true,false,genoa-nervi-sant-ilario,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Gualdo Tadino,Italy,/italy-live-cams/gualdo-tadino/,true,false,gualdo-tadino-piazza-martiri,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Jesolo,Italy,/italy-live-cams/jesolo/,true,false,jesolo-lido-hotel-termini,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Piediluco,Italy,/italy-live-cams/piediluco/,true,false,lago-di-piediluco,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Rapallo,Italy,/italy-live-cams/rapallo/,true,false,rapallo-porto-carlo-riva,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Savona,Italy,/italy-live-cams/savona/,true,false,savona-railcam,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Asahi,Japan,/japan-live-cams/asahi-chiba/,true,false,kujukuri-beach-iioka-port,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Fuji,Japan,/japan-live-cams/fuji-shizuoka/,true,false,mount-fuji-from-fuji-city,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Fujinomiya,Japan,/japan-live-cams/fujinomiya/,true,false,mount-fuji-shin-tomei-expressway,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Hashima,Japan,/japan-live-cams/hashima/,true,false,meishin-gifu-hashima-ic,live,2026-12-29,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Hayama,Japan,/japan-live-cams/hayama/,true,false,mount-fuji-from-hayama,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Kagoshima,Japan,/japan-live-cams/kagoshima/,true,false,kagoshima-sakurajima-volcano-mbc,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Karuizawa,Japan,/japan-live-cams/karuizawa/,true,false,karuizawa-birds-and-squirrels,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Kofu,Japan,/japan-live-cams/kofu/,true,false,kofu-basin-science-museum,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Mihara,Japan,/japan-live-cams/mihara/,true,false,hiroshima-airport,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Minakami,Japan,/japan-live-cams/minakami/,true,false,minakami-hodaigi-ski-resort-road,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Miyazaki,Japan,/japan-live-cams/miyazaki/,true,false,miyazaki-oyodo-river,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Narita,Japan,/japan-live-cams/narita/,true,false,narita-airport-runway-a-south,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Oarai,Japan,/japan-live-cams/oarai/,true,false,oarai-aqua-world-shark-tank,offline,2026-12-29,verified,none,false,0,0,,0,0,,"replace: find a same-operator, same-place stream; keep until a person decides"
+Oshino,Japan,/japan-live-cams/oshino/,true,false,mount-fuji-from-oshino-ninja-village,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Shihoro,Japan,/japan-live-cams/shihoro/,true,false,shihoro-town-centre,live,2026-12-30,verified,single,false,0,0,,0,0,,keep: measure at 28 days
+Shobara,Japan,/japan-live-cams/shobara/,true,false,shobara-michi-no-eki-takano,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Sumoto,Japan,/japan-live-cams/sumoto/,true,false,awaji-island-monkey-center,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Susono,Japan,/japan-live-cams/susono/,true,false,grinpa-mount-fuji-second-station,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Suzu,Japan,/japan-live-cams/suzu/,true,false,noto-suzu-live-camera,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Tarumizu,Japan,/japan-live-cams/tarumizu/,true,false,tarumizu-sakurajima-volcano-kyodo,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Tokoname,Japan,/japan-live-cams/tokoname/,true,false,chubu-centrair-international-terminal,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Uenohara,Japan,/japan-live-cams/uenohara/,true,false,chuo-expressway-uenohara-ic,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Wajima,Japan,/japan-live-cams/wajima/,true,false,noto-wajima-live-camera,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Yasugi,Japan,/japan-live-cams/yasugi/,true,false,yasugi-adachi-museum-of-art-garden,live,2026-12-30,verified,single,false,0,0,,0,0,,keep: measure at 28 days
+Yokosuka,Japan,/japan-live-cams/yokosuka/,true,false,yokosuka-kurihama-panorama,live,2026-12-30,verified,single,false,0,0,,0,0,,keep: measure at 28 days
+Sittard,Netherlands,/netherlands-live-cams/sittard/,true,false,sittard-limburg-camera-2,live,2026-12-30,unverified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Auckland,New Zealand,/new-zealand-live-cams/auckland/,true,false,auckland-viaduct-harbour,live,2026-12-30,verified,single,false,0,0,,0,0,,keep: measure at 28 days
+Dunedin,New Zealand,/new-zealand-live-cams/dunedin/,true,false,dunedin-royal-albatross-taiaroa-head,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Sæbø,Norway,/norway-live-cams/hjorundfjorden/,true,false,hjorundfjorden-sunnmore-alps,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Måløy,Norway,/norway-live-cams/maloy/,true,false,maloy-fishing-port,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Myrkdalen,Norway,/norway-live-cams/myrkdalen/,true,false,myrkdalen-ski-resort,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Selje,Norway,/norway-live-cams/selje/,true,false,selje-risnakken,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Smøla,Norway,/norway-live-cams/smola/,true,false,smola-sea-fishing-centre,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Stavanger,Norway,/norway-live-cams/stavanger/,true,false,stavanger-tjuvholmen,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Częstochowa,Poland,/poland-live-cams/czestochowa/,true,false,jasna-gora-klasztor-ojcow-paulinow,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Nazaré,Portugal,/portugal-live-cams/nazare/,true,false,nazare-praia-do-norte-big-waves,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Busan,South Korea,/south-korea-live-cams/busan/,true,false,busan-haeundae-beach,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Madrid,Spain,/spain-live-cams/madrid/,true,false,madrid-skyline-cuatro-torres,live,2026-12-30,unverified,single,false,0,0,,0,0,,keep: measure at 28 days
+Puerto del Carmen,Spain,/spain-live-cams/puerto-del-carmen/,true,false,puerto-del-carmen-beach-lanzarote,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Rincón de la Victoria,Spain,/spain-live-cams/rincon-de-la-victoria/,true,false,rincon-de-la-victoria-beach-malaga,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Basel,Switzerland,/switzerland-live-cams/basel/,true,false,basel-hotel-east-west,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Dürnten,Switzerland,/switzerland-live-cams/durnten/,true,false,durnten-lake-zurich-aurora-livecam,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Geneva,Switzerland,/switzerland-live-cams/geneva/,true,false,geneva-les-corsaires-lake-geneva,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Lausanne,Switzerland,/switzerland-live-cams/lausanne/,true,false,lausanne-pont-bessieres,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Le Bouveret,Switzerland,/switzerland-live-cams/le-bouveret/,true,false,le-bouveret-harbour-lake-geneva,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Silvaplana,Switzerland,/switzerland-live-cams/silvaplana/,true,false,silvaplana-nira-alpina-engadine,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+St. Moritz,Switzerland,/switzerland-live-cams/st-moritz/,true,false,st-moritz-suvretta-house,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Verbier,Switzerland,/switzerland-live-cams/verbier/,true,false,verbier-village,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Villars-sur-Glâne,Switzerland,/switzerland-live-cams/villars-sur-glane/,true,false,villars-sur-glane-sarine-valley,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Bali District,Taiwan,/taiwan-live-cams/bali-district/,true,false,guanyinshan-mountain,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Fengbin,Taiwan,/taiwan-live-cams/fengbin/,true,false,shitiping-hualien-coast,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Taimali,Taiwan,/taiwan-live-cams/taimali/,true,false,taimali-duoliang-station,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Tainan,Taiwan,/taiwan-live-cams/tainan/,true,false,tainan-golden-coast,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Patong,Thailand,/thailand-live-cams/patong/,true,false,nanai-road-patong,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+West Lulworth,United Kingdom,/united-kingdom-live-cams/lulworth/,true,false,lulworth-cove-jurassic-coast,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Alpine,United States,/usa-live-cams/alpine-wyoming/,true,false,alpine-wyoming-live,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Alta,United States,/usa-live-cams/alta-wyoming/,true,false,grand-targhee-dreamcatcher,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Avalon,United States,/usa-live-cams/avalon/,true,false,catalina-island-west-end-overlook,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Bemidji,United States,/usa-live-cams/bemidji/,true,false,lake-bemidji,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Berkeley,United States,/usa-live-cams/berkeley/,true,false,vollmer-peak-tilden-park,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Big Pine Key,United States,/usa-live-cams/big-pine-key/,true,false,bahia-honda-state-park,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Bretton Woods,United States,/usa-live-cams/bretton-woods/,true,false,mount-washington-cog-railway-base,live,2026-12-29,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Burlington,United States,/usa-live-cams/burlington-vermont/,true,false,church-street-marketplace-burlington,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Colchester,United States,/usa-live-cams/colchester-vermont/,true,false,champlain-marina-colchester,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Decorah,United States,/usa-live-cams/decorah/,true,false,decorah-eagles-north-nest,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Ely,United States,/usa-live-cams/ely/,true,false,ely-international-wolf-center,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Gaylord,United States,/usa-live-cams/gaylord/,true,false,gaylord-snowman-cam-earthcam,live,2026-12-30,unverified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Hartford,United States,/usa-live-cams/hartford-tennessee/,true,false,pigeon-river-hartford-tennessee,offline,2026-12-30,verified,none,false,0,0,,0,0,,"replace: find a same-operator, same-place stream; keep until a person decides"
+Homosassa Springs,United States,/usa-live-cams/homosassa/,true,false,homosassa-springs-underwater-manatees,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Huntington Beach,United States,/usa-live-cams/huntington-beach/,true,false,huntington-beach-pier,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Jamestown,United States,/usa-live-cams/jamestown-north-dakota/,true,false,jamestown-worlds-largest-buffalo,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Kitty Hawk,United States,/usa-live-cams/kitty-hawk/,true,false,kitty-hawk-outer-banks-beach,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Laramie,United States,/usa-live-cams/laramie/,true,false,downtown-laramie,offline,2026-12-29,verified,none,false,0,0,,0,0,,"replace: find a same-operator, same-place stream; keep until a person decides"
+Long Beach,United States,/usa-live-cams/long-beach/,true,false,long-beach-aquarium-tropical-reef,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Madison,United States,/usa-live-cams/madison/,true,false,madison-indiana-downtown-earthcam,live,2026-12-30,unverified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Marathon,United States,/usa-live-cams/marathon-florida/,true,false,sombrero-beach-marathon,live,2026-12-30,verified,single,false,0,0,,0,0,,keep: measure at 28 days
+Miami,United States,/usa-live-cams/miami/,true,false,miami-coral-city-camera,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Missoula,United States,/usa-live-cams/missoula/,true,false,hellgate-ospreys-missoula,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Moose,United States,/usa-live-cams/moose-wyoming/,true,false,dornans-grand-teton-national-park,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Nederland,United States,/usa-live-cams/nederland/,true,false,nederland-colorado-live,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Park City,United States,/usa-live-cams/park-city/,true,false,stein-eriksen-lodge-ski-cam,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Rehoboth Beach,United States,/usa-live-cams/rehoboth-beach/,true,false,rehoboth-beach-boardwalk,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Roswell,United States,/usa-live-cams/roswell/,true,false,roswell-new-mexico-earthcam,live,2026-12-30,unverified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Santa Monica,United States,/usa-live-cams/santa-monica/,true,false,santa-monica-beach-pier,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Scottsville,United States,/usa-live-cams/scottsville/,true,false,scottsville-kentucky-main-street-earthcam,live,2026-12-30,unverified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Shanksville,United States,/usa-live-cams/shanksville/,true,false,flight-93-memorial-tower-of-voices,live,2026-12-30,verified,authoritative-primary,true,0,0,,0,0,,keep: measure at 28 days
+Spirit Lake,United States,/usa-live-cams/spirit-lake/,true,false,west-okoboji-lake-spirit-lake,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Springfield,United States,/usa-live-cams/springfield-missouri/,true,false,springfield-cid-railway-ptz,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Telluride,United States,/usa-live-cams/telluride/,true,false,downtown-telluride,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Teton Village,United States,/usa-live-cams/teton-village/,true,false,teton-village-wyoming,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+Valdez,United States,/usa-live-cams/valdez/,true,false,valdez-city-cameras,live,2026-12-30,verified,independent,true,0,0,,0,0,,keep: measure at 28 days
+Ventura,United States,/usa-live-cams/ventura/,true,false,anacapa-island-cove-lookout,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
+"Washington, D.C.",United States,/usa-live-cams/washington-dc/,true,false,washington-dc-national-mall-from-washington-monument,live,2026-12-30,verified,none,false,0,0,,0,0,,research: add sourced facts (doc 41 P2); keep indexed
