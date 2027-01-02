@@ -234,6 +234,26 @@ No target number is set; movement is observational, not proof of cause.
 ### AdSense readiness: unchanged, **not ready, ads off, no review request**
 See section 6. In this session the open human-review blockers stayed at 4, human-approved cameras at 0 and ad-eligible pages at 0.
 
+## 7b. Production findings, 2 January 2027, after deploying 5a673fe (commits a6b1c9e, 3972050)
+
+1. **Ticker "2 of 788 streams were live at our check on 2 January 2027": confirmed bug.**
+   - Cause: the ticker, header badge and homepage counted only cameras whose `lastChecked` equalled the newest check date. Two cameras were rechecked manually on 2 January, so a two-camera recheck read as a check of the whole directory.
+   - Fix: `checkSummary` and `checkDates` in `src/lib/data.ts`. They count every camera live at its own check inside the seven-day window (the badge rule) and give the real range of dates. The homepage, ticker and header now say "765 of 788 streams were live at their latest checks, between 29 December 2026 and 2 January 2027", which matches the statistics page's 765.
+   - The About page and the category and region "Checked" fields use the same range. No date was changed or invented.
+   - Test: `test-routes` 4c fails on the old build (checked) and passes on the new one. The old "dated statement" test was updated to the new wording and is not weaker: it still requires a date or date range.
+2. **Video sitemap (741) against VideoObject on Cheddar and Times Square North 4K: not a bug.**
+   - Production HTML and the rendered DOM (headless Chrome, mobile viewport) both contain VideoObject and BroadcastEvent on both pages. The player iframe names the same video id and sits near the top of the page.
+   - VideoObject is nested as `WebPage.mainEntity`, which Google supports. A tool that reads only top-level `@type` will miss it.
+   - `test-routes` 4b already required VideoObject exactly when a page is in the video sitemap. It now also requires the sitemap `player_loc`, `VideoObject.embedUrl`, the thumbnail and the static player iframe to name the camera's current video id, so a replaced stream can't leave an old id behind.
+   - Result: 741 sitemap videos, 741 pages with VideoObject, all consistent. Whether Google indexes them is shown only in the Video pages report.
+3. **Camera checker: no successful full-directory run yet.**
+   - The last run (2 January, 04:54 UTC) used the old commit `336ee86` and failed ("build or test failed"). It started 17 minutes before the push.
+   - No run has used the deployed code. The next scheduled run is 04:17 UTC daily, or start one manually (Actions → Check cameras → Run workflow, `main`).
+   - Proof needs a green run plus its data PR. The two cameras rechecked on 2 January are not proof.
+4. **IndexNow workflow failed after the deploy (exit 1, no public reason).**
+   - From a local machine, the key file answers 200, and a one-URL submission (/cameras/) got 200.
+   - The script now prints the key-file status, the API status and body, and unexpected errors as annotations, so the next failure shows its cause. Google does not use IndexNow; this affects Bing and others only.
+
 ## 8. Owner actions
 1. Push `feature/video-international-growth` from GitHub Desktop.
 2. Actions → Check cameras → Run workflow → pick that branch. A green run is the real proof of the Sydney fix (it will not open a PR off `main`).
