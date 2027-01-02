@@ -256,7 +256,7 @@ See section 6. In this session the open human-review blockers stayed at 4, human
 
 ## 7c. Camera automation audit, 2 January 2027 (commits 9b2c7e7, e1a2a54; branch feature/camera-freshness-alert 666ad14)
 
-- **Production:** 788 cameras, 765 live, 23 offline. Check dates served by /cameras/all.json: 770 on 2026-12-30, 18 on 2026-12-29, 2 on 2027-01-02 (the two manual rechecks).
+- **Production:** 788 cameras, 765 live, 23 offline. Check dates served by /cameras/all.json: 768 on 2026-12-30, 18 on 2026-12-29, 2 on 2027-01-02 (the two manual rechecks), 788 in all. Corrected on 2 January: an earlier version said 770 on 30 December, which was the count before those two rechecks. cameras.json has 790 records: the other 2 (los-angeles-skid-row-cam-1 and weston-super-mare-revo-kitchen) are unlisted on purpose, not on the site, and were last checked on 2026-12-24.
 - **Check cameras:** no run on the deployed code yet. The last run, 53250830831 (2 January, old commit 336ee86), failed. The next scheduled run is 04:17 UTC.
 - **IndexNow:** fixed and green in a real run, 53321404317 on 9b2c7e7. It was failing before: 53252668137 and 53319164604.
 - **Auto-merge (`scripts/camera-pr-guard.mjs`):** it merges only routine status updates.
@@ -270,6 +270,51 @@ See section 6. In this session the open human-review blockers stayed at 4, human
 - **Stale alert (`scripts/check-freshness.mjs`):** alerts when the newest production check is more than 2 days old, or more than 10% of cameras are more than 3 days old. The daily workflow that runs it is on a separate branch, pending owner approval, because it adds `issues: write`.
 - **Playback:** 5 production camera pages were tested in Chrome (Cheddar, Times Square North 4K, Stornoway, Mackinac Bridge, Lourdes). In each, the embedded YouTube video element advanced 8 seconds in 8 seconds (readyState 4, not paused, 1280×720).
 - **Existing protections, reviewed:** per-request retries on 429/5xx; API quota of about 16 of the 10,000 daily units; unclear results keep their last state; a check of under 50% of cameras fails (exit 4); the 20% outage cap; the lock, backup and restore.
+
+## 7d. Camera pipeline design, thresholds, rollback and emergency stop (2 January 2027)
+
+**Flow, one Check cameras run:**
+1. **check** (contents and pull-requests write): checks every stream with the YouTube Data API, runs the maintenance guards, the full `npm run build` with every test, and opens the `camera-check/<date>` PR.
+2. **ci** (contents read): the normal CI workflow, called on the exact PR commit.
+3. **merge**, only when `CAMERA_AUTOMERGE=true` (contents and pull-requests write):
+   - checks that `main` has not moved since the checkout;
+   - runs `scripts/camera-pr-guard.mjs`;
+   - squash-merges with `--match-head-commit` (only the commit that was tested);
+   - then waits up to 30 minutes for production to serve today's check dates, and **fails** if it doesn't.
+4. **alert** (issues write): any failed or cancelled job opens or updates "Camera check failing"; a fully passing run closes it.
+
+After the run, **IndexNow** starts from the completed workflow (`workflow_run`). It builds `main`, waits for production and submits only pages whose content changed.
+
+**GITHUB_TOKEN limitation:** a PR opened or merged with GITHUB_TOKEN starts no other workflows. This is handled without a personal token, app or extra secret:
+- CI is called as a reusable workflow on the PR commit, before any merge;
+- IndexNow listens for Check cameras completing (`workflow_run`, which the limitation does not block);
+- Cloudflare deploys through its own GitHub app, and its build runs every test again.
+
+Workflow permissions are now per job, with none by default: narrower than before, and nothing new.
+
+**Auto-merge scope:** only status fields (availabilityStatus, lastChecked, statusChangedAt, liveStartDate, streamTitle), embedding withdrawn, and an empty uploadDate or channelId filled in. Never new or replacement sources, new or removed cameras, text, location, listing, verification, code or workflows.
+
+**Thresholds** (strictest first):
+
+| Where | Condition | Result |
+|---|---|---|
+| auto-merge guard | more than max(5, 5% of live) turn offline, or more than max(10, 5% of listed) change status or embedding either way, or under 90% checked today | PR stays open with the reasons as a comment |
+| maintain-cameras | more than 20% of live cameras offline, or under 50% checked (exit 4), or any forbidden field or ID change | data restored, no PR, alert |
+| verify-youtube | suspicious mass-offline result | nothing written |
+
+**IndexNow and daily dates:** check dates appear on almost every page. Hash version 2 leaves them out, so a daily data merge submits only pages whose status or content changed. Against the real 2 January build, shifting only the check dates gives 0 changed pages. The first run with version 2 records a new baseline and submits nothing.
+
+**Independent alerts:**
+- "Camera check failing" comes from the check workflow itself.
+- "Camera data is stale" comes from the separate Camera freshness workflow (13:23 UTC daily). It reads what production serves, so it also fires if the check workflow stops running or a merge never deploys.
+
+**Emergency stop:**
+- To stop merging: Settings → Secrets and variables → Actions → Variables → delete `CAMERA_AUTOMERGE` or set it to anything but `true`. It takes effect at the next run; PRs then wait for a person.
+- To stop everything: Actions → Check cameras → "…" → Disable workflow. Camera Freshness keeps alerting about stale data.
+
+**Rollback of a bad data merge:** either one works.
+1. Revert the "Camera check <date>" commit on `main` (GitHub Desktop: History → right-click → Revert) and push. Cloudflare redeploys the previous data.
+2. Cloudflare dashboard → Workers & Pages → globelivecams → Deployments → roll back to the previous deployment. Then revert on `main` too, or the next push redeploys the bad data.
 
 ## 8. Owner actions
 1. Push `feature/video-international-growth` from GitHub Desktop.
