@@ -254,6 +254,23 @@ See section 6. In this session the open human-review blockers stayed at 4, human
    - From a local machine, the key file answers 200, and a one-URL submission (/cameras/) got 200.
    - The script now prints the key-file status, the API status and body, and unexpected errors as annotations, so the next failure shows its cause. Google does not use IndexNow; this affects Bing and others only.
 
+## 7c. Camera automation audit, 2 January 2027 (commits 9b2c7e7, e1a2a54; branch feature/camera-freshness-alert 666ad14)
+
+- **Production:** 788 cameras, 765 live, 23 offline. Check dates served by /cameras/all.json: 770 on 2026-12-30, 18 on 2026-12-29, 2 on 2027-01-02 (the two manual rechecks).
+- **Check cameras:** no run on the deployed code yet. The last run, 53250830831 (2 January, old commit 336ee86), failed. The next scheduled run is 04:17 UTC.
+- **IndexNow:** fixed and green in a real run, 53321404317 on 9b2c7e7. It was failing before: 53252668137 and 53319164604.
+- **Auto-merge (`scripts/camera-pr-guard.mjs`):** it merges only routine status updates.
+  - Only `cameras.json` (and the review queue) may change, for the same cameras in the same order.
+  - Only status fields may change: availabilityStatus, lastChecked, statusChangedAt, liveStartDate and streamTitle. embeddingPermission may change only to not-allowed; uploadDate and channelId only where they were empty.
+  - At least 90% of listed cameras must have been checked today, check dates must be real (not in the future, never going back), and at most max(5, 5% of live cameras) may turn offline.
+  - Anything else stays open, with the reasons posted as a PR comment.
+  - The 2 January replacement commit is correctly refused: new video IDs, and 0.3% coverage.
+  - The merge happens only if `main` has not moved since the checkout. Auto-merge stays **off** until the owner sets `CAMERA_AUTOMERGE=true`.
+- **After a merge:** the workflow waits until production serves today's check dates (up to 25 minutes). If it doesn't, it leaves a warning.
+- **Stale alert (`scripts/check-freshness.mjs`):** alerts when the newest production check is more than 2 days old, or more than 10% of cameras are more than 3 days old. The daily workflow that runs it is on a separate branch, pending owner approval, because it adds `issues: write`.
+- **Playback:** 5 production camera pages were tested in Chrome (Cheddar, Times Square North 4K, Stornoway, Mackinac Bridge, Lourdes). In each, the embedded YouTube video element advanced 8 seconds in 8 seconds (readyState 4, not paused, 1280×720).
+- **Existing protections, reviewed:** per-request retries on 429/5xx; API quota of about 16 of the 10,000 daily units; unclear results keep their last state; a check of under 50% of cameras fails (exit 4); the 20% outage cap; the lock, backup and restore.
+
 ## 8. Owner actions
 1. Push `feature/video-international-growth` from GitHub Desktop.
 2. Actions → Check cameras → Run workflow → pick that branch. A green run is the real proof of the Sydney fix (it will not open a PR off `main`).
