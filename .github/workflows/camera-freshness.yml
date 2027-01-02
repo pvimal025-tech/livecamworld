@@ -1,0 +1,43 @@
+# Stale-check alert, independent of the camera check itself: it still fires if Check cameras stops running (failing,
+# disabled, or GitHub pausing scheduled workflows after 60 days without repository activity) or if a merged check never
+# reaches production. It reads what visitors get (https://globelivecams.com/cameras/all.json) with
+# scripts/check-freshness.mjs: alert when the newest check is over 2 days old or over 10 % of cameras are over 3 days old.
+# Cameras show "Availability unknown" 7 days after a check, so this leaves days to act. Read-only apart from the issue.
+name: Camera freshness
+on:
+  schedule:
+    - cron: '23 13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write   # open, update or close the "Camera data is stale" issue
+concurrency:
+  group: camera-freshness
+  cancel-in-progress: false
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+      - name: Check the dates production serves
+        run: node scripts/check-freshness.mjs --url https://globelivecams.com/cameras/all.json
+      - name: Alert
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Camera data is stale"
+          BODY="$(date -u +%F): production camera check dates are too old ($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). Look at the latest Check cameras run and any open camera-check PR. Cameras show Availability unknown 7 days after their last check."
+          N=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$N" ]; then gh issue comment "$N" --body "$BODY"; else gh issue create --title "$TITLE" --body "$BODY"; fi
+      - name: Close the alert
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(gh issue list --state open --search "\"Camera data is stale\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$N" ]; then gh issue close "$N" --comment "Fresh again: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; fi
