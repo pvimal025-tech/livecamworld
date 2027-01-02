@@ -16,6 +16,13 @@ import { join, relative, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
+// Any unexpected error (unreadable dist, broken cached manifest, network) becomes a public annotation with its reason.
+for (const ev of ['uncaughtException', 'unhandledRejection']) process.on(ev, (e) => {
+  console.error(e);
+  if (process.env.GITHUB_ACTIONS) console.log(`::error::IndexNow script failed: ${String(e?.stack ?? e).split('\n').slice(0, 2).join(' ')}`);
+  process.exit(1);
+});
+
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST = join(ROOT, 'dist');
 const args = process.argv.slice(2);
@@ -63,16 +70,20 @@ async function submit(urlList) {
   const list = urlList.slice(0, MAX_URLS);
   if (DRY) { console.log(`Dry run: would submit ${list.length} URL(s):`); list.forEach((u) => console.log('  ' + u)); return; }
   const keyLocation = `${SITE}/${KEY}.txt`;
-  const keyCheck = await fetch(keyLocation).catch(() => null);
-  if (!keyCheck?.ok || (await keyCheck.text()).trim() !== KEY) { console.error(`Key file ${keyLocation} is not live. Nothing submitted.`); process.exit(1); }
+  // Failures are printed as ::error:: annotations too: a run's log needs a login, its annotations are public.
+  const fail = (msg) => { console.error(msg); if (process.env.GITHUB_ACTIONS) console.log(`::error::${msg.replace(/\r?\n/g, ' ')}`); process.exit(1); };
+  const keyCheck = await fetch(keyLocation, { headers: { 'User-Agent': 'globelivecams-indexnow/1.0' } }).catch((e) => ({ ok: false, status: `network error (${e.cause?.code ?? e.message})`, text: async () => '' }));
+  const keyText = keyCheck.ok ? (await keyCheck.text()).trim() : '';
+  if (!keyCheck.ok || keyText !== KEY) fail(`IndexNow key file ${keyLocation} answered ${keyCheck.status}${keyCheck.ok ? ' with other content' : ''}. Nothing submitted.`);
   const res = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify({ host: HOST, key: KEY, keyLocation, urlList: list }),
-  });
+  }).catch((e) => fail(`IndexNow API not reachable: ${e.cause?.code ?? e.message}`));
   // 200 = received, 202 = received, key validation pending. Neither means the URLs will be crawled or indexed.
   console.log(`IndexNow answered ${res.status} ${res.statusText} for ${list.length} URL(s).`);
   if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, `IndexNow: ${res.status} for ${list.length} changed URL(s).\n\n${list.map((u) => `- ${u}`).join('\n')}\n`, { flag: 'a' });
-  if (res.status >= 400) process.exit(1);
+  // 400 bad request, 403 key not valid, 422 URLs not of this host, 429 too many requests (documented by indexnow.org).
+  if (res.status >= 400) fail(`IndexNow answered ${res.status} ${res.statusText} for ${list.length} URL(s): ${(await res.text().catch(() => '')).slice(0, 300)}`);
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
