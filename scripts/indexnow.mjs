@@ -44,6 +44,21 @@ const fetchUrl = (u) => (FETCH_ORIGIN ? u.replace(SITE, FETCH_ORIGIN) : u);
 /** Writes a manifest, creating its folder first: on a fresh runner (Actions cache miss) .cache/indexnow/ does not exist. */
 const writeJson = (file, data) => { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, JSON.stringify(data)); };
 
+// Bump when contentHash changes meaning: a manifest from another version is replaced by a new baseline (nothing is
+// submitted), so a hashing change can never look like 1,300 changed pages.
+export const HASH_VERSION = 2;
+const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
+const CHECK_DATE = new RegExp(`(\\b(?:check|checks|checked|updated)\\b[^.]{0,40}?)\\d{1,2} (?:${MONTHS}) \\d{4}`, 'gi');
+/**
+ * Dates of the daily stream check ("Live at our last check, 30 December 2026", "Most recent check: …", "checks between
+ * … and …", "Last updated: …") change on almost every page each day. They are not new content, so they are left out of
+ * the hash; a real status change ("Live" versus "Last check: offline") still changes it. Version 2 of the hash.
+ */
+export function withoutCheckDates(text) {
+  for (let prev = ''; prev !== text;) { prev = text; text = text.replace(CHECK_DATE, '$1'); }
+  return text;
+}
+
 /** The parts of a page that matter to a reader or a search engine, as one hash. Exported for the tests. */
 export function contentHash(html) {
   const pick = (re) => html.match(re)?.[1]?.trim() ?? '';
@@ -51,12 +66,13 @@ export function contentHash(html) {
   const desc = pick(/<meta name="description" content="([^"]*)"/i);
   const canon = pick(/<link rel="canonical" href="([^"]*)"/i);
   const robots = pick(/<meta name="robots" content="([^"]*)"/i);
-  const body = (html.match(/<body[^>]*>([\s\S]*)<\/body>/i)?.[1] ?? html)
+  let body = (html.match(/<body[^>]*>([\s\S]*)<\/body>/i)?.[1] ?? html)
     .replace(/<(script|style|noscript|template|svg)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     // Cloudflare email obfuscation rewrites addresses on the live site; never count it as a change.
     .replace(/\[email(&#160;|\s)*protected\]/gi, '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '')
     .replace(/&[#\w]+;/g, ' ').replace(/\s+/g, ' ').trim();
+  body = withoutCheckDates(body);
   return createHash('sha256').update([title, desc, canon, robots, body].join('\u0000')).digest('hex').slice(0, 20);
 }
 
@@ -70,7 +86,7 @@ function manifestFromDist() {
     const file = join(DIST, path.endsWith('/') ? path + 'index.html' : path);
     if (existsSync(file) && statSync(file).isFile()) pages[u] = contentHash(readFileSync(file, 'utf8'));
   }
-  return { site: SITE, builtAt: new Date().toISOString(), pages };
+  return { site: SITE, hashVersion: HASH_VERSION, builtAt: new Date().toISOString(), pages };
 }
 
 async function submit(urlList) {
@@ -114,6 +130,7 @@ if (args.includes('--manifest')) {
   if (prevFile && existsSync(prevFile)) {
     try { prev = JSON.parse(readFileSync(prevFile, 'utf8')); if (!prev?.pages || typeof prev.pages !== 'object') throw new Error('no pages'); }
     catch (e) { prev = null; console.log(`::warning::Previous IndexNow manifest ${prevFile} is unreadable (${e.message}); recording a new baseline.`); }
+    if (prev && prev.hashVersion !== HASH_VERSION) { console.log(`Previous manifest uses hash version ${prev.hashVersion ?? 1}, this is ${HASH_VERSION}: recording a new baseline.`); prev = null; }
   }
   const out = opt('--write');
   if (!prev) {

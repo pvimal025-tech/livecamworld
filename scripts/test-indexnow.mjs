@@ -19,8 +19,8 @@ const KEY = config.match(/indexNowKey: '([^']*)'/)[1];
 const tmp = mkdtempSync(join(tmpdir(), 'indexnow-test-'));
 const dist = join(tmp, 'dist');
 const page = (title, body) => `<!doctype html><html><head><title>${title}</title><meta name="description" content="${title}"><link rel="canonical" href="x"></head><body><main>${body}</main><script>var v=${Math.random()}</script></body></html>`;
-const paths = ['/a/', '/b/', '/c/'];
-const built = { '/a/': page('A', 'alpha'), '/b/': page('B', 'beta'), '/c/': page('C', 'gamma') };
+const paths = ['/a/', '/b/', '/c/', '/d/'];
+const built = { '/a/': page('A', 'alpha'), '/b/': page('B', 'beta'), '/c/': page('C', 'gamma'), '/d/': page('D', '<span>Live: Live at our last check, 2 January 2027</span> Most recent check: 2 January 2027. Checks between 29 December 2026 and 2 January 2027. Broadcast started 12 February 2026.') };
 const live = { ...built };
 const writeDist = () => {
   mkdirSync(dist, { recursive: true });
@@ -68,7 +68,7 @@ try {
   // 1. Cache miss on a fresh runner: no previous manifest and no .cache/indexnow folder.
   let r = await run(['--previous', prev, '--write', next]);
   check(r.code === 0, `cache miss: exit ${r.code}\n${r.out}`);
-  check(existsSync(next) && Object.keys(read(next).pages).length === 3, 'cache miss: baseline not written with 3 URLs');
+  check(existsSync(next) && Object.keys(read(next).pages).length === 4 && read(next).hashVersion === 2, 'cache miss: baseline not written with 4 URLs and hash version 2');
   check(submissions.length === 0, 'cache miss: something was submitted');
   promote();
 
@@ -114,6 +114,30 @@ try {
   check(r.code === 0 && JSON.stringify(submissions.at(-1)?.urlList) === JSON.stringify([`${SITE}/c/`]), `retry after failure: expected /c/ again\n${r.out}`);
   promote();
 
+  // 5c. Daily check dates alone are not new content: no submission (else ~1,300 URLs a day after each camera merge).
+  let n0 = submissions.length;
+  built['/d/'] = built['/d/'].replaceAll('2 January 2027', '3 January 2027').replace('29 December 2026', '30 December 2026'); live['/d/'] = built['/d/']; writeDist();
+  r = await run(['--previous', prev, '--write', next]);
+  check(r.code === 0 && /0 changed or new/.test(r.out) && submissions.length === n0, `check dates only: expected nothing to submit\n${r.out}`);
+  promote();
+
+  // 5d. A real status change on the same page (live -> offline) is submitted; a non-check date change counts too.
+  built['/d/'] = built['/d/'].replace('<span>Live: Live at our last check, 3 January 2027</span>', '<span>Last check: offline, 3 January 2027</span>'); live['/d/'] = built['/d/']; writeDist();
+  r = await run(['--previous', prev, '--write', next]);
+  check(r.code === 0 && JSON.stringify(submissions.at(-1)?.urlList) === JSON.stringify([`${SITE}/d/`]) && submissions.length === n0 + 1, `status change: expected /d/ submitted\n${r.out}`);
+  promote();
+  built['/d/'] = built['/d/'].replace('Broadcast started 12 February 2026', 'Broadcast started 13 February 2026'); live['/d/'] = built['/d/']; writeDist();
+  r = await run(['--previous', prev, '--write', next]);
+  check(submissions.length === n0 + 2, `a date that is not a check date must still count as a change\n${r.out}`);
+  promote();
+
+  // 5e. A manifest from the old hash version: new baseline, nothing submitted (no mass resubmission after the upgrade).
+  const old = read(prev); delete old.hashVersion; for (const k of Object.keys(old.pages)) old.pages[k] = 'old-hash'; writeFileSync(prev, JSON.stringify(old));
+  n0 = submissions.length;
+  r = await run(['--previous', prev, '--write', next]);
+  check(r.code === 0 && /hash version/.test(r.out) && submissions.length === n0 && read(next).hashVersion === 2, `old manifest version: expected a new baseline\n${r.out}`);
+  promote();
+
   // 6. Unreadable cached manifest: a warning and a new baseline, nothing submitted, no crash.
   writeFileSync(prev, '{not json');
   const n = submissions.length;
@@ -126,4 +150,4 @@ try {
 }
 
 if (fails.length) { console.error(`IndexNow tests failed: ${fails.length}`); fails.forEach((f) => console.error(`  ✗ ${f}`)); process.exit(1); }
-console.log('IndexNow tests passed: cache miss on a fresh runner, unchanged, changed+live, changed not live, failed submission keeps the baseline and retries, unreadable manifest.');
+console.log('IndexNow tests passed: cache miss on a fresh runner, unchanged, changed+live, changed not live, failed submission keeps the baseline and retries, check dates alone ignored, status change submitted, old hash version rebaselined, unreadable manifest.');
