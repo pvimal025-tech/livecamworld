@@ -20,6 +20,7 @@ on:
 permissions:
   contents: write        # push the camera-check/* branch only
   pull-requests: write   # open or update the PR
+  issues: write          # open, update or close the "Camera check failing" alert issue
 concurrency:
   group: check-cameras
   cancel-in-progress: false
@@ -70,3 +71,24 @@ jobs:
               echo "::warning::Not merged automatically: unexpected files changed: $CHANGED"
             fi
           fi
+      # Actionable alert (main only): one open issue per failure streak, with the run link and the date the live badges
+      # start to expire; a later passing run closes it. The reason itself is in the run's ::error:: annotations.
+      - name: Alert on failure
+        if: failure() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Camera check failing"
+          RUN="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          BODY="Check cameras failed on $(date -u +%F): $RUN
+          Open the run and read the red annotations for the reason (the key is never printed). Cameras stop being shown as
+          live 7 days after their last passing check, so fix within a few days. See docs/cameras/MAINTENANCE.md."
+          N=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$N" ]; then gh issue comment "$N" --body "$BODY"; else gh issue create --title "$TITLE" --body "$BODY"; fi
+      - name: Close the failure alert
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(gh issue list --state open --search "\"Camera check failing\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$N" ]; then gh issue close "$N" --comment "Passed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; fi
